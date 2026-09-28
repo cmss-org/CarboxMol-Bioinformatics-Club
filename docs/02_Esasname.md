@@ -38,7 +38,7 @@
 4.2. **Üzvlərin Hüquqları:**
 - Klubun bütün seminar, vörkşop və açıq tədbirlərində iştirak etmək;
 - Klubun layihələrində və komandalarında yer almaq;
-- İdarə Heyətinə təkliflər irəli sürmək və İdarə Heyətinin seçkilərində iştirak etmək.
+- Klubun fəaliyyətinin təkmilləşdirilməsi üçün təkliflər irəli sürmək.
 4.3. **Üzvlərin Vəzifələri:**
 - Universitetin daxili nizam-intizam qaydalarına və Klub Əsasnaməsinə riayət etmək;
 - Klub daxilində etik davranış qaydalarını və qarşılıqlı hörmət prinsiplərini qorumaq;
@@ -47,18 +47,19 @@
 ---
 
 ### V BÖLMƏ: İdarəetmə və Təşkilati Quruluş
-5.1. Klubun rəhbər orqanı **İdarə Heyəti**dir (Board).  
-5.2. İdarə Heyətinə daxildir:
-- **Klub Sədri (President):** Klubu rəsmi təmsil edir, universitet rəhbərliyi ilə əlaqə saxlayır, ümumi fəaliyyətə nəzarət edir.
-- **Sədr Müavini (Vice President):** Daxili işləri, departamentlərin koordinasiyasını təmin edir, sədri əvəz edir.
-- **Akademik və Təhsil Departamentinin Rəhbəri (Head of Academics & Research):** Təlim proqramlarını, seminar mövzularını və spikerləri təşkil edir.
-- **Layihələr və Texniki Heyət Rəhbəri (Head of Projects & Tech):** Tələbə layihələrinin texniki icrasına (kodlaşdırma, data analizi, server/alət istifadəsi) rəhbərlik edir.
-- **PR, Dizayn və Media Rəhbəri (Head of PR & Media):** Sosial media hesablarının idarə olunması, tədbir afişaları və elanların hazırlanmasına cavabdehdir.
-- **İnsan Resursları və Qeydiyyat Rəhbəri (Head of HR & Operations):** Üzvlük bazasını idarə edir, iştirakçı qeydiyyatlarını və sertifikatlaşdırmanı aparır.
-5.3. **Elmi Məsləhətçi (Academic Advisor):** Universitetin Biologiya və ya İnformasiya Texnologiyaları kafedrasından təyin olunan professor/müəllim heyətindən ibarət rəsmi elmi rəhbər.
+5.1. Klubun təşkilati strukturu birbaşa **Klub Sədri** və **Klub Üzvləri**ndən ibarətdir.  
+5.2. **Klub Sədri (President):**
+- Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
+- Klubun fəaliyyət planını, vörkşop və dərslərin mövzularını və spikerləri müəyyənləşdirir;
+- Auditoriyaların və laboratoriyaların təmin edilməsi üçün universitet strukturları ilə rəsmi əlaqələri aparır;
+- Klub üzvləri ilə koordinasiyanı təmin edir və üzvlük qeydiyyatına nəzarət edir;
+- Klubun sosial media və rəqəmsal resurslarının (GitHub və s.) idarə olunmasına cavabdehdir.
+5.3. **Klub Üzvləri (Members):**
+- Klubun bütün təlim, seminar və layihələrində iştirak edir;
+- Klub tədbirlərinin təşkilində və texniki icrasında könüllü dəstək göstərirlər.
 
 ---
 
 ### VI BÖLMƏ: Hesabatlılıq və Fəaliyyətin Qiymətləndirilməsi
-6.1. Klub hər semestrin sonunda fəaliyyəti barədə Tələbə İşləri Departamentinə və TGT-yə rəsmi hesabat (tədbirlər, iştirakçı sayı, icra olunmuş layihələr) təqdim edir.  
-6.2. Əsasnaməyə dəyişikliklər İdarə Heyətinin ümumi səsverməsi (2/3 səs çoxluğu) və universitet rəhbərliyinin təsdiqi ilə həyata keçirilir.
+6.1. Klub Sədri hər semestrin sonunda fəaliyyət barədə Tələbə İşləri Departamentinə və TGT-yə rəsmi hesabat (tədbirlər, iştirakçı sayı, icra olunmuş layihələr) təqdim edir.  
+6.2. Əsasnaməyə dəyişikliklər Klub Sədrinin təşəbbüsü və universitet rəhbərliyinin təsdiqi ilə həyata keçirilir.

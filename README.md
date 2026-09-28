@@ -26,14 +26,15 @@ Bioinformatika — biologiya, biotexnologiya, genetika və kompüter elmlərinin
 
 Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqlarında toplanmışdır:
 
-| Sənəd | Təsvir | Keçid |
+| Sənəd | Təsvir | Formatlar |
 | :--- | :--- | :--- |
-| **01. Rəsmi Müraciət Ərizəsi** | Rektorluq və TGT-yə təqdim ediləcək təsis ərizəsi şablonu | [docs/01_Muraciet_Erizesi.md](docs/01_Muraciet_Erizesi.md) |
-| **02. Klubun Əsasnaməsi** | Klubun hüquqi fəaliyyət qaydaları, hüquq və vəzifələr (Nizamnamə) | [docs/02_Esasname.md](docs/02_Esasname.md) |
-| **03. Təşkilati Struktur** | İdarə Heyəti, departamentlər və Elmi Məsləhətçi vəzifə bölgüsü | [docs/03_Teshkilati_Struktur.md](docs/03_Teshkilati_Struktur.md) |
-| **04. İllik Fəaliyyət Planı** | 2 semestrlik təlimlər, vörkşoplar, yarışma və konfrans təqvimi | [docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md) |
-| **05. Üzvlük Anketi** | Tələbə qeydiyyatı və seçim anketi sualları | [docs/05_Uzvluk_Formasi.md](docs/05_Uzvluk_Formasi.md) |
-| **Tədris Materialları** | İlk laboratoriya dərsi və Biopython ilə kod nümunələri | [curriculum/01_biopython_starter.py](curriculum/01_biopython_starter.py) |
+| **Tam Sənədlər Paketi (Bütün sənədlər bir yerdə)** | Ərizə, Əsasnamə, Struktur, Plan və Anketin vahid toplusu | [📄 PDF](docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf) \| [📝 Word](docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx) \| [MD](docs/WCU_Bioinformatika_Klubu_Tam_Paket.md) |
+| **01. Rəsmi Müraciət Ərizəsi** | Rektorluq və TGT-yə təqdim ediləcək təsis ərizəsi | [📄 PDF](docs/01_Muraciet_Erizesi.pdf) \| [📝 Word](docs/01_Muraciet_Erizesi.docx) \| [MD](docs/01_Muraciet_Erizesi.md) |
+| **02. Klubun Əsasnaməsi** | Klubun hüquqi fəaliyyət qaydaları, hüquq və vəzifələr | [📄 PDF](docs/02_Esasname.pdf) \| [📝 Word](docs/02_Esasname.docx) \| [MD](docs/02_Esasname.md) |
+| **03. Təşkilati Struktur** | Klub Sədri və Klub Üzvləri vəzifə öhdəlikləri | [📄 PDF](docs/03_Teshkilati_Struktur.pdf) \| [📝 Word](docs/03_Teshkilati_Struktur.docx) \| [MD](docs/03_Teshkilati_Struktur.md) |
+| **04. İllik Fəaliyyət Planı** | 2 semestrlik təlimlər, vörkşoplar, yarışma təqvimi | [📄 PDF](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf) \| [📝 Word](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx) \| [MD](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md) |
+| **05. Üzvlük Anketi** | Tələbə qeydiyyatı və seçim anketi sualları | [📄 PDF](docs/05_Uzvluk_Formasi.pdf) \| [📝 Word](docs/05_Uzvluk_Formasi.docx) \| [MD](docs/05_Uzvluk_Formasi.md) |
+| **Tədris Materialları** | İlk laboratoriya dərsi və Biopython kod nümunəsi | [🐍 Python Script](curriculum/01_biopython_starter.py) |
 
 ---
 
@@ -41,13 +42,7 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ```mermaid
 flowchart TD
-    AA["Elmi Məsləhətçi (Academic Advisor)<br/>Kafedra Müəllimi"] -.-> P["Klub Sədri (President)"]
-    P --- VP["Sədr Müavini (Vice-President)"]
-    
-    VP --> D1["Akademik & Elm Departamenti<br/>(Seminarlar, Təlimlər, Journal Club)"]
-    VP --> D2["Texniki & Layihələr Departamenti<br/>(Kodlaşdırma, GitHub, Hakatonlar)"]
-    VP --> D3["PR & Media Departamenti<br/>(Dizayn, Sosial Media, Əlaqələr)"]
-    VP --> D4["HR & Təşkilati İşlər Departamenti<br/>(Qeydiyyat, Logistika, Sorğular)"]
+    P["Klub Sədri (President)"] --> M["Klub Üzvləri (Members)"]
 ```
 
 ---
