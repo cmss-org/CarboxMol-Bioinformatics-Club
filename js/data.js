@@ -7,8 +7,8 @@ const INITIAL_DATA = {
     university: "Qərbi Kaspi Universiteti (Western Caspian University)",
     year: "2026/2027",
     president: "Klub Sədri",
-    contactEmail: "bioinformatics@wcu.edu.az",
-    githubRepo: "https://github.com/macbookairm2/WCU-Bioinformatics-Club",
+    contactEmail: "suleyman.hacizade.232bioing@wcu.edu.az",
+    githubRepo: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
     meetingLocation: "Əhməd Rəcəbli korpusu, Kompüter və Bio-laboratoriya mərkəzi"
   },
 

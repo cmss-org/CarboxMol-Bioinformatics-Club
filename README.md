@@ -99,3 +99,5 @@ Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanm
 * **Universitet:** Qərbi Kaspi Universiteti (Western Caspian University)
 * **Məkan:** Bakı, Azərbaycan
 * **Təşkilat:** WCU Bioinformatics Club
+* **Əlaqə E-poçtu:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)
+* **GitHub Repozitoriyası:** [https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club](https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club)
