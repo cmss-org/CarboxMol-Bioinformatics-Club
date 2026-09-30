@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="az" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCU Bioinformatika Klubu | Western Caspian University</title>
+  <meta name="description" content="Qərbi Kaspi Universiteti Bioinformatika Klubu - Hesablama Biologiyası, Genomika, Python, R və Süni İntellekt üzrə Tələbə Tədqiqat Mərkəzi." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#0f766e',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              dark: '#070e17',
+              card: '#0f172a',
+              maroon: '#800020'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#070e17] text-slate-100 min-h-screen flex flex-col selection:bg-teal-500 selection:text-black">
+
+  <!-- Ambient Light Effects -->
+  <div class="gradient-blob blob-1"></div>
+  <div class="gradient-blob blob-2"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="sticky top-0 z-40 glass-nav transition duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & University Badge -->
+        <a href="#home" data-target="home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition">
+            <div class="w-full h-full bg-[#070e17] rounded-[14px] flex items-center justify-center text-teal-400 text-xl font-bold">
+              <i class="fa-solid fa-dna animate-pulse-subtle"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-teal-300 transition">
+                WCU Bioinformatika
+              </span>
+              <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 hidden sm:inline-block">
+                Klub
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">Western Caspian University</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium">
+          <button data-target="home" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition text-teal-400 border-b-2 border-teal-400">
+            Ana Səhifə
+          </button>
+          <button data-target="documents" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+            Əsasnamə & Sənədlər
+          </button>
+          <button data-target="curriculum" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+            Tədris Planı
+          </button>
+          <button data-target="biotools" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-flask-vial text-cyan-400"></i> Bio-Alət
+          </button>
+          <button data-target="events" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+            Tədbirlər
+          </button>
+          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-users text-teal-400"></i> Üzvlər Zalı
+          </button>
+          <button data-target="president-portal" id="navPresidentPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-amber-300 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i> Klub Rəhbəri
+          </button>
+        </div>
+
+        <!-- Right Side: Role Switcher & CTA -->
+        <div class="hidden sm:flex items-center gap-3">
+          <!-- Role selector dropdown -->
+          <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5">
+            <span id="currentRoleBadge" class="text-xs"></span>
+            <select id="globalRoleSelect" class="bg-transparent text-xs text-slate-300 focus:outline-none cursor-pointer">
+              <option value="guest" class="bg-slate-900 text-slate-200">Qonaq Baxışı</option>
+              <option value="member" class="bg-slate-900 text-teal-300">Klub Üzvü</option>
+              <option value="president" class="bg-slate-900 text-amber-300">Klub Sədri (Admin)</option>
+            </select>
+          </div>
+
+          <button data-target="register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5">
+            Kluba Qoşul
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button id="mobileMenuToggle" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 space-y-2">
+      <button data-target="home" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Ana Səhifə</button>
+      <button data-target="documents" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Əsasnamə və Sənədlər</button>
+      <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
+      <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
+      <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
+      <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">👥 Üzvlər Zalı</button>
+      <button data-target="president-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-amber-300 hover:bg-slate-900 font-semibold">🛡️ Klub Rəhbəri Paneli</button>
+      <button data-target="register" class="w-full text-center py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm mt-3">Kluba Müraciət Et</button>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- 1. SECTION: HOME / HERO -->
+    <section id="home" class="app-section space-y-16">
+      
+      <!-- Hero Header with Interactive DNA Canvas -->
+      <div class="relative rounded-3xl glass-panel p-6 sm:p-10 lg:p-14 overflow-hidden border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-950/70 border border-teal-700/60 text-teal-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Qərbi Kaspi Universiteti • Rəsmi Tələbə Təşəbbüsü
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Biologiya və <span class="bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-300 bg-clip-text text-transparent">Kompüter Elmlərinin</span> Kəsişməsində.
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              <strong>WCU Bioinformatika Klubu</strong> tələbələrə genomika, struktur biologiyası, Python, R və süni intellekt alətlərindən istifadə edərək real biotexnoloji və tibbi məlumatları təhlil etmək bacarığı qazandıran fənlərarası akademik birikdir.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button data-target="register" class="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-sm shadow-xl shadow-teal-500/25 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-user-plus mr-1.5"></i> Kluba Üzv Ol
+              </button>
+              <button data-target="documents" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-semibold transition">
+                <i class="fa-solid fa-file-lines mr-1.5 text-teal-400"></i> Əsasnaməni Oxu
+              </button>
+              <button data-target="biotools" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-cyan-800/60 text-sm font-semibold transition">
+                <i class="fa-solid fa-flask-vial mr-1.5"></i> Canlı Bio-Alət
+              </button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/80">
+              <div>
+                <span class="text-2xl font-black text-white">100%</span>
+                <span class="text-xs text-slate-400 block">Praktiki Tədris</span>
+              </div>
+              <div>
+                <span class="text-2xl font-black text-teal-400">2</span>
+                <span class="text-xs text-slate-400 block">Semestr Sillabus</span>
+              </div>
+              <div>
+                <span class="text-2xl font-black text-cyan-400">AlphaFold</span>
+                <span class="text-xs text-slate-400 block">& PyMOL 3D Lab</span>
+              </div>
+              <div>
+                <span class="text-2xl font-black text-emerald-400">Hakaton</span>
+                <span class="text-xs text-slate-400 block">və Elmi Sərgi</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Interactive 3D DNA Canvas Hero Element -->
+          <div class="lg:col-span-5 h-[340px] sm:h-[420px] rounded-2xl relative overflow-hidden bg-slate-950/60 border border-slate-800 flex items-center justify-center">
+            <canvas id="dnaCanvas"></canvas>
+            <div class="absolute bottom-3 left-4 right-4 flex justify-between items-center text-[11px] text-slate-400 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800 backdrop-blur pointer-events-none">
+              <span><i class="fa-solid fa-circle-nodes text-teal-400 mr-1"></i> İnteraktiv 3D DNT Heliks Modeli</span>
+              <span class="text-emerald-400 font-mono">Canlı Render</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Why Bioinformatics? / Club Pillars -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Klubumuz Sizə Nə Qazandıracaq?</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Həm biologiya tələbələri, həm də İT tələbələri üçün xüsusi dizayn edilmiş balanslaşdırılmış tədris ekosistemi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-teal-500/40 transition group">
+            <div class="w-12 h-12 rounded-xl bg-teal-950 border border-teal-800/60 flex items-center justify-center text-teal-400 text-xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Python & Biopython ilə Kodlaşdırma</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              DNT ardıcıllıqlarının oxunması, genlərin translyasiyası, BLAST axtarışları və avtomatlaşdırılmış bioinformatik skriptlərin yazılması.
+            </p>
+          </div>
+
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800/60 flex items-center justify-center text-cyan-400 text-xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-cube"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">AlphaFold və 3D Struktur Biologiyası</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Zülal strukturlarının 3D modelləşdirilməsi, PyMOL ilə liqandların təhlili və müasir dərman dizaynı prinsiplərinin öyrənilməsi.
+            </p>
+          </div>
+
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">Hakatonlar və Elmi Məqalələr</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Komanda layihələri, beynəlxalq hakatonlara hazırlıq, "Journal Club" elmi debatları və universitet səviyyəsində elmi poster sərgiləri.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Document Callout -->
+      <div class="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-teal-800/40 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi Sənədlər</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Klub Əsasnaməsi və Təsis Paketi Hazırdır</h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+            Rektorluq və TGT üçün nəzərdə tutulmuş rəsmi müraciət ərizəsi, nizamnamə, sadələşdirilmiş struktur və 1 illik planı dərhal PDF və Word formatında endirin.
+          </p>
+        </div>
+        <button data-target="documents" class="whitespace-nowrap px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition">
+          Sənədlər Bölməsinə Keç <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 2. SECTION: DOCUMENTS & BYLAWS -->
+    <section id="documents" class="app-section hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi və Hüquqi Baza</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Klubun Əsasnaməsi və Sənədlər Paketi</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">
+            Qərbi Kaspi Universiteti standartlarına uyğun hazırlanmış rəsmi təsis sənədlərinin tam toplusu.
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <a href="docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf" download class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-pdf text-rose-400"></i> Tam Paket (PDF)
+          </a>
+          <a href="docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx" download class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-word text-blue-400"></i> Tam Paket (Word)
+          </a>
+        </div>
+      </div>
+
+      <!-- Grid of all official documents -->
+      <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- 3. SECTION: CURRICULUM & ROADMAP -->
+    <section id="curriculum" class="app-section hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Akademik İnkişaf Xəritəsi</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">2026/2027 İllik Tədris Proqramı</h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          2 semestr, 8 əsas fəaliyyət modulu və real bioinformatika layihələri ilə zənginləşdirilmiş praktiki proqram.
+        </p>
+      </div>
+
+      <div id="curriculumContainer" class="space-y-8">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- 4. SECTION: INTERACTIVE BIO-TOOLS -->
+    <section id="biotools" class="app-section hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Canlı Bioinformatika Aləti</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">DNT / RNT / Zülal Analizatoru (SeqAnalyzer)</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">
+            Brauzerdaxili canlı alət: FASTA təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və genetik kod translyasiyası.
+          </p>
+        </div>
+
+        <!-- Sample sequence loader -->
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-slate-400 whitespace-nowrap">Nümunə Seçin:</label>
+          <select id="sampleSeqSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500">
+            <option value="">-- Nümunə Gen Seçin --</option>
+            <option value="insulin">İnsan İnsulin Geni (INS)</option>
+            <option value="sarscov2">SARS-CoV-2 Spike RBD Domeni</option>
+            <option value="hbb_normal">İnsan Beta-Globin (Normal)</option>
+            <option value="hbb_sickle">Oraqvari Anemiya Mutasiyası (HbS)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Bio-Tool Interface -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Input Box -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <i class="fa-solid fa-terminal text-teal-400 mr-1.5"></i> DNT Ardıcıllığı (FASTA və ya Düz Mətn):
+              </label>
+              <button id="btnClearDna" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
+                <i class="fa-solid fa-trash-can mr-1"></i> Təmizlə
+              </button>
+            </div>
+            
+            <textarea id="dnaInput" rows="10" placeholder=">FASTA başlığı&#10;ATGGCCCTGTGGATGCGCCTCCTG..." class="w-full bg-slate-950 font-mono-seq text-xs p-3.5 rounded-xl border border-slate-800 text-teal-300 focus:outline-none focus:border-teal-500 leading-relaxed"></textarea>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-400">Xarakterlər daxil edildikcə canlı hesablanır.</span>
+              <button id="btnAnalyzeDna" class="px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold transition">
+                Hesabla
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Tiles -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+              <span class="text-xs text-slate-400 block mb-1">Uzunluq (Length)</span>
+              <span id="resLength" class="text-xl font-mono font-bold text-white">0 bp</span>
+            </div>
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+              <span class="text-xs text-slate-400 block mb-1">GC Faiz Nisbəti</span>
+              <span id="resGcPercent" class="text-xl font-mono font-bold text-emerald-400">0%</span>
+            </div>
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+              <span class="text-xs text-slate-400 block mb-1">AT Faiz Nisbəti</span>
+              <span id="resAtPercent" class="text-xl font-mono font-bold text-cyan-400">0%</span>
+            </div>
+            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+              <span class="text-xs text-slate-400 block mb-1">Təxmini Molekulyar Çəki</span>
+              <span id="resMw" class="text-xl font-mono font-bold text-amber-400">0 g/mol</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-center text-xs text-slate-400 font-mono" id="resCounts">
+            A: 0 | T: 0 | G: 0 | C: 0
+          </div>
+        </div>
+
+        <!-- Right Column: Results & Translation -->
+        <div class="lg:col-span-7 space-y-4">
+          
+          <!-- Complementary & Reverse Complement -->
+          <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-slate-300">Komplementar Zəncir (5' -> 3'):</span>
+                <button onclick="copyTextById('resComplement', 'Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
+                  <i class="fa-regular fa-copy"></i> Kopyala
+                </button>
+              </div>
+              <div id="resComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-slate-300 max-h-20 overflow-y-auto">—</div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-slate-300">Əks-Komplementar (Reverse Complement, 5' -> 3'):</span>
+                <button onclick="copyTextById('resRevComplement', 'Əks-Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
+                  <i class="fa-regular fa-copy"></i> Kopyala
+                </button>
+              </div>
+              <div id="resRevComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-teal-300 max-h-20 overflow-y-auto">—</div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-slate-300">Transkripsiya edilmiş mRNT (T -> U):</span>
+                <button onclick="copyTextById('resMrna', 'mRNT Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
+                  <i class="fa-regular fa-copy"></i> Kopyala
+                </button>
+              </div>
+              <div id="resMrna" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-cyan-300 max-h-20 overflow-y-auto">—</div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-slate-300">Zülal Translyasiyası (1-ci Oxuma Çərçivəsi / Amino Acid Sequence):</span>
+                <button onclick="copyTextById('resProtein', 'Zülal Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
+                  <i class="fa-regular fa-copy"></i> Kopyala
+                </button>
+              </div>
+              <div id="resProtein" class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-amber-300 max-h-28 overflow-y-auto leading-relaxed">—</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. SECTION: EVENTS & JOURNAL CLUB -->
+    <section id="events" class="app-section hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Tədbirlər və Görüşlər</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Seminarlar, Vörkşoplar və Journal Club</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">
+            Hər iki həftədən bir keçirilən açıq mühazirələr və elmi debat saatları.
+          </p>
+        </div>
+      </div>
+
+      <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- 6. SECTION: MEMBERS PORTAL (KLUB ÜZVLƏRİ ZALI) -->
+    <section id="members-portal" class="app-section hidden space-y-8">
+      
+      <!-- Welcome Header -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-800/40 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950 text-teal-300 text-xs font-semibold mb-2">
+              <i class="fa-solid fa-id-card-clip"></i> Klub Üzvlüyü Aktivdir
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Xoş Gəldiniz, Klub Üzvü!</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">WCU Bioinformatika Klubunun daxili resursları, kod bazası və müzakirə forumu.</p>
+          </div>
+
+          <!-- Progress Widget -->
+          <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 min-w-[240px]">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="text-slate-400">Tədris Tərəqqisi:</span>
+              <span id="memberProgressPercent" class="font-bold text-teal-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="memberProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500" style="width: 50%;"></div>
+            </div>
+            <span class="text-[10px] text-slate-400 mt-1 block">Sertifikat üçün minimum 70% tələb olunur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Checklist & Starter Script -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Individual Progress Checklist -->
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-teal-400"></i> Seminar və Bacarıq İzləyicisi
+            </h3>
+            <div id="memberChecklistContainer" class="space-y-2">
+              <!-- Rendered by members.js -->
+            </div>
+          </div>
+
+          <!-- Python Starter Code Resource -->
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                <i class="fa-brands fa-python text-cyan-400"></i> Laboratoriya Skripti #1
+              </h3>
+              <span class="text-[11px] text-teal-400 font-mono">Biopython</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              DNT analizi və translyasiya üçün rəsmi starter skripti. Repozitoriyamızdan birbaşa istifadə edə bilərsiniz.
+            </p>
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto">
+              <code>python3 curriculum/01_biopython_starter.py</code>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <a href="curriculum/01_biopython_starter.py" download class="flex-1 py-2 px-3 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold text-center transition">
+                <i class="fa-solid fa-download mr-1"></i> Skripti Yüklə
+              </a>
+              <a href="https://colab.research.google.com" target="_blank" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition" title="Google Colab-da Aç">
+                <i class="fa-solid fa-up-right-from-square"></i> Colab
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Discussion & Journal Club Board -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-regular fa-comments text-teal-400"></i> Journal Club & Tələbə Müzakirə Forumu
+                </h3>
+                <p class="text-xs text-slate-400">Elmi məqalələr, suallar və layihə ideyalarını bölüşün.</p>
+              </div>
+            </div>
+
+            <!-- New Discussion Form -->
+            <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-3">
+              <input type="text" id="newDiscTitle" placeholder="Mövzu başlığı (məs: AlphaFold 3 haqqında sualım var...)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-500" />
+              <textarea id="newDiscContent" rows="2" placeholder="Fikirlərinizi və ya sualınızı ətraflı yazın..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-white focus:outline-none focus:border-teal-500"></textarea>
+              <div class="flex justify-end">
+                <button onclick="MembersPortal.addDiscussion(document.getElementById('newDiscTitle').value, document.getElementById('newDiscContent').value); document.getElementById('newDiscTitle').value = ''; document.getElementById('newDiscContent').value = '';" class="px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-semibold transition">
+                  <i class="fa-solid fa-paper-plane mr-1.5"></i> Paylaş
+                </button>
+              </div>
+            </div>
+
+            <!-- Discussions Feed -->
+            <div id="memberDiscussionsContainer" class="space-y-4">
+              <!-- Rendered by members.js -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. SECTION: PRESIDENT PORTAL (KLUB RƏHBƏRİ / SƏDR) -->
+    <section id="president-portal" class="app-section hidden space-y-8">
+      
+      <!-- Leadership Welcome & Metrics Bar -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold mb-2">
+              <i class="fa-solid fa-crown text-amber-400"></i> Rəsmi Klub İdarəetməsi
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Klub Sədri İdarəetmə Paneli</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Üzv müraciətlərinin təsdiqi, rəsmi məktublar, tədbir cədvəli və universitet hesabatları.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="PresidentPortal.exportToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 text-xs font-bold flex items-center gap-2 transition">
+              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac Et (Excel)
+            </button>
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+          <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
+            <span class="text-xs text-slate-400 block mb-1">Ümumi Müraciət</span>
+            <span id="metricTotalApps" class="text-2xl font-black text-white">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-2xl border border-amber-900/40">
+            <span class="text-xs text-amber-300/80 block mb-1">Gözləyən Təsdiqlər</span>
+            <span id="metricPendingApps" class="text-2xl font-black text-amber-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-2xl border border-emerald-900/40">
+            <span class="text-xs text-emerald-300/80 block mb-1">Təsdiqlənmiş Üzvlər</span>
+            <span id="metricApprovedMembers" class="text-2xl font-black text-emerald-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-2xl border border-teal-900/40">
+            <span class="text-xs text-teal-300/80 block mb-1">Planlaşdırılmış Tədbir</span>
+            <span id="metricEventsCount" class="text-2xl font-black text-teal-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applications Management Table -->
+      <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-address-book text-teal-400"></i> Tələbə Üzvlük Müraciətləri
+          </h3>
+
+          <div class="flex items-center gap-2">
+            <input type="text" id="appSearchInput" oninput="PresidentPortal.renderApplicationsTable(document.getElementById('appFilterStatus').value, this.value)" placeholder="Axtarış (Ad, ixtisas, e-poçt)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500 w-48 sm:w-64" />
+            
+            <select id="appFilterStatus" onchange="PresidentPortal.renderApplicationsTable(this.value, document.getElementById('appSearchInput').value)" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500">
+              <option value="all">Bütün Statuslar</option>
+              <option value="Gözləyir">Gözləyir</option>
+              <option value="Təsdiqləndi">Təsdiqləndi</option>
+              <option value="Rədd edildi">Rədd edildi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Tələbə</th>
+                <th class="py-3 px-4">Fakültə & İxtisas</th>
+                <th class="py-3 px-4">Proqramlaşdırma</th>
+                <th class="py-3 px-4">Tarix</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Əməliyyatlar</th>
+              </tr>
+            </thead>
+            <tbody id="presidentAppsTableBody">
+              <!-- Rendered by president.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Official Letter Generator & Add Event -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Official University Letters Generator -->
+        <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-print text-amber-400"></i> Rəsmi Məktub Generatoru
+          </h3>
+          <p class="text-xs text-slate-400">
+            Rektorluq və dekanlığa təqdim ediləcək rəsmi müraciətləri bir kliklə çap və ya PDF formatında hazırlayın.
+          </p>
+
+          <div class="space-y-3">
+            <button onclick="PresidentPortal.generateOfficialLetter('room')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/80 border border-slate-700/80 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="text-sm font-semibold text-white group-hover:text-teal-300 block">Kompüter / Lab Auditoriyası Tələbi</span>
+                <span class="text-xs text-slate-400">Həftəlik vörkşop üçün otaq və internet təminatı müraciəti</span>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-teal-400 transition"></i>
+            </button>
+
+            <button onclick="PresidentPortal.generateOfficialLetter('speaker')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/80 border border-slate-700/80 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="text-sm font-semibold text-white group-hover:text-teal-300 block">Qonaq Spiker Dəvət Məktubu</span>
+                <span class="text-xs text-slate-400">Xarici və ya yerli professorlar üçün rəsmi dəvətnamə</span>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-teal-400 transition"></i>
+            </button>
+
+            <button onclick="PresidentPortal.generateOfficialLetter('report')" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800/80 border border-slate-700/80 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="text-sm font-semibold text-white group-hover:text-teal-300 block">Semestr Yekun Fəaliyyət Hesabatı</span>
+                <span class="text-xs text-slate-400">TGT və Tələbə İşlərinə təqdim ediləcək icmal hesabat</span>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-teal-400 transition"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Add New Event / Announcement Form -->
+        <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-calendar-plus text-teal-400"></i> Yeni Tədbir / Seminar Əlavə Et
+          </h3>
+
+          <form id="newEventForm" onsubmit="event.preventDefault(); const newEv = { id: 'ev-' + Date.now(), title: document.getElementById('newEvTitle').value, category: document.getElementById('newEvCategory').value, date: document.getElementById('newEvDate').value, time: document.getElementById('newEvTime').value, location: document.getElementById('newEvLocation').value, badge: 'Yeni', description: document.getElementById('newEvDesc').value, speaker: document.getElementById('newEvSpeaker').value, status: 'upcoming' }; PresidentPortal.addNewEvent(newEv); this.reset();" class="space-y-3 text-xs">
+            <div>
+              <label class="block text-slate-300 mb-1">Tədbirin Başlığı:</label>
+              <input type="text" id="newEvTitle" required placeholder="Məs: R və Bioconductor Vörkşopu" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-slate-300 mb-1">Kateqoriya:</label>
+                <select id="newEvCategory" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500">
+                  <option value="Laboratoriya">Praktiki Laboratoriya</option>
+                  <option value="Mühazirə">Açıq Mühazirə</option>
+                  <option value="Journal Club">Journal Club</option>
+                  <option value="Hakaton">Hakaton</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">Məruzəçi / Təlimçi:</label>
+                <input type="text" id="newEvSpeaker" required placeholder="Ad, Soyad" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-slate-300 mb-1">Tarix:</label>
+                <input type="text" id="newEvDate" required placeholder="Məs: 15 Noyabr 2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+              </div>
+              <div>
+                <label class="block text-slate-300 mb-1">Saat və Məkan:</label>
+                <input type="text" id="newEvLocation" required placeholder="Məs: Lab #304 (14:00)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+                <input type="hidden" id="newEvTime" value="14:00 - 16:00" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 mb-1">Qısa Təsvir:</label>
+              <textarea id="newEvDesc" rows="2" required placeholder="Tədbirin əsas məzmunu..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-teal-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-lg transition">
+              Təqvimə Əlavə Et
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 8. SECTION: MEMBERSHIP APPLICATION FORM (KLUB ÜZVLÜYÜ) -->
+    <section id="register" class="app-section hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Qeydiyyat</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">WCU Bioinformatika Klubuna Qoşul</h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Biologiya, biotexnologiya və ya İT sahəsində təhsil almağınızdan asılı olmayaraq, klubumuz hər bir fəal tələbə üçün açıqdır!
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-10 rounded-3xl border border-slate-800">
+        <form id="membershipApplicationForm" class="space-y-6 text-sm">
+          
+          <!-- Section 1: Personal Info -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-user-tag"></i> 1. Şəxsi Məlumatlar
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Ad və Soyad: *</label>
+                <input type="text" id="appFullName" required placeholder="Məs: Aysel Məmmədova" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Universitet / Şəxsi E-poçt: *</label>
+                <input type="email" id="appEmail" required placeholder="ad.soyad@wcu.edu.az" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Əlaqə Nömrəsi (WhatsApp aktiv): *</label>
+              <input type="tel" id="appPhone" required placeholder="+994 50 123 45 67" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+            </div>
+          </div>
+
+          <!-- Section 2: Academic Info -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap"></i> 2. Akademik Məlumatlar
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Məktəb / Fakültə: *</label>
+                <select id="appFaculty" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500">
+                  <option value="Yüksək Texnologiyalar və Təbiət Elmləri">Yüksək Texnologiyalar və Təbiət Elmləri</option>
+                  <option value="Mühəndislik Məktəbi">Mühəndislik Məktəbi</option>
+                  <option value="Biznes və İqtisadiyyat">Biznes və İqtisadiyyat</option>
+                  <option value="Digər">Digər</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">İxtisasınız: *</label>
+                <input type="text" id="appMajor" required placeholder="Biotexnologiya, İT, və s." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Təhsil pilləsi və Kurs: *</label>
+                <select id="appCourse" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500">
+                  <option value="1-ci kurs (Bakalavr)">1-ci kurs (Bakalavr)</option>
+                  <option value="2-ci kurs (Bakalavr)">2-ci kurs (Bakalavr)</option>
+                  <option value="3-cü kurs (Bakalavr)">3-cü kurs (Bakalavr)</option>
+                  <option value="4-cü kurs (Bakalavr)">4-cü kurs (Bakalavr)</option>
+                  <option value="Magistratura / Doktorantura">Magistratura / Doktorantura</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Technical Skills -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code"></i> 3. Texniki və Təcrübə Səviyyəsi
+            </h4>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-2">Proqramlaşdırma təcrübəniz:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Heç biri (Sıfırdan)" checked class="text-teal-600 focus:ring-teal-500" />
+                  <span>Heç bir təcrübəm yoxdur (Öyrənmək istəyirəm)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Başlanğıc" class="text-teal-600 focus:ring-teal-500" />
+                  <span>Başlanğıc (Təməl sintaksisi bilirəm)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Orta (Python/R)" class="text-teal-600 focus:ring-teal-500" />
+                  <span>Orta (Python və ya R ilə kiçik skriptlər yaza bilirəm)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="radio" name="progSkill" value="İrəli" class="text-teal-600 focus:ring-teal-500" />
+                  <span>İrəli (Data analizi, alqoritmlər, Git)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-2">İşlədiyiniz alətlər (əgər varsa):</label>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="checkbox" name="toolsCheck" value="Python" class="text-teal-600" /> Python
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="checkbox" name="toolsCheck" value="R" class="text-teal-600" /> R / RStudio
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="checkbox" name="toolsCheck" value="Linux / Bash" class="text-teal-600" /> Linux Terminal
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="checkbox" name="toolsCheck" value="Git / GitHub" class="text-teal-600" /> Git & GitHub
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+                  <input type="checkbox" name="toolsCheck" value="NCBI / BLAST" class="text-teal-600" /> NCBI / BLAST
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Motivation -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-heart"></i> 4. Motivasiya və Rol
+            </h4>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Klubda hansı statusda iştirak etmək istərdiniz?</label>
+              <select id="appRoleInterest" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Təlim və vörkşoplarda iştirakçı kimi">Təlim və vörkşoplarda iştirakçı kimi</option>
+                <option value="Elmi tədqiqat və layihə komandası üzvü">Elmi tədqiqat və layihə komandası üzvü</option>
+                <option value="Tədbirlərin təşkilində könüllü köməkçi">Tədbirlərin təşkilində könüllü köməkçi</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Niyə Bioinformatika Klubuna qoşulmaq istəyirsiniz? (Motivasiya): *</label>
+              <textarea id="appMotivation" rows="3" required placeholder="Gözləntiləriniz, öyrənmək istədiyiniz mövzular və ya layihə ideyalarınız barədə qısa yazın..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-teal-500/20 text-sm transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Müraciəti Göndər
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALS -->
+  <!-- ========================================== -->
+
+  <!-- 1. Document Reader Modal -->
+  <div id="documentModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span id="docModalCategory" class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950/80 border border-teal-800/60"></span>
+          <h3 id="docModalTitle" class="text-lg font-bold text-white mt-1"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="docModalPdfDownload" href="#" download class="p-2 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800 text-xs" title="PDF Yüklə">
+            <i class="fa-solid fa-file-pdf"></i>
+          </a>
+          <a id="docModalDocxDownload" href="#" download class="p-2 rounded-lg bg-blue-950/60 hover:bg-blue-900 text-blue-300 border border-blue-800 text-xs" title="Word Yüklə">
+            <i class="fa-solid fa-file-word"></i>
+          </a>
+          <button onclick="document.getElementById('documentModal').classList.add('hidden')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+      <div id="docModalBody" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 2. Application Detail Modal (for President) -->
+  <div id="appDetailModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-check text-teal-400"></i> Müraciət Təfərrüatları
+        </h3>
+        <button onclick="document.getElementById('appDetailModal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div id="appDetailContent" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 3. Application Success Modal -->
+  <div id="appSuccessModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-3xl mx-auto">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white">Müraciətiniz Qəbul Edildi!</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Hörmətli <span id="successApplicantName" class="font-bold text-teal-300"></span>, WCU Bioinformatika Klubuna üzvlük müraciətiniz uğurla qeydiyyata alındı. Klub Sədri müraciəti nəzərdən keçirdikdən sonra sizinlə əlaqə saxlanılacaq.
+      </p>
+      <button onclick="document.getElementById('appSuccessModal').classList.add('hidden'); navigateTo('home');" class="w-full py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider transition">
+        Ana Səhifəyə Qayıt
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FOOTER -->
+  <!-- ========================================== -->
+  <footer class="mt-auto border-t border-slate-800/80 bg-slate-950/80 py-12 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        
+        <div class="space-y-3 md:col-span-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-teal-600/30 border border-teal-500/40 flex items-center justify-center text-teal-400 font-bold">
+              🧬
+            </span>
+            <span class="font-bold text-white text-sm">WCU Bioinformatika Klubu</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed max-w-sm">
+            Qərbi Kaspi Universiteti tələbələrinin elmi və innovativ potensialını inkişaf etdirmək üçün könüllülük əsasında yaradılmış akademik-tələbə platforması.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Sürətli Keçidlər</h5>
+          <ul class="space-y-2">
+            <li><button data-target="home" class="hover:text-teal-300 transition">Ana Səhifə</button></li>
+            <li><button data-target="documents" class="hover:text-teal-300 transition">Klub Əsasnaməsi</button></li>
+            <li><button data-target="curriculum" class="hover:text-teal-300 transition">İllik Tədris Planı</button></li>
+            <li><button data-target="biotools" class="hover:text-teal-300 transition">Canlı Bio-Alət</button></li>
+            <li><button data-target="register" class="hover:text-teal-300 transition">Üzvlük Müraciəti</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Universitet və Əlaqə</h5>
+          <p class="text-slate-400 mb-1"><strong>Qərbi Kaspi Universiteti</strong></p>
+          <p class="text-slate-400 mb-1">Bakı, Azərbaycan</p>
+          <p class="text-teal-400 mb-3 font-mono">bioinformatics@wcu.edu.az</p>
+          <div class="flex gap-3 text-base">
+            <a href="https://github.com/macbookairm2/WCU-Bioinformatics-Club" target="_blank" class="text-slate-400 hover:text-white transition" title="GitHub Repozitoriyası">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://wcu.edu.az" target="_blank" class="text-slate-400 hover:text-teal-300 transition" title="WCU Rəsmi Saytı">
+              <i class="fa-solid fa-globe"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4">
+        <p>© 2026 Qərbi Kaspi Universiteti Bioinformatika Klubu. Bütün hüquqlar qorunur.</p>
+        <p class="flex items-center gap-1">
+          Struktur: <span class="text-teal-400">Klub Sədri & Klub Üzvləri</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/doc-contents.js"></script>
+  <script src="js/bio-tools.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/president.js"></script>
+  <script src="js/members.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

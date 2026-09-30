@@ -1,0 +1,21 @@
+{
+  "name": "wcu-bioinformatics-club",
+  "version": "1.0.0",
+  "description": "Official Web Platform of Western Caspian University (WCU) Bioinformatics Club",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "start": "python3 -m http.server 8000",
+    "build": "echo 'Static platform ready for Vercel deployment'"
+  },
+  "keywords": [
+    "bioinformatics",
+    "wcu",
+    "western-caspian-university",
+    "computational-biology",
+    "genomics",
+    "biopython"
+  ],
+  "author": "WCU Bioinformatics Club",
+  "license": "MIT"
+}

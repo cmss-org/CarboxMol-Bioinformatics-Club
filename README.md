@@ -62,6 +62,39 @@ flowchart TD
 
 ---
 
+## 🌐 Rəsmi Veb-Sayt (Web Platform)
+
+Klubun rəsmi veb-saytı `index.html` faylı üzərindən işləyir və GitHub Pages üzərindən dərhal yayımlana bilir.
+
+### Saytın Əsas İmkanları:
+- 🧬 **3D DNT Qrafik Heliks Animasiyası:** HTML5 Canvas üzərində interaktiv molekulyar animasiya.
+- 📜 **Əsasnamə və Sənədlər Portalı:** Rəsmi ərizə, nizamnamə və planların brauzerdaxili oxunması və birbaşa PDF/Word yüklənməsi.
+- 🧪 **Canlı Bioinformatika Aləti (SeqAnalyzer):** Brauzerdə DNT təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və zülal translyasiyası.
+- 👥 **Klub Üzvləri Zalı (Member Hub):** Tədris resursları, laboratoriya skriptləri, tərəqqi izləyicisi və Journal Club müzakirə forumu.
+- 🛡️ **Klub Rəhbəri Paneli (President Dashboard):** Üzvlük müraciətlərinin idarəsi (təsdiq/rədd), CSV ixracı (Excel), universitetə rəsmi məktub generatoru (otaq tələbi, spiker dəvəti).
+- 📝 **Canlı Qeydiyyat Forması:** Tələbələrin onlayn üzvlük anketi və avtomatik qeydiyyat.
+
+### Saytı Kompüterdə Açmaq:
+Birbaşa `index.html` faylını iki dəfə klikləyərək brauzerinizdə aça və ya lokal server vasitəsilə baxa bilərsiniz:
+```bash
+python3 -m http.server 8000
+# Brauzerdə açın: http://localhost:8000
+```
+
+### 🚀 Vercel-də Canlı Yayımlamaq (Deploy):
+Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanmışdır:
+1. Repozitoriyanı GitHub-a göndərin:
+   ```bash
+   git add .
+   git commit -m "feat: Add Vercel deployment config and web platform"
+   git push origin master
+   ```
+2. [vercel.com](https://vercel.com) saytına daxil olun və **"Add New Project"** düyməsinə klikləyin.
+3. GitHub hesabınızı seçib **`WCU-Bioinformatics-Club`** repozitoriyasını seçin və **"Deploy"** vurun.
+4. Saytınız 10-15 saniyə ərzində qlobal CDN üzərində pulsuz SSL sertifikatı ilə canlı yayımlanacaq!
+
+---
+
 ## 📬 Əlaqə və Təşəbbüs Qrupu
 * **Universitet:** Qərbi Kaspi Universiteti (Western Caspian University)
 * **Məkan:** Bakı, Azərbaycan
