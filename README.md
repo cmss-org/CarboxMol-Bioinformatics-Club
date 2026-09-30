@@ -95,9 +95,13 @@ Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanm
 
 ---
 
-## 📬 Əlaqə və Təşəbbüs Qrupu
-* **Universitet:** Qərbi Kaspi Universiteti (Western Caspian University)
-* **Məkan:** Bakı, Azərbaycan
-* **Təşkilat:** WCU Bioinformatics Club
-* **Əlaqə E-poçtu:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)
-* **GitHub Repozitoriyası:** [https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club](https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club)
+## 📬 Əlaqə və Klub Rəhbərliyi
+* **Təsisçi və Klub Sədri:** Süleyman Mehdi oğlu Hacızadə
+* **Elmi Status:** Bioinformatika Mütəxəssisi (ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu, Hesablama Struktur Biologiyası Laboratoriyası)
+* **Təhsil:** Qərbi Kaspi Universiteti (Biologiya, ingilis dili) | Holberton School Azerbaijan (Computer Science)
+* **Əlaqə Telefonları:** 
+  * [+994 70 550 69 07](tel:+994705506907)
+  * [+994 99 350 69 07](tel:+994993506907)
+* **Korporativ E-poçt:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)
+* **Rəsmi GitHub Repozitoriyası:** [https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club](https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club)
+* **Universitet:** Qərbi Kaspi Universiteti (Western Caspian University), Bakı, Azərbaycan

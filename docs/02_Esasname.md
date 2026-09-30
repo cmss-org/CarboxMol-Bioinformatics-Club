@@ -48,9 +48,10 @@
 
 ### V BÖLMƏ: İdarəetmə və Təşkilati Quruluş
 5.1. Klubun təşkilati strukturu birbaşa **Klub Sədri** və **Klub Üzvləri**ndən ibarətdir.  
-5.2. **Klub Sədri (President):**
+5.2. **Təsisçi və Klub Sədri (President):**
+- Klubun təsisçisi və ilk sədri Qərbi Kaspi Universitetinin Biologiya ixtisası tələbəsi və Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
 - Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
-- Klubun fəaliyyət planını, vörkşop və dərslərin mövzularını və spikerləri müəyyənləşdirir;
+- Klubun fəaliyyət planını, vörkşop və dərslərin elmi məzmununu və spikerləri müəyyənləşdirir;
 - Auditoriyaların və laboratoriyaların təmin edilməsi üçün universitet strukturları ilə rəsmi əlaqələri aparır;
 - Klub üzvləri ilə koordinasiyanı təmin edir və üzvlük qeydiyyatına nəzarət edir;
 - Klubun sosial media və rəqəmsal resurslarının (GitHub və s.) idarə olunmasına cavabdehdir.

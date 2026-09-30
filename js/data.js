@@ -6,7 +6,10 @@ const INITIAL_DATA = {
     englishName: "WCU Bioinformatics Club",
     university: "Qərbi Kaspi Universiteti (Western Caspian University)",
     year: "2026/2027",
-    president: "Klub Sədri",
+    president: "Süleyman Mehdi oğlu Hacızadə",
+    presidentTitle: "Təsisçi və Klub Sədri | Bioinformatika Mütəxəssisi",
+    presidentBio: "Qərbi Kaspi Universiteti Biologiya (İngilis dili) IV kurs tələbəsi. Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi. Holberton School Azerbaijan Kompüter Elmləri məzunu.",
+    phones: ["+994 70 550 69 07", "+994 99 350 69 07"],
     contactEmail: "suleyman.hacizade.232bioing@wcu.edu.az",
     githubRepo: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
     meetingLocation: "Əhməd Rəcəbli korpusu, Kompüter və Bio-laboratoriya mərkəzi"

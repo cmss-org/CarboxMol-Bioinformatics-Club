@@ -1,28 +1,36 @@
 # Qərbi Kaspi Universiteti Bioinformatika Klubu
 ## Təşkilati Struktur və Vəzifə Bölgüsü
 
-Klubun idarəetmə strukturu çevik, sadə və effektiv fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır.
+Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır.
 
 ```mermaid
 flowchart TD
-    P["Klub Sədri (President)"] --> M["Klub Üzvləri (Members)"]
+    P["Klub Sədri (President)<br/><b>Süleyman Hacızadə</b><br/>(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)"] --> M["Klub Üzvləri (Members)<br/>(Biologiya, Biotexnologiya və İT Tələbələri)"]
 ```
 
 ---
 
 ### Rollar və Öhdəliklər
 
-#### 1. Klub Sədri (President)
-* **Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
-* **Ümumi Koordinasiya:** Klubun bütün fəaliyyətini, daxili nizam-intizamını və tədbirlər planının vaxtında icra olunmasını təşkil edir.
-* **Akademik və Texniki Təşkilatçılıq:** Seminarların, vörkşopların mövzularını və spikerlərini müəyyənləşdirir, zalların/laboratoriyaların ayrılması üçün universitetə müraciət edir.
-* **Kommunikasiya:** Klub üzvləri ilə müntəzəm əlaqə saxlayır, tələbələrin rəy və təkliflərini dəyərləndirir.
-* **Hesabatlılıq:** Hər semestrin sonunda klubun fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
+#### 1. Təsisçi və Klub Sədri (President)
+* **Ad, Soyad:** Süleyman Mehdi oğlu Hacızadə
+* **Akademik & Elmi Status:** 
+  * Qərbi Kaspi Universiteti, Biologiya (İngilis dili bölməsi) tələbəsi;
+  * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi (Bioinformatics Specialist)**;
+  * Holberton School Azerbaijan, Kompüter Elmləri məzunu.
+* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
+* **Vəzifə Öhdəlikləri:**
+  * **Rəsmi Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
+  * **Elmi və Tədris Rəhbərliyi:** Seminarların, vörkşopların və elmi araşdırmaların proqramını tərtib edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.
+  * **Təşkilati İşlər:** Kompüter laboratoriyalarının və auditoriyaların ayrılması üçün universitet strukturları ilə rəsmi yazışmaları aparır.
+  * **Koordinasiya və Qəbul:** Üzvlük müraciətlərini dəyərləndirir, tələbələrin inkişaf istiqamətlərini (kodlaşdırma və ya biologiya) istiqamətləndirir.
+  * **Hesabatlılıq:** Hər semestrin sonunda klubun elmi və ictimai fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
 
 ---
 
 #### 2. Klub Üzvləri (Members)
-* **İştirak:** Klubun təşkil etdiyi bütün açıq dərslərdə, vörkşoplarda, elmi seminarlarda və "Journal Club" müzakirələrində iştirak etmək hüququna malikdirlər.
-* **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika və data analizi layihələri irəli sürə, tədqiqat komandalarında yer ala bilərlər.
-* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki quraşdırmalarda, dizayn və ya təbliğat işlərində könüllü olaraq iştirak edə bilərlər.
-* **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə əməl edirlər.
+* **Tərkib:** Qərbi Kaspi Universitetinin Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları və digər maraqlı ixtisaslarında təhsil alan tələbələr.
+* **İştirak Hüququ:** Klubun təşkil etdiyi bütün açıq dərslərdə, laboratoriya vörkşoplarında, elmi seminarlarda və "Journal Club" məqalə müzakirələrində iştirak edirlər.
+* **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika, data analizi və elmi modelləşdirmə layihələri irəli sürə, hakaton komandalarında yer ala bilərlər.
+* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində könüllü olaraq fəaliyyət göstərirlər.
+* **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə tam əməl edirlər.

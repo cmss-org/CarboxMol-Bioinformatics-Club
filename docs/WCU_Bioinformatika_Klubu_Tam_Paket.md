@@ -20,34 +20,43 @@ Qərbi Kaspi Universitetinin Rektorluğuna /
 Tələbə İşləri Departamentinə /
 Tələbə Gənclər Təşkilatının (TGT) İdarə Heyətinə
 
-[Fakültənin adı, məsələn: Təbiət Elmləri və Mühəndislik Məktəbi]
-[İxtisasınız], [Kursunuz] tələbəsi
-[Adınız, Soyadınız] tərəfindən
+Qərbi Kaspi Universiteti, Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
+Biologiya (İngilis dili bölməsi) ixtisası, IV kurs tələbəsi
+Süleyman Mehdi oğlu Hacızadə tərəfindən
+Əlaqə nömrələri: +994 70 550 69 07 | +994 99 350 69 07
+Korporativ e-poçt: suleyman.hacizade.232bioing@wcu.edu.az
 
 
 Ə R İ Z Ə / M Ü R A C İ Ə T
 
 Hörmətli Rəhbərlik,
 
-Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiyalarının kəsişməsində yerləşən Bioinformatika elmi sürətlə inkişaf etməkdə və qlobal elmi tədqiqatların mərkəzində dayanmaqdadır. Qərbi Kaspi Universitetində bu sahəyə marağı olan tələbələrin bilik və bacarıqlarını artırmaq, praktiki data analizi, proqramlaşdırma (Python, R), genomika və molekulyar modelləşdirmə üzrə bacarıqlar qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
+Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiyalarının kəsişməsində yerləşən Bioinformatika (Hesablama Biologiyası) elmi sürətlə inkişaf etməkdə və qlobal elmi tədqiqatların mərkəzində dayanmaqdadır. 
+
+Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının IV kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan mərkəzində kompüter elmləri təhsili almışam.
+
+Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji data analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
 Klubun əsas məqsədləri universitetimizdə:
-- Fənlərarası (biologiya + kompüter elmləri) əməkdaşlığı təşviq etmək;
-- Tələbələrin yerli və beynəlxalq elmi layihələrdə, hakatonlarda və konfranslarda iştirakını təmin etmək;
-- Müntəzəm seminarlar, Journal Club müzakirələri və praktiki vörkşoplar təşkil etməkdir.
+1. Fənlərarası (biologiya + biotexnologiya + kompüter elmləri) əməkdaşlığı təşviq etmək;
+2. Tələbələrin yerli və beynəlxalq elmi layihələrdə, hakatonlarda və konfranslarda fəal iştirakını təmin etmək;
+3. Müntəzəm praktiki laboratoriya seminarları, beynəlxalq elmi məqalələrin müzakirəsi ("Journal Club") və vörkşoplar təşkil etməkdir.
 
-Təşəbbüsümüzün universitet qaydalarına uyğun fəaliyyət göstərməsi üçün klubun Əsasnaməsi, İdarə Heyəti strukturu və 1 illik Fəaliyyət Planı hazırlanaraq ərizəyə əlavə edilmişdir.
+Təşəbbüsümüzün universitet qaydalarına uyğun fəaliyyət göstərməsi üçün klubun rəsmi Əsasnaməsi, Təşkilati Strukturu və 2026/2027-ci tədris ili üçün İllik Fəaliyyət Planı hazırlanaraq ərizəyə əlavə edilmişdir.
 
 Klubun rəsmi qeydiyyata alınmasına və fəaliyyətinə icazə verməyinizi Sizdən xahiş edirik.
 
 
 Qoşmalar:
-1. "WCU Bioinformatika Klubu"nun Əsasnaməsi (Əlavə 1)
-2. Təsisçi heyətin siyahısı və tələbə məlumatları (Əlavə 2)
-3. 2026/2027-ci tədris ili üçün İllik Fəaliyyət Planı (Əlavə 3)
+1. "WCU Bioinformatika Klubu"nun Rəsmi Əsasnaməsi (Əlavə 1)
+2. Təşkilati Struktur və Vəzifə Bölgüsü (Əlavə 2)
+3. 2026/2027-ci tədris ili üçün İllik Fəaliyyət Planı və Tədris Sillabusu (Əlavə 3)
+4. Tələbə qeydiyyat anketi şablonu (Əlavə 4)
 
 
-İmza: _______________________
+Təsisçi və Klub Sədri:
+Süleyman Mehdi oğlu Hacızadə _______________________
+
 Tarix: ____ / ____ / 2026-cı il
 ```
 
@@ -111,9 +120,12 @@ Tarix: ____ / ____ / 2026-cı il
 
 Klubun idarəetmə strukturu çevik, sadə və effektiv fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır:
 
-* **Klub Sədri (President)**
-  * Ümumi idarəetmə, rəsmi təmsilçilik, universitet rəhbərliyi ilə əlaqə, tədbirlərin təqvimi və resurs təminatı.
-* **Klub Üzvləri (Members)**
+* **Təsisçi və Klub Sədri (President):** Süleyman Mehdi oğlu Hacızadə
+  * Qərbi Kaspi Universiteti Biologiya (İngilis dili) IV kurs tələbəsi;
+  * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi**;
+  * Holberton School Azerbaijan Kompüter Elmləri məzunu.
+  * Əlaqə: +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
+* **Klub Üzvləri (Members):**
   * Təlim və seminarların iştirakçıları, elmi layihə və hakaton komandaları, könüllü təşkilati dəstək.
 
 ---
@@ -122,9 +134,9 @@ Klubun idarəetmə strukturu çevik, sadə və effektiv fəaliyyəti təmin etm�
 
 #### 1. Klub Sədri (President)
 * **Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
-* **Ümumi Koordinasiya:** Klubun bütün fəaliyyətini, daxili nizam-intizamını və tədbirlər planının vaxtında icra olunmasını təşkil edir.
+* **Ümumi Koordinasiya və Elmi Rəhbərlik:** Klubun bütün elmi-praktiki proqramını, daxili nizam-intizamını və tədbirlər planının vaxtında icra olunmasını təşkil edir.
 * **Akademik və Texniki Təşkilatçılıq:** Seminarların, vörkşopların mövzularını və spikerlərini müəyyənləşdirir, zalların/laboratoriyaların ayrılması üçün universitetə müraciət edir.
-* **Kommunikasiya:** Klub üzvləri ilə müntəzəm əlaqə saxlayır, tələbələrin rəy və təkliflərini dəyərləndirir.
+* **Kommunikasiya:** Klub üzvləri ilə müntəzəm əlaqə saxlayır, tələbələrin elmi rəy və təkliflərini dəyərləndirir.
 * **Hesabatlılıq:** Hər semestrin sonunda klubun fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
 
 #### 2. Klub Üzvləri (Members)

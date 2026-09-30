@@ -261,7 +261,9 @@ Seminarın yüksək səviyyədə təşkili məqsədilə internet bağlantısı v
 klubun istifadəsinə ayrılmasını Sizdən xahiş edirik.
 
 Tarix: ${today}
-WCU Bioinformatika Klubu Sədri: [İmza]
+WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
       `;
     } else if (type === "speaker") {
       title = "Elmi Ustad Dərsi üçün Rəsmi Spiker Dəvəti";
@@ -278,8 +280,10 @@ razılaşdırılacaqdır.
 
 Tarix: ${today}
 Dərin hörmətlə,
-WCU Bioinformatika Klubu Sədri
+WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 Qərbi Kaspi Universiteti
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
       `;
     } else {
       title = "Semestr Fəaliyyət Hesabatı Təqdimatı";
@@ -296,7 +300,8 @@ Klubun fəaliyyəti universitetin elmi reytinqinin və fənlərarası tələbə 
 xidmət edir.
 
 Tarix: ${today}
-WCU Bioinformatika Klubu Sədri
+WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
       `;
     }
 
