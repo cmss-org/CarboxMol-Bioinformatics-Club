@@ -471,6 +471,148 @@ const INITIAL_DATA = {
         }
       ]
     }
+  ],
+
+  tasks: [
+    {
+      id: "task-101",
+      title: "Laboratoriya #1: Biopython ilə DNT Transkripsiyası və ORF Axtarışı",
+      category: "Biopython & Kodlaşdırma",
+      difficulty: "Başlanğıc / Orta",
+      deadline: "15 Noyabr 2026",
+      targetGroup: "Bütün Klub Üzvləri",
+      status: "Aktiv",
+      summary: "SARS-CoV-2 genomunun FASTA faylını oxuyaraq mRNT transkripsiyası, aminturşu translyasiyası və GC nisbətini hesablayan Biopython skripti hazırlayın.",
+      imageUrl: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "DNT ikili heliks modeli, translyasiya və hesablama biologiyası ardıcıllıq analizi",
+      videoUrl: "https://www.youtube.com/watch?v=1O_b3W_6V-w",
+      videoEmbed: "https://www.youtube.com/embed/1O_b3W_6V-w",
+      videoTitle: "Biopython ilə DNT Analizi və FASTA Oxunması (İzahlı Video Dərslik)",
+      instructions: `1. NCBI GenBank bazasından SARS-CoV-2 (Accession: NC_045512.2) FASTA sekvensini əldə edin və ya Biopython SeqIO vasitəsilə avtomatik yükləyin.
+2. Seq obyekti üzərində uzunluq, GC faizi və kodon tezliyini təyin edən funksiya yazın.
+3. DNT zəncirini mRNT-yə transkripsiya edin və 6 mümkün oxu çərçivəsində (Open Reading Frame - ORF) zülallara translyasiya edin.
+4. Spike (S) zülalına uyğun gələn ən uzun zülal seqmentini seçib nəticələrinizi Google Colab və ya GitHub repozitoriyasında saxlayaraq linki təhvil verin.`,
+      starterCode: `# Biopython ilə Başlanğıc Nümunəsi
+from Bio.Seq import Seq
+from Bio import SeqIO
+
+# Nümunə DNT ardıcıllığı
+dna = Seq("ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG")
+print("Orijinal DNT:", dna)
+print("Komplementar zəncir:", dna.complement())
+print("mRNT transkripsiyası:", dna.transcribe())
+print("Zülal translyasiyası:", dna.translate())
+
+# GC faizinin hesablanması
+gc_content = 100 * float(dna.count("G") + dna.count("C")) / len(dna)
+print(f"GC nisbəti: {gc_content:.2f}%")`,
+      resourceLink: "https://colab.research.google.com",
+      resourceName: "Google Colab-da Başla",
+      submissions: [
+        {
+          id: "sub-1",
+          studentName: "Leyla Məmmədova",
+          studentEmail: "l.mammadova@wcu.edu.az",
+          studentFaculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
+          submissionDate: "2026-10-01 14:30",
+          solutionUrl: "https://colab.research.google.com/drive/example-leyla",
+          notes: "SARS-CoV-2 genomunu təhlil etdim, ümumi GC faizi 37.97% təşkil etdi. Spike zülalının ORF seqmentini ayrıca FASTA kimi saxladım.",
+          status: "Təsdiqləndi (Əla)",
+          grade: "95 / 100",
+          presidentFeedback: "Əla işdir, Leyla! Xüsusilə sliding window qrafikinin qurulması çox dəqiq icra edilib. Növbəti mərhələdə PyMOL ilə zülalın 3D strukturunu vizuallaşdırmağa keçə bilərsən.",
+          feedbackDate: "2026-10-01 16:00"
+        },
+        {
+          id: "sub-2",
+          studentName: "Rəşad Əliyev",
+          studentEmail: "r.aliyev@wcu.edu.az",
+          studentFaculty: "Mühəndislik Məktəbi (Kompüter Mühəndisliyi)",
+          submissionDate: "2026-10-01 15:45",
+          solutionUrl: "https://github.com/rashad-wcu/bio-task1",
+          notes: "GitHub repozitoriyasında Python skripti və test FASTQ faylı yerləşdirdim. Needleman-Wunsch alqoritmini də əlavə etdim.",
+          status: "Gözləyir",
+          grade: "",
+          presidentFeedback: "",
+          feedbackDate: ""
+        }
+      ]
+    },
+    {
+      id: "task-102",
+      title: "Laboratoriya #2: PyMOL və AlphaFold ilə 3D Zülal Strukturu Analizi",
+      category: "Struktur Biologiyası",
+      difficulty: "Orta / İrəli",
+      deadline: "28 Noyabr 2026",
+      targetGroup: "Bütün Klub Üzvləri & Tədqiqat Komandası",
+      status: "Aktiv",
+      summary: "RCSB PDB bazasından Spike qlikoprotein (PDB ID: 6VXX) strukturunu yükləyərək PyMOL-da ikincili strukturları rəngləndirin və AlphaFold proqnozu ilə müqayisə edin.",
+      imageUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "PyMOL ilə 3D zülal kristalloqrafik modeli və alfa-spiral zəncirləri",
+      videoUrl: "https://www.youtube.com/watch?v=FqB8Y_Qx4lI",
+      videoEmbed: "https://www.youtube.com/embed/FqB8Y_Qx4lI",
+      videoTitle: "PyMOL ilə 3D Zülal Vizuallaşdırması və Liqand Analizi (Video Dərslik)",
+      instructions: `1. RCSB PDB-dən 6VXX strukturunu PyMOL daxilində 'fetch 6VXX' əmri ilə yükləyin.
+2. Su molekullarını (remove solvent) və lazımsız heterogen atomları təmizləyin.
+3. Zülalı 'cartoon' rejimində göstərib ikincili strukturlara görə rəngləndirin (alfa-spirallar: firuzəyi, beta-qatlar: narıncı).
+4. Reseptor birləşmə domenini (RBD: Chain A, 319-541 aminturşuları) seçərək 'surface' formatında göstərin və yüksək keyfiyyətli skrinşot çəkin.
+5. AlphaFold Database-dən (AF-P0DTC2-F1) pLDDT etibarlılıq xəritəsini çıxararaq müqayisəli qeyd yazın.`,
+      starterCode: `# PyMOL Terminal Skripti
+fetch 6VXX
+hide everything
+show cartoon, chain A
+color cyan, ss h
+color orange, ss s
+select rbd, chain A and resi 319-541
+show surface, rbd
+color yellow, rbd
+set ray_opaque_background, 0
+png spike_rbd_render.png, dpi=300`,
+      resourceLink: "https://www.rcsb.org/structure/6VXX",
+      resourceName: "RCSB PDB 6VXX Səhifəsi",
+      submissions: [
+        {
+          id: "sub-3",
+          studentName: "Kamran Nəsirov",
+          studentEmail: "k.nasirov@wcu.edu.az",
+          studentFaculty: "Mühəndislik Məktəbi",
+          submissionDate: "2026-10-01 16:10",
+          solutionUrl: "https://drive.google.com/drive/folders/example-kamran",
+          notes: "PyMOL-da RBD sahəsini sarı səthlə render etdim və AlphaFold pLDDT qrafiki ilə müqayisə etdim. Skrinşotlar qovluqdadır.",
+          status: "Təsdiqləndi (Əla)",
+          grade: "90 / 100",
+          presidentFeedback: "Struktur renderi çox aydın alınıb. RBD sahəsinin səthi dəqiqliklə seçilib. Təbriklər!",
+          feedbackDate: "2026-10-01 16:50"
+        }
+      ]
+    },
+    {
+      id: "task-103",
+      title: "Laboratoriya #3: NCBI BLAST ilə Naməlum Sekvensin Təyini",
+      category: "Genomika & Bazalar",
+      difficulty: "Başlanğıc",
+      deadline: "10 Dekabr 2026",
+      targetGroup: "Bütün Klub Üzvləri",
+      status: "Aktiv",
+      summary: "Təqdim olunan naməlum DNT sekvensini NCBI Nucleotide BLAST (blastn) ilə axtararaq növü, gen ailəsini və E-value göstəricisini təyin edin.",
+      imageUrl: "https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=1200&q=80",
+      imageCaption: "NCBI GenBank və BLAST ardıcıllıq uyğunlaşdırma matrisi",
+      videoUrl: "https://www.youtube.com/watch?v=jW_o3bZ8FmE",
+      videoEmbed: "https://www.youtube.com/embed/jW_o3bZ8FmE",
+      videoTitle: "NCBI BLAST İstifadə Qaydaları və Nəticələrin Təhlili (Video Dərslik)",
+      instructions: `1. Aşağıdakı starter kod blokundakı naməlum FASTA ardıcıllığını kopyalayın.
+2. NCBI BLAST (blastn) rəsmi platformasına daxil olaraq ardıcıllığı daxil edin və standart nr/nt bazası üzrə axtarış başladın.
+3. Ən yüksək identiklik (Percent Identity) və 0-a yaxın E-value göstəricisinə malik ilk 3 nəticəni qeyd edin.
+4. Bu genin canlı orqanizmdə hansı bioloji və fizioloji rola malik olduğunu 3-4 cümlə ilə izah edərək təhvil verin.`,
+      starterCode: `>Unknown_WCU_Sample_2026
+ATGGCTGATCAACTGACTGAGGAGCAGATTGCAGAATTCAAGGAAGCATTCTCCCTATTT
+GACAAGGATGGGGACGGCACTATCACAACAAAGGAGCTGGGCACTGTGATGCGGTCCCTG
+GGACAGAACCCTACAGAAGCAGAGCTACAGGACATGATTAATGAAGTGGATGCTGATGGA
+AATGGCACCATTGACTTCCCCGAATTTTTGACTATGATGGCTAGAAAAATGAAAGACACA
+GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
+      resourceLink: "https://blast.ncbi.nlm.nih.gov/Blast.cgi",
+      resourceName: "NCBI BLAST Aləti",
+      submissions: []
+    }
   ]
 };
 
@@ -482,7 +624,13 @@ function getClubData() {
     return INITIAL_DATA;
   }
   try {
-    return JSON.parse(stored);
+    const parsed = JSON.parse(stored);
+    // Ensure tasks exist in parsed data
+    if (!parsed.tasks || parsed.tasks.length === 0) {
+      parsed.tasks = INITIAL_DATA.tasks;
+      localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
+    }
+    return parsed;
   } catch (e) {
     return INITIAL_DATA;
   }

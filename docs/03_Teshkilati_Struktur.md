@@ -32,5 +32,5 @@ flowchart TD
 * **Tərkib:** Qərbi Kaspi Universitetinin Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları və digər maraqlı ixtisaslarında təhsil alan tələbələr.
 * **İştirak Hüququ:** Klubun təşkil etdiyi bütün açıq dərslərdə, laboratoriya vörkşoplarında, elmi seminarlarda və "Journal Club" məqalə müzakirələrində iştirak edirlər.
 * **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika, data analizi və elmi modelləşdirmə layihələri irəli sürə, hakaton komandalarında yer ala bilərlər.
-* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində könüllü olaraq fəaliyyət göstərirlər.
+* **Təşkilati Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində fəal şəkildə dəstək göstərirlər.
 * **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə tam əməl edirlər.

@@ -129,7 +129,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 
 **5.2. Klub Üzvləri (Club Members):**  
 - Təlimlərdə, layihələrdə və elmi müzakirələrdə iştirak edir;
-- Tədbirlərin təşkilində, texniki təminatında və ictimaiyyətlə əlaqələrdə könüllü təşkilati dəstək göstərirlər.
+- Tədbirlərin təşkilində, texniki təminatında və ictimaiyyətlə əlaqələrdə təşkilati dəstək göstərirlər.
 
 ---
 

@@ -114,7 +114,7 @@
 17. **Klubda hansı statusda fəaliyyət göstərmək istərdiniz?**
     - [ ] **Aktiv Tələbə / İştirakçı:** Təlim və vörkşoplarda müntəzəm iştirak edərək bilik qazanmaq;
     - [ ] **Tədqiqatçı / Layihəçi:** Elmi araşdırma qruplarına qoşularaq beynəlxalq hakaton və müsabiqələrdə layihə hazırlamaq;
-    - [ ] **Könüllü Təşkilatçı:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
+    - [ ] **Təşkilatçı Üzv:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
 
 18. **Həftəlik olaraq klubun fəaliyyətinə və fərdi tapşırıqlara nə qədər vaxt ayıra bilərsiniz?**
     - [ ] Həftədə 2–4 saat

@@ -199,7 +199,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 
 **5.2. Klub Üzvləri (Club Members):**  
 - Təlimlərdə, layihələrdə və elmi müzakirələrdə iştirak edir;
-- Tədbirlərin təşkilində, texniki təminatında və ictimaiyyətlə əlaqələrdə könüllü təşkilati dəstək göstərirlər.
+- Tədbirlərin təşkilində, texniki təminatında və ictimaiyyətlə əlaqələrdə təşkilati dəstək göstərirlər.
 
 ---
 
@@ -260,7 +260,7 @@ flowchart TD
 * **Tərkib:** Qərbi Kaspi Universitetinin Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları və digər maraqlı ixtisaslarında təhsil alan tələbələr.
 * **İştirak Hüququ:** Klubun təşkil etdiyi bütün açıq dərslərdə, laboratoriya vörkşoplarında, elmi seminarlarda və "Journal Club" məqalə müzakirələrində iştirak edirlər.
 * **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika, data analizi və elmi modelləşdirmə layihələri irəli sürə, hakaton komandalarında yer ala bilərlər.
-* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində könüllü olaraq fəaliyyət göstərirlər.
+* **Təşkilati Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində fəal şəkildə dəstək göstərirlər.
 * **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə tam əməl edirlər.
 
 
@@ -490,7 +490,7 @@ ewpage
 17. **Klubda hansı statusda fəaliyyət göstərmək istərdiniz?**
     - [ ] **Aktiv Tələbə / İştirakçı:** Təlim və vörkşoplarda müntəzəm iştirak edərək bilik qazanmaq;
     - [ ] **Tədqiqatçı / Layihəçi:** Elmi araşdırma qruplarına qoşularaq beynəlxalq hakaton və müsabiqələrdə layihə hazırlamaq;
-    - [ ] **Könüllü Təşkilatçı:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
+    - [ ] **Təşkilatçı Üzv:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
 
 18. **Həftəlik olaraq klubun fəaliyyətinə və fərdi tapşırıqlara nə qədər vaxt ayıra bilərsiniz?**
     - [ ] Həftədə 2–4 saat

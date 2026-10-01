@@ -92,27 +92,28 @@
             Tədbirlər
           </button>
           <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-users text-teal-400"></i> Üzvlər Zalı
-          </button>
-          <button data-target="president-portal" id="navPresidentPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-amber-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-shield-halved text-amber-400"></i> Klub Rəhbəri
+            <i class="fa-solid fa-flask-vial text-teal-400"></i> Tapşırıqlar & Üzvlər Zalı
           </button>
         </div>
 
-        <!-- Right Side: Role Switcher & CTA -->
+        <!-- Right Side: Separate Student Register & Single President Login -->
         <div class="hidden sm:flex items-center gap-3">
-          <!-- Role selector dropdown -->
-          <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-2.5 py-1.5">
-            <span id="currentRoleBadge" class="text-xs"></span>
-            <select id="globalRoleSelect" class="bg-transparent text-xs text-slate-300 focus:outline-none cursor-pointer">
-              <option value="guest" class="bg-slate-900 text-slate-200">Qonaq Baxışı</option>
-              <option value="member" class="bg-slate-900 text-teal-300">Klub Üzvü</option>
-              <option value="president" class="bg-slate-900 text-amber-300">Klub Sədri (Admin)</option>
-            </select>
-          </div>
+          <!-- 1. Dedicated Student Membership Registration Button -->
+          <button data-target="register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-user-plus text-slate-950"></i> Kluba Üzvlük
+          </button>
 
-          <button data-target="register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5">
-            Kluba Qoşul
+          <!-- 2. Single Unified Login for Club President -->
+          <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-4 py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-2 transition hover:bg-slate-800 shadow-md">
+            <i class="fa-solid fa-lock text-amber-400"></i> Klub Sədri Girişi
+          </button>
+
+          <!-- When President is Logged In -->
+          <button id="navPresidentPortalBtn" data-target="president-portal" class="hidden px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold items-center gap-1.5 transition">
+            <i class="fa-solid fa-crown text-amber-400"></i> Sədr Paneli
+          </button>
+          <button id="navPresidentLogoutBtn" onclick="logoutPresident()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold items-center gap-1.5 transition" title="Sistemdən Çıxış">
+            <i class="fa-solid fa-right-from-bracket"></i> Çıxış
           </button>
         </div>
 
@@ -133,9 +134,28 @@
       <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
       <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
       <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
-      <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">👥 Üzvlər Zalı</button>
-      <button data-target="president-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-amber-300 hover:bg-slate-900 font-semibold">🛡️ Klub Rəhbəri Paneli</button>
-      <button data-target="register" class="w-full text-center py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm mt-3">Kluba Müraciət Et</button>
+      <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-flask-vial text-teal-400"></i> Tapşırıqlar & Üzvlər Zalı
+      </button>
+
+      <!-- Separate Registration & President Login for Mobile -->
+      <div class="pt-2 border-t border-slate-800 space-y-2">
+        <button data-target="register" class="w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-user-plus"></i> Kluba Üzvlük (Qeydiyyat)
+        </button>
+
+        <button id="mobilePresidentLoginBtn" onclick="openPresidentLoginModal()" class="w-full text-center py-2.5 rounded-xl bg-slate-900 border border-amber-500/60 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-lock text-amber-400"></i> Klub Sədri Girişi
+        </button>
+
+        <button id="mobilePresidentPortalBtn" data-target="president-portal" class="hidden w-full text-center py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-crown text-amber-400"></i> Sədr Paneli
+        </button>
+
+        <button id="mobilePresidentLogoutBtn" onclick="logoutPresident()" class="hidden w-full text-center py-2 rounded-xl bg-slate-900 hover:bg-rose-950 text-slate-300 hover:text-rose-300 border border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i> Sistemdən Çıxış
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -749,6 +769,42 @@
         </div>
       </div>
 
+      <!-- Member Tasks & Laboratory Assignments Dashboard -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-teal-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-flask-vial text-teal-400"></i> Praktiki Təhsil & Layihələr
+            </span>
+            <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Klub Tapşırıqları və Laboratoriya İşləri</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+              Klub Sədri tərəfindən təyin olunmuş nəzəri və laboratoriya tapşırıqları, izahlı video dərsliklər və kod şablonları. Həllinizi göndərin və fərdi rəy alın!
+            </p>
+          </div>
+
+          <!-- Category filter buttons -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="MembersPortal.renderTasks('all')" class="px-3 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/30 text-xs font-semibold transition">
+              Hamısı
+            </button>
+            <button onclick="MembersPortal.renderTasks('Biopython')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+              Biopython
+            </button>
+            <button onclick="MembersPortal.renderTasks('Struktur')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+              Struktur Biologiyası
+            </button>
+            <button onclick="MembersPortal.renderTasks('Genomika')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+              Genomika & BLAST
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Container for Task Cards -->
+        <div id="memberTasksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by members.js -->
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         <!-- Left: Checklist & Starter Script -->
@@ -851,23 +907,73 @@
         </div>
 
         <!-- Metrics Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-          <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-            <span class="text-xs text-slate-400 block mb-1">Ümumi Müraciət</span>
-            <span id="metricTotalApps" class="text-2xl font-black text-white">0</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block mb-1">Ümumi Müraciət</span>
+            <span id="metricTotalApps" class="text-xl sm:text-2xl font-black text-white">0</span>
           </div>
-          <div class="bg-slate-900/90 p-4 rounded-2xl border border-amber-900/40">
-            <span class="text-xs text-amber-300/80 block mb-1">Gözləyən Təsdiqlər</span>
-            <span id="metricPendingApps" class="text-2xl font-black text-amber-400">0</span>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-amber-900/40">
+            <span class="text-[11px] text-amber-300/80 block mb-1">Gözləyən Qəbullar</span>
+            <span id="metricPendingApps" class="text-xl sm:text-2xl font-black text-amber-400">0</span>
           </div>
-          <div class="bg-slate-900/90 p-4 rounded-2xl border border-emerald-900/40">
-            <span class="text-xs text-emerald-300/80 block mb-1">Təsdiqlənmiş Üzvlər</span>
-            <span id="metricApprovedMembers" class="text-2xl font-black text-emerald-400">0</span>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-emerald-900/40">
+            <span class="text-[11px] text-emerald-300/80 block mb-1">Təsdiqli Üzvlər</span>
+            <span id="metricApprovedMembers" class="text-xl sm:text-2xl font-black text-emerald-400">0</span>
           </div>
-          <div class="bg-slate-900/90 p-4 rounded-2xl border border-teal-900/40">
-            <span class="text-xs text-teal-300/80 block mb-1">Planlaşdırılmış Tədbir</span>
-            <span id="metricEventsCount" class="text-2xl font-black text-teal-400">0</span>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-teal-900/40">
+            <span class="text-[11px] text-teal-300/80 block mb-1">Aktiv Tapşırıq</span>
+            <span id="metricTotalTasks" class="text-xl sm:text-2xl font-black text-teal-400">0</span>
           </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-cyan-900/40">
+            <span class="text-[11px] text-cyan-300/80 block mb-1">Tələbə Həlləri</span>
+            <span id="metricTotalSubmissions" class="text-xl sm:text-2xl font-black text-cyan-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-rose-900/40">
+            <span class="text-[11px] text-rose-300/80 block mb-1">Yoxlama Gözləyən</span>
+            <span id="metricPendingTaskReviews" class="text-xl sm:text-2xl font-black text-rose-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online Tasks Management & Student Tracking Section (For President) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i> Akademik & Praktiki Tapşırıq Sistemi
+            </span>
+            <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Onlayn Tapşırıqlar və Tələbə İzləməsi</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              Üzvlərə onlayn tapşırıqlar təyin edin, video və şəkillərlə elmi izahlar verin, tələbələrin göndərdiyi həlləri yoxlayıb rəy və qiymətləndirmə qeyd edin.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="PresidentPortal.openCreateTaskModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus"></i> Yeni Onlayn Tapşırıq Ver
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 flex-wrap pb-2 border-b border-slate-800/60">
+          <button onclick="PresidentPortal.renderTasksList('all')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
+            Bütün Tapşırıqlar
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Biopython')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Biopython
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Struktur')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Struktur Biologiyası
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Genomika')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Genomika & BLAST
+          </button>
+        </div>
+
+        <!-- Task Cards Grid -->
+        <div id="presidentTasksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by president.js -->
         </div>
       </div>
 
@@ -1244,7 +1350,7 @@
                 <select id="appRoleInterest" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
                   <option value="Aktiv Tələbə / Təlim və Seminar İştirakçısı">Aktiv Tələbə / Təlim və Seminar İştirakçısı</option>
                   <option value="Tədqiqatçı / Layihə və Hakaton Komandası Üzvü">Tədqiqatçı / Layihə və Hakaton Komandası Üzvü</option>
-                  <option value="Könüllü Təşkilatçı (Tədbir təşkili, PR, Dizayn və Texniki dəstək)">Könüllü Təşkilatçı (Tədbir təşkili, PR, Dizayn, Texniki dəstək)</option>
+                  <option value="Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn və Texniki dəstək)">Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn, Texniki dəstək)</option>
                 </select>
               </div>
               <div>
@@ -1357,6 +1463,290 @@
     </div>
   </div>
 
+  <!-- 4. President Unified Login Modal -->
+  <div id="presidentLoginModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden relative">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-slate-900">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Klub Sədri Girişi</h3>
+            <p class="text-xs text-amber-300/80">Sədr İdarəetmə Paneli (Admin)</p>
+          </div>
+        </div>
+        <button onclick="closePresidentLoginModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="presidentLoginForm" onsubmit="handlePresidentLogin(event)" class="p-6 space-y-4 text-xs">
+        <div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-3 text-amber-200 leading-relaxed">
+          <i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>
+          Bu giriş yalnız WCU Bioinformatika Klubu Sədri <strong>Süleyman Hacızadə</strong> üçün nəzərdə tutulmuşdur.
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Korporativ E-poçt:</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-regular fa-envelope"></i>
+            </span>
+            <input type="text" id="presidentLoginEmail" required value="suleyman.hacizade.232bioing@wcu.edu.az" placeholder="suleyman.hacizade.232bioing@wcu.edu.az" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-amber-400 text-xs font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Giriş Şifrəsi:</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-solid fa-key"></i>
+            </span>
+            <input type="password" id="presidentLoginPassword" required value="wcu2026" placeholder="Şifrənizi daxil edin" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-10 py-2.5 text-white focus:outline-none focus:border-amber-400 text-xs" />
+            <button type="button" onclick="const p = document.getElementById('presidentLoginPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-400 mt-1 block">İlkin giriş üçün şifrə: <strong class="text-amber-400">wcu2026</strong></span>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="button" onclick="closePresidentLoginModal()" class="w-1/3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Daxil Ol
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. President Task Create / Edit Modal -->
+  <div id="presidentTaskModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-slate-900">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800/60">Sədr Paneli</span>
+          <h3 id="presidentTaskModalTitle" class="text-lg font-bold text-white mt-1">Yeni Onlayn Tapşırıq Təyin Et</h3>
+        </div>
+        <button onclick="document.getElementById('presidentTaskModal').classList.add('hidden')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="presidentTaskForm" onsubmit="PresidentPortal.saveTaskFromModal(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <input type="hidden" id="taskModalId" value="" />
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Tapşırığın Başlığı: *</label>
+          <input type="text" id="taskModalTitle" required placeholder="Məs: Laboratoriya #4: Biopython ilə BLAST ardıcıllıq analizi" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Kateqoriya: *</label>
+            <select id="taskModalCategory" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+              <option value="Biopython & Kodlaşdırma">Biopython & Kodlaşdırma</option>
+              <option value="Struktur Biologiyası">Struktur Biologiyası (PyMOL & AlphaFold)</option>
+              <option value="Genomika & Bazalar">Genomika & Məlumat Bazaları</option>
+              <option value="R & Bio-Statistika">R & Bio-Statistika</option>
+              <option value="Hakaton & Tədqiqat">Hakaton & Tədqiqat Layihəsi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Çətinlik Səviyyəsi:</label>
+            <select id="taskModalDifficulty" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+              <option value="Başlanğıc">Başlanğıc</option>
+              <option value="Başlanğıc / Orta">Başlanğıc / Orta</option>
+              <option value="Orta">Orta</option>
+              <option value="Orta / İrəli">Orta / İrəli</option>
+              <option value="İrəli">İrəli</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Son Təhvil Tarixi: *</label>
+            <input type="text" id="taskModalDeadline" required placeholder="Məs: 15 Noyabr 2026" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Hədəf Qrup:</label>
+            <input type="text" id="taskModalTargetGroup" value="Bütün Klub Üzvləri" placeholder="Məs: Bütün Üzvlər və ya I-II Kurslar" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Tapşırıq Statusu:</label>
+            <select id="taskModalStatus" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+              <option value="Aktiv">Aktiv</option>
+              <option value="İcrada">İcrada</option>
+              <option value="Tamamlandı">Tamamlandı</option>
+              <option value="Arxiv">Arxiv</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Qısa Xülasə: *</label>
+          <input type="text" id="taskModalSummary" required placeholder="Tələbələrin kartda görəcəyi 1-2 cümləlik qısa izah..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Ətraflı İzah və Addım-addım Təlimat: *</label>
+          <textarea id="taskModalInstructions" rows="4" required placeholder="Tapşırığın mərhələləri, tələbləri və elmi məqsədlərini addım-addım yazın..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-400 font-mono text-xs"></textarea>
+        </div>
+
+        <!-- Media: Image & Video Details -->
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+          <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-photo-film text-amber-400"></i> Vizual və Video İzahlar (Şəkil & Video Dərslik)
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 mb-1">İzahlı Şəkil URL (Diagram / PDB Struktur):</label>
+              <input type="url" id="taskModalImageUrl" placeholder="https://example.com/structure.png" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1">Şəkil Başlığı / Açıqlaması:</label>
+              <input type="text" id="taskModalImageCaption" placeholder="Məs: 3D zülal kristalloqrafik modeli" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 mb-1">Video Dərslik URL (YouTube / Vimeo):</label>
+              <input type="url" id="taskModalVideoUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1">Video Dərsliyin Başlığı:</label>
+              <input type="text" id="taskModalVideoTitle" placeholder="Məs: Biopython dərslik videosu" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Code & Resources -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Başlanğıc Kod Nümunəsi (Python / PyMOL / Bash):</label>
+            <textarea id="taskModalStarterCode" rows="3" placeholder="# Nümunə starter kod..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-400 font-mono text-xs"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Xarici Resurs / Colab Linki:</label>
+              <input type="url" id="taskModalResourceLink" placeholder="https://colab.research.google.com/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Resurs Düyməsinin Adı:</label>
+              <input type="text" id="taskModalResourceName" placeholder="Məs: Google Colab Mühitində Aç" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+          <button type="button" onclick="document.getElementById('presidentTaskModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i> Tapşırığı Dərc Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. President Task Submissions Inspection Modal -->
+  <div id="presidentTaskSubmissionsModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-slate-900">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-950 border border-amber-800/60">Tələbə Həlləri & Qiymətləndirmə</span>
+          <h3 id="submissionsModalTaskTitle" class="text-lg font-bold text-white mt-1"></h3>
+        </div>
+        <button onclick="document.getElementById('presidentTaskSubmissionsModal').classList.add('hidden')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="submissionsModalList" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Rendered by president.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Member Task Detail Modal (Instructions, Image, Video Player) -->
+  <div id="memberTaskDetailModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-950/40 to-slate-900">
+        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-flask-vial text-teal-400"></i> Tapşırıq Təlimatı və Resurslar
+        </h4>
+        <button onclick="document.getElementById('memberTaskDetailModal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="memberTaskDetailContent" class="p-6 overflow-y-auto flex-1">
+        <!-- Rendered by members.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Member Task Submit Modal -->
+  <div id="memberTaskSubmitModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-950/40 to-slate-900">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800/60">Tələbə İcrası</span>
+          <h3 id="taskSubmitModalTitle" class="text-base font-bold text-white mt-1">Həlli Təhvil Ver</h3>
+        </div>
+        <button onclick="document.getElementById('memberTaskSubmitModal').classList.add('hidden')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="taskSubmitForm" onsubmit="MembersPortal.submitTaskSolution(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="taskSubmitTaskId" value="" />
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Adınız və Soyadınız: *</label>
+          <input type="text" id="taskSubmitStudentName" required placeholder="Ad Soyad" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">WCU E-poçtunuz: *</label>
+            <input type="email" id="taskSubmitStudentEmail" required placeholder="ad.soyad@wcu.edu.az" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Fakültə və İxtisasınız:</label>
+            <input type="text" id="taskSubmitStudentFaculty" placeholder="Biologiya / Biotexnologiya" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Həll Linki (Google Colab / GitHub / Google Drive): *</label>
+          <input type="url" id="taskSubmitSolutionUrl" required placeholder="https://colab.research.google.com/drive/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 font-mono" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">İzah və Nəticə Qeydləriniz:</label>
+          <textarea id="taskSubmitNotes" rows="3" placeholder="Tapşırığı necə həll etdiyinizi, əldə etdiyiniz bioloji nəticələri və ya rast gəldiyiniz çətinlikləri qeyd edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="document.getElementById('memberTaskSubmitModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold transition shadow-lg shadow-teal-500/20 flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Həlli Təhvil Ver
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ========================================== -->
   <!-- FOOTER -->
   <!-- ========================================== -->
@@ -1372,7 +1762,7 @@
             <span class="font-bold text-white text-sm">WCU Bioinformatika Klubu</span>
           </div>
           <p class="text-slate-400 leading-relaxed max-w-sm">
-            Qərbi Kaspi Universiteti tələbələrinin elmi və innovativ potensialını inkişaf etdirmək üçün könüllülük əsasında yaradılmış akademik-tələbə platforması.
+            Qərbi Kaspi Universiteti tələbələrinin elmi və innovativ potensialını inkişaf etdirmək üçün tələbə təşəbbüsü əsasında yaradılmış rəsmi akademik platforma.
           </p>
         </div>
 

@@ -1,5 +1,15 @@
 // WCU Bioinformatika Klubu - Klub Üzvləri Paneli Modulu (Members Hub)
 
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 const MembersPortal = {
   renderDiscussions() {
     const container = document.getElementById("memberDiscussionsContainer");
@@ -163,6 +173,273 @@ const MembersPortal = {
     const text = document.getElementById("memberProgressPercent");
     if (bar) bar.style.width = pct + "%";
     if (text) text.innerText = `${completed}/${total} Tapşırıq (${pct}%)`;
+  },
+
+  // ==========================================
+  // KLUB TAPŞIRIQLARI VƏ PRAKTİKİ İŞLƏR (MEMBER TASKS)
+  // ==========================================
+
+  renderTasks(filterCategory = "all") {
+    const container = document.getElementById("memberTasksContainer");
+    if (!container) return;
+
+    const data = getClubData();
+    let tasks = data.tasks || [];
+
+    if (filterCategory !== "all") {
+      tasks = tasks.filter(t => t.category.toLowerCase().includes(filterCategory.toLowerCase()));
+    }
+
+    if (tasks.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-12 text-center text-slate-400 bg-slate-900/40 rounded-2xl border border-slate-800">
+          <i class="fa-solid fa-flask-vial text-4xl mb-3 text-slate-500 block"></i>
+          Bu kateqoriyada aktiv tapşırıq tapılmadı.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = tasks.map(task => {
+      const subs = task.submissions || [];
+      const userSub = subs[0];
+
+      return `
+        <div class="glass-panel p-6 rounded-3xl border border-slate-800 hover:border-teal-500/50 transition duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400 px-2.5 py-1 rounded-md bg-teal-950/80 border border-teal-800/60">
+                ${task.category}
+              </span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                ${task.difficulty || 'Orta'}
+              </span>
+            </div>
+
+            <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-teal-300 transition leading-snug">
+              ${task.title}
+            </h4>
+
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+              ${task.summary}
+            </p>
+
+            <div class="flex items-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800/60 flex-wrap">
+              <span><i class="fa-regular fa-clock text-amber-400 mr-1.5"></i> Son Tarix: <strong class="text-slate-200">${task.deadline}</strong></span>
+              <span><i class="fa-solid fa-users text-teal-400 mr-1.5"></i> ${task.targetGroup || 'Bütün Üzvlər'}</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
+              ${task.imageUrl ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-image text-cyan-400"></i> Şəkilli İzah</span>' : ''}
+              ${task.videoUrl ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-play text-rose-400"></i> Video Dərslik</span>' : ''}
+              ${task.starterCode ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-code text-emerald-400"></i> Kod Şablonu</span>' : ''}
+            </div>
+          </div>
+
+          ${userSub ? `
+            <div class="bg-slate-900/90 p-3 rounded-2xl border border-slate-800 text-xs space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Təhvil Statusu:</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${
+                  (userSub.status || '').includes('Təsdiq') ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                }">${userSub.status}</span>
+              </div>
+              ${userSub.presidentFeedback ? `
+                <div class="text-[11px] text-amber-300 bg-amber-950/30 p-2 rounded-lg border border-amber-900/40">
+                  <strong>👑 Sədrin Rəyi:</strong> "${userSub.presidentFeedback}"
+                  ${userSub.grade ? `<span class="block mt-1 font-bold text-teal-300">Qiymət: ${userSub.grade}</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
+            <button onclick="MembersPortal.viewTaskDetail('${task.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/40 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-circle-info"></i> İzah & Video Bax
+            </button>
+            <button onclick="MembersPortal.openSubmitModal('${task.id}')" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-lg shadow-teal-500/20">
+              <i class="fa-solid fa-paper-plane"></i> Təhvil Ver
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  viewTaskDetail(taskId) {
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    const modal = document.getElementById("memberTaskDetailModal");
+    const container = document.getElementById("memberTaskDetailContent");
+    if (!modal || !container) return;
+
+    container.innerHTML = `
+      <div class="space-y-6 text-sm">
+        <div class="pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-400 px-2.5 py-1 rounded bg-teal-950 border border-teal-800/60">
+              ${task.category}
+            </span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+              Çətinlik: ${task.difficulty || 'Orta'}
+            </span>
+            <span class="text-xs text-amber-300 ml-auto flex items-center gap-1">
+              <i class="fa-regular fa-clock"></i> Son Tarix: <strong>${task.deadline}</strong>
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-white">${task.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${task.summary}</p>
+        </div>
+
+        ${task.imageUrl ? `
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-image text-cyan-400"></i> Vizual İzah və Sxem:
+            </h4>
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+              <img src="${task.imageUrl}" alt="${task.title}" class="w-full h-56 sm:h-72 object-cover" onerror="this.parentElement.style.display='none'" />
+              ${task.imageCaption ? `<div class="p-2.5 text-xs text-slate-400 bg-slate-900/90 text-center italic border-t border-slate-800">${task.imageCaption}</div>` : ''}
+            </div>
+          </div>
+        ` : ''}
+
+        ${task.videoEmbed || task.videoUrl ? `
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-play text-rose-400"></i> İzahlı Video Dərslik:
+            </h4>
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video w-full">
+              ${task.videoEmbed ? `
+                <iframe src="${task.videoEmbed}" title="${task.videoTitle || 'Video dərslik'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              ` : `
+                <div class="p-8 text-center flex flex-col items-center justify-center h-full">
+                  <i class="fa-brands fa-youtube text-4xl text-rose-500 mb-2"></i>
+                  <p class="text-xs text-slate-300 mb-3">${task.videoTitle || 'Tapşırığın izah videosunu izləyin'}</p>
+                  <a href="${task.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-up-right-from-square"></i> Videoya YouTube-da Bax
+                  </a>
+                </div>
+              `}
+            </div>
+            ${task.videoTitle ? `<div class="text-xs text-slate-400 italic">${task.videoTitle}</div>` : ''}
+          </div>
+        ` : ''}
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-list-ol text-teal-400"></i> Addım-addım Təlimat və Tələblər:
+          </h4>
+          <div class="bg-slate-900/80 p-4 sm:p-5 rounded-2xl border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line space-y-2">
+            ${task.instructions || 'Təlimat mətni tezliklə yenilənəcək.'}
+          </div>
+        </div>
+
+        ${task.starterCode ? `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-code text-emerald-400"></i> Başlanğıc Skript / Kod Şablonu:
+              </h4>
+              <button onclick="MembersPortal.copyCode('taskStarterCodeBlock')" class="text-xs text-teal-400 hover:text-teal-300 flex items-center gap-1 transition">
+                <i class="fa-regular fa-copy"></i> Kopyala
+              </button>
+            </div>
+            <pre class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-xs font-mono text-slate-200 overflow-x-auto"><code id="taskStarterCodeBlock">${escapeHtml(task.starterCode)}</code></pre>
+          </div>
+        ` : ''}
+
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+          ${task.resourceLink ? `
+            <a href="${task.resourceLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 text-xs font-bold flex items-center gap-2 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> ${task.resourceName || 'Xarici Resursa Keç'}
+            </a>
+          ` : '<div></div>'}
+
+          <div class="flex items-center gap-2">
+            <button onclick="document.getElementById('memberTaskDetailModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+              Bağla
+            </button>
+            <button onclick="document.getElementById('memberTaskDetailModal').classList.add('hidden'); MembersPortal.openSubmitModal('${task.id}');" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-teal-500/20">
+              <i class="fa-solid fa-paper-plane"></i> Həllini Təhvil Ver
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    modal.classList.remove("hidden");
+  },
+
+  openSubmitModal(taskId) {
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    const modal = document.getElementById("memberTaskSubmitModal");
+    const titleEl = document.getElementById("taskSubmitModalTitle");
+    if (!modal) return;
+
+    document.getElementById("taskSubmitTaskId").value = task.id;
+    if (titleEl) titleEl.innerText = "Həlli Təhvil Ver: " + task.title;
+
+    modal.classList.remove("hidden");
+  },
+
+  submitTaskSolution(e) {
+    if (e) e.preventDefault();
+    const taskId = document.getElementById("taskSubmitTaskId").value;
+    const studentName = document.getElementById("taskSubmitStudentName").value.trim();
+    const studentEmail = document.getElementById("taskSubmitStudentEmail").value.trim();
+    const studentFaculty = document.getElementById("taskSubmitStudentFaculty").value.trim();
+    const solutionUrl = document.getElementById("taskSubmitSolutionUrl").value.trim();
+    const notes = document.getElementById("taskSubmitNotes").value.trim();
+
+    if (!studentName || !studentEmail || !solutionUrl) {
+      showToast("Zəhmət olmasa tələb olunan xanaları doldurun.", "warning");
+      return;
+    }
+
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    task.submissions = task.submissions || [];
+    const newSub = {
+      id: "sub-" + Date.now(),
+      studentName,
+      studentEmail,
+      studentFaculty: studentFaculty || "Qərbi Kaspi Universiteti",
+      submissionDate: new Date().toLocaleDateString('az-AZ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+      solutionUrl,
+      notes,
+      status: "Gözləyir",
+      grade: "",
+      presidentFeedback: "",
+      feedbackDate: ""
+    };
+
+    task.submissions.unshift(newSub);
+    saveClubData(data);
+
+    this.renderTasks();
+    if (window.PresidentPortal && window.PresidentPortal.renderTasksList) {
+      window.PresidentPortal.renderTasksList();
+      window.PresidentPortal.renderMetrics();
+    }
+
+    document.getElementById("taskSubmitForm").reset();
+    document.getElementById("memberTaskSubmitModal").classList.add("hidden");
+    showToast("Tapşırığınız uğurla təhvil verildi! Klub Sədri yoxladıqdan sonra rəy bildirəcək.", "success");
+  },
+
+  copyCode(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      showToast("Kod mübadilə buferinə kopyalandı!", "success");
+    });
   }
 };
 

@@ -1,5 +1,15 @@
 // WCU Bioinformatika Klubu - Klub Rəhbəri (Sədr) İdarəetmə Paneli Modulu
 
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 const PresidentPortal = {
   renderMetrics() {
     const data = getClubData();
@@ -8,15 +18,33 @@ const PresidentPortal = {
     const approved = apps.filter(a => a.status === "Təsdiqləndi").length;
     const eventsCount = (data.events || []).length;
 
+    const tasks = data.tasks || [];
+    let totalSubmissions = 0;
+    let pendingTaskReviews = 0;
+    tasks.forEach(t => {
+      (t.submissions || []).forEach(s => {
+        totalSubmissions++;
+        if (s.status === "Gözləyir") pendingTaskReviews++;
+      });
+    });
+
     const elTotal = document.getElementById("metricTotalApps");
     const elPending = document.getElementById("metricPendingApps");
     const elApproved = document.getElementById("metricApprovedMembers");
     const elEvents = document.getElementById("metricEventsCount");
 
+    const elTotalTasks = document.getElementById("metricTotalTasks");
+    const elTotalSubs = document.getElementById("metricTotalSubmissions");
+    const elPendingSubs = document.getElementById("metricPendingTaskReviews");
+
     if (elTotal) elTotal.innerText = apps.length;
     if (elPending) elPending.innerText = pending;
     if (elApproved) elApproved.innerText = approved;
     if (elEvents) elEvents.innerText = eventsCount;
+
+    if (elTotalTasks) elTotalTasks.innerText = tasks.length;
+    if (elTotalSubs) elTotalSubs.innerText = totalSubmissions;
+    if (elPendingSubs) elPendingSubs.innerText = pendingTaskReviews;
   },
 
   renderApplicationsTable(filterStatus = "all", searchQuery = "") {
@@ -389,6 +417,378 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     this.renderMetrics();
     if (window.renderEvents) window.renderEvents();
     showToast("Yeni tədbir uğurla əlavə edildi!", "success");
+  },
+
+  // ==========================================
+  // ONLAYN TAPŞIRIQLAR VƏ TƏLƏBƏ İZLƏMƏSİ (TASKS MANAGEMENT)
+  // ==========================================
+
+  renderTasksList(filterCategory = "all") {
+    const container = document.getElementById("presidentTasksList");
+    if (!container) return;
+
+    const data = getClubData();
+    let tasks = data.tasks || [];
+
+    if (filterCategory !== "all") {
+      tasks = tasks.filter(t => t.category.toLowerCase().includes(filterCategory.toLowerCase()));
+    }
+
+    if (tasks.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-12 text-center text-slate-400 bg-slate-900/40 rounded-2xl border border-slate-800">
+          <i class="fa-solid fa-list-check text-4xl mb-3 text-slate-500 block"></i>
+          <p class="text-sm">Hələlik heç bir tapşırıq yaradılmayıb və ya bu kateqoriyada tapşırıq yoxdur.</p>
+          <button onclick="PresidentPortal.openCreateTaskModal()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> İlk Tapşırığı Əlavə Et
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = tasks.map(task => {
+      const subs = task.submissions || [];
+      const approvedCount = subs.filter(s => (s.status || '').includes("Təsdiq")).length;
+      const pendingCount = subs.filter(s => s.status === "Gözləyir").length;
+
+      return `
+        <div class="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-800/60">
+                ${task.category}
+              </span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                task.status === 'Aktiv' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'
+              }">
+                ${task.status}
+              </span>
+            </div>
+
+            <h4 class="text-base font-bold text-white leading-snug">${task.title}</h4>
+            <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${task.summary}</p>
+
+            <div class="flex items-center gap-3 text-xs text-slate-400 pt-1 border-t border-slate-800/60 flex-wrap">
+              <span><i class="fa-regular fa-clock text-amber-400 mr-1"></i> Son tarix: <strong class="text-slate-200">${task.deadline}</strong></span>
+              <span><i class="fa-solid fa-users-viewfinder text-teal-400 mr-1"></i> ${task.targetGroup || 'Bütün Üzvlər'}</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
+              ${task.imageUrl ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-image text-cyan-400 mr-1"></i> Şəkilli İzah</span>' : ''}
+              ${task.videoUrl ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-video text-rose-400 mr-1"></i> Video Dərslik</span>' : ''}
+              ${task.starterCode ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-code text-emerald-400 mr-1"></i> Kod Nümunəsi</span>' : ''}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 space-y-3">
+            <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+              <span class="text-slate-400">Tələbə İcrası:</span>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-200 font-semibold">${subs.length} Təhvil</span>
+                ${pendingCount > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/30">${pendingCount} Baxılmayıb</span>` : ''}
+                ${approvedCount > 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/30">${approvedCount} Təsdiq</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="PresidentPortal.openTaskSubmissionsModal('${task.id}')" class="flex-1 py-2 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/40 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-list-check"></i> İcranı İncələ (${subs.length})
+              </button>
+              <button onclick="PresidentPortal.openEditTaskModal('${task.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition" title="Redaktə Et">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="PresidentPortal.deleteTask('${task.id}')" class="p-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/60 text-xs transition" title="Sil">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  openCreateTaskModal() {
+    const modal = document.getElementById("presidentTaskModal");
+    const form = document.getElementById("presidentTaskForm");
+    const titleEl = document.getElementById("presidentTaskModalTitle");
+    if (!modal || !form) return;
+
+    form.reset();
+    document.getElementById("taskModalId").value = "";
+    if (titleEl) titleEl.innerText = "Yeni Onlayn Tapşırıq Təyin Et";
+    modal.classList.remove("hidden");
+  },
+
+  openEditTaskModal(taskId) {
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    const modal = document.getElementById("presidentTaskModal");
+    const titleEl = document.getElementById("presidentTaskModalTitle");
+    if (!modal) return;
+
+    document.getElementById("taskModalId").value = task.id;
+    document.getElementById("taskModalTitle").value = task.title || "";
+    document.getElementById("taskModalCategory").value = task.category || "Biopython & Kodlaşdırma";
+    document.getElementById("taskModalDifficulty").value = task.difficulty || "Başlanğıc / Orta";
+    document.getElementById("taskModalDeadline").value = task.deadline || "";
+    document.getElementById("taskModalTargetGroup").value = task.targetGroup || "Bütün Klub Üzvləri";
+    document.getElementById("taskModalStatus").value = task.status || "Aktiv";
+    document.getElementById("taskModalSummary").value = task.summary || "";
+    document.getElementById("taskModalInstructions").value = task.instructions || "";
+    document.getElementById("taskModalImageUrl").value = task.imageUrl || "";
+    document.getElementById("taskModalImageCaption").value = task.imageCaption || "";
+    document.getElementById("taskModalVideoUrl").value = task.videoUrl || "";
+    document.getElementById("taskModalVideoTitle").value = task.videoTitle || "";
+    document.getElementById("taskModalStarterCode").value = task.starterCode || "";
+    document.getElementById("taskModalResourceLink").value = task.resourceLink || "";
+    document.getElementById("taskModalResourceName").value = task.resourceName || "";
+
+    if (titleEl) titleEl.innerText = "Tapşırığı Redaktə Et: " + task.title;
+    modal.classList.remove("hidden");
+  },
+
+  saveTaskFromModal(e) {
+    if (e) e.preventDefault();
+    const data = getClubData();
+    data.tasks = data.tasks || [];
+
+    const taskId = document.getElementById("taskModalId").value;
+    const title = document.getElementById("taskModalTitle").value.trim();
+    const category = document.getElementById("taskModalCategory").value;
+    const difficulty = document.getElementById("taskModalDifficulty").value;
+    const deadline = document.getElementById("taskModalDeadline").value.trim();
+    const targetGroup = document.getElementById("taskModalTargetGroup").value.trim();
+    const status = document.getElementById("taskModalStatus").value;
+    const summary = document.getElementById("taskModalSummary").value.trim();
+    const instructions = document.getElementById("taskModalInstructions").value.trim();
+    const imageUrl = document.getElementById("taskModalImageUrl").value.trim();
+    const imageCaption = document.getElementById("taskModalImageCaption").value.trim();
+    let videoUrl = document.getElementById("taskModalVideoUrl").value.trim();
+    const videoTitle = document.getElementById("taskModalVideoTitle").value.trim();
+    const starterCode = document.getElementById("taskModalStarterCode").value;
+    const resourceLink = document.getElementById("taskModalResourceLink").value.trim();
+    const resourceName = document.getElementById("taskModalResourceName").value.trim();
+
+    let videoEmbed = "";
+    if (videoUrl) {
+      if (videoUrl.includes("youtube.com/watch?v=")) {
+        const vid = videoUrl.split("watch?v=")[1].split("&")[0];
+        videoEmbed = `https://www.youtube.com/embed/${vid}`;
+      } else if (videoUrl.includes("youtu.be/")) {
+        const vid = videoUrl.split("youtu.be/")[1].split("?")[0];
+        videoEmbed = `https://www.youtube.com/embed/${vid}`;
+      } else {
+        videoEmbed = videoUrl;
+      }
+    }
+
+    if (taskId) {
+      const existing = data.tasks.find(t => t.id === taskId);
+      if (existing) {
+        existing.title = title;
+        existing.category = category;
+        existing.difficulty = difficulty;
+        existing.deadline = deadline;
+        existing.targetGroup = targetGroup;
+        existing.status = status;
+        existing.summary = summary;
+        existing.instructions = instructions;
+        existing.imageUrl = imageUrl;
+        existing.imageCaption = imageCaption;
+        existing.videoUrl = videoUrl;
+        existing.videoEmbed = videoEmbed;
+        existing.videoTitle = videoTitle;
+        existing.starterCode = starterCode;
+        existing.resourceLink = resourceLink;
+        existing.resourceName = resourceName;
+      }
+      showToast("Tapşırıq uğurla yeniləndi!", "success");
+    } else {
+      const newTask = {
+        id: "task-" + Date.now(),
+        title,
+        category,
+        difficulty,
+        deadline,
+        targetGroup,
+        status,
+        summary,
+        instructions,
+        imageUrl,
+        imageCaption,
+        videoUrl,
+        videoEmbed,
+        videoTitle,
+        starterCode,
+        resourceLink,
+        resourceName,
+        submissions: []
+      };
+      data.tasks.unshift(newTask);
+      showToast("Yeni tapşırıq uğurla dərc edildi və tələbələrə təqdim olundu!", "success");
+    }
+
+    saveClubData(data);
+    this.renderMetrics();
+    this.renderTasksList();
+    if (window.MembersPortal && window.MembersPortal.renderTasks) {
+      window.MembersPortal.renderTasks();
+    }
+
+    document.getElementById("presidentTaskModal").classList.add("hidden");
+  },
+
+  deleteTask(taskId) {
+    if (!confirm("Bu tapşırığı və bütün tələbə cavablarını silmək istədiyinizə əminsiniz?")) return;
+
+    const data = getClubData();
+    data.tasks = (data.tasks || []).filter(t => t.id !== taskId);
+    saveClubData(data);
+    this.renderMetrics();
+    this.renderTasksList();
+    if (window.MembersPortal && window.MembersPortal.renderTasks) {
+      window.MembersPortal.renderTasks();
+    }
+    showToast("Tapşırıq silindi.", "info");
+  },
+
+  openTaskSubmissionsModal(taskId) {
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    const modal = document.getElementById("presidentTaskSubmissionsModal");
+    const titleEl = document.getElementById("submissionsModalTaskTitle");
+    const container = document.getElementById("submissionsModalList");
+    if (!modal || !container) return;
+
+    if (titleEl) {
+      titleEl.innerText = `${task.title} (${task.category})`;
+    }
+
+    const subs = task.submissions || [];
+    if (subs.length === 0) {
+      container.innerHTML = `
+        <div class="py-12 text-center text-slate-400">
+          <i class="fa-regular fa-folder-open text-4xl mb-3 text-slate-500 block"></i>
+          Hələlik heç bir tələbə bu tapşırıq üzrə həll təhvil verməyib.
+        </div>
+      `;
+    } else {
+      container.innerHTML = subs.map((sub, idx) => {
+        let badgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/30";
+        if ((sub.status || '').includes("Təsdiq")) badgeClass = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+        if ((sub.status || '').includes("Təkmil")) badgeClass = "bg-cyan-500/20 text-cyan-300 border-cyan-500/30";
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-teal-950 border border-teal-700 flex items-center justify-center text-xs font-bold text-teal-300">
+                    #${idx + 1}
+                  </span>
+                  <h4 class="text-sm font-bold text-white">${sub.studentName}</h4>
+                  <span class="text-xs text-teal-400">${sub.studentEmail}</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-1">
+                  ${sub.studentFaculty || 'Qərbi Kaspi Universiteti'} • Təhvil tarixi: ${sub.submissionDate}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${sub.grade ? `<span class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold"><i class="fa-solid fa-award mr-1"></i> ${sub.grade}</span>` : ''}
+                <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                  ${sub.status || 'Gözləyir'}
+                </span>
+              </div>
+            </div>
+
+            <!-- Student solution link and note -->
+            <div class="space-y-2 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-xs">
+              ${sub.solutionUrl ? `
+                <div class="flex items-center gap-2">
+                  <strong class="text-slate-400">Həll Linki:</strong>
+                  <a href="${sub.solutionUrl}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-mono flex items-center gap-1 underline break-all">
+                    ${sub.solutionUrl} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </a>
+                </div>
+              ` : ''}
+              <div>
+                <strong class="text-slate-400 block mb-0.5">Tələbənin İzahı və Qeydləri:</strong>
+                <p class="text-slate-200 leading-relaxed">${sub.notes || 'Qeyd yazılmayıb.'}</p>
+              </div>
+            </div>
+
+            <!-- President Feedback Section -->
+            <div class="pt-3 border-t border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-crown text-amber-400"></i> Klub Sədrinin İzahı, Rəyi və Qiymətləndirməsi:
+                </label>
+                ${sub.feedbackDate ? `<span class="text-[10px] text-slate-400">Son qiymətləndirmə: ${sub.feedbackDate}</span>` : ''}
+              </div>
+
+              <textarea id="subFeedbackInput_${sub.id}" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-amber-400 placeholder:text-slate-500" placeholder="Tələbəyə bu tapşırıq üzrə rəyinizi, düzəliş tövsiyələrinizi və elmi izahınızı yazın...">${sub.presidentFeedback || ''}</textarea>
+
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <input type="text" id="subGradeInput_${sub.id}" value="${sub.grade || ''}" placeholder="Bal (məs: 95/100)" class="bg-slate-950 border border-slate-700 text-xs rounded-lg px-2.5 py-1.5 text-white w-32 focus:outline-none focus:border-amber-400" />
+                  
+                  <select id="subStatusInput_${sub.id}" class="bg-slate-950 border border-slate-700 text-xs rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-amber-400">
+                    <option value="Təsdiqləndi (Əla)" ${sub.status === 'Təsdiqləndi (Əla)' ? 'selected' : ''}>Təsdiqləndi (Əla)</option>
+                    <option value="Təkmilləşdirmə tələb olunur" ${sub.status === 'Təkmilləşdirmə tələb olunur' ? 'selected' : ''}>Təkmilləşdirmə tələb olunur</option>
+                    <option value="Gözləyir" ${sub.status === 'Gözləyir' ? 'selected' : ''}>Gözləyir</option>
+                  </select>
+                </div>
+
+                <button onclick="PresidentPortal.saveSubmissionFeedback('${task.id}', '${sub.id}')" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-floppy-disk"></i> Rəyi və Qiyməti Saxla
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    modal.classList.remove("hidden");
+  },
+
+  saveSubmissionFeedback(taskId, subId) {
+    const feedbackInput = document.getElementById("subFeedbackInput_" + subId);
+    const gradeInput = document.getElementById("subGradeInput_" + subId);
+    const statusInput = document.getElementById("subStatusInput_" + subId);
+    if (!feedbackInput || !statusInput) return;
+
+    const feedback = feedbackInput.value.trim();
+    const grade = gradeInput ? gradeInput.value.trim() : "";
+    const status = statusInput.value;
+
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task) return;
+
+    const sub = (task.submissions || []).find(s => s.id === subId);
+    if (!sub) return;
+
+    sub.presidentFeedback = feedback;
+    sub.grade = grade;
+    sub.status = status;
+    sub.feedbackDate = new Date().toLocaleString('az-AZ');
+
+    saveClubData(data);
+    this.renderMetrics();
+    this.renderTasksList();
+    if (window.MembersPortal && window.MembersPortal.renderTasks) {
+      window.MembersPortal.renderTasks();
+    }
+
+    showToast(`${sub.studentName} üçün rəy və qiymətləndirmə saxlanıldı!`, "success");
+    this.openTaskSubmissionsModal(taskId);
   }
 };
 
