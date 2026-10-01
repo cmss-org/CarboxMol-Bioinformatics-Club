@@ -482,8 +482,11 @@ function initApplicationForm() {
   const form = document.getElementById("membershipApplicationForm");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : "Müraciəti Göndər";
 
     const fullName = document.getElementById("appFullName").value.trim();
     const email = document.getElementById("appEmail").value.trim();
@@ -504,6 +507,11 @@ function initApplicationForm() {
       return;
     }
 
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Müraciət Sədrə Göndərilir...';
+    }
+
     const newApp = {
       id: "app-" + Date.now(),
       fullName,
@@ -522,13 +530,57 @@ function initApplicationForm() {
       adminNotes: ""
     };
 
+    // Save locally
     const data = getClubData();
     data.applications = data.applications || [];
     data.applications.unshift(newApp);
     saveClubData(data);
 
+    // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API
+    const emailPayload = {
+      "Ad və Soyad": fullName,
+      "Tələbə E-poçtu": email,
+      "Əlaqə Nömrəsi (WhatsApp)": phone,
+      "Fakültə": faculty,
+      "İxtisas": major,
+      "Təhsil pilləsi və Kurs": course,
+      "Proqramlaşdırma Bacarığı": progSkill,
+      "İstifadə Etdiyi Alətlər": tools.length ? tools.join(", ") : "Qeyd edilməyib",
+      "Klubda Maraqlandığı Rol": roleInterest,
+      "Motivasiya və Məktub": motivation,
+      "_subject": `🧬 Yeni WCU Bioinformatika Klubu Müraciəti: ${fullName} (${major})`,
+      "_template": "table",
+      "_captcha": "false",
+      "_replyto": email
+    };
+
+    try {
+      await fetch("https://formsubmit.co/ajax/suleyman.hacizade.232bioing@wcu.edu.az", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(emailPayload)
+      });
+    } catch (err) {
+      console.warn("FormSubmit notice:", err);
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnText;
+    }
+
     // Reset Form
     form.reset();
+
+    // Setup direct WhatsApp alert to Suleyman (+994 70 550 69 07)
+    const waBtn = document.getElementById("successWhatsAppBtn");
+    if (waBtn) {
+      const waMsg = `Salam Süleyman bəy, mən ${fullName}. WCU Bioinformatika Klubuna üzvlük üçün müraciət etdim (Fakültə: ${faculty}, İxtisas: ${major}, Kurs: ${course}, Tel: ${phone}).`;
+      waBtn.href = `https://wa.me/994705506907?text=${encodeURIComponent(waMsg)}`;
+    }
 
     // Show congratulation modal
     const successModal = document.getElementById("appSuccessModal");
@@ -536,7 +588,7 @@ function initApplicationForm() {
       document.getElementById("successApplicantName").innerText = fullName;
       successModal.classList.remove("hidden");
     } else {
-      showToast("Müraciətiniz qeydə alındı! Tezliklə sizinlə əlaqə saxlanılacaq.", "success");
+      showToast("Müraciətiniz qeydə alındı və Sədrə göndərildi!", "success");
     }
 
     // Refresh president table if active

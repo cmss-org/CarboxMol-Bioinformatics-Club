@@ -633,8 +633,14 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
+            <a href="https://formsubmit.co/inbox" target="_blank" class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-700 text-xs font-bold flex items-center gap-2 transition" title="Bütün onlayn müraciətlərin bulud arxivi">
+              <i class="fa-solid fa-cloud text-blue-400 text-sm"></i> Onlayn Müraciətlər (FormSubmit)
+            </a>
+            <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az" target="_blank" class="px-4 py-2.5 rounded-xl bg-teal-950/80 hover:bg-teal-900 text-teal-300 border border-teal-700 text-xs font-bold flex items-center gap-2 transition">
+              <i class="fa-solid fa-inbox text-teal-400 text-sm"></i> E-poçt Qutusu (WCU)
+            </a>
             <button onclick="PresidentPortal.exportToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 text-xs font-bold flex items-center gap-2 transition">
-              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac Et (Excel)
+              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac Et
             </button>
           </div>
         </div>
@@ -989,11 +995,17 @@
       </div>
       <h3 class="text-xl font-bold text-white">Müraciətiniz Qəbul Edildi!</h3>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hörmətli <span id="successApplicantName" class="font-bold text-teal-300"></span>, WCU Bioinformatika Klubuna üzvlük müraciətiniz uğurla qeydiyyata alındı. Klub Sədri müraciəti nəzərdən keçirdikdən sonra sizinlə əlaqə saxlanılacaq.
+        Hörmətli <span id="successApplicantName" class="font-bold text-teal-300"></span>, müraciətiniz sistemə yazıldı və rəsmi olaraq Klub Sədri <strong>Süleyman Hacızadənin</strong> elektron poçt ünvanına (<span class="text-teal-400 font-mono">suleyman.hacizade.232bioing@wcu.edu.az</span>) göndərildi.
       </p>
-      <button onclick="document.getElementById('appSuccessModal').classList.add('hidden'); navigateTo('home');" class="w-full py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl text-xs uppercase tracking-wider transition">
-        Ana Səhifəyə Qayıt
-      </button>
+      
+      <div class="pt-2 space-y-2">
+        <a id="successWhatsAppBtn" href="#" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Sədrə WhatsApp ilə də Bildir (+994 70 550 69 07)
+        </a>
+        <button onclick="document.getElementById('appSuccessModal').classList.add('hidden'); navigateTo('home');" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl text-xs transition">
+          Ana Səhifəyə Qayıt
+        </button>
+      </div>
     </div>
   </div>
 
