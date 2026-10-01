@@ -211,8 +211,8 @@ function initDocumentsView() {
         <button onclick="openDocumentPreview('${doc.id}')" class="flex-1 py-2 px-3 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
           <i class="fa-solid fa-eye"></i> İncələ
         </button>
-        <a href="${doc.pdfUrl}" download class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs transition" title="PDF Yüklə">
-          <i class="fa-solid fa-file-pdf text-rose-400"></i>
+        <a href="${doc.pdfUrl}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/80 text-xs flex items-center gap-1 transition" title="${doc.title} PDF-ni yeni tabda aç">
+          <i class="fa-solid fa-arrow-up-right-from-square text-rose-400"></i> <span class="text-[11px] font-semibold">PDF Aç</span>
         </a>
         <a href="${doc.docxUrl}" download class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs transition" title="Word (.docx) Yüklə">
           <i class="fa-solid fa-file-word text-blue-400"></i>
@@ -239,7 +239,13 @@ async function openDocumentPreview(docId) {
 
   modalTitle.innerText = doc.title;
   modalCategory.innerText = doc.category;
-  if (pdfDownload) pdfDownload.setAttribute("href", doc.pdfUrl);
+  if (pdfDownload) {
+    pdfDownload.setAttribute("href", doc.pdfUrl);
+    pdfDownload.setAttribute("target", "_blank");
+    pdfDownload.setAttribute("rel", "noopener noreferrer");
+    pdfDownload.removeAttribute("download");
+    pdfDownload.setAttribute("title", `${doc.title} PDF-ni yeni tabda aç`);
+  }
   if (docxDownload) docxDownload.setAttribute("href", doc.docxUrl);
 
   modalContent.innerHTML = `<div class="text-center py-10 text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><br/>Sənəd yüklənir...</div>`;
@@ -281,8 +287,8 @@ ${escapeHtml(text)}
         <p class="text-slate-300 text-sm mb-4">Sənədin xülasəsi:</p>
         <p class="text-teal-400 text-xs mb-6">${doc.description}</p>
         <div class="flex justify-center gap-3">
-          <a href="${doc.pdfUrl}" download class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-file-pdf"></i> PDF Yüklə
+          <a href="${doc.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> PDF-i Yeni Tabda Aç
           </a>
           <a href="${doc.docxUrl}" download class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold flex items-center gap-2">
             <i class="fa-solid fa-file-word"></i> Word Yüklə
