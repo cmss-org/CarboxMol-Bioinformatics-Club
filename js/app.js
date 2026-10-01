@@ -489,21 +489,37 @@ function initApplicationForm() {
     const originalBtnText = submitBtn ? submitBtn.innerHTML : "Müraciəti Göndər";
 
     const fullName = document.getElementById("appFullName").value.trim();
+    const patronymic = document.getElementById("appPatronymic")?.value.trim() || "";
     const email = document.getElementById("appEmail").value.trim();
     const phone = document.getElementById("appPhone").value.trim();
+    const profileUrl = document.getElementById("appProfileUrl")?.value.trim() || "";
     const faculty = document.getElementById("appFaculty").value;
     const major = document.getElementById("appMajor").value.trim();
     const course = document.getElementById("appCourse").value;
-    const progSkill = document.querySelector('input[name="progSkill"]:checked')?.value || "Bilinmir";
+    const studyLang = document.getElementById("appStudyLang")?.value || "Azərbaycan bölməsi";
+    const gpa = document.getElementById("appGpa")?.value.trim() || "";
+    const progSkill = document.querySelector('input[name="progSkill"]:checked')?.value || "Heç bir təcrübəm yoxdur";
+    const bioKnowledge = document.getElementById("appBioKnowledge")?.value || "";
+    const osType = document.getElementById("appOsType")?.value || "Windows";
+    const roleInterest = document.getElementById("appRoleInterest")?.value || "Aktiv Tələbə / İştirakçı";
+    const weeklyTime = document.getElementById("appWeeklyTime")?.value || "Həftədə 2–4 saat";
     const motivation = document.getElementById("appMotivation").value.trim();
-    const roleInterest = document.getElementById("appRoleInterest")?.value || "Təlim və seminar iştirakçısı";
+    const yearGoal = document.getElementById("appYearGoal")?.value.trim() || "";
 
-    // Gather checked tools
+    // Gather checked programming tools
     const tools = [];
     document.querySelectorAll('input[name="toolsCheck"]:checked').forEach(cb => tools.push(cb.value));
 
+    // Gather checked biological databases
+    const bioTools = [];
+    document.querySelectorAll('input[name="bioToolsCheck"]:checked').forEach(cb => bioTools.push(cb.value));
+
+    // Gather checked research tracks
+    const tracks = [];
+    document.querySelectorAll('input[name="tracksCheck"]:checked').forEach(cb => tracks.push(cb.value));
+
     if (!fullName || !email || !major) {
-      showToast("Zəhmət olmasa tələb olunan xanaları doldurun.", "warning");
+      showToast("Zəhmət olmasa tələb olunan bütün xanaları doldurun.", "warning");
       return;
     }
 
@@ -514,17 +530,25 @@ function initApplicationForm() {
 
     const newApp = {
       id: "app-" + Date.now(),
-      fullName,
+      fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
       email,
       phone,
+      profileUrl,
       faculty,
       major,
       course,
+      studyLang,
+      gpa,
       programmingSkill: progSkill,
       tools,
-      bioDbExp: "Form vasitəsilə daxil edilib",
+      bioTools,
+      bioKnowledge,
+      osType,
+      researchTracks: tracks,
+      weeklyTime,
       roleInterest,
       motivation,
+      yearGoal,
       dateApplied: new Date().toISOString().slice(0, 10),
       status: "Gözləyir",
       adminNotes: ""
@@ -538,16 +562,22 @@ function initApplicationForm() {
 
     // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API
     const emailPayload = {
-      "Ad və Soyad": fullName,
+      "Ad, Soyad və Ata Adı": fullName + (patronymic ? ` (${patronymic})` : ""),
       "Tələbə E-poçtu": email,
       "Əlaqə Nömrəsi (WhatsApp)": phone,
-      "Fakültə": faculty,
-      "İxtisas": major,
-      "Təhsil pilləsi və Kurs": course,
-      "Proqramlaşdırma Bacarığı": progSkill,
-      "İstifadə Etdiyi Alətlər": tools.length ? tools.join(", ") : "Qeyd edilməyib",
+      "Profil (LinkedIn/GitHub)": profileUrl || "Qeyd edilməyib",
+      "Fakültə və İxtisas": `${faculty} - ${major} (${course})`,
+      "Tədris Dili və ÜÖMG": `${studyLang} | GPA: ${gpa || "Qeyd edilməyib"}`,
+      "Proqramlaşdırma Səviyyəsi": progSkill,
+      "İstifadə Etdiyi Dillər/Alətlər": tools.length ? tools.join(", ") : "Heç biri",
+      "Bioloji Verilənlər Bazaları": bioTools.length ? bioTools.join(", ") : "Heç biri",
+      "Bioloji Baza Biliyi": bioKnowledge,
+      "Əməliyyat Sistemi": osType,
+      "Maraqlandığı Tədqiqat İstiqamətləri": tracks.length ? tracks.join(", ") : "Ümumi Bioinformatika",
       "Klubda Maraqlandığı Rol": roleInterest,
-      "Motivasiya və Məktub": motivation,
+      "Həftəlik Ayıra Biləcəyi Vaxt": weeklyTime,
+      "Motivasiya Məktubu": motivation,
+      "1 İllik Şəxsi Hədəf": yearGoal || "Qeyd edilməyib",
       "_subject": `🧬 Yeni WCU Bioinformatika Klubu Müraciəti: ${fullName} (${major})`,
       "_template": "table",
       "_captcha": "false",
@@ -578,7 +608,8 @@ function initApplicationForm() {
     // Setup direct WhatsApp alert to Suleyman (+994 70 550 69 07)
     const waBtn = document.getElementById("successWhatsAppBtn");
     if (waBtn) {
-      const waMsg = `Salam Süleyman bəy, mən ${fullName}. WCU Bioinformatika Klubuna üzvlük üçün müraciət etdim (Fakültə: ${faculty}, İxtisas: ${major}, Kurs: ${course}, Tel: ${phone}).`;
+      const trackSummary = tracks.length ? tracks.join(", ") : "Bioinformatika";
+      const waMsg = `Salam Süleyman bəy! Mən ${fullName}. WCU Bioinformatika Klubuna qeydiyyat anketini tamamladım.\n\nİxtisas: ${major} (${course})\nMaraq sahələrim: ${trackSummary}\nProqramlaşdırma: ${progSkill}\nTel: ${phone}`;
       waBtn.href = `https://wa.me/994705506907?text=${encodeURIComponent(waMsg)}`;
     }
 

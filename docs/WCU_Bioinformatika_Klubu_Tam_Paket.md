@@ -6,14 +6,18 @@
 
 ## MÜNDƏRİCAT
 1. Rektorluğa / Tələbə İşləri Departamentinə Rəsmi Müraciət Ərizəsi
-2. WCU Bioinformatika Klubunun Əsasnaməsi (Nizamnamə)
+2. WCU Bioinformatika Klubunun Əsasnaməsi (Statute / Charter)
 3. Təşkilati Struktur və Vəzifə Bölgüsü
-4. İllik Fəaliyyət Planı və Tədris Sillabusu (2026/2027)
-5. Üzvlük və Qeydiyyat Anketi Şablonu
+4. İllik Fəaliyyət Planı və Genişləndirilmiş Tədris Sillabusu (2026/2027)
+5. Rəsmi Üzvlük və Qeydiyyat Anketi (Tələbə Qəbulu və İxtisaslaşma Şablonu)
 
-\newpage
+
+ewpage
 
 # 1. Rektorluğa / Tələbə İşləri Departamentinə Rəsmi Müraciət Ərizəsi
+
+# Qərbi Kaspi Universiteti Bioinformatika Klubu
+## Rektorluğa / Tələbə İşləri Departamentinə Rəsmi Müraciət Ərizəsi
 
 ```text
 Qərbi Kaspi Universitetinin Rektorluğuna /
@@ -33,7 +37,7 @@ Hörmətli Rəhbərlik,
 
 Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiyalarının kəsişməsində yerləşən Bioinformatika (Hesablama Biologiyası) elmi sürətlə inkişaf etməkdə və qlobal elmi tədqiqatların mərkəzində dayanmaqdadır. 
 
-Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının IV kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan mərkəzində kompüter elmləri təhsili almışam.
+Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının IV kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
 
 Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji data analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
@@ -60,11 +64,18 @@ Süleyman Mehdi oğlu Hacızadə _______________________
 Tarix: ____ / ____ / 2026-cı il
 ```
 
-\newpage
 
-# 2. WCU Bioinformatika Klubunun Əsasnaməsi (Statute / Charter)
+
+ewpage
+
+# 2. # QƏRBİ KASPİ UNİVERSİTETİ (WESTERN CASPIAN UNIVERSITY)
+## "WCU BIOINFORMATICS CLUB" (WCU BİOİNFORMATİKA KLUBU)
+### RƏSMİ ƏSASNAMƏSİ (STATUTE / CHARTER)
+
+---
 
 ### I BÖLMƏ: Klub Haqqında (About the Club)
+
 **1.1. Təyinat və Mahiyyət:**  
 "WCU Bioinformatics Club" (bundan sonra – **Klub**) biologiya, biotexnologiya, genomika, kompüter elmləri, data analitikası və süni intellektin (AI) kəsişməsində yerləşən müasir konsept və hesablama metodlarının praktiki tətbiqinə fokuslanan elmi-tədqiqat yönümlü tələbə təşkilatıdır.
 
@@ -77,174 +88,441 @@ Klub həmçinin tələbələrdə elmi liderlik, layihə idarəçiliyi (*project 
 **1.4. Hüquqi Əsaslar:**  
 Klub öz fəaliyyətində Azərbaycan Respublikasının qanunvericiliyini, Qərbi Kaspi Universitetinin Nizamnaməsini, daxili nizam-intizam qaydalarını və bu Əsasnaməni rəhbər tutur. Klub qeyri-kommersiya xarakterli akademik-ictimai təşəbbüsdür.
 
+---
+
 ### II BÖLMƏ: Klubun Missiyası (Mission of the Club)
+
 Bioinformatika Klubunun missiyası aşağıdakı ali akademik və elmi prinsiplərdən ibarətdir:
+
 1. **İxtisas fərqi qoyulmadan elmə marağın aşılanması (*To foster students' interest in science regardless of their specific academic backgrounds*):**  
    Tələbələrin ilkin akademik ixtisasından asılı olmayaraq (biologiya, biotexnologiya, kompüter mühəndisliyi, informasiya texnologiyaları, tibb, riyaziyyat və s.) hesablama biologiyasına, genomikaya və data elminə marağını formalaşdırmaq və dəstəkləmək;
+
 2. **Tələbələr və Universitet arasında vəhdətin gücləndirilməsi (*To strengthen the sense of unity between students and our university*):**  
    Tələbələrlə Qərbi Kaspi Universiteti (WCU) arasında elmi, intellektual və korporativ vəhdət bağlarını, tədqiqat institutları ilə əlaqələri möhkəmləndirmək;
+
 3. **Universitetin elmi nüfuzunun təşviqi və dinamik akademik mühit (*To promote the university and create a more engaging academic and social environment*):**  
    Qərbi Kaspi Universitetinin yerli və beynəlxalq səviyyədə müasir biotexnologiya, bioinformatika və süni intellekt üzrə nüfuzunu artırmaq, universitetdə yaradıcı, cəlbedici və dinamik akademik-sosial tədqiqat mühiti formalaşdırmaq;
+
 4. **Analitik, sintetik və qiymətləndirici düşüncə tərzinin inkişafı (*To support the development of analytical, synthetic, and evaluative thinking skills among students*):**  
    Tələbələrdə alqoritmik düşüncə, böyük həcmli bioloji məlumatların (DNT/RNT sekvensləri, zülal strukturları, metabolik yollar) analizi, sintezi və elmi nəticələrin obyektiv qiymətləndirilməsi bacarıqlarını inkişaf etdirmək;
+
 5. **Sahəvi tədqiqat imkanı və təqdimat bacarıqlarının yüksəldilməsi (*To offer students the opportunity to work in their field of interest and improve their presentation skills*):**  
    Tələbələrə bioinformatikanın öz maraq dairələrinə uyğun sahələrində (NGS sekvens analizi, struktur biologiyası, xərçəng genomikası, molekulyar dokinq, in silico dərman dizaynı və s.) müstəqil tədqiqat aparmaq və elmi konfranslarda, seminarlarda öz nəticələrini peşəkar səviyyədə təqdim etmək (*presentation skills*) imkanı təqdim etmək;
+
 6. **Davamlı öyrənmə və innovasiyanın təşviqi (*To encourage continuous learning and innovation*):**  
    Bioinformatikada sürətlə inkişaf edən açıq mənbəli alətlər, süni intellekt modelləri (AlphaFold, ESMFold və s.) və biotexnoloji innovasiyalar üzrə davamlı öyrənmə mədəniyyətini dəstəkləmək;
+
 7. **Akademik dürüstlük və elmi etikanın qorunması (*To promote academic integrity among students*):**  
    Tələbələr arasında akademik dürüstlük (*academic integrity*), tədqiqat etikası, elmi saxtakarlığın və plagiatın yolverilməzliyi, bioloji məlumatların şəffaflığı və təkrar istehsal edilə bilən elmi analiz (*reproducible research*) prinsiplərini aşılamaq və qorumaq.
 
+---
+
 ### III BÖLMƏ: Klubun Fəaliyyət İstiqamətləri və Tədbirləri (Club Activities)
+
 Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətləri əhatə edir:
+
 1. **Komanda şəklində elmi layihələrin icrası (*Implementing projects as a team*):**  
-   Tələbə tədqiqat qrupları formalaşdıraraq beynəlxalq bioloji verilənlər bazalarından (NCBI, UniProt, PDB, Ensembl, TCGA) əldə edilən real məlumatlar üzərində komanda şəklində layihələrin icrası;
+   Tələbə tədqiqat qrupları formalaşdıraraq beynəlxalq bioloji verilənlər bazalarından (NCBI, UniProt, PDB, Ensembl, TCGA) əldə edilən real məlumatlar üzərində komanda şəklində layihələrin icrası (gen ekspressiyası analizi, mutasiya xəritələnməsi, zülal-liqand qarşılıqlı təsirlərinin modelləşdirilməsi);
+
 2. **Yay və Qış Məktəblərinin təşkili (*Organizing summer and winter schools*):**  
    Tələbələr üçün hər il tətillər dövründə intensiv ixtisaslaşmış məktəblərin ("Genomics & Python Winter School", "Structural Biology Summer School") təşkili;
+
 3. **Elmi ekskursiyalar və laboratoriya ekspedisiyaları (*Arranging field trips and scientific expeditions*):**  
-   Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutuna (IMB), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə və genetik diaqnostika klinikalarına elmi ekskursiyaların təşkili;
+   Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutuna (IMB), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə, genetik diaqnostika klinikalarına və biotexnologiya müəssisələrinə elmi ekskursiyaların və laboratoriya səfərlərinin təşkili;
+
 4. **Yerli və beynəlxalq universitet klubları ilə əməkdaşlıq (*Collaborating with similar clubs from local and international universities*):**  
    Respublikanın və xarici universitetlərin bioinformatika, biologiya və data elmi klubları, həmçinin Beynəlxalq Hesablama Biologiyası Cəmiyyətinin (ISCB) tələbə qrupları ilə birgə elmi tədbirlər və tərəfdaşlıq layihələrinin keçirilməsi;
+
 5. **Təlim sessiyaları, konfrans və seminarların keçirilməsi (*Conducting training sessions, conferences, and seminars*):**  
    Bioinformatika proqramlaşdırma dilləri (Python, Biopython, R, Bash/Linux), 3D vizuallaşdırma alətləri (PyMOL, ChimeraX) üzrə praktiki dərslər, yerli və xarici alimlərin, biotexnologiya mütəxəssislərinin iştirakı ilə ustad dərsləri və seminarların təşkili;
+
 6. **Elmi debatlar, Journal Club, kvizlər və akademik tədbirlər (*Participating in scientific debates, seminars, quizzes, and other academic events*):**  
    Beynəlxalq elmi jurnallarda (*Nature, Bioinformatics, Nucleic Acids Research*) dərc olunmuş ən son elmi məqalələrin təhlili üzrə müntəzəm "Journal Club" sessiyaları, elmi debatlar, intellektual "Bio-Quiz" yarışları və tələbə Bio-Hakatonları (*Bio-Hackathons*);
+
 7. **Sərgi və festivallarda iştirak (*Taking part in exhibitions and festivals*):**  
    Respublika və beynəlxalq elm festivallarında ("TEKNOFEST" Biotexnologiya İnnovasiyaları, STEAM Festivalları, İnnovasiya və Startap Sərgiləri) klubun və tələbələrin hazırladığı elmi həllərlə təmsil olunmaq;
+
 8. **Klub üzvlərinin sosial və mədəni inkişafının dəstəklənməsi (*Supporting the social and cultural development of club members*):**  
    Üzvlərin asudə vaxtının səmərəli təşkili, intellektual oyunlar, elmi-populyar sənədli filmlərin baxışı və müzakirəsi, sosial və mədəni inteqrasiya tədbirləri.
 
+---
+
 ### IV BÖLMƏ: Üzvlük və Qəbul Qaydaları (Membership)
+
 **4.1. Açıq Üzvlük Qaydası (*Membership is open to all students*):**  
-Klub üzvlüyü Qərbi Kaspi Universitetinin bakalavr, magistr və doktorantura səviyyələrində təhsil alan, bioinformatika, biologiya, biotexnologiya, səhiyyə, kompüter mühəndisliyi və ya informasiya texnologiyalarına maraq göstərən **bütün tələbələri üçün tam açıqdır**.
+Klub üzvlüyü Qərbi Kaspi Universitetinin bakalavr, magistr və doktorantura səviyyələrində təhsil alan, bioinformatika, biologiya, biotexnologiya, səhiyyə, kompüter mühəndisliyi və ya informasiya texnologiyalarına maraq göstərən **bütün tələbələri üçün tam açıqdır**. Tələbənin əvvəlcədən dərin proqramlaşdırma və ya laboratoriya təcrübəsinin olması tələb olunmur; öyrənmək, araşdırmaq və inkişaf etmək istəyi əsas meyardır.
+
 **4.2. Qeydiyyat:**  
 Üzvlük klubun rəsmi onlayn platforması və ya qeydiyyat anketi vasitəsilə həyata keçirilir.
+
 **4.3. Üzvlərin Hüquqları:**
-- Klubun bütün təlim, vörkşop və "Journal Club" sessiyalarında ödənişsiz iştirak etmək;
-- Klubun layihə və hakaton komandalarında yer almaq;
-- Klubun rəqəmsal materiallarından və kod bazasından sərbəst yararlanmaq;
-- Təşəbbüslər və yeni layihələr irəli sürmək.
+- Klubun təşkil etdiyi bütün açıq dərslərdə, vörkşoplarda, təlimlərdə və "Journal Club" sessiyalarında ödənişsiz iştirak etmək;
+- Klubun tədqiqat, layihə və hakaton komandalarında yer almaq;
+- Klubun rəqəmsal materiallarından, kod şablonlarından və tədris bazasından sərbəst yararlanmaq;
+- Klubun fəaliyyətinin inkişaf etdirilməsi üçün yeni elmi mövzular və təşəbbüslər irəli sürmək;
+- Fəal iştiraka görə klubun rəsmi iştirak və nailiyyət sertifikatlarını əldə etmək.
+
 **4.4. Üzvlərin Vəzifələri:**
-- Universitet nizam-intizam qaydalarına və Əsasnaməyə riayət etmək;
-- Akademik dürüstlük və elmi etika qaydalarını qorumaq;
-- Komanda layihələrində üzərinə götürdüyü vəzifələri vaxtında icra etmək.
+- Universitetin daxili nizam-intizam qaydalarına və Klub Əsasnaməsinə ciddi riayət etmək;
+- Klub daxilində qarşılıqlı hörmət, kollegiallıq və akademik etika qaydalarını qorumaq;
+- Üzərinə götürdüyü elmi layihə tapşırıqlarını və komanda öhdəliklərini vaxtında icra etmək.
+
+---
 
 ### V BÖLMƏ: Təşkilati Quruluş və İdarəetmə (Organizational Structure)
-Klubun idarəetmə strukturu çevik 2 pilləli modeldən ibarətdir:
-1. **Təsisçi və Klub Sədri (Founder & President):** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya IV kurs / IMB Bioinformatika Mütəxəssisi)
-   - Klubu universitet rəhbərliyi, dekanlıq və TGT qarşısında təmsil edir;
-   - Elmi və tədris planını, seminarların məzmununu müəyyənləşdirir;
-   - Laboratoriya və kompüter zallarının təmini üçün rəsmi əlaqələri aparır;
-   - Semestr sonunda fəaliyyət hesabatını təqdim edir.
-2. **Klub Üzvləri (Club Members):**
-   - Bütün fakültələrdən maraqlı tələbələr, təlim və layihə iştirakçıları, təşkilati könüllülər.
+
+Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə hədəflənmiş 2 pilləli modeldən ibarətdir:
+
+```
+┌────────────────────────────────────────────────────────┐
+│               KLUB SƏDRİ (PRESIDENT)                   │
+│             Süleyman Mehdi oğlu Hacızadə               │
+│ (WCU Biologiya IV kurs / IMB Bioinformatika Mütəxəssisi)│
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                KLUB ÜZVLƏRİ (MEMBERS)                  │
+│       (Bütün fakültələrdən maraqlı tələbələr,          │
+│     Təlim iştirakçıları, Tədqiqat komandaları)         │
+└────────────────────────────────────────────────────────┘
+```
+
+**5.1. Təsisçi və Klub Sədri (Founder & President):**  
+- Klubun təsisçisi və ilk rəhbəri Qərbi Kaspi Universitetinin Biologiya (İngilis dili) ixtisası tələbəsi, Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
+- **Səlahiyyət və Öhdəlikləri:**
+  - Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
+  - Klubun illik və semestrlik fəaliyyət planını, dərslərin elmi məzmununu və dəvət olunacaq qonaq spikerləri müəyyənləşdirir;
+  - Laboratoriyaların və kompüter zallarının təmin edilməsi üçün universitet strukturları ilə rəsmi yazışmaları həyata keçirir;
+  - Üzvlük müraciətlərini dəyərləndirir və tələbələrin komandalara bölünməsinə rəhbərlik edir;
+  - Hər tədris semestrinin sonunda fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
+
+**5.2. Klub Üzvləri (Club Members):**  
+- Təlimlərdə, layihələrdə və elmi müzakirələrdə iştirak edir;
+- Tədbirlərin təşkilində, texniki təminatında və ictimaiyyətlə əlaqələrdə könüllü təşkilati dəstək göstərirlər.
+
+---
 
 ### VI BÖLMƏ: Hesabatlılıq və Yekun Müddəalar
-6.1. Klub Sədri hər semestrin sonunda fəaliyyət hesabatını Tələbə İşləri Departamentinə və TGT-yə təqdim edir.  
-6.2. Əsasnaməyə dəyişikliklər Klub Sədrinin təşəbbüsü və universitet rəhbərliyinin təsdiqi ilə edilir.
 
-\newpage
+**6.1. Hesabatlılıq:**  
+Klub Sədri hər semestrin sonunda keçirilmiş elmi seminarlar, laboratoriya təlimləri, iştirakçı sayı və tələbələrin əldə etdiyi elmi nəticələr barədə Tələbə İşləri Departamentinə və TGT-yə rəsmi hesabat təqdim edir.
 
-# 3. Təşkilati Struktur və Vəzifə Bölgüsü
+**6.2. Qüvvəyə Minmə:**  
+Bu Əsasnamə Qərbi Kaspi Universitetinin rəsmi təsdiqindən sonra qüvvəyə minir. Əsasnaməyə əlavə və dəyişikliklər Klub Sədrinin təklifi və universitet rəhbərliyinin təsdiqi ilə edilə bilər.
 
-Klubun idarəetmə strukturu çevik, sadə və effektiv fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır:
+---
 
-* **Təsisçi və Klub Sədri (President):** Süleyman Mehdi oğlu Hacızadə
-  * Qərbi Kaspi Universiteti Biologiya (İngilis dili) IV kurs tələbəsi;
-  * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi**;
-  * Holberton School Azerbaijan Kompüter Elmləri məzunu.
-  * Əlaqə: +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
-* **Klub Üzvləri (Members):**
-  * Təlim və seminarların iştirakçıları, elmi layihə və hakaton komandaları, könüllü təşkilati dəstək.
+### TƏSDİQ EDİLMİŞDİR / APPROVED BY:
+
+**Təsisçi və Klub Sədri:**  
+Süleyman Mehdi oğlu Hacızadə  
+İmza: _______________________  
+Tarix: ____ / ____ / 2026-cı il  
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  
+
+
+
+ewpage
+
+# 3. # Qərbi Kaspi Universiteti Bioinformatika Klubu
+## Təşkilati Struktur və Vəzifə Bölgüsü
+
+Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır.
+
+```mermaid
+flowchart TD
+    P["Klub Sədri (President)<br/><b>Süleyman Hacızadə</b><br/>(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)"] --> M["Klub Üzvləri (Members)<br/>(Biologiya, Biotexnologiya və İT Tələbələri)"]
+```
 
 ---
 
 ### Rollar və Öhdəliklər
 
-#### 1. Klub Sədri (President)
-* **Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
-* **Ümumi Koordinasiya və Elmi Rəhbərlik:** Klubun bütün elmi-praktiki proqramını, daxili nizam-intizamını və tədbirlər planının vaxtında icra olunmasını təşkil edir.
-* **Akademik və Texniki Təşkilatçılıq:** Seminarların, vörkşopların mövzularını və spikerlərini müəyyənləşdirir, zalların/laboratoriyaların ayrılması üçün universitetə müraciət edir.
-* **Kommunikasiya:** Klub üzvləri ilə müntəzəm əlaqə saxlayır, tələbələrin elmi rəy və təkliflərini dəyərləndirir.
-* **Hesabatlılıq:** Hər semestrin sonunda klubun fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
+#### 1. Təsisçi və Klub Sədri (President)
+* **Ad, Soyad:** Süleyman Mehdi oğlu Hacızadə
+* **Akademik & Elmi Status:** 
+  * Qərbi Kaspi Universiteti, Biologiya (İngilis dili bölməsi) tələbəsi;
+  * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi (Bioinformatics Specialist)**;
+  * Holberton School Azerbaijan, Kompüter Elmləri məzunu.
+* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
+* **Vəzifə Öhdəlikləri:**
+  * **Rəsmi Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
+  * **Elmi və Tədris Rəhbərliyi:** Seminarların, vörkşopların və elmi araşdırmaların proqramını tərtib edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.
+  * **Təşkilati İşlər:** Kompüter laboratoriyalarının və auditoriyaların ayrılması üçün universitet strukturları ilə rəsmi yazışmaları aparır.
+  * **Koordinasiya və Qəbul:** Üzvlük müraciətlərini dəyərləndirir, tələbələrin inkişaf istiqamətlərini (kodlaşdırma və ya biologiya) istiqamətləndirir.
+  * **Hesabatlılıq:** Hər semestrin sonunda klubun elmi və ictimai fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.
+
+---
 
 #### 2. Klub Üzvləri (Members)
-* **İştirak:** Klubun təşkil etdiyi bütün açıq dərslərdə, vörkşoplarda, elmi seminarlarda və "Journal Club" müzakirələrində iştirak etmək hüququna malikdirlər.
-* **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika və data analizi layihələri irəli sürə, tədqiqat komandalarında yer ala bilərlər.
-* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki quraşdırmalarda, dizayn və ya təbliğat işlərində könüllü olaraq iştirak edə bilərlər.
-* **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə əməl edirlər.
+* **Tərkib:** Qərbi Kaspi Universitetinin Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları və digər maraqlı ixtisaslarında təhsil alan tələbələr.
+* **İştirak Hüququ:** Klubun təşkil etdiyi bütün açıq dərslərdə, laboratoriya vörkşoplarında, elmi seminarlarda və "Journal Club" məqalə müzakirələrində iştirak edirlər.
+* **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika, data analizi və elmi modelləşdirmə layihələri irəli sürə, hakaton komandalarında yer ala bilərlər.
+* **Könüllü Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində könüllü olaraq fəaliyyət göstərirlər.
+* **Əsasnaməyə Riayət:** Universitetin daxili nizam-intizam qaydalarına və klubun etik prinsiplərinə tam əməl edirlər.
 
-\newpage
 
-# 4. 2026/2027 Tədris İli üçün İllik Fəaliyyət Planı və Tədris Sillabusu
 
-Klubun illik proqramı 2 əsas mərhələdən ibarətdir:
-- **I Semestr (Payız):** Bünövrə və Təlim Mərhələsi (Fundamental nəzəriyyə və kodlaşdırma)
-- **II Semestr (Yaz):** Tətbiqi Tədqiqatlar və Hakaton Mərhələsi (Data analizi və yarışmalar)
+ewpage
 
-### I SEMESTR (Payız): "Foundations of Computational Biology"
+# 4. # QƏRBİ KASPİ UNİVERSİTETİ (WESTERN CASPIAN UNIVERSITY)
+## "WCU BIOINFORMATICS CLUB" (WCU BİOİNFORMATİKA KLUBU)
+### 2026/2027 TƏDRİS İLİ ÜÇÜN İLLİK FƏALİYYƏT PLANI VƏ GENİŞLƏNDİRİLMİŞ TƏDRİS SİLLABUSU
 
-| Həftə / Tarix | Tədbirin Adı | Formatı | Mövzu və Praktiki Hissə |
-| :--- | :--- | :--- | :--- |
-| **Oktyabr (1-ci həftə)** | **Böyük Açılış və Info-Session** | Açıq Təqdimat | Klubun təqdimatı, qeydiyyat, "Bioinformatika nədir və gələcəyin tibbində rolu". |
-| **Oktyabr (3-cü həftə)** | **Bioloji Məlumat Bazaları ilə İş** | Laboratoriya / Vörkşop | NCBI, UniProt, Ensembl və PDB bazalarından gen/zülal axtarışı, FASTA formatı. |
-| **Noyabr (1-ci həftə)** | **Python ilə Bioinformatikaya Giriş** | Hands-on Kodlaşdırma | `Biopython` kitabxanası: DNT ardıcıllığının oxunması, transkripsiya, translyasiya, GC faizi. |
-| **Noyabr (3-cü həftə)** | **Journal Club #1** | Elmi Müzakirə | CRISPR və gen redaktəsində kompüter alətlərinin rolu üzrə beynəlxalq məqalə təhlili. |
-| **Dekabr (1-ci həftə)** | **Zülal Strukturunun Modelləşdirilməsi** | Praktiki Seminar | PyMOL ilə 3D vizuallaşdırma və AlphaFold verilənlər bazasından istifadə. |
-| **Dekabr (3-cü həftə)** | **Semestr Sonu Şəbəkələşməsi və Kviz** | İnteraktiv Görüş | Mövzular üzrə bilik yarışması və fəal üzvlərin mükafatlandırılması. |
+---
 
-### II SEMESTR (Yaz): "Applied Data Science & Research Hackathon"
+### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
-| Həftə / Tarix | Tədbirin Adı | Formatı | Mövzu və Praktiki Hissə |
-| :--- | :--- | :--- | :--- |
-| **Fevral (2-ci həftə)** | **R və Bioconductor ilə Gen İfadə Analizi** | Təlim / Vörkşop | Diferensial gen ifadəsi (DGE), RNA-seq məlumatlarının vizuallaşdırılması (Volcano & Heatmap). |
-| **Mart (1-ci həftə)** | **Bioinformatikada Süni İntellekt və ML** | Nəzəri & Tətbiqi Seminar | Xərçəng və genetik xəstəliklərin təsnifatında `scikit-learn` və ML modelləri. |
-| **Mart (3-cü həftə)** | **Journal Club #2: Şəxsi Tibb (Personalized Medicine)** | Müzakirə Paneli | Farmakogenomika və xəstəyə xüsusi dərman dizaynı üzrə müzakirə. |
-| **Aprel (Bütün ay)** | **WCU Bio-Data Hackathon (Tələbə Yarışması)** | Yarışma (Hackathon) | Tələbə komandaları real xəstəlik datasetləri üzərində 2 həftəlik analiz layihəsi hazırlayır. |
-| **May (2-ci həftə)** | **İllik Layihə Sərgisi və Sertifikatlaşdırma** | Konfrans & Poster Sərgisi | Universitet rəhbərliyi və münsiflər qarşısında layihə təqdimatları, sertifikatların verilməsi. |
+* **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya IV kurs / AMEA Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
+* **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
+* **Hədəf Auditoriyası:** Biologiya, Biotexnologiya, Kompüter Elmləri, İnformasiya Texnologiyaları və əlaqəli ixtisasların bakalavr və magistr tələbələri.
+* **İlkin Tələblər:** İlkin proqramlaşdırma tələb olunmur. Biologiya tələbələri üçün sıfırdan proqramlaşdırma, İT tələbələri üçün isə təməl molekulyar biologiya konseptləri paralel tədris olunur.
 
-\newpage
+---
 
-# 5. Üzvlük və Qeydiyyat Anketi Şablonu
+### II. TƏLİM NƏTİCƏLƏRİ VƏ ƏLDƏ OLUNACAQ BACARIQLAR (LEARNING OUTCOMES)
 
-### Bölmə 1: Şəxsi Məlumatlar
-1. **Ad və Soyad:** `[Mətn]`
-2. **Universitet Korporativ E-poçtu:** `[email@wcu.edu.az]`
-3. **Şəxsi E-poçt ünvanı:** `[example@gmail.com]`
-4. **Əlaqə nömrəsi (WhatsApp aktiv olmaqla):** `[+994 XX XXX XX XX]`
+Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və səriştələrə yiyələnəcəklər:
+1. **Bioinformatik Alqoritmlər və Skriptləşdirmə:** Python və R proqramlaşdırma dillərində bioloji verilənlər dəstlərini müstəqil şəkildə təmizləmək, analiz etmək və avtomatlaşdırmaq;
+2. **Omics Məlumat Bazaları ilə Peşəkar İş:** NCBI, Ensembl, UniProt, PDB və TCGA platformalarından genetik və zülal məlumatlarını proqram təminatı vasitəsilə sorğulamaq;
+3. **Ardıcıllıq və Genom Analizi:** DNT/RNT sekvenslərinin qlobal və lokal hizalanması (Needleman-Wunsch, Smith-Waterman, BLAST), NGS ardıcıllıqlarının ilkin keyfiyyət analizi və mutasiya aşkarlanması;
+4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülal 3D modellərini proqnozlaşdırmaq, PyMOL ilə zülal-liqand qarşılıqlı təsirlərini vizuallaşdırmaq və AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
+5. **Transkriptomika və Diferensial Ekspressiya:** R/Bioconductor və DESeq2 vasitəsilə RNA-seq məlumatlarını analiz edərək Volcano plot, istilik xəritələri (Heatmaps) və PCA qrafikləri qurmaq;
+6. **Süni İntellekt və Biotibb:** Scikit-learn kitabxanası ilə xərçəng və genetik xəstəliklərin biomarkerlərini aşkar edən maşın öyrənməsi (ML) modellərini qurmaq;
+7. **Elmi Tədqiqat və Komanda Hakatonu:** Real kliniki/bioloji məlumatlar üzərində komanda şəklində layihə işləmək, beynəlxalq "Journal Club" məqalələrini təhlil etmək və elmi nəticələri poster şəklində müdafiə etmək.
 
-### Bölmə 2: Akademik Məlumatlar
-5. **Fakültə / Məktəb:**
+---
+
+### III. I SEMESTR (PAYIZ): "Foundations of Computational Biology & Structural Genomics"
+**Fokus:** Nəzəri təməl, Linux əmrləri, Python/Biopython proqramlaşdırması və zülalların 3D struktur analizi.
+
+| Həftə | Mövzu və Modul | Nəzəri Məzmun | Praktiki Laboratoriya və Tapşırıq | İstifadə Olunan Alətlər |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | **Böyük Açılış və Info-Session** | Bioinformatika nədir? Müasir genomika, fərdiləşdirilmiş tibb və rəqəmsal biologiyanın gələcəyi. | Tələbə qeydiyyatlarının təsdiqi, fərdi inkişaf hədəflərinin müəyyənləşdirilməsi. | Google Colab, GitHub |
+| **02** | **Linux Terminal və Bash Scripting** | Əməliyyat sistemləri, fayl strukturları, axınların yönləndirilməsi (pipes) və avtomatlaşdırma məntiqi. | Böyük bioloji fayllarla iş: `grep`, `awk`, `sed`, `sort`, `uniq`, `cut` əmrləri ilə FASTA süzgəci. | Ubuntu/WSL, Bash terminal |
+| **03** | **Bioloji Verilənlər Bazaları və Formatlar** | GenBank, RefSeq, UniProt, PDB. Əsas fayl standartları: FASTA, FASTQ, SAM/BAM, GFF3, VCF. | NCBI Entrez axtarış motoru, UniProt-dan funksional annotasiyaların çıxarılması. | NCBI Nucleotide, UniProtKB |
+| **04** | **Python ilə Bioinformatikaya Giriş** | Python sintaksisi, dəyişənlər, şərtlər, dövrlər, funksiyalar və siyahılar (Lists, Dictionaries). | DNT ardıcıllığının uzunluğu, GC faizinin hesablanması və transkripsiya skriptinin yazılması. | Python 3, VS Code / Colab |
+| **05** | **Biopython Kitabxanası: Əsas Modullar** | `Bio.Seq`, `Bio.SeqRecord` obyektləri. Komplementar zəncir, kodon cədvəli və translyasiya. | Naməlum DNT fraqmentindən 6 oxuma çərçivəsində (Reading Frames) açıq oxu çərçivələrinin (ORF) tapılması. | Biopython (`Bio.Seq`) |
+| **06** | **Fayl Emalı və FASTA Parserləri** | `Bio.SeqIO` modulu ilə böyük genom fayllarının emalı. FASTQ keyfiyyət xalları (Phred score). | Çoxsaylı gen sekvenslərini ehtiva edən faylların süzülməsi və GC faizinə görə çeşidlənməsi. | Biopython (`Bio.SeqIO`) |
+| **07** | **Ardıcıllıqların Hizalanması (Alignment)** | Qlobal və lokal hizalama nəzəriyyəsi. Needleman-Wunsch və Smith-Waterman alqoritmləri. | Dinamik proqramlaşdırma matrislərinin qurulması, əvəzetmə matrisləri (BLOSUM62, PAM250). | Python, EMBOSS Needle/Water |
+| **08** | **BLAST Alqoritmi və Verilənlər Axtarışı** | Hevristik axtarış, E-value statistikası, Bit-score. `blastn`, `blastp`, `blastx`, `tblastn`. | `Bio.Blast.NCBIWWW` ilə avtomatlaşdırılmış mutasiyalı gen axtarışı və homoloqların tapılması. | NCBI BLAST+, Biopython |
+| **09** | **Journal Club #1: Elmi Müzakirə** | CRISPR-Cas9 gen redaktəsində kompüter alətlərinin rolu və off-target mutasiyaların proqnozu. | Beynəlxalq Nature/Science məqaləsinin tələbələr tərəfindən slaydlarla tənqidi təhlili. | Elmi Məqalə Təqdimatı |
+| **10** | **Struktur Bioinformatikası Əsasları** | Zülalların 1-ci, 2-ci və 3-cü dərəcəli quruluşu. Peptid bağları, Ramachandran sahəsi. | RCSB PDB bazasından koordinat fayllarının oxunması və `Bio.PDB` modulu ilə atom məsafələri. | RCSB PDB, `Bio.PDB` |
+| **11** | **3D Vizuallaşdırma və PyMOL Laboratoriyası** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər və aktiv mərkəz. | SARS-CoV-2 Spike zülalı və ya İnsan İnsulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi. | PyMOL, UCSF ChimeraX |
+| **12** | **AlphaFold & AI Struktur İnqilabı** | Dərin neyron şəbəkələri ilə zülal bükülməsinin proqnozu. pLDDT etibarlılıq və PAE qrafikləri. | AlphaFold Protein Structure Database-dən modellərin endirilməsi və eksperimental PDB ilə tutuşdurulması. | AlphaFold DB, ColabFold |
+| **13** | **Filogenetik Analiz və Təkamül Ağacları** | Çoxsaylı hizalama (MSA), Clustal Omega, MUSCLE. UPGMA və Neighbor-Joining ağacqurma metodları. | Fərqli növlərin Hemoqlobin zülalları əsasında filogenetik təkamül ağacının qurulması. | Clustal Omega, MEGA, FigTree |
+| **14** | **Semestr Sonu Qiymətləndirməsi və Bio-Quiz** | I Semestrdə keçilmiş bütün modulların təkrarı, komanda layihələrinin ilkin hesabatı. | İnteraktiv "Bio-Quiz" bilik yarışması, ən fəal tələbələrin rəsmi sertifikatla mükafatlandırılması. | Kahoot / Bio-Quiz Platforması |
+
+---
+
+### IV. QIŞ FASİLƏSİ İNTENSİV MƏKTƏBİ (WINTER INTENSIVE CAMP)
+* **Tədbir:** "Genomics & Python Winter Coding Camp" (Yanvar ayının son həftəsi)
+* **Format:** 3 günlük laboratoriya marafonu (gündə 3 saat).
+* **Məzmun:** Rosalind.info bioinformatika alqoritmik məsələlərinin canlı həlli, GitHub reponun idarə olunması və komanda layihələrinin git budaqları üzərində kodlanması.
+
+---
+
+### V. II SEMESTR (YAZ): "Applied Omics Data Science, AI & Student Research Hackathon"
+**Fokus:** R/Bioconductor, RNA-seq transkriptomikası, maşın öyrənməsi, molekulyar dokinq və illik Hakaton.
+
+| Həftə | Mövzu və Modul | Nəzəri Məzmun | Praktiki Laboratoriya və Tapşırıq | İstifadə Olunan Alətlər |
+| :---: | :--- | :--- | :--- | :--- |
+| **15** | **R Dili və RStudio Ekosisteminə Giriş** | R dilinin xüsusiyyətləri, vektorlaşdırılmış əməliyyatlar, Data Frame, `dplyr` və `tidyr` paketləri. | Bioloji ölçmə cədvəllərinin təmizlənməsi, filtrlənməsi və statistik xülasəsi. | RStudio, Tidyverse |
+| **16** | **R qrafikləri və ggplot2 ilə Vizuallaşdırma** | Qrafiklərin qrammatikası (Grammar of Graphics). Nəşr səviyyəli elmi illüstrasiyaların hazırlanması. | Gen ifadə paylanmaları üçün Boxplot, Scatterplot və Density qrafiklərinin tərtibi. | R, `ggplot2` |
+| **17** | **Bioconductor və Genomik İnfrastruktur** | Bioconductor arxitekturası, `GenomicRanges`, `SummarizedExperiment` obyektləri. | Genom koordinatları ilə iş, ekzon və gen annotasiyalarının kəsişdirilməsi. | R Bioconductor, `GRanges` |
+| **18** | **NGS Texnologiyaları və Keyfiyyət Nəzarəti** | İkinci və üçüncü nəsil sekvensləmə (Illumina, Oxford Nanopore). FASTQ fayl keyfiyyəti. | `FastQC` ilə keyfiyyət analizi və `Trimmomatic` ilə adaptor ardıcıllıqlarının təmizlənməsi. | FastQC, Trimmomatic, MultiQC |
+| **19** | **RNA-Seq: Oxunuşların Genoma Uyğunlaşdırılması** | Referans genom, indeksləmə, splice-aware hizalama alqoritmləri (STAR, HISAT2). | DNT oxunuşlarının (reads) insan xromosomuna uyğunlaşdırılması və BAM fayllarının əldə edilməsi. | HISAT2 / STAR, Samtools |
+| **20** | **Diferensial Gen İfadəsi (DGE Analizi)** | Sayım məlumatları (Read Counts), normallaşdırma metodları (TPM, FPKM, DESeq2 median of ratios). | Normal və xərçəng toxumaları arasında əhəmiyyətli dərəcədə fərqlənən genlərin aşkarlanması. | `DESeq2`, `edgeR` |
+| **21** | **Qabaqcıl RNA-Seq Vizuallaşdırması** | Çoxölçülü məlumatların reduksiyası (PCA). P-dəyəri və Fold Change nisbəti. | Volcano plot (əhəmiyyətli genlərin vurğulanması) və Clustered Heatmap (istilik xəritəsi) qurulması. | `EnhancedVolcano`, `pheatmap` |
+| **22** | **Funksional Zənginləşdirmə: GO & KEGG** | Gen Ontologiyası (Bioloji Proses, Molekulyar Funksiya, Hüceyrə Komponenti), Siqnal yolları. | Diferensial genlərin hansı bioloji yollarda zənginləşdiyinin statistik analizi (Over-representation test). | `clusterProfiler`, STRING-DB |
+| **23** | **Journal Club #2: Dəqiq Onkologiya** | Xərçəng genomikası, mutasiya yüklənməsi (TMB) və immunoterapiya biomarkerləri. | "Cell" və ya "Lancet Oncology" jurnalından bioinformatik tədqiqat məqaləsinin müzakirəsi. | Elmi Müzakirə Paneli |
+| **24** | **Molekulyar Dokinq və Dərman Dizaynı** | Zülal-liqand qarşılıqlı təsirləri, rabitə enerjisi ($\Delta G$), aktiv mərkəz şəbəkəsi. | Məlum inhibitor liqandın hədəf xərçəng zülalına virtual dokinqi və bağlanma enerjisinin təhlili. | AutoDock Vina, PyMOL |
+| **25** | **Bioinformatikada Maşın Öyrənməsi (ML)** | Supervised / Unsupervised learning, təsnifat (Classification) və klasterləşmə alqoritmləri. | Xərçəng xəstələrinin gen ekspressiyası profilinə əsasən Random Forest və SVM ilə təsnifatı. | Python `scikit-learn` |
+| **26** | **WCU Bio-Data Hackathon: Start və Təlimat** | Hakatonun elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik datasetlərinin təqdimi. | Komandaların formalaşdırılması, iş bölgüsü, hipotezlərin qurulması və məlumatların təmizlənməsi. | Kaggle / GitHub Classroom |
+| **27** | **Hakaton: Mentorluq və Layihə İnkişafı** | Mentor saatları: Klub Sədri və dəvət olunmuş elmi tədqiqatçılar tərəfindən komandalara bələdçilik. | Tələbə komandalarının analiz skriptlərinin tamamlanması, elmi nəticələrin və posterlərin hazırlanması. | Kod Yoxlanışı və Mentorluq |
+| **28** | **İllik Elmi Sərgi, Təqdimatlar və Müdafiə** | Klubun İllik Yekun Konfransı. Universitet rəhbərliyi, dekanlıq və TGT qarşısında poster müdafiəsi. | Ən yaxşı 3 layihə komandasının mükafatlandırılması, bütün aktiv məzunlara rəsmi sertifikatların təqdimi. | Qərbi Kaspi Universiteti Konfrans Zalı |
+
+---
+
+### VI. TÖVSİYƏ OLUNAN ƏDƏBİYYAT VƏ RESURSLAR
+
+1. **Kitablar:**
+   - Compeau, P., & Pevzner, P. (2018). *Bioinformatics Algorithms: An Active Learning Approach*. Active Learning Publishers.
+   - Bassi, S. (2017). *Python for Bioinformatics*. CRC Press.
+   - Wickham, H., & Grolemund, G. (2017). *R for Data Science*. O'Reilly Media.
+   - Mount, D. W. (2004). *Bioinformatics: Sequence and Genome Analysis*. Cold Spring Harbor Laboratory Press.
+2. **Onlayn Təhsil Platformaları:**
+   - Rosalind (Bioinformatics Track) – https://rosalind.info
+   - NCBI Educational Resources – https://www.ncbi.nlm.nih.gov/home/learn/
+   - EMBL-EBI Training – https://www.ebi.ac.uk/training/
+   - Biostars (Bioinformatics Bioinformatics Community) – https://www.biostars.org
+
+---
+
+**Tərtib etdi və Təsdiq üçün təqdim etdi:**  
+Təsisçi və Klub Sədri: **Süleyman Mehdi oğlu Hacızadə**  
+İmza: _______________________  
+Tarix: ____ / ____ / 2026-cı il  
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  
+
+
+
+ewpage
+
+# 5. # QƏRBİ KASPİ UNİVERSİTETİ (WESTERN CASPIAN UNIVERSITY)
+## "WCU BIOINFORMATICS CLUB" (WCU BİOİNFORMATİKA KLUBU)
+### RƏSMİ ÜZVLÜK VƏ QEYDİYYAT ANKETİ (TƏLƏBƏ QƏBULU VƏ İXTİSASLAŞMA FORMASI)
+
+*Bu anket Qərbi Kaspi Universitetinin Bioinformatika Klubuna üzv olmaq istəyən tələbələrin qeydiyyatı, onların ilkin bilik səviyyəsinin və maraq istiqamətlərinin müəyyənləşdirilərək komandalara düzgün bölüşdürülməsi üçün hazırlanmışdır.*
+
+---
+
+### BÖLMƏ 1: ŞƏXSİ VƏ ƏLAQƏ MƏLUMATLARI
+
+1. **Tam Adınız, Soyadınız və Ata Adınız:**  
+   `[__________________________________________________]`
+
+2. **Qərbi Kaspi Universiteti Korporativ E-poçtu (`@wcu.edu.az`):**  
+   `[__________________________________________________]`
+
+3. **Şəxsi Alternativ E-poçt Ünvanı (Gmail və s.):**  
+   `[__________________________________________________]`
+
+4. **Mobil Əlaqə Nömrəsi (WhatsApp aktiv olmaqla):**  
+   `[+994 ___ ___ __ __]`
+
+5. **Sosial və Peşəkar Profilləriniz (əgər varsa):**
+   * LinkedIn: `[https://linkedin.com/in/...]`
+   * GitHub: `[https://github.com/...]`
+
+---
+
+### BÖLMƏ 2: AKADEMİK MƏLUMATLAR
+
+6. **Fakültə / Məktəb:**
    - [ ] Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
    - [ ] Mühəndislik Məktəbi
-   - [ ] Digər: `[Daxil edin]`
-6. **İxtisasınız:** `[Məs: Biotexnologiya, Kompüter mühəndisliyi, İnformasiya texnologiyaları, Biologiya]`
-7. **Təhsil pilləsi və kurs:**
-   - [ ] Bakalavr (I kurs)
-   - [ ] Bakalavr (II kurs)
-   - [ ] Bakalavr (III kurs)
-   - [ ] Bakalavr (IV kurs)
-   - [ ] Magistratura / Doktorantura
+   - [ ] Biznes və İqtisadiyyat Məktəbi
+   - [ ] Digər: `[_________________________]`
 
-### Bölmə 3: Təcrübə və Bacarıqlar
-8. **Proqramlaşdırma təcrübəniz hansı səviyyədədir?**
-   - [ ] Heç bir təcrübəm yoxdur (Öyrənmək istəyirəm)
-   - [ ] Başlanğıc (Sintaksis və təməl məntiqi bilirəm)
-   - [ ] Orta (Python və ya R ilə kiçik skriptlər yaza bilirəm)
-   - [ ] İrəli (Data analizi və ya alqoritmlər üzrə təcrübəm var)
-9. **Hansı alət və dillərlə işləmisiniz?**
-   - [ ] Python
-   - [ ] R
-   - [ ] Linux / Bash terminal
-   - [ ] Git & GitHub
-   - [ ] Heç biri
-10. **Bioloji bazalarla (NCBI, UniProt, PDB və s.) əvvəllər işləmisinizmi?**
-    - [ ] Bəli
-    - [ ] Xeyr, ilk dəfə eşidirəm
+7. **İxtisasınız:**  
+   *(Məsələn: Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları, Kimya və s.)*  
+   `[__________________________________________________]`
 
-### Bölmə 4: Klubda Fəaliyyət Marağı
-11. **Klubda hansı statusda yer almaq istərdiniz?**
-    - [ ] Təlim və seminarlarda iştirakçı kimi
-    - [ ] Elmi tədqiqat və layihə komandalarında fəal üzv kimi
-    - [ ] Tədbirlərin təşkilində könüllü köməkçi kimi
-12. **Niyə məhz Bioinformatika Klubu? Klubdan gözləntiləriniz nədir?** *(Qısa açıqlama)*:  
-    `[Cavabınız...]`
+8. **Təhsil Pilləniz və Kursunuz:**
+   - [ ] Bakalavr — I kurs
+   - [ ] Bakalavr — II kurs
+   - [ ] Bakalavr — III kurs
+   - [ ] Bakalavr — IV kurs
+   - [ ] Magistratura
+   - [ ] Doktorantura
+
+9. **Tədris Diliniz:**
+   - [ ] Azərbaycan bölməsi
+   - [ ] İngilis bölməsi
+   - [ ] Rus bölməsi
+
+10. **Cari Ümumi Orta Müvəffəqiyyət Göstəriciniz (ÜÖMG / GPA):** *(İstəyə bağlı)*  
+    `[_____ / 100]`
+
+---
+
+### BÖLMƏ 3: TEXNİKİ VƏ ELMİ TƏCRÜBƏNİN İLKİN DİAQNOSTİKASI
+
+11. **Proqramlaşdırma üzrə təcrübə və səviyyəniz:**
+    - [ ] **Sıfır / Heç bir təcrübəm yoxdur** — *Biologiya/digər sahədənəm, sıfırdan öyrənmək istəyirəm.*
+    - [ ] **Başlanğıc (Beginner)** — *Dəyişənlər, şərtlər və təməl dövrlər məntiqini başa düşürəm.*
+    - [ ] **Orta (Intermediate)** — *Python və ya R ilə skriptlər yazıb sadə məlumatları emal edə bilirəm.*
+    - [ ] **İrəli (Advanced)** — *Obyektyönlü proqramlaşdırma, mürəkkəb alqoritmlər və data analitikasında sərbəstəm.*
+
+12. **Bələd olduğunuz və ya istifadə etdiyiniz proqramlaşdırma dilləri və mühitlər:** *(Birdən çox seçilə bilər)*
+    - [ ] Python (və ya Biopython)
+    - [ ] R / RStudio
+    - [ ] Linux / Bash terminal əmrləri
+    - [ ] Git & GitHub versiya nəzarəti
+    - [ ] C / C++
+    - [ ] SQL verilənlər bazaları
+    - [ ] HTML / CSS / JavaScript
+    - [ ] Heç biri ilə işləməmişəm
+
+13. **Bioloji verilənlər bazaları və proqram təminatları ilə təcrübəniz:** *(Birdən çox seçilə bilər)*
+    - [ ] NCBI (GenBank, BLAST, Entrez)
+    - [ ] UniProt zülal bazası
+    - [ ] RCSB PDB (Protein Data Bank)
+    - [ ] Ensembl Genome Browser
+    - [ ] PyMOL və ya UCSF Chimera / ChimeraX
+    - [ ] AlphaFold Protein Structure Database
+    - [ ] MEGA və ya Clustal Omega
+    - [ ] Hələlik heç biri ilə işləməmişəm
+
+14. **Bioloji və tibbi baza fənləri üzrə bilik səviyyəniz:**
+    - [ ] Güclü biologiya bazam var (Genetika, Molekulyar biologiya, Biokimya)
+    - [ ] Orta səviyyədə anlayışım var (Məktəb / ümumi universitet biologiyası)
+    - [ ] Zəif / İT yönümlüyəm (Bioloji konseptləri klubda öyrənmək istəyirəm)
+
+15. **İstifadə etdiyiniz şəxsi kompüter / noutbuk və əməliyyat sistemi:**
+    - [ ] Windows
+    - [ ] macOS (Apple Silicon / Intel)
+    - [ ] Linux (Ubuntu, Debian, Fedora və s.)
+    - [ ] Şəxsi noutbukum yoxdur (Yalnız universitet laboratoriyasından istifadə edəcəyəm)
+
+---
+
+### BÖLMƏ 4: MARAQ SAHƏLƏRİ VƏ İXTİSASLAŞMA İSTİQAMƏTLƏRİ
+
+16. **Bioinformatikanın hansı istiqamətləri sizi daha çox cəlb edir?** *(1 və ya bir neçə variant seçin)*:
+    - [ ] **Genomika və NGS Ardıcıllıq Analizi** *(DNT sekvensləri, mutasiya xəritələnməsi, variant calling)*
+    - [ ] **Struktur Biologiyası və Dərman Dizaynı** *(AlphaFold, 3D zülal modelləşdirməsi, molekulyar dokinq)*
+    - [ ] **Transkriptomika və Gen Ekspressiyası** *(RNA-seq analizi, diferensial ifadə, biologiya statistikası)*
+    - [ ] **Bioinformatikada Süni İntellekt və Maşın Öyrənməsi** *(Scikit-learn, xərçəng diaqnostikası, bio-NLP)*
+    - [ ] **Filogenetika və Təkamül Biologiyası** *(Növlərarası qohumluq ağacları, virus təkamülü)*
+    - [ ] **Hələ dəqiq bilmirəm, bütün istiqamətlərlə tanış olmaq istəyirəm**
+
+---
+
+### BÖLMƏ 5: KLUBDA İŞTİRAK STATUSU VƏ TÖHFƏ
+
+17. **Klubda hansı statusda fəaliyyət göstərmək istərdiniz?**
+    - [ ] **Aktiv Tələbə / İştirakçı:** Təlim və vörkşoplarda müntəzəm iştirak edərək bilik qazanmaq;
+    - [ ] **Tədqiqatçı / Layihəçi:** Elmi araşdırma qruplarına qoşularaq beynəlxalq hakaton və müsabiqələrdə layihə hazırlamaq;
+    - [ ] **Könüllü Təşkilatçı:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
+
+18. **Həftəlik olaraq klubun fəaliyyətinə və fərdi tapşırıqlara nə qədər vaxt ayıra bilərsiniz?**
+    - [ ] Həftədə 2–4 saat
+    - [ ] Həftədə 4–6 saat
+    - [ ] Həftədə 6 saatdan çox
+
+---
+
+### BÖLMƏ 6: MOTİVASİYA VƏ ŞƏXSİ GÖZLƏNTİLƏR
+
+19. **Niyə məhz WCU Bioinformatika Klubuna qoşulmaq istəyirsiniz? Sizi ən çox motivasiya edən amil nədir?** *(Ətraflı qeyd edin)*:  
+    `[__________________________________________________________________________________________________]`  
+    `[__________________________________________________________________________________________________]`  
+    `[__________________________________________________________________________________________________]`
+
+20. **1 illik klub fəaliyyətindən sonra hansı konkret nəticəni və ya bacarığı əldə etmək istəyirsiniz?**:  
+    `[__________________________________________________________________________________________________]`  
+    `[__________________________________________________________________________________________________]`
+
+21. **Klub Sədrinə və təlim proqramına ünvanlamaq istədiyiniz hər hansı sualınız və ya xüsusi təklifiniz varmı?**:  
+    `[__________________________________________________________________________________________________]`
+
+---
+
+### BÖLMƏ 7: BƏYANNAMƏ VƏ TƏSDİQ
+
+* Mən təsdiq edirəm ki, yuxarıda göstərilən bütün məlumatlar həqiqətə uyğundur.
+* Qərbi Kaspi Universitetinin daxili nizam-intizam qaydalarına, Klub Əsasnaməsinə və akademik dürüstlük prinsiplərinə sadiq qalacağımı, klub komandasında qarşılıqlı hörmət və əməkdaşlıq mühitini qoruyacağımı öhdəmə götürürəm.
+
+**Müraciətçinin İmzası:** _______________________  
+**Tarix:** `[____ / ____ / 2026-cı il]`  
+
+---
+
+*Qeyd: Bu formanı doldurduqdan sonra kağız nüsxəsini Klub Sədrinə təqdim edə və ya klubun rəsmi onlayn platforması vasitəsilə (`https://wcu-bioinformatics-club.vercel.app/#register`) elektron qaydada göndərə bilərsiniz.*

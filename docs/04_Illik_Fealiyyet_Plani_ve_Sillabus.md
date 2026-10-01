@@ -1,31 +1,102 @@
-# Qərbi Kaspi Universiteti Bioinformatika Klubu
-## 2026/2027 Tədris İli üçün İllik Fəaliyyət Planı və Tədris Sillabusu
-
-Klubun illik proqramı 2 əsas mərhələdən ibarətdir:
-- **I Semestr (Payız):** Bünövrə və Təlim Mərhələsi (Fundamental nəzəriyyə və kodlaşdırma)
-- **II Semestr (Yaz):** Tətbiqi Tədqiqatlar və Hakaton Mərhələsi (Data analizi və yarışmalar)
+# QƏRBİ KASPİ UNİVERSİTETİ (WESTERN CASPIAN UNIVERSITY)
+## "WCU BIOINFORMATICS CLUB" (WCU BİOİNFORMATİKA KLUBU)
+### 2026/2027 TƏDRİS İLİ ÜÇÜN İLLİK FƏALİYYƏT PLANI VƏ GENİŞLƏNDİRİLMİŞ TƏDRİS SİLLABUSU
 
 ---
 
-### I SEMESTR (Payız): "Foundations of Computational Biology"
+### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
-| Həftə / Tarix | Tədbirin Adı | Formatı | Mövzu və Praktiki Hissə |
-| :--- | :--- | :--- | :--- |
-| **Oktyabr (1-ci həftə)** | **Böyük Açılış və Info-Session** | Açıq Təqdimat | Klubun təqdimatı, qeydiyyat, "Bioinformatika nədir və gələcəyin tibbində rolu". |
-| **Oktyabr (3-cü həftə)** | **Bioloji Məlumat Bazaları ilə İş** | Laboratoriya / Vörkşop | NCBI, UniProt, Ensembl və PDB bazalarından gen/zülal axtarışı, FASTA formatı. |
-| **Noyabr (1-ci həftə)** | **Python ilə Bioinformatikaya Giriş** | Hands-on Kodlaşdırma | `Biopython` kitabxanası: DNT ardıcıllığının oxunması, transkripsiya, translyasiya, GC faizi. |
-| **Noyabr (3-cü həftə)** | **Journal Club #1** | Elmi Müzakirə | CRISPR və gen redaktəsində kompüter alətlərinin rolu üzrə beynəlxalq məqalə təhlili. |
-| **Dekabr (1-ci həftə)** | **Zülal Strukturunun Modelləşdirilməsi** | Praktiki Seminar | PyMOL ilə 3D vizuallaşdırma və AlphaFold verilənlər bazasından istifadə. |
-| **Dekabr (3-cü həftə)** | **Semestr Sonu Şəbəkələşməsi və Kviz** | İnteraktiv Görüş | Mövzular üzrə bilik yarışması və fəal üzvlərin mükafatlandırılması. |
+* **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya IV kurs / AMEA Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
+* **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
+* **Hədəf Auditoriyası:** Biologiya, Biotexnologiya, Kompüter Elmləri, İnformasiya Texnologiyaları və əlaqəli ixtisasların bakalavr və magistr tələbələri.
+* **İlkin Tələblər:** İlkin proqramlaşdırma tələb olunmur. Biologiya tələbələri üçün sıfırdan proqramlaşdırma, İT tələbələri üçün isə təməl molekulyar biologiya konseptləri paralel tədris olunur.
 
 ---
 
-### II SEMESTR (Yaz): "Applied Data Science & Research Hackathon"
+### II. TƏLİM NƏTİCƏLƏRİ VƏ ƏLDƏ OLUNACAQ BACARIQLAR (LEARNING OUTCOMES)
 
-| Həftə / Tarix | Tədbirin Adı | Formatı | Mövzu və Praktiki Hissə |
-| :--- | :--- | :--- | :--- |
-| **Fevral (2-ci həftə)** | **R və Bioconductor ilə Gen İfadə Analizi** | Təlim / Vörkşop | Diferensial gen ifadəsi (DGE), RNA-seq məlumatlarının vizuallaşdırılması (Volcano & Heatmap). |
-| **Mart (1-ci həftə)** | **Bioinformatikada Süni İntellekt və ML** | Nəzəri & Tətbiqi Seminar | Xərçəng və genetik xəstəliklərin təsnifatında `scikit-learn` və ML modelləri. |
-| **Mart (3-cü həftə)** | **Journal Club #2: Şəxsi Tibb (Personalized Medicine)** | Müzakirə Paneli | Farmakogenomika və xəstəyə xüsusi dərman dizaynı üzrə müzakirə. |
-| **Aprel (Bütün ay)** | **WCU Bio-Data Hackathon (Tələbə Yarışması)** | Yarışma (Hackathon) | Tələbə komandaları real xəstəlik datasetləri üzərində 2 həftəlik analiz layihəsi hazırlayır. |
-| **May (2-ci həftə)** | **İllik Layihə Sərgisi və Sertifikatlaşdırma** | Konfrans & Poster Sərgisi | Universitet rəhbərliyi və münsiflər qarşısında layihə təqdimatları, sertifikatların verilməsi. |
+Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və səriştələrə yiyələnəcəklər:
+1. **Bioinformatik Alqoritmlər və Skriptləşdirmə:** Python və R proqramlaşdırma dillərində bioloji verilənlər dəstlərini müstəqil şəkildə təmizləmək, analiz etmək və avtomatlaşdırmaq;
+2. **Omics Məlumat Bazaları ilə Peşəkar İş:** NCBI, Ensembl, UniProt, PDB və TCGA platformalarından genetik və zülal məlumatlarını proqram təminatı vasitəsilə sorğulamaq;
+3. **Ardıcıllıq və Genom Analizi:** DNT/RNT sekvenslərinin qlobal və lokal hizalanması (Needleman-Wunsch, Smith-Waterman, BLAST), NGS ardıcıllıqlarının ilkin keyfiyyət analizi və mutasiya aşkarlanması;
+4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülal 3D modellərini proqnozlaşdırmaq, PyMOL ilə zülal-liqand qarşılıqlı təsirlərini vizuallaşdırmaq və AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
+5. **Transkriptomika və Diferensial Ekspressiya:** R/Bioconductor və DESeq2 vasitəsilə RNA-seq məlumatlarını analiz edərək Volcano plot, istilik xəritələri (Heatmaps) və PCA qrafikləri qurmaq;
+6. **Süni İntellekt və Biotibb:** Scikit-learn kitabxanası ilə xərçəng və genetik xəstəliklərin biomarkerlərini aşkar edən maşın öyrənməsi (ML) modellərini qurmaq;
+7. **Elmi Tədqiqat və Komanda Hakatonu:** Real kliniki/bioloji məlumatlar üzərində komanda şəklində layihə işləmək, beynəlxalq "Journal Club" məqalələrini təhlil etmək və elmi nəticələri poster şəklində müdafiə etmək.
+
+---
+
+### III. I SEMESTR (PAYIZ): "Foundations of Computational Biology & Structural Genomics"
+**Fokus:** Nəzəri təməl, Linux əmrləri, Python/Biopython proqramlaşdırması və zülalların 3D struktur analizi.
+
+| Həftə | Mövzu və Modul | Nəzəri Məzmun | Praktiki Laboratoriya və Tapşırıq | İstifadə Olunan Alətlər |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | **Böyük Açılış və Info-Session** | Bioinformatika nədir? Müasir genomika, fərdiləşdirilmiş tibb və rəqəmsal biologiyanın gələcəyi. | Tələbə qeydiyyatlarının təsdiqi, fərdi inkişaf hədəflərinin müəyyənləşdirilməsi. | Google Colab, GitHub |
+| **02** | **Linux Terminal və Bash Scripting** | Əməliyyat sistemləri, fayl strukturları, axınların yönləndirilməsi (pipes) və avtomatlaşdırma məntiqi. | Böyük bioloji fayllarla iş: `grep`, `awk`, `sed`, `sort`, `uniq`, `cut` əmrləri ilə FASTA süzgəci. | Ubuntu/WSL, Bash terminal |
+| **03** | **Bioloji Verilənlər Bazaları və Formatlar** | GenBank, RefSeq, UniProt, PDB. Əsas fayl standartları: FASTA, FASTQ, SAM/BAM, GFF3, VCF. | NCBI Entrez axtarış motoru, UniProt-dan funksional annotasiyaların çıxarılması. | NCBI Nucleotide, UniProtKB |
+| **04** | **Python ilə Bioinformatikaya Giriş** | Python sintaksisi, dəyişənlər, şərtlər, dövrlər, funksiyalar və siyahılar (Lists, Dictionaries). | DNT ardıcıllığının uzunluğu, GC faizinin hesablanması və transkripsiya skriptinin yazılması. | Python 3, VS Code / Colab |
+| **05** | **Biopython Kitabxanası: Əsas Modullar** | `Bio.Seq`, `Bio.SeqRecord` obyektləri. Komplementar zəncir, kodon cədvəli və translyasiya. | Naməlum DNT fraqmentindən 6 oxuma çərçivəsində (Reading Frames) açıq oxu çərçivələrinin (ORF) tapılması. | Biopython (`Bio.Seq`) |
+| **06** | **Fayl Emalı və FASTA Parserləri** | `Bio.SeqIO` modulu ilə böyük genom fayllarının emalı. FASTQ keyfiyyət xalları (Phred score). | Çoxsaylı gen sekvenslərini ehtiva edən faylların süzülməsi və GC faizinə görə çeşidlənməsi. | Biopython (`Bio.SeqIO`) |
+| **07** | **Ardıcıllıqların Hizalanması (Alignment)** | Qlobal və lokal hizalama nəzəriyyəsi. Needleman-Wunsch və Smith-Waterman alqoritmləri. | Dinamik proqramlaşdırma matrislərinin qurulması, əvəzetmə matrisləri (BLOSUM62, PAM250). | Python, EMBOSS Needle/Water |
+| **08** | **BLAST Alqoritmi və Verilənlər Axtarışı** | Hevristik axtarış, E-value statistikası, Bit-score. `blastn`, `blastp`, `blastx`, `tblastn`. | `Bio.Blast.NCBIWWW` ilə avtomatlaşdırılmış mutasiyalı gen axtarışı və homoloqların tapılması. | NCBI BLAST+, Biopython |
+| **09** | **Journal Club #1: Elmi Müzakirə** | CRISPR-Cas9 gen redaktəsində kompüter alətlərinin rolu və off-target mutasiyaların proqnozu. | Beynəlxalq Nature/Science məqaləsinin tələbələr tərəfindən slaydlarla tənqidi təhlili. | Elmi Məqalə Təqdimatı |
+| **10** | **Struktur Bioinformatikası Əsasları** | Zülalların 1-ci, 2-ci və 3-cü dərəcəli quruluşu. Peptid bağları, Ramachandran sahəsi. | RCSB PDB bazasından koordinat fayllarının oxunması və `Bio.PDB` modulu ilə atom məsafələri. | RCSB PDB, `Bio.PDB` |
+| **11** | **3D Vizuallaşdırma və PyMOL Laboratoriyası** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər və aktiv mərkəz. | SARS-CoV-2 Spike zülalı və ya İnsan İnsulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi. | PyMOL, UCSF ChimeraX |
+| **12** | **AlphaFold & AI Struktur İnqilabı** | Dərin neyron şəbəkələri ilə zülal bükülməsinin proqnozu. pLDDT etibarlılıq və PAE qrafikləri. | AlphaFold Protein Structure Database-dən modellərin endirilməsi və eksperimental PDB ilə tutuşdurulması. | AlphaFold DB, ColabFold |
+| **13** | **Filogenetik Analiz və Təkamül Ağacları** | Çoxsaylı hizalama (MSA), Clustal Omega, MUSCLE. UPGMA və Neighbor-Joining ağacqurma metodları. | Fərqli növlərin Hemoqlobin zülalları əsasında filogenetik təkamül ağacının qurulması. | Clustal Omega, MEGA, FigTree |
+| **14** | **Semestr Sonu Qiymətləndirməsi və Bio-Quiz** | I Semestrdə keçilmiş bütün modulların təkrarı, komanda layihələrinin ilkin hesabatı. | İnteraktiv "Bio-Quiz" bilik yarışması, ən fəal tələbələrin rəsmi sertifikatla mükafatlandırılması. | Kahoot / Bio-Quiz Platforması |
+
+---
+
+### IV. QIŞ FASİLƏSİ İNTENSİV MƏKTƏBİ (WINTER INTENSIVE CAMP)
+* **Tədbir:** "Genomics & Python Winter Coding Camp" (Yanvar ayının son həftəsi)
+* **Format:** 3 günlük laboratoriya marafonu (gündə 3 saat).
+* **Məzmun:** Rosalind.info bioinformatika alqoritmik məsələlərinin canlı həlli, GitHub reponun idarə olunması və komanda layihələrinin git budaqları üzərində kodlanması.
+
+---
+
+### V. II SEMESTR (YAZ): "Applied Omics Data Science, AI & Student Research Hackathon"
+**Fokus:** R/Bioconductor, RNA-seq transkriptomikası, maşın öyrənməsi, molekulyar dokinq və illik Hakaton.
+
+| Həftə | Mövzu və Modul | Nəzəri Məzmun | Praktiki Laboratoriya və Tapşırıq | İstifadə Olunan Alətlər |
+| :---: | :--- | :--- | :--- | :--- |
+| **15** | **R Dili və RStudio Ekosisteminə Giriş** | R dilinin xüsusiyyətləri, vektorlaşdırılmış əməliyyatlar, Data Frame, `dplyr` və `tidyr` paketləri. | Bioloji ölçmə cədvəllərinin təmizlənməsi, filtrlənməsi və statistik xülasəsi. | RStudio, Tidyverse |
+| **16** | **R qrafikləri və ggplot2 ilə Vizuallaşdırma** | Qrafiklərin qrammatikası (Grammar of Graphics). Nəşr səviyyəli elmi illüstrasiyaların hazırlanması. | Gen ifadə paylanmaları üçün Boxplot, Scatterplot və Density qrafiklərinin tərtibi. | R, `ggplot2` |
+| **17** | **Bioconductor və Genomik İnfrastruktur** | Bioconductor arxitekturası, `GenomicRanges`, `SummarizedExperiment` obyektləri. | Genom koordinatları ilə iş, ekzon və gen annotasiyalarının kəsişdirilməsi. | R Bioconductor, `GRanges` |
+| **18** | **NGS Texnologiyaları və Keyfiyyət Nəzarəti** | İkinci və üçüncü nəsil sekvensləmə (Illumina, Oxford Nanopore). FASTQ fayl keyfiyyəti. | `FastQC` ilə keyfiyyət analizi və `Trimmomatic` ilə adaptor ardıcıllıqlarının təmizlənməsi. | FastQC, Trimmomatic, MultiQC |
+| **19** | **RNA-Seq: Oxunuşların Genoma Uyğunlaşdırılması** | Referans genom, indeksləmə, splice-aware hizalama alqoritmləri (STAR, HISAT2). | DNT oxunuşlarının (reads) insan xromosomuna uyğunlaşdırılması və BAM fayllarının əldə edilməsi. | HISAT2 / STAR, Samtools |
+| **20** | **Diferensial Gen İfadəsi (DGE Analizi)** | Sayım məlumatları (Read Counts), normallaşdırma metodları (TPM, FPKM, DESeq2 median of ratios). | Normal və xərçəng toxumaları arasında əhəmiyyətli dərəcədə fərqlənən genlərin aşkarlanması. | `DESeq2`, `edgeR` |
+| **21** | **Qabaqcıl RNA-Seq Vizuallaşdırması** | Çoxölçülü məlumatların reduksiyası (PCA). P-dəyəri və Fold Change nisbəti. | Volcano plot (əhəmiyyətli genlərin vurğulanması) və Clustered Heatmap (istilik xəritəsi) qurulması. | `EnhancedVolcano`, `pheatmap` |
+| **22** | **Funksional Zənginləşdirmə: GO & KEGG** | Gen Ontologiyası (Bioloji Proses, Molekulyar Funksiya, Hüceyrə Komponenti), Siqnal yolları. | Diferensial genlərin hansı bioloji yollarda zənginləşdiyinin statistik analizi (Over-representation test). | `clusterProfiler`, STRING-DB |
+| **23** | **Journal Club #2: Dəqiq Onkologiya** | Xərçəng genomikası, mutasiya yüklənməsi (TMB) və immunoterapiya biomarkerləri. | "Cell" və ya "Lancet Oncology" jurnalından bioinformatik tədqiqat məqaləsinin müzakirəsi. | Elmi Müzakirə Paneli |
+| **24** | **Molekulyar Dokinq və Dərman Dizaynı** | Zülal-liqand qarşılıqlı təsirləri, rabitə enerjisi ($\Delta G$), aktiv mərkəz şəbəkəsi. | Məlum inhibitor liqandın hədəf xərçəng zülalına virtual dokinqi və bağlanma enerjisinin təhlili. | AutoDock Vina, PyMOL |
+| **25** | **Bioinformatikada Maşın Öyrənməsi (ML)** | Supervised / Unsupervised learning, təsnifat (Classification) və klasterləşmə alqoritmləri. | Xərçəng xəstələrinin gen ekspressiyası profilinə əsasən Random Forest və SVM ilə təsnifatı. | Python `scikit-learn` |
+| **26** | **WCU Bio-Data Hackathon: Start və Təlimat** | Hakatonun elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik datasetlərinin təqdimi. | Komandaların formalaşdırılması, iş bölgüsü, hipotezlərin qurulması və məlumatların təmizlənməsi. | Kaggle / GitHub Classroom |
+| **27** | **Hakaton: Mentorluq və Layihə İnkişafı** | Mentor saatları: Klub Sədri və dəvət olunmuş elmi tədqiqatçılar tərəfindən komandalara bələdçilik. | Tələbə komandalarının analiz skriptlərinin tamamlanması, elmi nəticələrin və posterlərin hazırlanması. | Kod Yoxlanışı və Mentorluq |
+| **28** | **İllik Elmi Sərgi, Təqdimatlar və Müdafiə** | Klubun İllik Yekun Konfransı. Universitet rəhbərliyi, dekanlıq və TGT qarşısında poster müdafiəsi. | Ən yaxşı 3 layihə komandasının mükafatlandırılması, bütün aktiv məzunlara rəsmi sertifikatların təqdimi. | Qərbi Kaspi Universiteti Konfrans Zalı |
+
+---
+
+### VI. TÖVSİYƏ OLUNAN ƏDƏBİYYAT VƏ RESURSLAR
+
+1. **Kitablar:**
+   - Compeau, P., & Pevzner, P. (2018). *Bioinformatics Algorithms: An Active Learning Approach*. Active Learning Publishers.
+   - Bassi, S. (2017). *Python for Bioinformatics*. CRC Press.
+   - Wickham, H., & Grolemund, G. (2017). *R for Data Science*. O'Reilly Media.
+   - Mount, D. W. (2004). *Bioinformatics: Sequence and Genome Analysis*. Cold Spring Harbor Laboratory Press.
+2. **Onlayn Təhsil Platformaları:**
+   - Rosalind (Bioinformatics Track) – https://rosalind.info
+   - NCBI Educational Resources – https://www.ncbi.nlm.nih.gov/home/learn/
+   - EMBL-EBI Training – https://www.ebi.ac.uk/training/
+   - Biostars (Bioinformatics Bioinformatics Community) – https://www.biostars.org
+
+---
+
+**Tərtib etdi və Təsdiq üçün təqdim etdi:**  
+Təsisçi və Klub Sədri: **Süleyman Mehdi oğlu Hacızadə**  
+İmza: _______________________  
+Tarix: ____ / ____ / 2026-cı il  
+Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  

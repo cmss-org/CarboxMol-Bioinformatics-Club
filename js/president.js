@@ -131,23 +131,46 @@ const PresidentPortal = {
             <span class="text-white font-medium">${app.major} (${app.course})</span>
           </div>
           <div>
-            <span class="text-xs text-slate-400 block">Proqramlaşdırma Təcrübəsi:</span>
+            <span class="text-xs text-slate-400 block">Tədris Dili & GPA:</span>
+            <span class="text-slate-300 font-medium">${app.studyLang || 'Azərbaycan'} ${app.gpa ? `| GPA: ${app.gpa}` : ''}</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Əməliyyat Sistemi:</span>
+            <span class="text-slate-300 font-medium">${app.osType || 'Windows'}</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Proqramlaşdırma Səviyyəsi:</span>
             <span class="text-cyan-300 font-medium">${app.programmingSkill}</span>
           </div>
           <div>
             <span class="text-xs text-slate-400 block">İstifadə Etdiyi Alətlər:</span>
-            <span class="text-slate-200">${(app.tools && app.tools.length) ? app.tools.join(', ') : 'Məlumat yoxdur'}</span>
+            <span class="text-slate-200">${(app.tools && app.tools.length) ? app.tools.join(', ') : 'Qeyd edilməyib'}</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Bioloji Baza Biliyi:</span>
+            <span class="text-teal-300 font-medium">${app.bioKnowledge || 'Məlumat yoxdur'}</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Həftəlik Ayıra Biləcəyi Vaxt:</span>
+            <span class="text-amber-300 font-medium">${app.weeklyTime || 'Həftədə 2–4 saat'}</span>
           </div>
         </div>
 
         <div>
           <label class="text-xs font-semibold text-slate-300 block mb-1">Bioloji Bazalarla Təcrübə:</label>
-          <p class="text-slate-300 bg-slate-900/40 p-2.5 rounded border border-slate-800 text-xs">${app.bioDbExp || 'Məlumat daxil edilməyib'}</p>
+          <p class="text-slate-300 bg-slate-900/40 p-2.5 rounded border border-slate-800 text-xs">${(app.bioTools && app.bioTools.length) ? app.bioTools.join(', ') : (app.bioDbExp || 'Məlumat daxil edilməyib')}</p>
         </div>
 
         <div>
-          <label class="text-xs font-semibold text-slate-300 block mb-1">Maraq Göstərdiyi Rol:</label>
-          <p class="text-teal-300 bg-slate-900/40 p-2.5 rounded border border-slate-800 text-xs">${app.roleInterest || 'Klub Üzvü'}</p>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">Maraq Göstərdiyi İstiqamətlər:</label>
+          <p class="text-teal-300 bg-slate-900/40 p-2.5 rounded border border-slate-800 text-xs">${(app.researchTracks && app.researchTracks.length) ? app.researchTracks.join(', ') : (app.roleInterest || 'Ümumi Bioinformatika')}</p>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">Profil Linki (LinkedIn/GitHub):</label>
+          <p class="text-cyan-400 bg-slate-900/40 p-2 rounded border border-slate-800 text-xs font-mono">
+            ${app.profileUrl ? `<a href="${app.profileUrl}" target="_blank" class="hover:underline">${app.profileUrl}</a>` : 'Qeyd edilməyib'}
+          </p>
         </div>
 
         <div>
@@ -156,6 +179,15 @@ const PresidentPortal = {
             "${app.motivation || 'Motivasiya mətni yazılmayıb.'}"
           </p>
         </div>
+
+        ${app.yearGoal ? `
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">1 İllik Şəxsi Hədəf:</label>
+          <p class="text-amber-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-xs">
+            ${app.yearGoal}
+          </p>
+        </div>
+        ` : ''}
 
         <div>
           <label class="text-xs font-semibold text-slate-300 block mb-1">Sədrin Qeydi:</label>
@@ -215,18 +247,32 @@ const PresidentPortal = {
       return;
     }
 
-    const headers = ["ID", "Ad Soyad", "E-poct", "Telefon", "Fakulte", "Ixtisas", "Kurs", "Proqramlasdirma", "Status", "Tarix", "Motivasiya"];
+    const headers = [
+      "ID", "Ad Soyad", "E-poct", "Telefon", "Profil Link", "Fakulte", "Ixtisas", "Kurs",
+      "Tedris Dili", "GPA", "Proqramlasdirma", "Alətlər", "Bioloji Bazalar", "Biologiya Biliyi",
+      "Emeliyyat Sistemi", "Maraq Istiqametleri", "Status", "Tarix", "Həftəlik Vaxt", "1 Illik Hədəf", "Motivasiya"
+    ];
     const rows = apps.map(a => [
       `"${a.id}"`,
-      `"${a.fullName.replace(/"/g, '""')}"`,
-      `"${a.email}"`,
-      `"${a.phone || ''}"`,
-      `"${a.faculty.replace(/"/g, '""')}"`,
-      `"${a.major.replace(/"/g, '""')}"`,
-      `"${a.course}"`,
-      `"${a.programmingSkill}"`,
-      `"${a.status}"`,
-      `"${a.dateApplied || ''}"`,
+      `"${(a.fullName || '').replace(/"/g, '""')}"`,
+      `"${(a.email || '').replace(/"/g, '""')}"`,
+      `"${(a.phone || '').replace(/"/g, '""')}"`,
+      `"${(a.profileUrl || '').replace(/"/g, '""')}"`,
+      `"${(a.faculty || '').replace(/"/g, '""')}"`,
+      `"${(a.major || '').replace(/"/g, '""')}"`,
+      `"${(a.course || '').replace(/"/g, '""')}"`,
+      `"${(a.studyLang || '').replace(/"/g, '""')}"`,
+      `"${(a.gpa || '').replace(/"/g, '""')}"`,
+      `"${(a.programmingSkill || '').replace(/"/g, '""')}"`,
+      `"${((a.tools || []).join(', ')).replace(/"/g, '""')}"`,
+      `"${((a.bioTools || []).join(', ') || a.bioDbExp || '').replace(/"/g, '""')}"`,
+      `"${(a.bioKnowledge || '').replace(/"/g, '""')}"`,
+      `"${(a.osType || '').replace(/"/g, '""')}"`,
+      `"${((a.researchTracks || []).join(', ') || a.roleInterest || '').replace(/"/g, '""')}"`,
+      `"${(a.status || '').replace(/"/g, '""')}"`,
+      `"${(a.dateApplied || '').replace(/"/g, '""')}"`,
+      `"${(a.weeklyTime || '').replace(/"/g, '""')}"`,
+      `"${(a.yearGoal || '').replace(/"/g, '""')}"`,
       `"${(a.motivation || '').replace(/"/g, '""')}"`
     ]);
 

@@ -63,24 +63,24 @@ const INITIAL_DATA = {
     {
       id: "04_plan",
       title: "İllik Fəaliyyət Planı və Sillabus",
-      subtitle: "2 semestrlik təlim və layihə təqvimi",
+      subtitle: "2 semestr (28 həftəlik) dərinləşdirilmiş akademik sillabus",
       category: "Tədris",
       pdfUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf",
       docxUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx",
       mdUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md",
       icon: "fa-calendar-check",
-      description: "Payız və Yaz semestrləri üzrə vörkşoplar, Journal Club, Biopython, AlphaFold, R və Hakaton planı."
+      description: "Payız və Yaz semestrləri (28 həftə): Linux/Bash, Python, Biopython, BLAST, AlphaFold, R/Bioconductor, RNA-seq, ML və WCU Hakaton planı."
     },
     {
       id: "05_anket",
       title: "Üzvlük və Qeydiyyat Anketi",
-      subtitle: "Tələbə qəbulu və seçim anketi",
+      subtitle: "Tələbə qəbulu, səriştə diaqnostikası və ixtisaslaşma anketi",
       category: "Üzvlük",
       pdfUrl: "docs/05_Uzvluk_Formasi.pdf",
       docxUrl: "docs/05_Uzvluk_Formasi.docx",
       mdUrl: "docs/05_Uzvluk_Formasi.md",
       icon: "fa-clipboard-list",
-      description: "Klub üzvlüyünə müraciət edən tələbələrin qeydiyyatı və təcrübə qiymətləndirilməsi üçün anket şablonu."
+      description: "7 bölməli ətraflı anket: Şəxsi məlumatlar, akademik status, proqramlaşdırma və biologiya səviyyəsinin diaqnostikası, tədqiqat maraqları və motivasiya."
     }
   ],
 
@@ -149,63 +149,216 @@ const INITIAL_DATA = {
 
   curriculumModules: [
     {
-      semester: "I Semestr",
-      phase: "Bünövrə və Təlim (Foundations)",
-      weeks: "Oktyabr - Dekabr",
+      semester: "I Semestr (Hissə A)",
+      phase: "Bünövrə, Linux & Python Əsasları (Həftə 1–7)",
+      weeks: "Oktyabr – Noyabr (7 Həftə)",
       topics: [
         {
-          title: "Bioloji Verilənlər Bazaları",
-          tools: "NCBI, GenBank, UniProt, Ensembl, PDB",
-          details: "FASTA, GenBank və PDB fayl formatları ilə tanışlıq. Gen və zülal axtarışı, ardıcıllıq filtrləməsi.",
+          title: "Giriş və Orientasiya: Rəqəmsal Biologiya",
+          tools: "Google Colab, GitHub, VS Code",
+          details: "Mərkəzi Doqmanın rəqəmsal kodu, bioinformatikanın müasir səhiyyədə və fərdiləşdirilmiş tibbdə rolu.",
+          icon: "fa-compass"
+        },
+        {
+          title: "Linux Terminal & Bash Scripting",
+          tools: "Bash, grep, awk, sed, cut, sort",
+          details: "Böyük genom fayllarının süzülməsi, boru (pipe) xətləri və avtomatlaşdırılmış məlumat axınları.",
+          icon: "fa-terminal"
+        },
+        {
+          title: "Bioloji Bazalar və Fayl Formatları",
+          tools: "NCBI Entrez, UniProt, FASTA, FASTQ, PDB, VCF",
+          details: "Gen və zülal sekvenslərinin axtarışı, format konvertasiyası və annotasiyaların çıxarılması.",
           icon: "fa-database"
         },
         {
-          title: "Python və Biopython Əsasları",
-          tools: "Python 3, Biopython, Google Colab",
-          details: "DNT zəncirlərinin kəsilməsi, komplementar zəncir, translyasiya və ORF (Open Reading Frames) tapılması.",
+          title: "Python ilə Bioinformatikaya Giriş",
+          tools: "Python 3, Lists, Dicts, Functions",
+          details: "DNT ardıcıllığının uzunluğu, GC faizinin hesablanması, transkripsiya və fərdi skriptlər.",
           icon: "fa-code"
         },
         {
-          title: "Ardıcıllıq Hizalanması (Alignment)",
-          tools: "BLAST, Clustal Omega, Needleman-Wunsch",
-          details: "Qlobal və lokal hizalama alqoritmləri, oxşarlıq matrisləri (PAM, BLOSUM62) və homoloq genlərin müəyyənləşdirilməsi.",
+          title: "Biopython: Seq və SeqRecord Obyektləri",
+          tools: "Biopython (Bio.Seq)",
+          details: "Komplementar zəncir, kodon cədvəli əsasında translyasiya və açıq oxu çərçivələrinin (ORF) tapılması.",
           icon: "fa-dna"
         },
         {
-          title: "Zülal Struktur Biologiyası",
-          tools: "AlphaFold DB, PyMOL, ChimeraX",
-          details: "Zülalların ikinci və üçüncü dərəcəli strukturları, pLDDT etibarlılıq xalları və 3D vizuallaşdırma.",
-          icon: "fa-cubes"
+          title: "Böyük Genom Fayllarının Emalı (SeqIO)",
+          tools: "Biopython (Bio.SeqIO), Phred Scores",
+          details: "Minlərlə sekvensi olan FASTQ fayllarının keyfiyyət süzgəcindən keçirilməsi və çeşidlənməsi.",
+          icon: "fa-file-code"
+        },
+        {
+          title: "Ardıcıllıq Hizalanması (Sequence Alignment)",
+          tools: "Needleman-Wunsch, Smith-Waterman, BLOSUM62",
+          details: "Dinamik proqramlaşdırma matrisləri, qlobal və lokal hizalama, mutasiyaların cütləşdirilməsi.",
+          icon: "fa-align-left"
         }
       ]
     },
     {
-      semester: "II Semestr",
-      phase: "Tətbiqi Tədqiqatlar və Hakaton (Research & Applications)",
-      weeks: "Fevral - May",
+      semester: "I Semestr (Hissə B)",
+      phase: "BLAST, AlphaFold & 3D Struktur Biologiyası (Həftə 8–14)",
+      weeks: "Noyabr – Dekabr (7 Həftə)",
       topics: [
         {
-          title: "R və Bioconductor ilə RNA-seq Analizi",
-          tools: "RStudio, DESeq2, ggplot2, ComplexHeatmap",
-          details: "Gen ifadə səviyyələrinin (Gene Expression) diferensial analizi, Volcano plots və istilik xəritələri.",
-          icon: "fa-chart-simple"
+          title: "BLAST Alqoritmi və Hevristik Axtarış",
+          tools: "NCBI BLAST+, blastn, blastp, E-value",
+          details: "Statistik E-dəyəri, naməlum genlərin verilənlər bazasında ən yaxın homoloqlarının aşkarlanması.",
+          icon: "fa-magnifying-glass"
         },
         {
-          title: "Bioinformatikada Süni İntellekt və ML",
-          tools: "Scikit-Learn, PyTorch, Random Forest",
-          details: "Genomik data əsasında xərçəng növünün və ya patogen mutasiyaların maşın öyrənməsi ilə proqnozlaşdırılması.",
+          title: "Journal Club #1: CRISPR və Gen Redaktəsi",
+          tools: "Nature Məqaləsi, Elmi Təqdimat",
+          details: "CRISPR-Cas9 kompüter bələdçi RNT dizaynı və off-target mutasiya təhlili üzrə beynəlxalq müzakirə.",
+          icon: "fa-newspaper"
+        },
+        {
+          title: "Struktur Bioinformatikası: Zülal Mühəndisliyi",
+          tools: "RCSB PDB, Bio.PDB, Ramachandran Plot",
+          details: "Zülalların 1-ci, 2-ci və 3-cü dərəcəli konformasiyaları, hidrogen rabitələri və atom koordinatları.",
+          icon: "fa-cubes"
+        },
+        {
+          title: "3D Vizuallaşdırma və PyMOL Laboratoriyası",
+          tools: "PyMOL, UCSF ChimeraX",
+          details: "Spike zülalı və ya İnsulinin 3D səth modelləri, elektrostatik potensial və aktiv mərkəz cəlb edilməsi.",
+          icon: "fa-cube"
+        },
+        {
+          title: "AlphaFold & ESMFold AI Struktur İnqilabı",
+          tools: "AlphaFold DB, ColabFold, pLDDT, PAE",
+          details: "Dərin neyron şəbəkələri ilə zülalların 3D bükülməsinin proqnozlaşdırılması və etibarlılıq analizi.",
           icon: "fa-brain"
         },
         {
-          title: "WCU Daxili Bio-Data Hakatonu",
-          tools: "Komanda işi, Real Kliniki Datasetlər, GitHub",
-          details: "2 həftəlik intensiv komanda layihəsi. Tələbələr real elmi datasetləri təhlil edib elmi poster hazırlayırlar.",
-          icon: "fa-trophy"
+          title: "Filogenetika və Təkamül Ağacları",
+          tools: "Clustal Omega, MEGA, Neighbor-Joining",
+          details: "Çoxsaylı hizalama (MSA), filogenetik ağacların qurulması və növlərarası təkamülün modelləşdirilməsi.",
+          icon: "fa-sitemap"
         },
         {
-          title: "Elmi Poster Sərgisi və Sertifikatlaşdırma",
-          tools: "Elmi Məruzə, Universitet Konfransı",
-          details: "Layihələrin universitet rəhbərliyi və dekanlıq qarşısında təqdimatı, ən yaxşı komandaların mükafatlandırılması.",
+          title: "I Semestr Yekun Qiymətləndirməsi & Bio-Quiz",
+          tools: "Bio-Quiz Platforması, Layihə Nümayişi",
+          details: "Komanda miniproektlərinin təqdimatı, interaktiv bilik yarışması və fəal üzvlərin təltif edilməsi.",
+          icon: "fa-trophy"
+        }
+      ]
+    },
+    {
+      semester: "Qış Düşərgəsi",
+      phase: "Genomics & Python Winter Bootcamp (İntensiv)",
+      weeks: "Yanvar (3 Günlük İntensiv Marafon)",
+      topics: [
+        {
+          title: "Rosalind Alqoritmik Həllər Marafonu",
+          tools: "Rosalind.info, Python 3, GitHub",
+          details: "Mürəkkəb bioinformatika proqramlaşdırma məsələlərinin canlı laboratoriya həlli və kod optimallaşdırması.",
+          icon: "fa-laptop-code"
+        },
+        {
+          title: "Komanda Git Repositoriyası İdarəçiliyi",
+          tools: "Git branches, Pull Requests, Code Review",
+          details: "Açıq mənbəli elmi kodların komanda halında GitHub üzərindən koordinasiyası və sınaqdan keçirilməsi.",
+          icon: "fa-code-branch"
+        }
+      ]
+    },
+    {
+      semester: "II Semestr (Hissə A)",
+      phase: "R, Bioconductor & RNA-Seq Transkriptomika (Həftə 15–21)",
+      weeks: "Fevral – Mart (7 Həftə)",
+      topics: [
+        {
+          title: "R Dili və RStudio Ekosisteminə Giriş",
+          tools: "RStudio, Tidyverse, dplyr, tidyr",
+          details: "Vektorlaşdırılmış hesablama, böyük biologiya cədvəllərinin təmizlənməsi və statistik xülasəsi.",
+          icon: "fa-r"
+        },
+        {
+          title: "ggplot2 ilə Nəşr Səviyyəli Elmi Qrafiklər",
+          tools: "ggplot2, Boxplot, PCA, Scatterplot",
+          details: "Bioloji paylanmaların, gen ekspressiya dispersiyalarının yüksək dəqiqlikli vizuallaşdırılması.",
+          icon: "fa-chart-simple"
+        },
+        {
+          title: "Bioconductor və Genom Koordinatları",
+          tools: "Bioconductor, GenomicRanges, GRanges",
+          details: "Genom intervalları ilə iş, ekzon kəsişmələri və transkript annotasiyalarının avtomatlaşdırılması.",
+          icon: "fa-diagram-project"
+        },
+        {
+          title: "NGS Texnologiyaları & Keyfiyyət Nəzarəti",
+          tools: "FastQC, Trimmomatic, MultiQC",
+          details: "Next-Generation Sequencing ilkin xam oxunuşlarının adapterlərdən təmizlənməsi və keyfiyyət filtrləri.",
+          icon: "fa-filter"
+        },
+        {
+          title: "RNA-Seq: Oxunuşların Genoma Uyğunlaşdırılması",
+          tools: "HISAT2, STAR, Samtools, BAM",
+          details: "DNT/RNT oxunuşlarının insan referans genomuna (GRCh38) xəritələnməsi və sayım cədvəlləri.",
+          icon: "fa-microchip"
+        },
+        {
+          title: "Diferensial Gen İfadəsi (DGE Analizi)",
+          tools: "DESeq2, edgeR, Read Counts",
+          details: "Normal və xərçəng toxumaları arasında statistik əhəmiyyətli dərəcədə fərqlənən genlərin aşkarlanması.",
+          icon: "fa-chart-line"
+        },
+        {
+          title: "Qabaqcıl RNA-Seq: Volcano & Heatmap",
+          tools: "EnhancedVolcano, ComplexHeatmap, pheatmap",
+          details: "Volcano qrafiki ilə əsas genlərin vurğulanması və çoxsaylı nümunələrin klasterləşdirilmiş istilik xəritəsi.",
+          icon: "fa-fire"
+        }
+      ]
+    },
+    {
+      semester: "II Semestr (Hissə B)",
+      phase: "Süni İntellekt, Dərman Dokinqi & WCU Hakaton (Həftə 22–28)",
+      weeks: "Aprel – May (7 Həftə)",
+      topics: [
+        {
+          title: "Funksional Zənginləşdirmə: GO & KEGG",
+          tools: "clusterProfiler, STRING-DB, Pathway Analysis",
+          details: "Fərqlənən genlərin hüceyrəvi prosesləri və biokimyəvi siqnal yolları üzrə statistik testləri (GSEA).",
+          icon: "fa-network-wired"
+        },
+        {
+          title: "Journal Club #2: Dəqiq Onkologiya",
+          tools: "Cell / Nature Reviews Genetics Müzakirəsi",
+          details: "Şəxsiləşdirilmiş xərçəng müalicəsində mutasiya profilləri və immunoterapiya biomarkerlərinin təhlili.",
+          icon: "fa-book-open"
+        },
+        {
+          title: "Molekulyar Dokinq və Kompüter Dərman Dizaynı",
+          tools: "AutoDock Vina, PyMOL, Discovery Studio",
+          details: "Xərçəng hədəf zülalının aktiv cibi ilə kiçik molekullu dərman namizədinin virtual bağlanma enerjisi (ΔG).",
+          icon: "fa-capsules"
+        },
+        {
+          title: "Bioinformatikada Maşın Öyrənməsi (ML)",
+          tools: "Scikit-Learn, Random Forest, SVM",
+          details: "Xəstəliklərin klinik və genomik göstəriciləri əsasında diaqnostik təsnifat modellərinin qurulması.",
+          icon: "fa-robot"
+        },
+        {
+          title: "WCU Bio-Data Hakatonu: Başlanğıc & Datasetlər",
+          tools: "Kaggle, Real Klinik Datasetlər, GitHub",
+          details: "Hakaton elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik verilənlərinin təqdimi və hipotezlər.",
+          icon: "fa-flag-checkered"
+        },
+        {
+          title: "Hakaton: Komanda Tədqiqatı və Mentorluq",
+          tools: "Mentor Dəstəyi, Kod Yoxlanışı",
+          details: "Komandaların bioinformatik analizlərinin yekunlaşdırılması, elmi posterlərin və nəticələrin tərtibi.",
+          icon: "fa-users"
+        },
+        {
+          title: "İllik Elmi Sərgi, Konfrans & Sertifikatlaşdırma",
+          tools: "WCU Böyük Konfrans Zalı, Poster Müdafiəsi",
+          details: "Rektorluq və dəvət olunmuş alimlər qarşısında layihə müdafiəsi, qalib komandaların və məzunların mükafatlandırılması.",
           icon: "fa-award"
         }
       ]

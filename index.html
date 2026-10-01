@@ -503,14 +503,77 @@
 
     <!-- 3. SECTION: CURRICULUM & ROADMAP -->
     <section id="curriculum" class="app-section hidden space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Akademik İnkişaf Xəritəsi</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">2026/2027 İllik Tədris Proqramı</h2>
-        <p class="text-xs sm:text-sm text-slate-400">
-          2 semestr, 8 əsas fəaliyyət modulu və real bioinformatika layihələri ilə zənginləşdirilmiş praktiki proqram.
-        </p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Akademik Tədris Sillabusu</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">2026/2027 İllik Fəaliyyət Planı və Tədris Proqramı</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-3xl">
+            2 semestr, 28 həftəlik akademik plan, Qış Düşərgəsi, praktiki laboratoriya vörkşopları, Journal Club və WCU Bio-Data Hakatonunu əhatə edən tam proqram.
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <a href="docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf" download class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-pdf text-rose-400"></i> Sillabus (PDF)
+          </a>
+          <a href="docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx" download class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-word text-blue-400"></i> Sillabus (Word)
+          </a>
+        </div>
       </div>
 
+      <!-- Learning Outcomes Banner -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-800/40 space-y-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-teal-400"></i> Proqramın Əsas Təlim Nəticələri (Key Learning Outcomes)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-300">
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-terminal text-teal-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">Linux & Python Alqoritmləri</strong>
+              <span>Biopython və Bash ilə böyük genom fayllarının süzülməsi və avtomatlaşdırılması.</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-database text-cyan-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">Omics Məlumat Bazaları</strong>
+              <span>NCBI, UniProt, Ensembl, PDB və TCGA platformalarından proqramlı axtarış və analiz.</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-cubes text-emerald-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">AlphaFold & Struktur Biologiyası</strong>
+              <span>Zülalların 3D modelləşdirilməsi, PyMOL və AutoDock Vina ilə dərman dokinqi.</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-chart-line text-amber-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">R & RNA-Seq Transkriptomika</strong>
+              <span>Bioconductor və DESeq2 ilə diferensial gen ifadəsi, Volcano plot və istilik xəritələri.</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-brain text-purple-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">Biotibbi Süni İntellekt (ML)</strong>
+              <span>Xərçəng və genetik xəstəliklərin biomarkerləri üçün maşın öyrənməsi təsnifatı.</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
+            <i class="fa-solid fa-trophy text-rose-400 mt-0.5"></i>
+            <div>
+              <strong class="text-white block mb-0.5">WCU Bio-Data Hakatonu</strong>
+              <span>Real xəstəlik datasetləri üzərində komanda araşdırması, poster hazırlığı və elmi müdafiə.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curriculum Modules List (Rendered by app.js) -->
       <div id="curriculumContainer" class="space-y-8">
         <!-- Rendered by app.js -->
       </div>
@@ -944,141 +1007,284 @@
 
     <!-- 8. SECTION: MEMBERSHIP APPLICATION FORM (KLUB ÜZVLÜYÜ) -->
     <section id="register" class="app-section hidden space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Qeydiyyat</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">WCU Bioinformatika Klubuna Qoşul</h2>
-        <p class="text-xs sm:text-sm text-slate-400">
-          Biologiya, biotexnologiya və ya İT sahəsində təhsil almağınızdan asılı olmayaraq, klubumuz hər bir fəal tələbə üçün açıqdır!
-        </p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi Qeydiyyat və Səriştə Diaqnostikası</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">WCU Bioinformatika Klubuna Üzvlük Anketi</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
+            Biologiya, biotexnologiya və ya İT sahəsində təhsil almağınızdan asılı olmayaraq, klubumuz hər bir maraqlı tələbə üçün açıqdır. Formanı dolduraraq fərdi inkişaf və layihə komandalarına qoşulun!
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <a href="docs/05_Uzvluk_Formasi.pdf" download class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-pdf text-rose-400"></i> Anket Formu (PDF)
+          </a>
+          <a href="docs/05_Uzvluk_Formasi.docx" download class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-word text-blue-400"></i> Anket Formu (Word)
+          </a>
+        </div>
       </div>
 
-      <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-10 rounded-3xl border border-slate-800">
-        <form id="membershipApplicationForm" class="space-y-6 text-sm">
+      <div class="max-w-4xl mx-auto glass-panel p-6 sm:p-10 rounded-3xl border border-slate-800">
+        <form id="membershipApplicationForm" class="space-y-8 text-sm">
           
           <!-- Section 1: Personal Info -->
           <div class="space-y-4">
             <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-user-tag"></i> 1. Şəxsi Məlumatlar
+              <i class="fa-solid fa-user-tag text-teal-400"></i> 1. Şəxsi və Əlaqə Məlumatları
             </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
                 <label class="block text-xs font-medium text-slate-300 mb-1">Ad və Soyad: *</label>
-                <input type="text" id="appFullName" required placeholder="Məs: Aysel Məmmədova" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+                <input type="text" id="appFullName" required placeholder="Məs: Aysel Məmmədova" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
               <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Ata Adı:</label>
+                <input type="text" id="appPatronymic" placeholder="Məs: Rəşad qızı" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">Universitet / Şəxsi E-poçt: *</label>
-                <input type="email" id="appEmail" required placeholder="ad.soyad@wcu.edu.az" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+                <input type="email" id="appEmail" required placeholder="ad.soyad@wcu.edu.az və ya gmail" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Əlaqə Nömrəsi (WhatsApp aktiv): *</label>
+                <input type="tel" id="appPhone" required placeholder="+994 50 123 45 67" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Əlaqə Nömrəsi (WhatsApp aktiv): *</label>
-              <input type="tel" id="appPhone" required placeholder="+994 50 123 45 67" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+              <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn və ya GitHub Profili (əgər varsa):</label>
+              <input type="url" id="appProfileUrl" placeholder="https://linkedin.com/in/... və ya https://github.com/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
             </div>
           </div>
 
           <!-- Section 2: Academic Info -->
           <div class="space-y-4">
             <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-graduation-cap"></i> 2. Akademik Məlumatlar
+              <i class="fa-solid fa-graduation-cap text-teal-400"></i> 2. Akademik Təhsil Məlumatları
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">Məktəb / Fakültə: *</label>
-                <select id="appFaculty" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500">
-                  <option value="Yüksək Texnologiyalar və Təbiət Elmləri">Yüksək Texnologiyalar və Təbiət Elmləri</option>
+                <select id="appFaculty" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Yüksək Texnologiyalar və Təbiət Elmləri">Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi</option>
                   <option value="Mühəndislik Məktəbi">Mühəndislik Məktəbi</option>
-                  <option value="Biznes və İqtisadiyyat">Biznes və İqtisadiyyat</option>
-                  <option value="Digər">Digər</option>
+                  <option value="Biznes və İqtisadiyyat Məktəbi">Biznes və İqtisadiyyat Məktəbi</option>
+                  <option value="Digər">Digər Məktəb</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">İxtisasınız: *</label>
-                <input type="text" id="appMajor" required placeholder="Biotexnologiya, İT, və s." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500" />
+                <input type="text" id="appMajor" required placeholder="Biotexnologiya, Biologiya, İT, və s." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">Təhsil pilləsi və Kurs: *</label>
-                <select id="appCourse" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500">
-                  <option value="1-ci kurs (Bakalavr)">1-ci kurs (Bakalavr)</option>
-                  <option value="2-ci kurs (Bakalavr)">2-ci kurs (Bakalavr)</option>
-                  <option value="3-cü kurs (Bakalavr)">3-cü kurs (Bakalavr)</option>
-                  <option value="4-cü kurs (Bakalavr)">4-cü kurs (Bakalavr)</option>
-                  <option value="Magistratura / Doktorantura">Magistratura / Doktorantura</option>
+                <select id="appCourse" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Bakalavr (I kurs)">Bakalavr (I kurs)</option>
+                  <option value="Bakalavr (II kurs)">Bakalavr (II kurs)</option>
+                  <option value="Bakalavr (III kurs)">Bakalavr (III kurs)</option>
+                  <option value="Bakalavr (IV kurs)">Bakalavr (IV kurs)</option>
+                  <option value="Magistratura">Magistratura</option>
+                  <option value="Doktorantura">Doktorantura</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Tədris Dili:</label>
+                <select id="appStudyLang" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                  <option value="İngilis bölməsi">İngilis bölməsi</option>
+                  <option value="Rus bölməsi">Rus bölməsi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Cari ÜÖMG / GPA (istəyə bağlı):</label>
+                <input type="text" id="appGpa" placeholder="Məsələn: 82.4 / 100" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Technical Skills & Diagnostic -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-teal-400"></i> 3. Texniki və Elmi Səriştənin İlkin Diaqnostikası
+            </h4>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-2">Proqramlaşdırma təcrübəniz hansı səviyyədədir?:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Heç biri (Sıfırdan öyrənmək istəyirəm)" checked class="text-teal-500 focus:ring-teal-500" />
+                  <span>Heç bir təcrübəm yoxdur (Sıfırdan öyrənmək istəyirəm)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Başlanğıc (Təməl sintaksisi bilirəm)" class="text-teal-500 focus:ring-teal-500" />
+                  <span>Başlanğıc (Təməl sintaksis, dəyişənlər və şərtlər)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                  <input type="radio" name="progSkill" value="Orta (Python/R skriptləri yaza bilirəm)" class="text-teal-500 focus:ring-teal-500" />
+                  <span>Orta (Python və ya R ilə skriptlər yaza bilirəm)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                  <input type="radio" name="progSkill" value="İrəli (OOP, data analizi, alqoritmlər)" class="text-teal-500 focus:ring-teal-500" />
+                  <span>İrəli (OOP, data analizi, mürəkkəb alqoritmlər)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-2">Bələd olduğunuz və ya istifadə etdiyiniz proqramlaşdırma dilləri və alətlər:</label>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="Python" class="text-teal-500" /> Python (və ya Biopython)
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="R / RStudio" class="text-teal-500" /> R / RStudio
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="Linux / Bash" class="text-teal-500" /> Linux / Bash Terminal
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="Git & GitHub" class="text-teal-500" /> Git & GitHub
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="C / C++" class="text-teal-500" /> C / C++
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                  <input type="checkbox" name="toolsCheck" value="SQL" class="text-teal-500" /> SQL Verilənlər Bazası
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-2">Bioloji verilənlər bazaları və proqram təminatı ilə tanışlığınız:</label>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="NCBI / BLAST" class="text-cyan-500" /> NCBI (GenBank, BLAST)
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="UniProt" class="text-cyan-500" /> UniProt
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="RCSB PDB" class="text-cyan-500" /> RCSB PDB (Protein Data Bank)
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="PyMOL / ChimeraX" class="text-cyan-500" /> PyMOL / UCSF Chimera
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="AlphaFold DB" class="text-cyan-500" /> AlphaFold Database
+                </label>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                  <input type="checkbox" name="bioToolsCheck" value="Ensembl" class="text-cyan-500" /> Ensembl Genome Browser
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Bioloji və tibbi baza fənləri üzrə bilik səviyyəniz:</label>
+                <select id="appBioKnowledge" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Güclü biologiya bazam var (Genetika, Molekulyar biologiya)">Güclü biologiya bazam var (Genetika, Molekulyar biologiya)</option>
+                  <option value="Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)">Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)</option>
+                  <option value="İT / Mühəndislik yönümlüyəm (Bioloji konseptləri sıfırdan öyrənmək istəyirəm)">İT / Mühəndislik yönümlüyəm (Bioloji konseptləri öyrənmək istəyirəm)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">İstifadə etdiyiniz əməliyyat sistemi:</label>
+                <select id="appOsType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Windows">Windows (10/11)</option>
+                  <option value="macOS">macOS (Apple Silicon / Intel)</option>
+                  <option value="Linux / Ubuntu">Linux (Ubuntu / Debian / digər)</option>
+                  <option value="Yalnız universitet laboratoriyası">Şəxsi noutbukum yoxdur (Universitet kompüterləri)</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <!-- Section 3: Technical Skills -->
+          <!-- Section 4: Research Tracks -->
           <div class="space-y-4">
             <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-laptop-code"></i> 3. Texniki və Təcrübə Səviyyəsi
+              <i class="fa-solid fa-dna text-teal-400"></i> 4. Maraq Dairəsi və İxtisaslaşma İstiqamətləri
             </h4>
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-2">Proqramlaşdırma təcrübəniz:</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="radio" name="progSkill" value="Heç biri (Sıfırdan)" checked class="text-teal-600 focus:ring-teal-500" />
-                  <span>Heç bir təcrübəm yoxdur (Öyrənmək istəyirəm)</span>
-                </label>
-                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="radio" name="progSkill" value="Başlanğıc" class="text-teal-600 focus:ring-teal-500" />
-                  <span>Başlanğıc (Təməl sintaksisi bilirəm)</span>
-                </label>
-                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="radio" name="progSkill" value="Orta (Python/R)" class="text-teal-600 focus:ring-teal-500" />
-                  <span>Orta (Python və ya R ilə kiçik skriptlər yaza bilirəm)</span>
-                </label>
-                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="radio" name="progSkill" value="İrəli" class="text-teal-600 focus:ring-teal-500" />
-                  <span>İrəli (Data analizi, alqoritmlər, Git)</span>
-                </label>
-              </div>
+            <p class="text-xs text-slate-400">Sizi ən çox cəlb edən istiqamətləri qeyd edin (birdən çox seçilə bilər):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+                <input type="checkbox" name="tracksCheck" value="Genomika və NGS Analizi" checked class="text-teal-500" />
+                <span>Genomika və NGS Ardıcıllıq Analizi (DNT/RNT sekvensləri)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+                <input type="checkbox" name="tracksCheck" value="Struktur Biologiyası və Dərman Dizaynı" checked class="text-teal-500" />
+                <span>Struktur Biologiyası & AlphaFold Dərman Dizaynı (Dokinq)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+                <input type="checkbox" name="tracksCheck" value="Transkriptomika və RNA-Seq" class="text-teal-500" />
+                <span>Transkriptomika və RNA-Seq Gen İfadəsi (R/Bioconductor)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+                <input type="checkbox" name="tracksCheck" value="Süni İntellekt və Biotibb ML" class="text-teal-500" />
+                <span>Bioinformatikada Süni İntellekt və Maşın Öyrənməsi (AI/ML)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 cursor-pointer sm:col-span-2">
+                <input type="checkbox" name="tracksCheck" value="Filogenetika və Təkamül Ağacları" class="text-teal-500" />
+                <span>Filogenetika və Təkamül Biologiyası (Çoxsaylı hizalama və ağaclar)</span>
+              </label>
             </div>
+          </div>
 
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-2">İşlədiyiniz alətlər (əgər varsa):</label>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="checkbox" name="toolsCheck" value="Python" class="text-teal-600" /> Python
-                </label>
-                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="checkbox" name="toolsCheck" value="R" class="text-teal-600" /> R / RStudio
-                </label>
-                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="checkbox" name="toolsCheck" value="Linux / Bash" class="text-teal-600" /> Linux Terminal
-                </label>
-                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="checkbox" name="toolsCheck" value="Git / GitHub" class="text-teal-600" /> Git & GitHub
-                </label>
-                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
-                  <input type="checkbox" name="toolsCheck" value="NCBI / BLAST" class="text-teal-600" /> NCBI / BLAST
-                </label>
+          <!-- Section 5: Role & Time -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-users-gear text-teal-400"></i> 5. Klubda İştirak Statusu və Vaxt
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Klubda hansı statusda yer almaq istərdiniz?: *</label>
+                <select id="appRoleInterest" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Aktiv Tələbə / Təlim və Seminar İştirakçısı">Aktiv Tələbə / Təlim və Seminar İştirakçısı</option>
+                  <option value="Tədqiqatçı / Layihə və Hakaton Komandası Üzvü">Tədqiqatçı / Layihə və Hakaton Komandası Üzvü</option>
+                  <option value="Könüllü Təşkilatçı (Tədbir təşkili, PR, Dizayn və Texniki dəstək)">Könüllü Təşkilatçı (Tədbir təşkili, PR, Dizayn, Texniki dəstək)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Həftəlik kluba ayıra biləcəyiniz təxmini vaxt: *</label>
+                <select id="appWeeklyTime" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                  <option value="Həftədə 2–4 saat">Həftədə 2–4 saat</option>
+                  <option value="Həftədə 4–6 saat">Həftədə 4–6 saat</option>
+                  <option value="Həftədə 6 saatdan çox">Həftədə 6 saatdan çox</option>
+                </select>
               </div>
             </div>
           </div>
 
-          <!-- Section 4: Motivation -->
+          <!-- Section 6: Motivation -->
           <div class="space-y-4">
             <h4 class="text-sm font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-heart"></i> 4. Motivasiya və Rol
+              <i class="fa-solid fa-heart text-teal-400"></i> 6. Motivasiya Məktubu və Gözləntilər
             </h4>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Klubda hansı statusda iştirak etmək istərdiniz?</label>
-              <select id="appRoleInterest" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
-                <option value="Təlim və vörkşoplarda iştirakçı kimi">Təlim və vörkşoplarda iştirakçı kimi</option>
-                <option value="Elmi tədqiqat və layihə komandası üzvü">Elmi tədqiqat və layihə komandası üzvü</option>
-                <option value="Tədbirlərin təşkilində könüllü köməkçi">Tədbirlərin təşkilində könüllü köməkçi</option>
-              </select>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Niyə məhz WCU Bioinformatika Klubu? (Sizi ən çox cəlb edən səbəb): *</label>
+              <textarea id="appMotivation" rows="3" required placeholder="Gözləntiləriniz, öyrənmək istədiyiniz elmi sahələr və motivasiyanız barədə ətraflı yazın..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs leading-relaxed"></textarea>
             </div>
-
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Niyə Bioinformatika Klubuna qoşulmaq istəyirsiniz? (Motivasiya): *</label>
-              <textarea id="appMotivation" rows="3" required placeholder="Gözləntiləriniz, öyrənmək istədiyiniz mövzular və ya layihə ideyalarınız barədə qısa yazın..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs"></textarea>
+              <label class="block text-xs font-medium text-slate-300 mb-1">1 illik fəaliyyətdən sonra əldə etmək istədiyiniz konkret hədəf və ya layihə ideyası:</label>
+              <textarea id="appYearGoal" rows="2" placeholder="Məs: Şəxsi elmi məqalə hazırlamaq, AlphaFold ilə dərman modeli qurmaq, və ya Hakatonda qalib gəlmək..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs leading-relaxed"></textarea>
             </div>
           </div>
 
-          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-teal-500/20 text-sm transition">
-            <i class="fa-solid fa-paper-plane mr-2"></i> Müraciəti Göndər
+          <!-- Section 7: Pledge -->
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+            <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-300">
+              <input type="checkbox" id="appPledgeCheck" required checked class="mt-0.5 text-teal-500 rounded focus:ring-teal-500" />
+              <span>
+                Qərbi Kaspi Universitetinin daxili intizam qaydalarına, Klub Əsasnaməsinə və akademik dürüstlük prinsiplərinə sadiq qalacağımı, klub komandasında qarşılıqlı hörmət və elmi etika mühitini qoruyacağımı təsdiq edirəm. *
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold rounded-2xl shadow-xl shadow-teal-500/20 text-sm uppercase tracking-wider transition transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Rəsmi Müraciəti Tamamla və Göndər
           </button>
         </form>
       </div>
