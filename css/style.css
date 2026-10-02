@@ -122,3 +122,15 @@ body {
     display: none !important;
   }
 }
+
+/* PWA Standalone Mode Optimizations */
+@media (display-mode: standalone) {
+  nav {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  #pwaInstallBtn,
+  #mobilePwaInstallBtn {
+    display: none !important;
+  }
+}
+

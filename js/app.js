@@ -608,17 +608,29 @@ function initApplicationForm() {
       "_replyto": email
     };
 
-    try {
-      await fetch("https://formsubmit.co/ajax/suleyman.hacizade.232bioing@wcu.edu.az", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(emailPayload)
-      });
-    } catch (err) {
-      console.warn("FormSubmit notice:", err);
+    let sentOnline = false;
+    if (navigator.onLine) {
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/suleyman.hacizade.232bioing@wcu.edu.az", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(emailPayload)
+        });
+        if (res.ok) sentOnline = true;
+      } catch (err) {
+        console.warn("FormSubmit notice (offline və ya şəbəkə gecikməsi):", err);
+      }
+    }
+
+    if (!sentOnline) {
+      // Oflayn rejimdə növbəyə əlavə et
+      if (typeof addToOfflineQueue === "function") {
+        addToOfflineQueue({ type: "application", data: emailPayload });
+      }
+      showToast("Müraciət yerli yaddaşa qeyd edildi. İnternet bərpa olunanda Sədrə sinxronlaşdırılacaq.", "info");
     }
 
     if (submitBtn) {

@@ -9,8 +9,20 @@
   <!-- Favicon & App Icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="alternate icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <link rel="apple-touch-icon" href="favicon.svg" />
   <meta name="theme-color" content="#070e17" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Progressive Web App (PWA) Manifest & Meta Tags -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="application-name" content="WCU Bioinformatika Klubu" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WCU BioClub" />
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,6 +57,19 @@
   <!-- Ambient Light Effects -->
   <div class="gradient-blob blob-1"></div>
   <div class="gradient-blob blob-2"></div>
+
+  <!-- OFFLINE STATUS BANNER -->
+  <div id="offlineBanner" class="hidden fixed top-0 inset-x-0 z-50 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950 px-4 py-2.5 text-center text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-plane-slash text-base animate-pulse"></i>
+        <span><strong>Oflayn Rejim:</strong> İnternet bağlantısı yoxdur. WCU Bioinformatika portalı və hesablayıcı alətləri oflayn rejimdə tam işləyir.</span>
+      </div>
+      <button onclick="dismissOfflineBanner()" class="px-2.5 py-1 rounded-lg bg-black/20 hover:bg-black/40 text-black text-xs font-bold transition">
+        Bağla
+      </button>
+    </div>
+  </div>
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
@@ -98,6 +123,18 @@
 
         <!-- Right Side: Separate Student Register & Single President Login -->
         <div class="hidden sm:flex items-center gap-3">
+          <!-- Network Status Indicator Badge -->
+          <div id="netStatusIndicator" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-medium" title="Şəbəkə statusu">
+            <span id="netStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="netStatusText" class="text-slate-300">Onlayn</span>
+          </div>
+
+          <!-- PWA Install Button (Desktop) -->
+          <button id="pwaInstallBtn" class="hidden px-3.5 py-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-bold items-center gap-1.5 transition shadow-sm hover:scale-105" title="Proqramı cihazınıza quraşdırın (Oflayn işləyir)">
+            <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i>
+            <span>Tətbiqi Quraşdır</span>
+          </button>
+
           <!-- 1. Dedicated Student Membership Registration Button -->
           <button data-target="register" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5">
             <i class="fa-solid fa-user-plus text-slate-950"></i> Kluba Üzvlük
@@ -140,6 +177,10 @@
 
       <!-- Separate Registration & President Login for Mobile -->
       <div class="pt-2 border-t border-slate-800 space-y-2">
+        <button id="mobilePwaInstallBtn" class="hidden w-full text-center py-2.5 rounded-xl bg-cyan-950/90 border border-cyan-500/60 text-cyan-300 font-bold text-xs flex items-center justify-center gap-2 shadow-sm">
+          <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i> Tətbiqi Quraşdır (Oflayn PWA)
+        </button>
+
         <button data-target="register" class="w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-user-plus"></i> Kluba Üzvlük (Qeydiyyat)
         </button>
@@ -1807,6 +1848,41 @@
     </div>
   </footer>
 
+  <!-- iOS PWA Install Modal -->
+  <div id="iosInstallModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <img src="favicon.svg" alt="WCU BioClub" class="w-8 h-8 rounded-lg" />
+          <h3 class="text-base font-bold text-white">Tətbiqi Telefona Quraşdırın</h3>
+        </div>
+        <button onclick="closeIosInstallModal()" class="text-slate-400 hover:text-white p-1 text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        iPhone və iPad cihazlarında WCU Bioinformatika Klubu tətbiqini ana ekrana əlavə edərək internet bağlantısı olmadan da istifadə edə bilərsiniz:
+      </p>
+      <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-200">
+        <div class="flex items-start gap-3">
+          <span class="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">1</span>
+          <span>Safari brauzerinin alt panelindəki <strong>Paylaş</strong> (<i class="fa-solid fa-arrow-up-from-bracket text-teal-400"></i>) düyməsinə toxunun.</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">2</span>
+          <span>Açılan menyuda <strong>"Ana ekrana əlavə et"</strong> (<i class="fa-regular fa-square-plus text-teal-400"></i> / <em>Add to Home Screen</em>) bəndini seçin.</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-[11px] shrink-0 mt-0.5">3</span>
+          <span>Yuxarı sağ küncdəki <strong>Əlavə et</strong> (<em>Add</em>) düyməsini sıxın. Tətbiq birbaşa telefonunuzun ekranına yüklənəcək.</span>
+        </div>
+      </div>
+      <button onclick="closeIosInstallModal()" class="w-full py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs transition">
+        Oldu, anladım
+      </button>
+    </div>
+  </div>
+
   <!-- Application Scripts -->
   <script src="js/data.js"></script>
   <script src="js/doc-contents.js"></script>
@@ -1814,6 +1890,7 @@
   <script src="js/canvas.js"></script>
   <script src="js/president.js"></script>
   <script src="js/members.js"></script>
+  <script src="js/pwa.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -67,6 +67,9 @@ flowchart TD
 Klubun rəsmi veb-saytı `index.html` faylı üzərindən işləyir və GitHub Pages üzərindən dərhal yayımlana bilir.
 
 ### Saytın Əsas İmkanları:
+- 📱 **Progressive Web App (PWA) & Oflayn Rejim:** Tətbiq mobil telefonlara (Android / iOS) və kompüterlərə (Chrome / Edge / Safari / macOS) native tətbiq kimi quraşdırıla bilir və **tamamilə internetsiz (oflayn)** işləyir.
+- 📡 **Service Worker & Keşləmə Texnologiyası:** Saytın bütün nüvə faylları, canlı bioinformatika alətləri, sənədlər və PDF-lər keşlənir, internet kəsildikdə belə tətbiq 0 ms gecikmə ilə açılır.
+- 🔄 **Oflayn Qeydiyyat və Avto-Sinxronizasiya:** İstifadəçi oflayn olarkən edilən müraciətlər yerli yaddaşda saxlanılır və internet bərpa olunan kimi avtomatik Sədrə yönləndirilir.
 - 🧬 **3D DNT Qrafik Heliks Animasiyası:** HTML5 Canvas üzərində interaktiv molekulyar animasiya.
 - 📜 **Əsasnamə və Sənədlər Portalı:** Rəsmi ərizə, nizamnamə və planların brauzerdaxili oxunması və birbaşa PDF/Word yüklənməsi.
 - 🧪 **Canlı Bioinformatika Aləti (SeqAnalyzer):** Brauzerdə DNT təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və zülal translyasiyası.
