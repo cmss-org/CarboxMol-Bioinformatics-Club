@@ -294,7 +294,10 @@
             </p>
           </div>
         </div>
-        <div class="flex items-center gap-3 shrink-0 self-end md:self-center relative z-10">
+        <div class="flex items-center gap-2.5 shrink-0 self-end md:self-center relative z-10 flex-wrap">
+          <button onclick="forceSyncAppUpdates()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition active:scale-95" title="Ən son yenilikləri dərhal yoxla və sinxronlaşdır">
+            <i class="fa-solid fa-arrows-rotate text-teal-400"></i> Yenilə
+          </button>
           <button onclick="handleInstallClick()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition shadow-lg shadow-teal-500/25 active:scale-95">
             <i class="fa-solid fa-cloud-arrow-down"></i> Tətbiqi Quraşdır
           </button>

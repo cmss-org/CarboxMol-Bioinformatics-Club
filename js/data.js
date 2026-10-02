@@ -616,20 +616,61 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-// LocalStorage Helper
+const CURRENT_DATA_VERSION = "2026.10.02.v3";
+
+// LocalStorage Helper və Avtomatik Data Sinxronizatoru
 function getClubData() {
   const stored = localStorage.getItem("wcu_bioinfo_club_data");
   if (!stored) {
-    localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(INITIAL_DATA));
-    return INITIAL_DATA;
+    const fresh = { ...INITIAL_DATA, _dataVersion: CURRENT_DATA_VERSION };
+    localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(fresh));
+    return fresh;
   }
   try {
     const parsed = JSON.parse(stored);
-    // Ensure tasks exist in parsed data
+
+    // Əgər data versiyası köhnəlibsə, yeni sənədlər, sillabus və tapşırıqları dərhal sinxronlaşdır
+    if (parsed._dataVersion !== CURRENT_DATA_VERSION) {
+      console.log("[Data Sync] Yeni versiya aşkarlandı, baza sinxronlaşdırılır...");
+
+      // Nüvə məlumatları yenilə
+      parsed.clubInfo = INITIAL_DATA.clubInfo;
+      parsed.documents = INITIAL_DATA.documents;
+      parsed.curriculum = INITIAL_DATA.curriculum;
+
+      // Tapşırıqları birləşdir: mövcud tələbə həllərini və yeni yaradılan tapşırıqları saxla, amma standart tapşırıqları yenilə
+      parsed.tasks = parsed.tasks || [];
+      INITIAL_DATA.tasks.forEach((defTask) => {
+        const existingIdx = parsed.tasks.findIndex((t) => t.id === defTask.id);
+        if (existingIdx === -1) {
+          parsed.tasks.push(defTask);
+        } else {
+          // Tələbə həllərini qorumaqla təlimat və resursları yenilə
+          parsed.tasks[existingIdx].title = defTask.title;
+          parsed.tasks[existingIdx].category = defTask.category;
+          parsed.tasks[existingIdx].difficulty = defTask.difficulty;
+          parsed.tasks[existingIdx].summary = defTask.summary;
+          parsed.tasks[existingIdx].instructions = defTask.instructions;
+          parsed.tasks[existingIdx].starterCode = defTask.starterCode;
+          parsed.tasks[existingIdx].imageUrl = defTask.imageUrl;
+          parsed.tasks[existingIdx].imageCaption = defTask.imageCaption;
+          parsed.tasks[existingIdx].videoUrl = defTask.videoUrl;
+          parsed.tasks[existingIdx].videoEmbed = defTask.videoEmbed;
+          parsed.tasks[existingIdx].resourceLink = defTask.resourceLink;
+          parsed.tasks[existingIdx].resourceName = defTask.resourceName;
+        }
+      });
+
+      parsed._dataVersion = CURRENT_DATA_VERSION;
+      localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
+    }
+
+    // Əgər tapşırıqlar boşdursa
     if (!parsed.tasks || parsed.tasks.length === 0) {
       parsed.tasks = INITIAL_DATA.tasks;
       localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
     }
+
     return parsed;
   } catch (e) {
     return INITIAL_DATA;
@@ -637,5 +678,6 @@ function getClubData() {
 }
 
 function saveClubData(data) {
+  data._dataVersion = CURRENT_DATA_VERSION;
   localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(data));
 }

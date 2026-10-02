@@ -1,7 +1,6 @@
-// WCU Bioinformatika Klubu - Progressive Web App (PWA) və Oflayn Sinxronizasiya Mühərriki
+// WCU Bioinformatika Klubu - Progressive Web App (PWA) və Canlı Avto-Sinxronizasiya Mühərriki
 
 let deferredInstallPrompt = null;
-
 let swRegistration = null;
 
 // 1. SERVICE WORKER QEYDİYYATI VƏ AVTOMATİK SİNXRONİZASİYA
@@ -14,7 +13,7 @@ function registerServiceWorker() {
           swRegistration = registration;
           console.log('[PWA] Service Worker aktivdir:', registration.scope);
 
-          // Əgər internet varsa dərhal ən son yenilikləri yoxla
+          // Əgər internet varsa dərhal Service Worker yenilənməsini yoxla
           if (navigator.onLine) {
             registration.update().catch(() => {});
           }
@@ -28,7 +27,7 @@ function registerServiceWorker() {
                   console.log('[PWA] Yeni versiya quraşdırıldı. Avtomatik sinxronlaşdırılır...');
                   newWorker.postMessage({ action: 'skipWaiting' });
                   if (typeof showToast === 'function') {
-                    showToast('🔄 Tətbiqə ən son yeniliklər avtomatik sinxronlaşdırıldı!', 'success');
+                    showToast('🔄 Tətbiqə ən son versiya avtomatik yüklənir...', 'info');
                   }
                 }
               });
@@ -39,12 +38,23 @@ function registerServiceWorker() {
           console.warn('[PWA] Service Worker qeydiyyat xətası:', error);
         });
 
-      // Kontroller dəyişdikdə
+      // Service Worker-dən birbaşa aktivləşmə siqnalı gəldikdə səhifəni yenilə
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.action === 'SW_ACTIVATED') {
+          console.log('[PWA] Yeni versiya aktivləşdi. Tətbiq ən son versiya ilə yenilənir...');
+          setTimeout(() => {
+            window.location.reload();
+          }, 600);
+        }
+      });
+
+      // Kontroller dəyişdikdə (Yeni Service Worker idarəetməni ələ aldıqda)
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!refreshing) {
           refreshing = true;
-          console.log('[PWA] Tətbiq ən son versiya ilə sinxronlaşdı.');
+          console.log('[PWA] Tətbiq yeni kontroller ilə yenilənir...');
+          window.location.reload();
         }
       });
     });
@@ -52,25 +62,94 @@ function registerServiceWorker() {
     // Cihaz internetə qoşulduqda ən son yenilikləri dərhal çək
     window.addEventListener('online', () => {
       if (swRegistration) swRegistration.update().catch(() => {});
+      checkAppVersionSync();
     });
 
-    // İstifadəçi tətbiqə/taba qayıtdıqda arxa fonda yenilənməni yoxla
+    // İstifadəçi tətbiqə və ya brauzer tabına qayıtdıqda arxa fonda yoxla
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && navigator.onLine && swRegistration) {
-        swRegistration.update().catch(() => {});
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        if (swRegistration) swRegistration.update().catch(() => {});
+        checkAppVersionSync();
       }
     });
 
-    // Hər 10 dəqiqədən bir arxa fonda avtomatik sinxronizasiya yoxlanışı
+    // Hər 5 dəqiqədən bir arxa fonda avtomatik sinxronizasiya yoxlanışı
     setInterval(() => {
-      if (navigator.onLine && swRegistration) {
-        swRegistration.update().catch(() => {});
+      if (navigator.onLine) {
+        if (swRegistration) swRegistration.update().catch(() => {});
+        checkAppVersionSync();
       }
-    }, 10 * 60 * 1000);
+    }, 5 * 60 * 1000);
   }
 }
 
-// 2. QURAŞDIRMA (INSTALL PROMPT) İDARƏ EDİLMƏSİ
+// 2. REAL-TIME VERSİYA VƏ CANLI SİNXRONİZASİYA YOXLANILIŞI
+async function checkAppVersionSync(isManual = false) {
+  if (!navigator.onLine) {
+    if (isManual && typeof showToast === 'function') {
+      showToast('Hazırda oflayn rejimdəsiniz. İnternet bərpa olunan kimi ən son yeniliklər avtomatik çəkiləcək.', 'info');
+    }
+    return;
+  }
+
+  try {
+    const res = await fetch(`./version.json?_nocache=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' }
+    });
+    if (!res.ok) return;
+
+    const remoteData = await res.json();
+    const remoteId = remoteData.version + '_' + remoteData.build;
+    const localId = localStorage.getItem('wcu_installed_pwa_version');
+
+    if (localId && localId !== remoteId) {
+      console.log(`[PWA Auto-Sync] Yeni versiya tapıldı: ${remoteId} (Cari: ${localId}). Avtomatik sinxronlaşdırılır...`);
+      localStorage.setItem('wcu_installed_pwa_version', remoteId);
+
+      // Keşləri təmizlə
+      if ('caches' in window) {
+        const cacheKeys = await caches.keys();
+        await Promise.all(cacheKeys.map((k) => caches.delete(k)));
+      }
+
+      // Service Worker yenilə
+      if ('serviceWorker' in navigator && swRegistration) {
+        await swRegistration.update().catch(() => {});
+      }
+
+      if (typeof showToast === 'function') {
+        showToast('🔄 Tətbiqə ən son yeniliklər sinxronlaşdırılır...', 'success');
+      }
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 700);
+    } else {
+      localStorage.setItem('wcu_installed_pwa_version', remoteId);
+      if (isManual && typeof showToast === 'function') {
+        showToast('✅ Tətbiq artıq ən son versiyadadır və tam sinxrondur!', 'success');
+      }
+    }
+  } catch (err) {
+    console.warn('[PWA Auto-Sync] Versiya sorğusu xətası:', err);
+  }
+}
+window.checkAppVersionSync = checkAppVersionSync;
+
+// Əllə məcburi sinxronlaşdırma düyməsi funksiyası
+async function forceSyncAppUpdates() {
+  if (typeof showToast === 'function') {
+    showToast('🔄 Ən son yeniliklər yoxlanılır...', 'info');
+  }
+  if ('serviceWorker' in navigator && swRegistration) {
+    await swRegistration.update().catch(() => {});
+  }
+  await checkAppVersionSync(true);
+}
+window.forceSyncAppUpdates = forceSyncAppUpdates;
+
+// 3. QURAŞDIRMA (INSTALL PROMPT) İDARƏ EDİLMƏSİ
 function initPwaInstallUI() {
   const installBtn = document.getElementById('pwaInstallBtn');
   const mobileInstallBtn = document.getElementById('mobilePwaInstallBtn');
@@ -123,7 +202,6 @@ function initPwaInstallUI() {
   // iOS Safari üçün yoxlanış
   const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
   if (isIos && !isStandalone) {
-    // iOS Safari-də beforeinstallprompt olmur, ona görə düyməni göstərib təlimat təqdim edirik
     if (installBtn) {
       installBtn.classList.remove('hidden');
       installBtn.classList.add('flex');
@@ -154,6 +232,7 @@ async function handleInstallClick() {
     }
   }
 }
+window.handleInstallClick = handleInstallClick;
 
 function openIosInstallModal() {
   const modal = document.getElementById('iosInstallModal');
@@ -167,7 +246,7 @@ function closeIosInstallModal() {
 }
 window.closeIosInstallModal = closeIosInstallModal;
 
-// 3. ŞƏBƏKƏ STATUSU VƏ OFLAYN REJİMİN İDARƏ EDİLMƏSİ
+// 4. ŞƏBƏKƏ STATUSU VƏ OFLAYN REJİMİN İDARƏ EDİLMƏSİ
 function initNetworkStatus() {
   updateNetworkUI(navigator.onLine);
 
@@ -178,6 +257,7 @@ function initNetworkStatus() {
     }
     // Oflayn saxlanılmış növbəni sinxronlaşdır
     syncOfflineQueue();
+    checkAppVersionSync();
   });
 
   window.addEventListener('offline', () => {
@@ -226,7 +306,7 @@ function dismissOfflineBanner() {
 }
 window.dismissOfflineBanner = dismissOfflineBanner;
 
-// 4. OFLAYN NÖVBƏ (OFFLINE QUEUE) VƏ AVTO-SİNXRONİZASİYA
+// 5. OFLAYN NÖVBƏ (OFFLINE QUEUE) VƏ AVTO-SİNXRONİZASİYA
 function addToOfflineQueue(item) {
   try {
     const queue = JSON.parse(localStorage.getItem('wcu_offline_sync_queue') || '[]');
@@ -296,8 +376,9 @@ registerServiceWorker();
 document.addEventListener('DOMContentLoaded', () => {
   initPwaInstallUI();
   initNetworkStatus();
-  // Səhifə açılanda internet varsa dərhal yoxla
+  // Səhifə açılanda dərhal versiyanı və oflayn növbəni yoxla
   if (navigator.onLine) {
     syncOfflineQueue();
+    checkAppVersionSync();
   }
 });

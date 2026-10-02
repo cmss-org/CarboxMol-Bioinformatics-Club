@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.1.0
+// Versiya: 1.2.0
 
-const CACHE_VERSION = 'wcu-bioclub-v1.1.0';
+const CACHE_VERSION = 'wcu-bioclub-v1.2.0';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -18,6 +18,7 @@ const PRECACHE_ASSETS = [
   './js/president.js',
   './js/doc-contents.js',
   './js/pwa.js',
+  './version.json',
   './favicon.svg',
   './assets/favicon.svg',
   './apple-touch-icon.png',
@@ -62,12 +63,21 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((name) => {
           if (name !== CORE_CACHE && name !== RUNTIME_CACHE) {
-            console.log(`[PWA SW] Köhnə keş yeniləndi: ${name}`);
+            console.log(`[PWA SW] Köhnə keş təmizləndi: ${name}`);
             return caches.delete(name);
           }
         })
       );
-    }).then(() => self.clients.claim()) // Bütün aktiv pəncərələri dərhal idarəetməyə götür
+    }).then(() => {
+      return self.clients.claim(); // Bütün aktiv pəncərələri dərhal idarəetməyə götür
+    }).then(() => {
+      // Bütün açıq pəncərələrə və PWA-lara yeni versiyanın aktivləşdiyini xəbər ver
+      return self.clients.matchAll({ type: 'window' }).then((clients) => {
+        clients.forEach((client) => {
+          client.postMessage({ action: 'SW_ACTIVATED', version: CACHE_VERSION });
+        });
+      });
+    })
   );
 });
 
@@ -83,12 +93,28 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
 
+  // 0) VERSION.JSON - Həmişə ən son versiyanı şəbəkədən yoxla (no-cache)
+  if (url.pathname.endsWith('/version.json')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then((networkResponse) => {
+          const copy = networkResponse.clone();
+          caches.open(CORE_CACHE).then((cache) => cache.put(request, copy));
+          return networkResponse;
+        })
+        .catch(async () => {
+          return (await caches.match(request)) || new Response('{"offline": true}', { headers: { 'Content-Type': 'application/json' } });
+        })
+    );
+    return;
+  }
+
   // A) NAVİQASİYA SORĞULARI (HTML səhifəsinin açılması)
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
-          // İnternet olduqda: ən son səhifəni şəbəkədən çək və keşi yenilə
+          // İnternet olduqda: ən son səhifəni şəbəkədən çək və keşi dərhal yenilə
           if (networkResponse && networkResponse.status === 200) {
             const copy = networkResponse.clone();
             caches.open(CORE_CACHE).then((cache) => cache.put('./index.html', copy));
