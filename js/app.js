@@ -160,6 +160,15 @@ function navigateTo(sectionId) {
     activeLink.classList.add("text-teal-400", "border-b-2", "border-teal-400");
   }
 
+  // Mobil alt naviqasiya zolağında aktiv tabı vurğula
+  const mobileTabBtns = document.querySelectorAll(".mobile-tab-btn");
+  mobileTabBtns.forEach(btn => {
+    const isTarget = btn.getAttribute("data-target") === sectionId;
+    btn.classList.toggle("text-teal-400", isTarget);
+    btn.classList.toggle("text-slate-400", !isTarget);
+    btn.classList.toggle("font-bold", isTarget);
+  });
+
   window.location.hash = sectionId;
 
   // Refresh dynamic portals on navigate

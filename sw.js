@@ -17,6 +17,7 @@ const PRECACHE_ASSETS = [
   './js/members.js',
   './js/president.js',
   './js/doc-contents.js',
+  './js/pwa.js',
   './favicon.svg',
   './assets/favicon.svg',
   './apple-touch-icon.png',

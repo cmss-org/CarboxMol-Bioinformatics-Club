@@ -42,6 +42,17 @@
     targetAngleSpeed = 0.015 + (mouseX / width) * 0.02;
   });
 
+  // Mobil və Sensorlu Ekranlar üçün Toxunma (Touch) İdarəetməsi
+  canvas.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      mouseX = (touch.clientX - rect.left) - width / 2;
+      mouseY = (touch.clientY - rect.top) - height / 2;
+      targetAngleSpeed = 0.015 + (mouseX / width) * 0.03;
+    }
+  }, { passive: true });
+
   function draw() {
     ctx.clearRect(0, 0, width, height);
 

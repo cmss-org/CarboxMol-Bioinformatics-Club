@@ -2,7 +2,7 @@
 <html lang="az" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>WCU Bioinformatika Klubu | Western Caspian University</title>
   <meta name="description" content="Qərbi Kaspi Universiteti Bioinformatika Klubu - Hesablama Biologiyası, Genomika, Python, R və Süni İntellekt üzrə Tələbə Tədqiqat Mərkəzi." />
   
@@ -203,7 +203,7 @@
   <!-- ========================================== -->
   <!-- MAIN CONTENT CONTAINER -->
   <!-- ========================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 lg:pb-8">
 
     <!-- 1. SECTION: HOME / HERO -->
     <section id="home" class="app-section space-y-16">
@@ -1506,7 +1506,7 @@
 
   <!-- 4. President Unified Login Modal -->
   <div id="presidentLoginModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden relative">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
       <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-slate-900">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg">
@@ -1522,7 +1522,7 @@
         </button>
       </div>
 
-      <form id="presidentLoginForm" onsubmit="handlePresidentLogin(event)" class="p-6 space-y-4 text-xs">
+      <form id="presidentLoginForm" onsubmit="handlePresidentLogin(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
         <div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-3 text-amber-200 leading-relaxed">
           <i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>
           Bu giriş yalnız WCU Bioinformatika Klubu Sədri <strong>Süleyman Hacızadə</strong> üçün nəzərdə tutulmuşdur.
@@ -1736,7 +1736,7 @@
 
   <!-- 8. Member Task Submit Modal -->
   <div id="memberTaskSubmitModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-950/40 to-slate-900">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800/60">Tələbə İcrası</span>
@@ -1747,7 +1747,7 @@
         </button>
       </div>
 
-      <form id="taskSubmitForm" onsubmit="MembersPortal.submitTaskSolution(event)" class="p-6 space-y-4 text-xs">
+      <form id="taskSubmitForm" onsubmit="MembersPortal.submitTaskSolution(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
         <input type="hidden" id="taskSubmitTaskId" value="" />
 
         <div>
@@ -1791,7 +1791,7 @@
   <!-- ========================================== -->
   <!-- FOOTER -->
   <!-- ========================================== -->
-  <footer class="mt-auto border-t border-slate-800/80 bg-slate-950/80 py-12 text-xs text-slate-400">
+  <footer class="mt-auto border-t border-slate-800/80 bg-slate-950/80 py-12 pb-24 lg:pb-12 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
         
@@ -1847,6 +1847,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- ========================================== -->
+  <!-- MOBILE / PWA BOTTOM APP DOCK BAR -->
+  <!-- ========================================== -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070e17]/95 backdrop-blur-xl border-t border-slate-800/90 py-1.5 px-3 flex items-center justify-around text-slate-400 text-[10px] font-medium shadow-2xl safe-area-bottom">
+    <button data-target="home" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95 text-teal-400">
+      <i class="fa-solid fa-house text-base mb-0.5"></i>
+      <span>Ana Səhifə</span>
+    </button>
+    <button data-target="biotools" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-cyan-400 active:scale-95">
+      <i class="fa-solid fa-flask-vial text-base mb-0.5"></i>
+      <span>Bio-Alət</span>
+    </button>
+    <button data-target="curriculum" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95">
+      <i class="fa-solid fa-graduation-cap text-base mb-0.5"></i>
+      <span>Sillabus</span>
+    </button>
+    <button data-target="members-portal" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95">
+      <i class="fa-solid fa-list-check text-base mb-0.5"></i>
+      <span>Tapşırıqlar</span>
+    </button>
+    <button data-target="register" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-emerald-400 active:scale-95 text-emerald-400 font-semibold">
+      <i class="fa-solid fa-user-plus text-base mb-0.5"></i>
+      <span>Üzvlük</span>
+    </button>
+  </nav>
 
   <!-- iOS PWA Install Modal -->
   <div id="iosInstallModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">

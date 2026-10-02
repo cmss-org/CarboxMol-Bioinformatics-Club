@@ -123,10 +123,51 @@ body {
   }
 }
 
-/* PWA Standalone Mode Optimizations */
+/* PWA Standalone Mode & Responsive Optimizations */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom on input focus */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth Momentum Scrolling for Touch Devices */
+.overflow-x-auto, .overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Safe Area Inset Support (iPhone Notch, Dynamic Island, Home Bar) */
+.safe-area-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
 @media (display-mode: standalone) {
-  nav {
-    padding-top: env(safe-area-inset-top, 0px);
+  nav.glass-nav {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  }
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input, textarea, pre, code, .font-mono-seq {
+    user-select: text;
+    -webkit-user-select: text;
   }
   #pwaInstallBtn,
   #mobilePwaInstallBtn {
