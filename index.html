@@ -273,6 +273,34 @@
         </div>
       </div>
 
+      <!-- PWA Offline & Automatic Live Synchronization Information Banner -->
+      <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-teal-950/60 via-slate-900/90 to-cyan-950/60 border border-teal-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-2xl relative overflow-hidden group">
+        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex items-start md:items-center gap-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600/30 via-emerald-500/20 to-cyan-400/30 border border-teal-400/40 flex items-center justify-center text-teal-300 text-xl shrink-0 shadow-inner">
+            <i class="fa-solid fa-arrows-rotate animate-spin-slow"></i>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <span>PWA Oflayn Dəstəyi & Ağıllı Avto-Sinxronizasiya</span>
+              </h3>
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                <i class="fa-solid fa-bolt text-[9px]"></i> Bütün Cihazlar & OS
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed max-w-3xl">
+              Bu tətbiqi PWA olaraq yüklədikdən sonra <strong>tamamilə internetsiz (oflayn)</strong> də işlətmək mümkündür və həmçinin sinxrondur. İstənilən cihazınız internetə qoşulduqda ən son yeniliklər, laboratoriya tapşırıqları və elmi məlumatlar <strong>avtomatik olaraq tətbiqinizə çəkilir və tam sinxronlaşır</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 self-end md:self-center relative z-10">
+          <button onclick="handleInstallClick()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition shadow-lg shadow-teal-500/25 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-down"></i> Tətbiqi Quraşdır
+          </button>
+        </div>
+      </div>
+
       <!-- Why Bioinformatics? / Club Pillars -->
       <div class="space-y-6">
         <div class="text-center max-w-2xl mx-auto space-y-2">
@@ -1839,9 +1867,14 @@
 
       </div>
 
-      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4">
-        <p>© 2026 Qərbi Kaspi Universiteti Bioinformatika Klubu. Bütün hüquqlar qorunur.</p>
-        <p class="flex items-center gap-1">
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4 text-center sm:text-left">
+        <div>
+          <p>© 2026 Qərbi Kaspi Universiteti Bioinformatika Klubu. Bütün hüquqlar qorunur.</p>
+          <p class="text-[11px] text-teal-400/80 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-down text-teal-400"></i> PWA Dəstəyi: Quraşdırdıqdan sonra internetsiz işləyir və internet olduqda ən son yenilikləri avtomatik sinxronlaşdırır.
+          </p>
+        </div>
+        <p class="flex items-center gap-1 shrink-0">
           Struktur: <span class="text-teal-400">Klub Sədri & Klub Üzvləri</span>
         </p>
       </div>

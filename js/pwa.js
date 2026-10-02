@@ -2,24 +2,33 @@
 
 let deferredInstallPrompt = null;
 
-// 1. SERVICE WORKER QEYDİYYATI
+let swRegistration = null;
+
+// 1. SERVICE WORKER QEYDİYYATI VƏ AVTOMATİK SİNXRONİZASİYA
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register('./sw.js', { scope: './' })
         .then((registration) => {
-          console.log('[PWA] Service Worker uğurla qeydiyyatdan keçdi:', registration.scope);
+          swRegistration = registration;
+          console.log('[PWA] Service Worker aktivdir:', registration.scope);
 
-          // Yenilənmə yoxlanışı
+          // Əgər internet varsa dərhal ən son yenilikləri yoxla
+          if (navigator.onLine) {
+            registration.update().catch(() => {});
+          }
+
+          // Yeni versiya tapıldıqda
           registration.addEventListener('updatefound', () => {
             const newWorker = registration.installing;
             if (newWorker) {
               newWorker.addEventListener('statechange', () => {
                 if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  console.log('[PWA] Tətbiqin yeni versiyası mövcuddur.');
+                  console.log('[PWA] Yeni versiya quraşdırıldı. Avtomatik sinxronlaşdırılır...');
+                  newWorker.postMessage({ action: 'skipWaiting' });
                   if (typeof showToast === 'function') {
-                    showToast('Tətbiqin yeni versiyası mövcuddur. Yeniləmək üçün səhifəni təzələyin.', 'info');
+                    showToast('🔄 Tətbiqə ən son yeniliklər avtomatik sinxronlaşdırıldı!', 'success');
                   }
                 }
               });
@@ -29,7 +38,35 @@ function registerServiceWorker() {
         .catch((error) => {
           console.warn('[PWA] Service Worker qeydiyyat xətası:', error);
         });
+
+      // Kontroller dəyişdikdə
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          console.log('[PWA] Tətbiq ən son versiya ilə sinxronlaşdı.');
+        }
+      });
     });
+
+    // Cihaz internetə qoşulduqda ən son yenilikləri dərhal çək
+    window.addEventListener('online', () => {
+      if (swRegistration) swRegistration.update().catch(() => {});
+    });
+
+    // İstifadəçi tətbiqə/taba qayıtdıqda arxa fonda yenilənməni yoxla
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && navigator.onLine && swRegistration) {
+        swRegistration.update().catch(() => {});
+      }
+    });
+
+    // Hər 10 dəqiqədən bir arxa fonda avtomatik sinxronizasiya yoxlanışı
+    setInterval(() => {
+      if (navigator.onLine && swRegistration) {
+        swRegistration.update().catch(() => {});
+      }
+    }, 10 * 60 * 1000);
   }
 }
 

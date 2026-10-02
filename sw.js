@@ -1,7 +1,7 @@
-// WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Keşləmə Mühərriki)
-// Versiya: 1.0.0
+// WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
+// Versiya: 1.1.0
 
-const CACHE_VERSION = 'wcu-bioclub-v1';
+const CACHE_VERSION = 'wcu-bioclub-v1.1.0';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -44,14 +44,13 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CORE_CACHE).then(async (cache) => {
-      // Hər bir resursu təhlükəsiz şəkildə keşə əlavə et (biri uğursuz olarsa digərlərini dayandırmasın)
       const cachePromises = PRECACHE_ASSETS.map((url) => {
         return cache.add(new Request(url, { cache: 'reload' })).catch((err) => {
-          console.warn(`[PWA SW] Precache xətası (${url}):`, err.message);
+          console.warn(`[PWA SW] Precache bildirişi (${url}):`, err.message);
         });
       });
       await Promise.all(cachePromises);
-      return self.skipWaiting();
+      return self.skipWaiting(); // Dərhal yeni versiyaya keç
     })
   );
 });
@@ -63,12 +62,12 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((name) => {
           if (name !== CORE_CACHE && name !== RUNTIME_CACHE) {
-            console.log(`[PWA SW] Köhnə keş silinir: ${name}`);
+            console.log(`[PWA SW] Köhnə keş yeniləndi: ${name}`);
             return caches.delete(name);
           }
         })
       );
-    }).then(() => self.clients.claim())
+    }).then(() => self.clients.claim()) // Bütün aktiv pəncərələri dərhal idarəetməyə götür
   );
 });
 
@@ -76,29 +75,32 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
-  // Yalnız GET sorğularını keşlə
+  // Yalnız GET sorğularını idarə et
   if (request.method !== 'GET') {
     return;
   }
 
   const url = new URL(request.url);
+  const isSameOrigin = url.origin === self.location.origin;
 
-  // Naviqasiya sorğuları (Səhifəyə birbaşa daxil olduqda)
+  // A) NAVİQASİYA SORĞULARI (HTML səhifəsinin açılması)
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
-          // Canlı səhifəni keşdə yenilə
-          const copy = networkResponse.clone();
-          caches.open(CORE_CACHE).then((cache) => cache.put('./index.html', copy));
+          // İnternet olduqda: ən son səhifəni şəbəkədən çək və keşi yenilə
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CORE_CACHE).then((cache) => cache.put('./index.html', copy));
+          }
           return networkResponse;
         })
         .catch(async () => {
-          // Oflayn olduqda keşdən index.html təqdim et
+          // İnternet kəsildikdə: keşdən index.html təqdim et
           const cachedIndex = await caches.match('./index.html') || await caches.match('/');
           if (cachedIndex) return cachedIndex;
           return new Response(
-            `<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><title>Oflayn Rejim</title></head><body style="background:#070e17;color:#fff;text-align:center;padding:50px;font-family:sans-serif;"><h1>📡 Oflayn Rejim</h1><p>WCU Bioinformatika Klubu portalı yüklənir...</p></body></html>`,
+            `<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><title>WCU BioClub - Oflayn</title></head><body style="background:#070e17;color:#fff;text-align:center;padding:50px;font-family:sans-serif;"><h1>📡 Oflayn Rejim</h1><p>WCU Bioinformatika Klubu portalı yüklənir...</p></body></html>`,
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })
@@ -106,38 +108,53 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Statik və CDN resursları (Stale-While-Revalidate / Cache-First)
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      // Əgər keşdə varsa, dərhal qaytar, arxa fonda yenilə
-      const fetchPromise = fetch(request)
+  // B) YERLİ LAYİHƏ FAYLLARI (JS, CSS, Sənədlər, İkonlar) - Network-First, Oflaynda Keş
+  if (isSameOrigin) {
+    event.respondWith(
+      fetch(request)
         .then((networkResponse) => {
+          // İnternet olduqda ən son yenilikləri şəbəkədən çək və keşi yenilə
           if (networkResponse && networkResponse.status === 200) {
-            const responseToCache = networkResponse.clone();
-            caches.open(RUNTIME_CACHE).then((cache) => {
-              cache.put(request, responseToCache);
-            });
+            const copy = networkResponse.clone();
+            caches.open(CORE_CACHE).then((cache) => cache.put(request, copy));
           }
           return networkResponse;
         })
-        .catch(() => {
-          // Şəbəkə yoxdursa və keşdə yoxdursa, təhlükəsiz keçid
-          return null;
-        });
+        .catch(async () => {
+          // İnternet yoxdursa: keşdəki nüsxəni dərhal təqdim et
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          if (request.destination === 'image') {
+            return caches.match('./favicon.svg');
+          }
+          return new Response('Offline', { status: 503, statusText: 'Offline' });
+        })
+    );
+    return;
+  }
+
+  // C) XARİCİ CDN VƏ ŞRİFTLƏR (Tailwind, FontAwesome, Google Fonts) - Stale-While-Revalidate
+  event.respondWith(
+    caches.match(request).then((cachedResponse) => {
+      const fetchPromise = fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
 
       return cachedResponse || fetchPromise.then((res) => {
         if (res) return res;
-        // Əgər heç nə tapılmadısa və şəkillər üçündürsə, fallback favicon ver
-        if (request.destination === 'image') {
-          return caches.match('./favicon.svg');
-        }
         return new Response('Offline', { status: 503, statusText: 'Offline' });
       });
     })
   );
 });
 
-// 4. MƏLUMAT MÜBADİLƏSİ (MESSAGES)
+// 4. MƏLUMAT VƏ SİNXRONİZASİYA (MESSAGES)
 self.addEventListener('message', (event) => {
   if (event.data && event.data.action === 'skipWaiting') {
     self.skipWaiting();
