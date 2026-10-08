@@ -1,5 +1,9 @@
 // WCU Bioinformatika Klubu - Əsas İdarəetmə və Naviqasiya Mühərriki
 
+// ==========================================
+// 1. SƏDR (PRESIDENT) AUTENTİFİKASİYASI
+// ==========================================
+
 function isPresidentLoggedIn() {
   return localStorage.getItem("wcu_president_logged_in") === "true";
 }
@@ -7,7 +11,13 @@ window.isPresidentLoggedIn = isPresidentLoggedIn;
 
 function openPresidentLoginModal() {
   const modal = document.getElementById("presidentLoginModal");
-  if (modal) modal.classList.remove("hidden");
+  if (modal) {
+    const userInput = document.getElementById("presidentLoginUsername") || document.getElementById("presidentLoginEmail");
+    const passInput = document.getElementById("presidentLoginPassword");
+    if (userInput) userInput.value = "";
+    if (passInput) passInput.value = "";
+    modal.classList.remove("hidden");
+  }
 }
 window.openPresidentLoginModal = openPresidentLoginModal;
 
@@ -17,57 +27,177 @@ function closePresidentLoginModal() {
 }
 window.closePresidentLoginModal = closePresidentLoginModal;
 
-function handlePresidentLogin(e) {
+// Sədr şifrəsi açıq mətn kimi saxlanılmır — yalnız SHA-256 həşi müqayisə edilir.
+const PRESIDENT_USERNAME = "suleimanhajizadeh";
+const PRESIDENT_PASS_SHA256 = "a1fe8b3b43087f00365cd4d7fd164125ab4e309ea973b14316ac81049bca3da6";
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function handlePresidentLogin(e) {
   if (e) e.preventDefault();
-  const emailInput = document.getElementById("presidentLoginEmail");
+  const userInput = document.getElementById("presidentLoginUsername") || document.getElementById("presidentLoginEmail");
   const passInput = document.getElementById("presidentLoginPassword");
-  const email = (emailInput ? emailInput.value : "").trim().toLowerCase();
+  const username = (userInput ? userInput.value : "").trim();
   const pass = (passInput ? passInput.value : "").trim();
 
-  const validEmails = [
-    "suleyman.hacizade.232bioing@wcu.edu.az",
-    "admin",
-    "suleyman.hacizade",
-    "bioinformatics@wcu.edu.az"
-  ];
-  const validPasswords = ["wcu2026", "suleyman2026", "admin123", "admin2026", "bio2026"];
+  let passHash = "";
+  try {
+    passHash = await sha256Hex(pass);
+  } catch (err) {
+    showToast("Təhlükəsiz giriş yalnız HTTPS bağlantısında mümkündür.", "error");
+    return;
+  }
 
-  if ((validEmails.includes(email) || email.includes("suleyman") || email.includes("admin")) && (validPasswords.includes(pass) || pass === "wcu2026")) {
+  if (username.toLowerCase() === PRESIDENT_USERNAME && passHash === PRESIDENT_PASS_SHA256) {
     localStorage.setItem("wcu_president_logged_in", "true");
+    localStorage.setItem("wcu_president_username", "SuleimanHajizadeh");
     updateAuthUI();
     closePresidentLoginModal();
     showToast("Xoş gəldiniz, Süleyman bəy! Sədr İdarəetmə Paneli aktivləşdirildi.", "success");
     navigateTo("president-portal");
   } else {
-    showToast("E-poçt və ya şifrə yanlışdır! (İlkin şifrə: wcu2026)", "error");
+    showToast("İstifadəçi adı və ya şifrə yanlışdır!", "error");
   }
 }
 window.handlePresidentLogin = handlePresidentLogin;
 
 function logoutPresident() {
   localStorage.removeItem("wcu_president_logged_in");
+  localStorage.removeItem("wcu_president_username");
   updateAuthUI();
   showToast("Sədr hesabından çıxış edildi.", "info");
+  window.location.hash = "home";
   navigateTo("home");
 }
 window.logoutPresident = logoutPresident;
 
+// ==========================================
+// 2. ÜZV (MEMBER) AUTENTİFİKASİYASI
+// ==========================================
+
+function getActiveMemberId() {
+  return localStorage.getItem("wcu_active_member_id") || null;
+}
+window.getActiveMemberId = getActiveMemberId;
+
+function getActiveMember() {
+  const id = getActiveMemberId();
+  if (!id) return null;
+  const data = getClubData();
+  return (data.members || []).find(m => m.id === id || m.username === id) || null;
+}
+window.getActiveMember = getActiveMember;
+
+function isMemberLoggedIn() {
+  return !!getActiveMember();
+}
+window.isMemberLoggedIn = isMemberLoggedIn;
+
+function openMemberLoginModal() {
+  const modal = document.getElementById("memberLoginModal");
+  if (modal) {
+    const u = document.getElementById("memberLoginUsername");
+    const p = document.getElementById("memberLoginPassword");
+    if (u) u.value = "";
+    if (p) p.value = "";
+    modal.classList.remove("hidden");
+  }
+}
+window.openMemberLoginModal = openMemberLoginModal;
+
+function closeMemberLoginModal() {
+  const modal = document.getElementById("memberLoginModal");
+  if (modal) modal.classList.add("hidden");
+}
+window.closeMemberLoginModal = closeMemberLoginModal;
+
+function handleMemberLogin(e) {
+  if (e) e.preventDefault();
+  const userInput = document.getElementById("memberLoginUsername");
+  const passInput = document.getElementById("memberLoginPassword");
+  const username = (userInput ? userInput.value : "").trim().toLowerCase();
+  const password = (passInput ? passInput.value : "").trim();
+
+  if (!username || !password) {
+    showToast("İstifadəçi adı və şifrənizi daxil edin.", "warning");
+    return;
+  }
+
+  const data = getClubData();
+  const member = (data.members || []).find(m => 
+    (m.username && m.username.toLowerCase() === username) || 
+    (m.email && m.email.toLowerCase() === username)
+  );
+
+  if (!member) {
+    showToast("Bu istifadəçi adı ilə qeydiyyatdan keçmiş üzv tapılmadı. Zəhmət olmasa qeydiyyat formasından müraciət edin.", "error");
+    return;
+  }
+
+  if (member.password !== password) {
+    showToast("Giriş şifrəsi yanlışdır!", "error");
+    return;
+  }
+
+  localStorage.setItem("wcu_active_member_id", member.id);
+  closeMemberLoginModal();
+  updateAuthUI();
+  showToast(`Xoş gəldiniz, ${member.fullName}! Üzv paneliniz aktivləşdirildi.`, "success");
+  navigateTo("members-portal");
+}
+window.handleMemberLogin = handleMemberLogin;
+
+function logoutMember() {
+  localStorage.removeItem("wcu_active_member_id");
+  updateAuthUI();
+  showToast("Üzv hesabından çıxış edildi.", "info");
+  navigateTo("members-portal");
+}
+window.logoutMember = logoutMember;
+
+// ==========================================
+// 3. UI VƏ İDARƏETMƏ STATUSU
+// ==========================================
+
 function updateAuthUI() {
-  const loggedIn = isPresidentLoggedIn();
-  const loginBtn = document.getElementById("navPresidentLoginBtn");
-  const portalBtn = document.getElementById("navPresidentPortalBtn");
-  const logoutBtn = document.getElementById("navPresidentLogoutBtn");
-  const mobileLoginBtn = document.getElementById("mobilePresidentLoginBtn");
-  const mobilePortalBtn = document.getElementById("mobilePresidentPortalBtn");
-  const mobileLogoutBtn = document.getElementById("mobilePresidentLogoutBtn");
+  // President state
+  const isPres = isPresidentLoggedIn();
+  const navPresLogin = document.getElementById("navPresidentLoginBtn");
+  const navPresPortal = document.getElementById("navPresidentPortalBtn");
+  const navPresLogout = document.getElementById("navPresidentLogoutBtn");
+  const mobilePresLogin = document.getElementById("mobilePresidentLoginBtn");
+  const mobilePresPortal = document.getElementById("mobilePresidentPortalBtn");
+  const mobilePresLogout = document.getElementById("mobilePresidentLogoutBtn");
 
-  if (loginBtn) loginBtn.classList.toggle("hidden", loggedIn);
-  if (portalBtn) portalBtn.classList.toggle("hidden", !loggedIn);
-  if (logoutBtn) logoutBtn.classList.toggle("hidden", !loggedIn);
+  if (navPresLogin) navPresLogin.classList.toggle("hidden", isPres);
+  if (navPresPortal) navPresPortal.classList.toggle("hidden", !isPres);
+  if (navPresLogout) navPresLogout.classList.toggle("hidden", !isPres);
 
-  if (mobileLoginBtn) mobileLoginBtn.classList.toggle("hidden", loggedIn);
-  if (mobilePortalBtn) mobilePortalBtn.classList.toggle("hidden", !loggedIn);
-  if (mobileLogoutBtn) mobileLogoutBtn.classList.toggle("hidden", !loggedIn);
+  if (mobilePresLogin) mobilePresLogin.classList.toggle("hidden", isPres);
+  if (mobilePresPortal) mobilePresPortal.classList.toggle("hidden", !isPres);
+  if (mobilePresLogout) mobilePresLogout.classList.toggle("hidden", !isPres);
+
+  // Member state
+  const member = getActiveMember();
+  const navMemberLoginBtn = document.getElementById("navMemberLoginBtn");
+  const navMemberBadge = document.getElementById("navMemberBadge");
+  const mobileMemberLoginBtn = document.getElementById("mobileMemberLoginBtn");
+  const mobileMemberBadge = document.getElementById("mobileMemberBadge");
+
+  if (navMemberLoginBtn) navMemberLoginBtn.classList.toggle("hidden", !!member);
+  if (navMemberBadge) {
+    navMemberBadge.classList.toggle("hidden", !member);
+    if (member) navMemberBadge.innerText = "@" + (member.username || "uzv");
+  }
+
+  if (mobileMemberLoginBtn) mobileMemberLoginBtn.classList.toggle("hidden", !!member);
+  if (mobileMemberBadge) {
+    mobileMemberBadge.classList.toggle("hidden", !member);
+    if (member) mobileMemberBadge.innerText = "@" + (member.username || "uzv");
+  }
 }
 window.updateAuthUI = updateAuthUI;
 
@@ -84,23 +214,51 @@ document.addEventListener("DOMContentLoaded", () => {
     RegistrationVideoGuide.init();
   }
 
-  // Load initial portal states
-  if (window.PresidentPortal) {
-    PresidentPortal.renderMetrics();
-    PresidentPortal.renderApplicationsTable();
-    if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
-  }
-  if (window.MembersPortal) {
-    if (MembersPortal.renderTasks) MembersPortal.renderTasks();
-    MembersPortal.renderDiscussions();
-    MembersPortal.renderProgressTracker();
+  // Real-time Sinxronizasiya Dinləyicisi (BroadcastChannel & storage)
+  if (window.SyncEngine) {
+    SyncEngine.listen((msg) => {
+      console.log("[SyncEngine Update Received]:", msg);
+      if (window.PresidentPortal) {
+        PresidentPortal.renderMetrics();
+        PresidentPortal.renderApplicationsTable();
+        if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
+        if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+        if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
+        if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
+      }
+      if (window.MembersPortal && typeof MembersPortal.renderMemberDashboard === "function") {
+        MembersPortal.renderMemberDashboard();
+      }
+    });
   }
 
-  // Handle URL hash routing if present
-  const hash = window.location.hash.replace("#", "");
-  if (hash) {
-    navigateTo(hash);
+  // Handle URL hash routing with strict authentication guard
+  const initialHash = (window.location.hash || "").replace("#", "");
+  if (initialHash === "president-portal" && !isPresidentLoggedIn()) {
+    window.location.hash = "home";
+    navigateTo("home");
+    setTimeout(() => {
+      showToast("Bu idarəetmə bölməsi yalnız Klub Sədri üçün nəzərdə tutulub. Zəhmət olmasa daxil olun.", "warning");
+      openPresidentLoginModal();
+    }, 250);
+  } else if (initialHash) {
+    navigateTo(initialHash);
+  } else {
+    navigateTo("home");
   }
+});
+
+// Dinamik Hash dəyişməsinə nəzarət (URL-ə birbaşa #president-portal yazılarsa qoruma)
+window.addEventListener("hashchange", () => {
+  const hash = (window.location.hash || "").replace("#", "") || "home";
+  if (hash === "president-portal" && !isPresidentLoggedIn()) {
+    window.location.hash = "home";
+    navigateTo("home");
+    showToast("Bu idarəetmə bölməsi yalnız Klub Sədri üçün nəzərdə tutulub. Zəhmət olmasa daxil olun.", "warning");
+    openPresidentLoginModal();
+    return;
+  }
+  navigateTo(hash);
 });
 
 // Toast System
@@ -141,8 +299,10 @@ window.showToast = showToast;
 
 // Navigation and Tab Switching
 function navigateTo(sectionId) {
+  // Strict guard for president portal
   if (sectionId === "president-portal" && !isPresidentLoggedIn()) {
     showToast("Bu idarəetmə bölməsi yalnız Klub Sədri üçün nəzərdə tutulub. Zəhmət olmasa daxil olun.", "warning");
+    window.location.hash = "home";
     openPresidentLoginModal();
     return;
   }
@@ -180,11 +340,18 @@ function navigateTo(sectionId) {
     PresidentPortal.renderMetrics();
     PresidentPortal.renderApplicationsTable();
     if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
+    if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+    if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
+    if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
   }
   if (sectionId === "members-portal" && window.MembersPortal) {
-    if (MembersPortal.renderTasks) MembersPortal.renderTasks();
-    MembersPortal.renderDiscussions();
-    MembersPortal.renderProgressTracker();
+    if (MembersPortal.renderMemberDashboard) {
+      MembersPortal.renderMemberDashboard();
+    } else {
+      if (MembersPortal.renderTasks) MembersPortal.renderTasks();
+      MembersPortal.renderDiscussions();
+      MembersPortal.renderProgressTracker();
+    }
   }
 }
 window.navigateTo = navigateTo;
@@ -951,6 +1118,34 @@ function initApplicationForm() {
     const motivation = document.getElementById("appMotivation").value.trim();
     const yearGoal = document.getElementById("appYearGoal")?.value.trim() || "";
 
+    // Üzvün daxili panel üçün təyin etdiyi login və şifrə
+    let rawUsername = (document.getElementById("appUsername")?.value || "").trim().toLowerCase();
+    let rawPassword = (document.getElementById("appPassword")?.value || "").trim();
+
+    if (!rawUsername) {
+      rawUsername = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") + Math.floor(10 + Math.random() * 89);
+    }
+    if (!rawPassword) {
+      rawPassword = "wcu" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    if (rawUsername.length < 3) {
+      showToast("İstifadəçi adı ən azı 3 simvol olmalıdır.", "warning");
+      return;
+    }
+    if (rawPassword.length < 4) {
+      showToast("Giriş şifrəsi ən azı 4 simvol olmalıdır.", "warning");
+      return;
+    }
+
+    const data = getClubData();
+    data.members = data.members || [];
+    const isTaken = data.members.some(m => (m.username || "").toLowerCase() === rawUsername);
+    if (isTaken) {
+      showToast(`"@${rawUsername}" istifadəçi adı artıq tutulub. Zəhmət olmasa başqa login seçin.`, "warning");
+      return;
+    }
+
     // Gather checked programming tools
     const tools = [];
     document.querySelectorAll('input[name="toolsCheck"]:checked').forEach(cb => tools.push(cb.value));
@@ -973,8 +1168,11 @@ function initApplicationForm() {
       submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Müraciət Sədrə Göndərilir...';
     }
 
+    const memberId = "mem-" + Date.now();
+
     const newApp = {
       id: "app-" + Date.now(),
+      memberId: memberId,
       fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
       email,
       phone,
@@ -984,6 +1182,8 @@ function initApplicationForm() {
       course,
       studyLang,
       gpa,
+      username: rawUsername,
+      password: rawPassword,
       programmingSkill: progSkill,
       tools,
       bioTools,
@@ -999,17 +1199,40 @@ function initApplicationForm() {
       adminNotes: ""
     };
 
-    // Save locally
-    const data = getClubData();
+    // Yeni üzvü birbaşa aktiv hesab olaraq members massivinə əlavə et
+    const newMember = {
+      id: memberId,
+      fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
+      email,
+      phone,
+      faculty,
+      major,
+      course,
+      username: rawUsername,
+      password: rawPassword,
+      registeredAt: new Date().toISOString().slice(0, 10),
+      status: "Aktiv",
+      customTasks: [],
+      notes: []
+    };
+
     data.applications = data.applications || [];
     data.applications.unshift(newApp);
+
+    data.members.unshift(newMember);
     saveClubData(data);
 
-    // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API
+    // Tələbəni dərhal öz daxili panelinə daxil et
+    localStorage.setItem("wcu_active_member_id", memberId);
+    updateAuthUI();
+
+    // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API (Primary + CC)
     const emailPayload = {
       "Ad, Soyad və Ata Adı": fullName + (patronymic ? ` (${patronymic})` : ""),
       "Tələbə E-poçtu": email,
       "Əlaqə Nömrəsi (WhatsApp)": phone,
+      "Təyin Edilmiş Login (@username)": "@" + rawUsername,
+      "Təyin Edilmiş Şifrə (Klub Sədrinə Açıq)": rawPassword,
       "Profil (LinkedIn/GitHub)": profileUrl || "Qeyd edilməyib",
       "Fakültə və İxtisas": `${faculty} - ${major} (${course})`,
       "Tədris Dili və ÜÖMG": `${studyLang} | GPA: ${gpa || "Qeyd edilməyib"}`,
@@ -1023,10 +1246,11 @@ function initApplicationForm() {
       "Həftəlik Ayıra Biləcəyi Vaxt": weeklyTime,
       "Motivasiya Məktubu": motivation,
       "1 İllik Şəxsi Hədəf": yearGoal || "Qeyd edilməyib",
-      "_subject": `🧬 Yeni WCU Bioinformatika Klubu Müraciəti: ${fullName} (${major})`,
+      "_subject": `🧬 Yeni WCU Bioinformatika Klubu Üzvlüyü: ${fullName} (@${rawUsername})`,
       "_template": "table",
       "_captcha": "false",
-      "_replyto": email
+      "_replyto": email,
+      "_cc": "suleyman.hacizade1@gmail.com"
     };
 
     let sentOnline = false;
@@ -1047,11 +1271,10 @@ function initApplicationForm() {
     }
 
     if (!sentOnline) {
-      // Oflayn rejimdə növbəyə əlavə et
       if (typeof addToOfflineQueue === "function") {
         addToOfflineQueue({ type: "application", data: emailPayload });
       }
-      showToast("Müraciət yerli yaddaşa qeyd edildi. İnternet bərpa olunanda Sədrə sinxronlaşdırılacaq.", "info");
+      showToast("Müraciət yerli bazaya qeyd edildi və Sədr panelinə sinxronlaşdırıldı.", "info");
     }
 
     if (submitBtn) {
@@ -1062,27 +1285,41 @@ function initApplicationForm() {
     // Reset Form
     form.reset();
 
+    // Broadcast across tabs and portals
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("NEW_MEMBER_REGISTERED", { memberId, username: rawUsername });
+    }
+
     // Setup direct WhatsApp alert to Suleyman (+994 70 550 69 07)
     const waBtn = document.getElementById("successWhatsAppBtn");
     if (waBtn) {
       const trackSummary = tracks.length ? tracks.join(", ") : "Bioinformatika";
-      const waMsg = `Salam Süleyman bəy! Mən ${fullName}. WCU Bioinformatika Klubuna qeydiyyat anketini tamamladım.\n\nİxtisas: ${major} (${course})\nMaraq sahələrim: ${trackSummary}\nProqramlaşdırma: ${progSkill}\nTel: ${phone}`;
+      const waMsg = `Salam Süleyman bəy! Mən ${fullName}. WCU Bioinformatika Klubuna qeydiyyatdan keçdim.\n\nİstifadəçi adım: @${rawUsername}\nŞifrəm: ${rawPassword}\nİxtisas: ${major} (${course})\nMaraq sahələrim: ${trackSummary}\nTel: ${phone}`;
       waBtn.href = `https://wa.me/994705506907?text=${encodeURIComponent(waMsg)}`;
     }
 
-    // Show congratulation modal
+    // Show congratulation modal with credentials
     const successModal = document.getElementById("appSuccessModal");
     if (successModal) {
-      document.getElementById("successApplicantName").innerText = fullName;
+      const applicantNameEl = document.getElementById("successApplicantName");
+      if (applicantNameEl) applicantNameEl.innerText = fullName;
+
+      const userBadgeEl = document.getElementById("successApplicantUser");
+      if (userBadgeEl) userBadgeEl.innerText = "@" + rawUsername;
+
+      const passBadgeEl = document.getElementById("successApplicantPass");
+      if (passBadgeEl) passBadgeEl.innerText = rawPassword;
+
       successModal.classList.remove("hidden");
     } else {
-      showToast("Müraciətiniz qeydə alındı və Sədrə göndərildi!", "success");
+      showToast(`Təbriklər, ${fullName}! Üzvlük qeydiyyatınız tamamlandı və Sədr panelinə göndərildi!`, "success");
     }
 
     // Refresh president table if active
     if (window.PresidentPortal) {
       PresidentPortal.renderMetrics();
       PresidentPortal.renderApplicationsTable();
+      if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
     }
   });
 }

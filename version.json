@@ -1,6 +1,6 @@
 {
-  "version": "1.3.2",
-  "build": "20261008-1550",
-  "timestamp": 1728388200000,
-  "description": "WCU Bioinformatika Klubu - Tədris planı cədvəllərinin səhifələnmə təkmilləşdirməsi və orijinal klub loqosu"
+  "version": "1.4.0",
+  "build": "20261008-1710",
+  "timestamp": 1791464400000,
+  "description": "WCU Bioinformatika Klubu - Sədr girişinin qorunması, mock dataların silinməsi, üzv paneli və orijinal loqo"
 }

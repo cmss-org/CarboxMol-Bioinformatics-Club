@@ -351,113 +351,11 @@ const INITIAL_DATA = {
     }
   ],
 
-  applications: [
-    {
-      id: "app-101",
-      fullName: "Leyla Məmmədova",
-      email: "l.mammadova@wcu.edu.az",
-      phone: "+994 50 234 56 78",
-      faculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
-      major: "Biotexnologiya",
-      course: "3-cü kurs (Bakalavr)",
-      programmingSkill: "Başlanğıc (Python təməl)",
-      tools: ["Python"],
-      bioDbExp: "Bəli (NCBI ilə işləyib)",
-      roleInterest: "Elmi tədqiqat və layihə komandası",
-      motivation: "Biotexnologiya ixtisası üzrə laboratoriya biliklərimi kompüter analizləri və Biopython ilə birləşdirmək istəyirəm.",
-      dateApplied: "2026-09-28",
-      status: "Təsdiqləndi",
-      adminNotes: "Güclü biologiya bazası var, Python üzrə mentorluq ayrılacaq."
-    },
-    {
-      id: "app-102",
-      fullName: "Rəşad Əliyev",
-      email: "r.aliyev@wcu.edu.az",
-      phone: "+994 55 876 54 32",
-      faculty: "Mühəndislik Məktəbi",
-      major: "Kompüter Mühəndisliyi",
-      course: "2-ci kurs (Bakalavr)",
-      programmingSkill: "İrəli (Python, C++, Linux)",
-      tools: ["Python", "Linux / Bash", "Git & GitHub"],
-      bioDbExp: "Xeyr",
-      roleInterest: "Texniki dəstək və layihə komandası",
-      motivation: "Süni intellekt və alqoritm bacarıqlarımı biologiya və genom data analitikasında tətbiq etmək istəyirəm.",
-      dateApplied: "2026-09-29",
-      status: "Gözləyir",
-      adminNotes: "Python və alqoritm səviyyəsi yüksəkdir, komanda layihələrində developer rolu üçün uyğundur."
-    },
-    {
-      id: "app-103",
-      fullName: "Aytən Quliyeva",
-      email: "a.quliyeva@wcu.edu.az",
-      phone: "+994 70 345 67 89",
-      faculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
-      major: "Biologiya",
-      course: "1-ci kurs (Bakalavr)",
-      programmingSkill: "Heç biri (Sıfırdan öyrənmək istəyir)",
-      tools: ["Heç biri"],
-      bioDbExp: "Xeyr",
-      roleInterest: "Təlim və vörkşoplarda iştirakçı kimi",
-      motivation: "Bioinformatika sahəsinə böyük marağım var, sıfırdan proqramlaşdırma və data analizi öyrənmək arzusundayam.",
-      dateApplied: "2026-09-30",
-      status: "Gözləyir",
-      adminNotes: "Təlim qrupuna daxil edilə bilər."
-    },
-    {
-      id: "app-104",
-      fullName: "Kamran Nəsirov",
-      email: "k.nasirov@wcu.edu.az",
-      phone: "+994 51 654 32 10",
-      faculty: "Mühəndislik Məktəbi",
-      major: "İnformasiya Texnologiyaları",
-      course: "3-cü kurs (Bakalavr)",
-      programmingSkill: "Orta (Python, R, Git)",
-      tools: ["Python", "R", "Git & GitHub"],
-      bioDbExp: "Bəli",
-      roleInterest: "Layihə və Hakaton komandası",
-      motivation: "Data Science və maşın öyrənməsi ilə xərçəng biomarkerlərini proqnozlaşdıran layihələrdə iştirak etmək istəyirəm.",
-      dateApplied: "2026-10-01",
-      status: "Gözləyir",
-      adminNotes: ""
-    }
-  ],
-
-  discussions: [
-    {
-      id: "disc-1",
-      author: "Klub Sədri",
-      role: "Sədr",
-      avatar: "👑",
-      date: "Dünən, 18:40",
-      title: "Xoş Gəldiniz! İlk seminarımız üçün hazırlıq",
-      content: "Hörmətli üzvlər! İlk dərsimizdə Google Colab üzərində Biopython mühitini test edəcəyik. Kompüterlərinizə Python və VS Code quraşdırmaqda çətinlik çəkənlər birbaşa bizə müraciət edə bilərlər.",
-      replies: [
-        {
-          author: "Leyla Məmmədova",
-          role: "Üzv",
-          date: "Dünən, 20:15",
-          text: "Mən artıq Google Colab-da Biopython test skriptini yoxladım, hər şey problemsiz işləyir!"
-        }
-      ]
-    },
-    {
-      id: "disc-2",
-      author: "Rəşad Əliyev",
-      role: "Üzv",
-      avatar: "💻",
-      date: "Bu gün, 09:20",
-      title: "AlphaFold 3 barədə yeni elmi məqalə",
-      content: "Dostlar, DeepMind-in AlphaFold 3 modeli zülallarla yanaşı DNT, RNT və liqand qarşılıqlı təsirlərini də proqnozlaşdıra bilir. Journal Club-da bu məqaləni müzakirə edəkmi?",
-      replies: [
-        {
-          author: "Klub Sədri",
-          role: "Sədr",
-          date: "Bu gün, 10:05",
-          text: "Əla təklifdir! Noyabr ayındakı Journal Club gündəliyinə bu məqaləni daxil edirik."
-        }
-      ]
-    }
-  ],
+  applications: [],
+  members: [],
+  discussions: [],
+  memberCustomTasks: [],
+  memberNotes: [],
 
   tasks: [
     {
@@ -504,34 +402,7 @@ gc_content = 100 * float(dna.count("G") + dna.count("C")) / len(dna)
 print(f"GC nisbəti: {gc_content:.2f}%")`,
       resourceLink: "https://colab.research.google.com",
       resourceName: "Google Colab-da Başla",
-      submissions: [
-        {
-          id: "sub-1",
-          studentName: "Leyla Məmmədova",
-          studentEmail: "l.mammadova@wcu.edu.az",
-          studentFaculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
-          submissionDate: "2026-10-01 14:30",
-          solutionUrl: "https://colab.research.google.com/drive/example-leyla",
-          notes: "SARS-CoV-2 genomunu təhlil etdim, ümumi GC faizi 37.97% təşkil etdi. Spike zülalının ORF seqmentini ayrıca FASTA kimi saxladım.",
-          status: "Təsdiqləndi (Əla)",
-          grade: "95 / 100",
-          presidentFeedback: "Əla işdir, Leyla! Xüsusilə sliding window qrafikinin qurulması çox dəqiq icra edilib. Növbəti mərhələdə PyMOL ilə zülalın 3D strukturunu vizuallaşdırmağa keçə bilərsən.",
-          feedbackDate: "2026-10-01 16:00"
-        },
-        {
-          id: "sub-2",
-          studentName: "Rəşad Əliyev",
-          studentEmail: "r.aliyev@wcu.edu.az",
-          studentFaculty: "Mühəndislik Məktəbi (Kompüter Mühəndisliyi)",
-          submissionDate: "2026-10-01 15:45",
-          solutionUrl: "https://github.com/rashad-wcu/bio-task1",
-          notes: "GitHub repozitoriyasında Python skripti və test FASTQ faylı yerləşdirdim. Needleman-Wunsch alqoritmini də əlavə etdim.",
-          status: "Gözləyir",
-          grade: "",
-          presidentFeedback: "",
-          feedbackDate: ""
-        }
-      ]
+      submissions: []
     },
     {
       id: "task-102",
@@ -596,21 +467,7 @@ set ray_opaque_background, 0
 png spike_rbd_render.png, dpi=300`,
       resourceLink: "https://www.rcsb.org/structure/6VXX",
       resourceName: "RCSB PDB 6VXX Səhifəsi",
-      submissions: [
-        {
-          id: "sub-3",
-          studentName: "Kamran Nəsirov",
-          studentEmail: "k.nasirov@wcu.edu.az",
-          studentFaculty: "Mühəndislik Məktəbi",
-          submissionDate: "2026-10-01 16:10",
-          solutionUrl: "https://drive.google.com/drive/folders/example-kamran",
-          notes: "PyMOL-da RBD sahəsini sarı səthlə render etdim və AlphaFold pLDDT qrafiki ilə müqayisə etdim. Skrinşotlar qovluqdadır.",
-          status: "Təsdiqləndi (Əla)",
-          grade: "90 / 100",
-          presidentFeedback: "Struktur renderi çox aydın alınıb. RBD sahəsinin səthi dəqiqliklə seçilib. Təbriklər!",
-          feedbackDate: "2026-10-01 16:50"
-        }
-      ]
+      submissions: []
     },
     {
       id: "task-103",
@@ -657,13 +514,105 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.08.v4";
+const CURRENT_DATA_VERSION = "2026.10.08.v6_clean_real";
+
+// Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
+const SyncEngine = {
+  channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("wcu_bio_sync_channel") : null,
+  broadcast(type, payload = {}) {
+    if (this.channel) {
+      try {
+        this.channel.postMessage({ type, payload, timestamp: Date.now() });
+      } catch (e) {
+        console.warn("SyncEngine broadcast error:", e);
+      }
+    }
+  },
+  listen(callback) {
+    if (this.channel) {
+      this.channel.onmessage = (event) => {
+        if (event && event.data) callback(event.data);
+      };
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === "wcu_bioinfo_club_data") {
+        callback({ type: "STORAGE_UPDATED", timestamp: Date.now() });
+      }
+    });
+  }
+};
+window.SyncEngine = SyncEngine;
+
+// Köhnə uydurma (mock) dataları təmizləyən süzgəc
+function purgeMockData(data) {
+  if (!data) return;
+
+  const mockNames = [
+    "leyla məmmədova", "leyla mammadova",
+    "rəşad əliyev", "rashad aliyev",
+    "aytən quliyeva", "ayten quliyeva",
+    "kamran nəsirov", "kamran nasirov"
+  ];
+  const mockAppIds = ["app-101", "app-102", "app-103", "app-104"];
+
+  // 1. Tətbiqləri təmizlə
+  if (Array.isArray(data.applications)) {
+    data.applications = data.applications.filter(app => {
+      if (mockAppIds.includes(app.id)) return false;
+      const lowerName = (app.fullName || "").toLowerCase();
+      if (mockNames.some(m => lowerName.includes(m))) return false;
+      return true;
+    });
+  } else {
+    data.applications = [];
+  }
+
+  // 2. Mock üzvləri təmizlə
+  if (Array.isArray(data.members)) {
+    data.members = data.members.filter(mem => {
+      const lowerName = (mem.fullName || "").toLowerCase();
+      return !mockNames.some(m => lowerName.includes(m));
+    });
+  } else {
+    data.members = [];
+  }
+
+  // 3. Mock müzakirələri təmizlə
+  if (Array.isArray(data.discussions)) {
+    data.discussions = data.discussions.filter(disc => {
+      if (["disc-1", "disc-2"].includes(disc.id)) return false;
+      const lowerAuthor = (disc.author || "").toLowerCase();
+      return !mockNames.some(m => lowerAuthor.includes(m));
+    });
+  } else {
+    data.discussions = [];
+  }
+
+  // 4. Tapşırıqlardakı mock tələbə həllərini təmizlə
+  if (Array.isArray(data.tasks)) {
+    data.tasks.forEach(t => {
+      if (Array.isArray(t.submissions)) {
+        t.submissions = t.submissions.filter(s => {
+          if (["sub-1", "sub-2", "sub-3"].includes(s.id)) return false;
+          const lowerStudent = (s.studentName || "").toLowerCase();
+          return !mockNames.some(m => lowerStudent.includes(m));
+        });
+      } else {
+        t.submissions = [];
+      }
+    });
+  }
+
+  data.memberCustomTasks = data.memberCustomTasks || [];
+  data.memberNotes = data.memberNotes || [];
+}
 
 // LocalStorage Helper və Avtomatik Data Sinxronizatoru
 function getClubData() {
   const stored = localStorage.getItem("wcu_bioinfo_club_data");
   if (!stored) {
-    const fresh = { ...INITIAL_DATA, _dataVersion: CURRENT_DATA_VERSION };
+    const fresh = JSON.parse(JSON.stringify(INITIAL_DATA));
+    fresh._dataVersion = CURRENT_DATA_VERSION;
     localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(fresh));
     return fresh;
   }
@@ -677,23 +626,25 @@ function getClubData() {
       );
     }
 
-    // Əgər data versiyası köhnəlibsə, yeni sənədlər, sillabus və tapşırıqları dərhal sinxronlaşdır
+    // Əgər data versiyası köhnədirsə və ya təmizlənməyibsə, mock dataları tam təmizlə
     if (parsed._dataVersion !== CURRENT_DATA_VERSION) {
-      console.log("[Data Sync] Yeni versiya aşkarlandı, baza sinxronlaşdırılır...");
+      console.log("[Data Sync] Yeni təmiz versiya aktivləşdirilir və mock datalar silinir...");
 
-      // Nüvə məlumatları yenilə
       parsed.clubInfo = INITIAL_DATA.clubInfo;
       parsed.documents = INITIAL_DATA.documents;
       parsed.curriculum = INITIAL_DATA.curriculum;
+      parsed.events = INITIAL_DATA.events;
 
-      // Tapşırıqları birləşdir: mövcud tələbə həllərini və yeni yaradılan tapşırıqları saxla, amma standart tapşırıqları yenilə
+      // Mock dataları tam təmizlə
+      purgeMockData(parsed);
+
+      // Tapşırıqların standart siyahısını yenilə və mock həlləri sıfırla
       parsed.tasks = parsed.tasks || [];
       INITIAL_DATA.tasks.forEach((defTask) => {
         const existingIdx = parsed.tasks.findIndex((t) => t.id === defTask.id);
         if (existingIdx === -1) {
-          parsed.tasks.push(defTask);
+          parsed.tasks.push(JSON.parse(JSON.stringify(defTask)));
         } else {
-          // Tələbə həllərini qorumaqla təlimat və resursları yenilə
           parsed.tasks[existingIdx].title = defTask.title;
           parsed.tasks[existingIdx].category = defTask.category;
           parsed.tasks[existingIdx].difficulty = defTask.difficulty;
@@ -710,26 +661,36 @@ function getClubData() {
           parsed.tasks[existingIdx].document = defTask.document;
           parsed.tasks[existingIdx].resourceLink = defTask.resourceLink;
           parsed.tasks[existingIdx].resourceName = defTask.resourceName;
+          parsed.tasks[existingIdx].submissions = (parsed.tasks[existingIdx].submissions || []).filter(
+            s => !["sub-1", "sub-2", "sub-3"].includes(s.id)
+          );
         }
       });
 
+      parsed.members = parsed.members || [];
+      parsed.memberCustomTasks = parsed.memberCustomTasks || [];
+      parsed.memberNotes = parsed.memberNotes || [];
+
       parsed._dataVersion = CURRENT_DATA_VERSION;
       localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
+    } else {
+      // Hər ehtimala qarşı təmizləməni yoxla
+      purgeMockData(parsed);
     }
 
-    // Əgər tapşırıqlar boşdursa
-    if (!parsed.tasks || parsed.tasks.length === 0) {
-      parsed.tasks = INITIAL_DATA.tasks;
-      localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
-    }
+    parsed.members = parsed.members || [];
+    parsed.memberCustomTasks = parsed.memberCustomTasks || [];
+    parsed.memberNotes = parsed.memberNotes || [];
 
     return parsed;
   } catch (e) {
-    return INITIAL_DATA;
+    return JSON.parse(JSON.stringify(INITIAL_DATA));
   }
 }
 
 function saveClubData(data) {
   data._dataVersion = CURRENT_DATA_VERSION;
   localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(data));
+  SyncEngine.broadcast("DATA_SAVED", { timestamp: Date.now() });
 }
+

@@ -1054,6 +1054,270 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     showToast(`${sub.studentName} üçün rəy və qiymətləndirmə saxlanıldı!`, "success");
     this.openTaskSubmissionsModal(taskId);
+  },
+
+  // ==========================================
+  // KLUB ÜZVLƏRİ VƏ GİRİŞ HESABLARI (LOGİNLƏR & PAROLLAR)
+  // ==========================================
+
+  renderMembersAccountsTable(searchQuery = "") {
+    const container = document.getElementById("presidentMembersAccountsTableBody");
+    if (!container) return;
+
+    const data = getClubData();
+    let members = data.members || [];
+
+    if (searchQuery.trim() !== "") {
+      const q = searchQuery.toLowerCase();
+      members = members.filter(m =>
+        (m.fullName || "").toLowerCase().includes(q) ||
+        (m.username || "").toLowerCase().includes(q) ||
+        (m.email || "").toLowerCase().includes(q) ||
+        (m.major || "").toLowerCase().includes(q)
+      );
+    }
+
+    if (members.length === 0) {
+      container.innerHTML = `
+        <tr>
+          <td colspan="7" class="text-center py-8 text-slate-400">
+            <i class="fa-solid fa-users-slash text-3xl mb-2 text-slate-600 block"></i>
+            Hələlik qeydiyyatdan keçmiş üzv yoxdur. Qeydiyyat formasından müraciət edən tələbələrin hesabları və şifrələri burada canlı görünəcək.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    container.innerHTML = members.map((m, idx) => `
+      <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs">
+        <td class="py-3 px-4 text-slate-400 font-mono">#${idx + 1}</td>
+        <td class="py-3 px-4">
+          <div class="font-bold text-white">${escapeHtml(m.fullName)}</div>
+          <div class="text-[11px] text-teal-400">${escapeHtml(m.faculty || '')} • ${escapeHtml(m.major || '')} (${escapeHtml(m.course || '')})</div>
+        </td>
+        <td class="py-3 px-4">
+          <div class="text-slate-300 font-mono text-[11px]">${escapeHtml(m.email)}</div>
+          <div class="text-[11px] text-slate-400">${escapeHtml(m.phone || 'Qeyd edilməyib')}</div>
+        </td>
+        <td class="py-3 px-4 font-mono font-bold text-cyan-300 bg-slate-950/60 rounded px-2">
+          @${escapeHtml(m.username || 'user')}
+        </td>
+        <td class="py-3 px-4">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-800/60 font-mono text-amber-300 font-bold select-all" title="Klub Sədrinə Açıq Şifrə">
+            <i class="fa-solid fa-key text-[10px] text-amber-400"></i>
+            <span>${escapeHtml(m.password || 'Təyin edilməyib')}</span>
+          </div>
+        </td>
+        <td class="py-3 px-4">
+          <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${m.status === 'Aktiv' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+            ${escapeHtml(m.status || 'Aktiv')}
+          </span>
+        </td>
+        <td class="py-3 px-4 text-right">
+          <div class="inline-flex gap-1.5">
+            <button onclick="PresidentPortal.openEditMemberPasswordModal('${m.id}')" title="Şifrəni Dəyiş" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button onclick="PresidentPortal.toggleMemberStatus('${m.id}')" title="Statusu Dəyiş" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 transition">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+            <button onclick="PresidentPortal.deleteMember('${m.id}')" title="Sil" class="p-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-400 border border-rose-800/60 transition">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  },
+
+  openEditMemberPasswordModal(memberId) {
+    const data = getClubData();
+    const member = (data.members || []).find(m => m.id === memberId);
+    if (!member) return;
+
+    const newPass = prompt(`"${member.fullName}" üçün yeni şifrə təyin edin:`, member.password || "");
+    if (newPass && newPass.trim().length >= 4) {
+      member.password = newPass.trim();
+      saveClubData(data);
+      this.renderMembersAccountsTable();
+      showToast(`${member.fullName} üçün şifrə yeniləndi!`, "success");
+      if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_PASSWORD_CHANGED", { memberId });
+    }
+  },
+
+  toggleMemberStatus(memberId) {
+    const data = getClubData();
+    const member = (data.members || []).find(m => m.id === memberId);
+    if (!member) return;
+
+    member.status = member.status === "Aktiv" ? "Gözləyir" : "Aktiv";
+    saveClubData(data);
+    this.renderMembersAccountsTable();
+    showToast(`Status dəyişdirildi: ${member.status}`, "info");
+    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_STATUS_CHANGED", { memberId });
+  },
+
+  deleteMember(memberId) {
+    const data = getClubData();
+    const member = (data.members || []).find(m => m.id === memberId);
+    if (!member) return;
+
+    if (!confirm(`"${member.fullName}" üzvünü silmək istədiyinizə əminsiniz?`)) return;
+
+    data.members = (data.members || []).filter(m => m.id !== memberId);
+    saveClubData(data);
+    this.renderMembersAccountsTable();
+    this.renderMetrics();
+    showToast("Üzv silindi.", "info");
+    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_DELETED", { memberId });
+  },
+
+  openCreateMemberModal() {
+    const name = prompt("Üzvün Adı və Soyadı:");
+    if (!name || !name.trim()) return;
+    const email = prompt("E-poçt ünvanı:", "");
+    const username = prompt("İstifadəçi Adı (Login):", name.trim().toLowerCase().replace(/\s+/g, "_"));
+    if (!username || !username.trim()) return;
+    const password = prompt("Giriş Şifrəsi:", "wcu" + Math.floor(1000 + Math.random() * 9000));
+    if (!password) return;
+
+    const data = getClubData();
+    data.members = data.members || [];
+    const newMember = {
+      id: "mem-" + Date.now(),
+      fullName: name.trim(),
+      email: (email || "").trim(),
+      phone: "",
+      faculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
+      major: "Biotexnologiya",
+      course: "Bakalavr",
+      username: username.trim(),
+      password: password.trim(),
+      registeredAt: new Date().toISOString().slice(0, 10),
+      status: "Aktiv",
+      customTasks: [],
+      notes: []
+    };
+    data.members.unshift(newMember);
+    saveClubData(data);
+    this.renderMembersAccountsTable();
+    this.renderMetrics();
+    showToast(`"${name}" üçün yeni üzv hesabı yaradıldı!`, "success");
+    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_REGISTERED", { memberId: newMember.id });
+  },
+
+  // ==========================================
+  // ÜZVLƏRİN FƏRDİ TAPŞIRIQLARI (CANLI SİNXRON)
+  // ==========================================
+
+  renderMemberCustomTasks() {
+    const container = document.getElementById("presidentMemberCustomTasksContainer");
+    if (!container) return;
+
+    const data = getClubData();
+    const tasks = data.memberCustomTasks || [];
+
+    if (tasks.length === 0) {
+      container.innerHTML = `
+        <div class="py-10 text-center bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-slate-400">
+          <i class="fa-solid fa-flask text-3xl text-slate-600 mb-2 block"></i>
+          Hələlik üzvlər tərəfindən heç bir fərdi tapşırıq əlavə edilməyib.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = tasks.map(t => `
+      <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-3 hover:border-teal-500/40 transition shadow-lg">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-white">${escapeHtml(t.memberName || 'Üzv')}</span>
+              <span class="text-[10px] text-cyan-400 font-mono">@${escapeHtml(t.username || '')}</span>
+            </div>
+            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800 mt-1 inline-block">
+              ${escapeHtml(t.category || 'Fərdi Tədqiqat')}
+            </span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${t.status === 'Tamamlandı' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+            ${escapeHtml(t.status || 'İcrada')}
+          </span>
+        </div>
+
+        <h5 class="text-sm font-bold text-slate-100">${escapeHtml(t.title)}</h5>
+
+        ${t.description ? `
+          <p class="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 leading-relaxed">
+            ${escapeHtml(t.description)}
+          </p>
+        ` : ''}
+
+        <div class="flex items-center gap-2 flex-wrap text-[11px] pt-1">
+          ${t.docUrl ? `
+            <span class="px-2 py-0.5 rounded bg-slate-900 text-teal-300 border border-slate-800 flex items-center gap-1">
+              <i class="fa-solid fa-file-code"></i> ${escapeHtml(t.docUrl)}
+            </span>
+          ` : ''}
+          ${t.videoUrl ? `
+            <a href="${t.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60 flex items-center gap-1 hover:underline">
+              <i class="fa-solid fa-play"></i> 360p Video
+            </a>
+          ` : ''}
+          <span class="text-[10px] text-slate-500 ml-auto">
+            <i class="fa-regular fa-clock mr-1"></i>${t.createdAt || ''}
+          </span>
+        </div>
+      </div>
+    `).join("");
+  },
+
+  // ==========================================
+  // ÜZVLƏRİN LABORATORİYA VƏ TƏDQİQAT QEYDLƏRİ (CANLI SİNXRON)
+  // ==========================================
+
+  renderMemberNotes() {
+    const container = document.getElementById("presidentMemberNotesContainer");
+    if (!container) return;
+
+    const data = getClubData();
+    const notes = data.memberNotes || [];
+
+    if (notes.length === 0) {
+      container.innerHTML = `
+        <div class="py-10 text-center bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-slate-400">
+          <i class="fa-solid fa-book-journal-whills text-3xl text-slate-600 mb-2 block"></i>
+          Hələlik üzvlər tərəfindən laboratoriya qeydi yazılmayıb.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = notes.map(n => `
+      <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition space-y-2.5 shadow-lg">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-white">${escapeHtml(n.memberName || 'Üzv')}</span>
+              <span class="text-[10px] text-cyan-400 font-mono">@${escapeHtml(n.username || '')}</span>
+            </div>
+            <h5 class="text-sm font-bold text-slate-100 mt-1">${escapeHtml(n.title)}</h5>
+          </div>
+          <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
+            ${escapeHtml(n.category || 'Hesablama Biologiyası')}
+          </span>
+        </div>
+
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-xs text-slate-200 whitespace-pre-wrap font-mono max-h-48 overflow-y-auto leading-relaxed">
+          ${escapeHtml(n.content)}
+        </div>
+
+        <div class="text-[10px] text-slate-500 flex items-center justify-between pt-1">
+          <span><i class="fa-regular fa-calendar-check mr-1"></i>${n.createdAt || ''}</span>
+          <span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Canlı sinxron</span>
+        </div>
+      </div>
+    `).join("");
   }
 };
 

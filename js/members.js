@@ -11,6 +11,376 @@ function escapeHtml(str) {
 }
 
 const MembersPortal = {
+  // ==========================================
+  // ÜZV ŞƏXSİ DASHBOARD VƏ GİRİŞ MENECERİ
+  // ==========================================
+
+  renderMemberDashboard() {
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    const loginGateway = document.getElementById("memberLoginGateway");
+    const activeDashboard = document.getElementById("memberActiveDashboard");
+
+    if (!member) {
+      if (loginGateway) loginGateway.classList.remove("hidden");
+      if (activeDashboard) activeDashboard.classList.add("hidden");
+    } else {
+      if (loginGateway) loginGateway.classList.add("hidden");
+      if (activeDashboard) activeDashboard.classList.remove("hidden");
+
+      // Set member header info
+      const nameEl = document.getElementById("activeMemberName");
+      const userEl = document.getElementById("activeMemberUsername");
+      const metaEl = document.getElementById("activeMemberMeta");
+      const statusEl = document.getElementById("activeMemberStatus");
+
+      if (nameEl) nameEl.innerText = member.fullName || "Klub Üzvü";
+      if (userEl) userEl.innerText = "@" + (member.username || "uzv");
+      if (metaEl) metaEl.innerText = `${member.faculty || ''} • ${member.major || ''} (${member.course || ''})`;
+      if (statusEl) statusEl.innerText = member.status || "Aktiv Üzv";
+
+      this.renderMemberCustomTasks();
+      this.renderMemberNotes();
+    }
+
+    this.renderTasks();
+    this.renderDiscussions();
+    this.renderProgressTracker();
+  },
+
+  // ==========================================
+  // ÜZVÜN FƏRDİ TAPŞIRIQLARI (CUSTOM TASKS)
+  // ==========================================
+
+  renderMemberCustomTasks() {
+    const container = document.getElementById("memberCustomTasksList");
+    if (!container) return;
+
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) {
+      container.innerHTML = `<div class="text-slate-400 text-xs py-4">Giriş edilməyib.</div>`;
+      return;
+    }
+
+    const data = getClubData();
+    // Retrieve member custom tasks from global or member record
+    const allCustomTasks = data.memberCustomTasks || [];
+    const myTasks = allCustomTasks.filter(t => t.memberId === member.id || t.username === member.username);
+
+    if (myTasks.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-8 text-center bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-slate-400">
+          <i class="fa-solid fa-list-check text-2xl text-slate-600 mb-2 block"></i>
+          <p class="text-xs">Hələlik heç bir fərdi tapşırıq əlavə etməmisiniz.</p>
+          <button onclick="MembersPortal.openCreateCustomTaskModal()" class="mt-2 text-teal-400 hover:text-teal-300 text-xs font-semibold underline">
+            + İlk Fərdi Tapşırığınızı Əlavə Edin
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = myTasks.map(task => {
+      const isDone = task.status === "Tamamlandı";
+      return `
+        <div class="bg-slate-950/80 p-4 rounded-2xl border ${isDone ? 'border-emerald-500/30' : 'border-slate-800'} space-y-3 shadow-lg hover:border-teal-500/40 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isDone ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-teal-950 text-teal-300 border border-teal-800'}">
+                ${escapeHtml(task.category || 'Fərdi Tədqiqat')}
+              </span>
+              <h5 class="text-sm font-bold text-white mt-1.5 leading-snug">${escapeHtml(task.title)}</h5>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+              ${isDone ? 'Tamamlandı' : 'İcrada'}
+            </span>
+          </div>
+
+          ${task.description ? `
+            <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/50 p-2.5 rounded-xl border border-slate-800/80">
+              ${escapeHtml(task.description)}
+            </p>
+          ` : ''}
+
+          <div class="flex items-center gap-2 flex-wrap text-[11px] pt-1">
+            ${task.docUrl ? `
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-teal-300 border border-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-file-code"></i> ${escapeHtml(task.docUrl)}
+              </span>
+            ` : ''}
+            ${task.videoUrl ? `
+              <a href="${task.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/60 flex items-center gap-1 hover:underline">
+                <i class="fa-solid fa-play"></i> 360p Video
+              </a>
+            ` : ''}
+            <span class="text-[10px] text-slate-500 ml-auto">
+              <i class="fa-regular fa-clock mr-1"></i>${task.createdAt || ''}
+            </span>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="MembersPortal.toggleCustomTaskStatus('${task.id}')" class="px-2.5 py-1 rounded-lg ${isDone ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} text-[11px] font-semibold transition">
+              ${isDone ? '<i class="fa-solid fa-rotate-left mr-1"></i> İcraya Qaytar' : '<i class="fa-solid fa-check mr-1"></i> Tamamla'}
+            </button>
+            <button onclick="MembersPortal.deleteCustomTask('${task.id}')" class="p-1 text-slate-500 hover:text-rose-400 transition" title="Sil">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  openCreateCustomTaskModal() {
+    const modal = document.getElementById("memberCustomTaskModal");
+    if (!modal) return;
+    const form = document.getElementById("memberCustomTaskForm");
+    if (form) form.reset();
+    modal.classList.remove("hidden");
+  },
+
+  handleSaveCustomTask(e) {
+    if (e) e.preventDefault();
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) {
+      showToast("Zəhmət olmasa əvvəlcə üzv hesabınıza daxil olun.", "warning");
+      return;
+    }
+
+    const title = (document.getElementById("customTaskTitle")?.value || "").trim();
+    const category = document.getElementById("customTaskCategory")?.value || "Fərdi Tədqiqat İşi";
+    const status = document.getElementById("customTaskStatus")?.value || "İcrada";
+    const description = (document.getElementById("customTaskDescription")?.value || "").trim();
+    const docUrl = (document.getElementById("customTaskDoc")?.value || "").trim();
+    const videoUrl = (document.getElementById("customTaskVideo")?.value || "").trim();
+
+    if (!title) {
+      showToast("Tapşırıq başlığını daxil edin.", "warning");
+      return;
+    }
+
+    const data = getClubData();
+    data.memberCustomTasks = data.memberCustomTasks || [];
+
+    const newTask = {
+      id: "ctask-" + Date.now(),
+      memberId: member.id,
+      memberName: member.fullName,
+      username: member.username,
+      faculty: member.faculty,
+      title,
+      category,
+      status,
+      description,
+      docUrl,
+      videoUrl,
+      createdAt: new Date().toLocaleDateString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    };
+
+    data.memberCustomTasks.unshift(newTask);
+    saveClubData(data);
+
+    document.getElementById("memberCustomTaskModal")?.classList.add("hidden");
+    this.renderMemberCustomTasks();
+    showToast("Fərdi tapşırığınız uğurla əlavə edildi və Sədr panelinə sinxronlaşdırıldı!", "success");
+
+    // Real-time broadcast
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("CUSTOM_TASK_ADDED", { memberId: member.id, title });
+    }
+  },
+
+  toggleCustomTaskStatus(taskId) {
+    const data = getClubData();
+    data.memberCustomTasks = data.memberCustomTasks || [];
+    const task = data.memberCustomTasks.find(t => t.id === taskId);
+    if (!task) return;
+
+    task.status = task.status === "Tamamlandı" ? "İcrada" : "Tamamlandı";
+    saveClubData(data);
+    this.renderMemberCustomTasks();
+    showToast(`Status yeniləndi: ${task.status}`, "info");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("CUSTOM_TASK_STATUS", { taskId, status: task.status });
+    }
+  },
+
+  deleteCustomTask(taskId) {
+    if (!confirm("Bu tapşırığı silmək istədiyinizə əminsiniz?")) return;
+    const data = getClubData();
+    data.memberCustomTasks = (data.memberCustomTasks || []).filter(t => t.id !== taskId);
+    saveClubData(data);
+    this.renderMemberCustomTasks();
+    showToast("Tapşırıq silindi.", "info");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("CUSTOM_TASK_DELETED", { taskId });
+    }
+  },
+
+  // ==========================================
+  // ÜZVÜN LABORATORİYA VƏ TƏDQİQAT QEYDLƏRİ (LAB NOTES)
+  // ==========================================
+
+  renderMemberNotes() {
+    const container = document.getElementById("memberNotesList");
+    if (!container) return;
+
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) {
+      container.innerHTML = `<div class="text-slate-400 text-xs py-4">Giriş edilməyib.</div>`;
+      return;
+    }
+
+    const data = getClubData();
+    const allNotes = data.memberNotes || [];
+    const myNotes = allNotes.filter(n => n.memberId === member.id || n.username === member.username);
+
+    if (myNotes.length === 0) {
+      container.innerHTML = `
+        <div class="py-8 text-center bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-slate-400">
+          <i class="fa-solid fa-book-journal-whills text-2xl text-slate-600 mb-2 block"></i>
+          <p class="text-xs">Hələlik laboratoriya qeydiniz yoxdur.</p>
+          <button onclick="MembersPortal.openCreateNoteModal()" class="mt-2 text-cyan-400 hover:text-cyan-300 text-xs font-semibold underline">
+            + İlk Laboratoriya Qeydinizi Yazın
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = myNotes.map(note => `
+      <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition space-y-2.5 shadow-lg">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
+              ${escapeHtml(note.category || 'Hesablama Biologiyası')}
+            </span>
+            <h5 class="text-sm font-bold text-white mt-1 leading-snug">${escapeHtml(note.title)}</h5>
+          </div>
+          <button onclick="MembersPortal.deleteNote('${note.id}')" class="p-1 text-slate-500 hover:text-rose-400 transition" title="Qeydi Sil">
+            <i class="fa-regular fa-trash-can text-xs"></i>
+          </button>
+        </div>
+
+        <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 text-xs text-slate-200 whitespace-pre-wrap font-mono leading-relaxed max-h-48 overflow-y-auto">
+          ${escapeHtml(note.content)}
+        </div>
+
+        <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+          <span><i class="fa-regular fa-calendar-check mr-1"></i>${note.createdAt || ''}</span>
+          <span class="text-teal-400/80 font-mono"><i class="fa-solid fa-shield-halved mr-1"></i>Sədrə sinxronlaşdırılıb</span>
+        </div>
+      </div>
+    `).join("");
+  },
+
+  openCreateNoteModal() {
+    const modal = document.getElementById("memberNoteModal");
+    if (!modal) return;
+    const form = document.getElementById("memberNoteForm");
+    if (form) form.reset();
+    modal.classList.remove("hidden");
+  },
+
+  handleSaveNote(e) {
+    if (e) e.preventDefault();
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) {
+      showToast("Zəhmət olmasa əvvəlcə üzv hesabınıza daxil olun.", "warning");
+      return;
+    }
+
+    const title = (document.getElementById("memberNoteTitle")?.value || "").trim();
+    const category = document.getElementById("memberNoteCategory")?.value || "Hesablama Biologiyası";
+    const content = (document.getElementById("memberNoteContent")?.value || "").trim();
+
+    if (!title || !content) {
+      showToast("Başlıq və məzmun daxil edin.", "warning");
+      return;
+    }
+
+    const data = getClubData();
+    data.memberNotes = data.memberNotes || [];
+
+    const newNote = {
+      id: "note-" + Date.now(),
+      memberId: member.id,
+      memberName: member.fullName,
+      username: member.username,
+      title,
+      category,
+      content,
+      createdAt: new Date().toLocaleDateString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    };
+
+    data.memberNotes.unshift(newNote);
+    saveClubData(data);
+
+    document.getElementById("memberNoteModal")?.classList.add("hidden");
+    this.renderMemberNotes();
+    showToast("Laboratoriya qeydiniz saxlanıldı və Sədr panelinə sinxronlaşdırıldı!", "success");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEMBER_NOTE_ADDED", { memberId: member.id, title });
+    }
+  },
+
+  deleteNote(noteId) {
+    if (!confirm("Bu qeydi silmək istədiyinizə əminsiniz?")) return;
+    const data = getClubData();
+    data.memberNotes = (data.memberNotes || []).filter(n => n.id !== noteId);
+    saveClubData(data);
+    this.renderMemberNotes();
+    showToast("Qeyd silindi.", "info");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEMBER_NOTE_DELETED", { noteId });
+    }
+  },
+
+  // ==========================================
+  // ŞİFRƏNİN DƏYİŞDİRİLMƏSİ
+  // ==========================================
+
+  openChangePasswordModal() {
+    const modal = document.getElementById("memberChangePasswordModal");
+    if (!modal) return;
+    const inp = document.getElementById("memberNewPass");
+    if (inp) inp.value = "";
+    modal.classList.remove("hidden");
+  },
+
+  handleChangePassword(e) {
+    if (e) e.preventDefault();
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) return;
+
+    const newPass = (document.getElementById("memberNewPass")?.value || "").trim();
+    if (newPass.length < 5) {
+      showToast("Şifrə ən azı 5 simvol olmalıdır.", "warning");
+      return;
+    }
+
+    const data = getClubData();
+    data.members = data.members || [];
+    const mem = data.members.find(m => m.id === member.id);
+    if (mem) {
+      mem.password = newPass;
+      saveClubData(data);
+      document.getElementById("memberChangePasswordModal")?.classList.add("hidden");
+      showToast("Şifrəniz uğurla yeniləndi və Sədr panelində sinxronlaşdırıldı!", "success");
+
+      if (window.SyncEngine) {
+        window.SyncEngine.broadcast("MEMBER_PASSWORD_CHANGED", { memberId: member.id, username: member.username });
+      }
+    }
+  },
+
+  // ==========================================
+  // MÜZAKİRƏLƏR VƏ JOURNAL CLUB
+  // ==========================================
+
   renderDiscussions() {
     const container = document.getElementById("memberDiscussionsContainer");
     if (!container) return;
@@ -19,7 +389,7 @@ const MembersPortal = {
     const discussions = data.discussions || [];
 
     if (discussions.length === 0) {
-      container.innerHTML = `<div class="text-slate-400 text-sm py-4">Hələlik heç bir müzakirə yoxdur. İlk müzakirəni siz başlayın!</div>`;
+      container.innerHTML = `<div class="text-slate-400 text-xs py-4 text-center">Hələlik heç bir müzakirə yoxdur. İlk sualı və ya mövzunu siz başlayın!</div>`;
       return;
     }
 
@@ -32,10 +402,10 @@ const MembersPortal = {
             </span>
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-semibold text-white text-sm">${d.author}</span>
+                <span class="font-semibold text-white text-sm">${escapeHtml(d.author)}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded-full ${
                   d.role === 'Sədr' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                }">${d.role}</span>
+                }">${escapeHtml(d.role)}</span>
               </div>
               <span class="text-[11px] text-slate-400">${d.date}</span>
             </div>
@@ -43,8 +413,8 @@ const MembersPortal = {
         </div>
 
         <div>
-          <h5 class="font-bold text-slate-100 text-sm mb-1">${d.title}</h5>
-          <p class="text-slate-300 text-xs leading-relaxed">${d.content}</p>
+          <h5 class="font-bold text-slate-100 text-sm mb-1">${escapeHtml(d.title)}</h5>
+          <p class="text-slate-300 text-xs leading-relaxed">${escapeHtml(d.content)}</p>
         </div>
 
         ${d.replies && d.replies.length > 0 ? `
@@ -52,10 +422,10 @@ const MembersPortal = {
             ${d.replies.map(r => `
               <div class="bg-slate-950/50 p-2.5 rounded-lg border border-slate-800/80 text-xs">
                 <div class="flex items-center justify-between text-slate-400 text-[11px] mb-1">
-                  <span class="font-medium text-teal-300">${r.author}</span>
+                  <span class="font-medium text-teal-300">${escapeHtml(r.author)}</span>
                   <span>${r.date}</span>
                 </div>
-                <p class="text-slate-300">${r.text}</p>
+                <p class="text-slate-300">${escapeHtml(r.text)}</p>
               </div>
             `).join('')}
           </div>
@@ -80,16 +450,19 @@ const MembersPortal = {
     const data = getClubData();
     data.discussions = data.discussions || [];
 
-    const currentUser = window.currentRole === "president" ? "Klub Sədri" : (window.currentMemberName || "Klub Üzvü");
-    const currentRole = window.currentRole === "president" ? "Sədr" : "Üzv";
-    const avatar = window.currentRole === "president" ? "👑" : "🧪";
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
+
+    const currentUser = isPres ? "Klub Sədri (Süleyman Hacızadə)" : (member ? member.fullName : "Klub Üzvü");
+    const currentRole = isPres ? "Sədr" : "Üzv";
+    const avatar = isPres ? "👑" : "🧪";
 
     data.discussions.unshift({
       id: "disc-" + Date.now(),
       author: currentUser,
       role: currentRole,
       avatar: avatar,
-      date: "İndi",
+      date: new Date().toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }),
       title: title.trim(),
       content: content.trim(),
       replies: []
@@ -98,6 +471,10 @@ const MembersPortal = {
     saveClubData(data);
     this.renderDiscussions();
     showToast("Müzakirə uğurla dərc olundu!", "success");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("DISCUSSION_ADDED");
+    }
   },
 
   addReply(discId) {
@@ -108,11 +485,14 @@ const MembersPortal = {
     const disc = (data.discussions || []).find(d => d.id === discId);
     if (!disc) return;
 
-    const currentUser = window.currentRole === "president" ? "Klub Sədri" : (window.currentMemberName || "Klub Üzvü");
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
+
+    const currentUser = isPres ? "Klub Sədri" : (member ? member.fullName : "Klub Üzvü");
     disc.replies = disc.replies || [];
     disc.replies.push({
       author: currentUser,
-      date: "İndi",
+      date: new Date().toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }),
       text: input.value.trim()
     });
 
@@ -120,16 +500,24 @@ const MembersPortal = {
     input.value = "";
     this.renderDiscussions();
     showToast("Cavabınız əlavə edildi!", "success");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("DISCUSSION_REPLY_ADDED");
+    }
   },
+
+  // ==========================================
+  // BACARIQ VƏ TƏRƏQQİ İZLƏYİCİSİ (CHECKLIST)
+  // ==========================================
 
   renderProgressTracker() {
     const container = document.getElementById("memberChecklistContainer");
     if (!container) return;
 
     const items = [
-      { id: "step1", label: "Klub Əsasnaməsi ilə tanışlıq", defaultChecked: true },
+      { id: "step1", label: "Klub Sənədləri və Sillabus ilə tanışlıq", defaultChecked: true },
       { id: "step2", label: "Python və Biopython mühitinin quraşdırılması", defaultChecked: true },
-      { id: "step3", label: "NCBI və UniProt bazalarından FASTA çəkilməsi", defaultChecked: true },
+      { id: "step3", label: "NCBI və UniProt bazalarından FASTA çəkilməsi", defaultChecked: false },
       { id: "step4", label: "PyMOL ilə 3D zülal vizuallaşdırma laboratoriyası", defaultChecked: false },
       { id: "step5", label: "Journal Club elmi məqalə təhlilində iştirak", defaultChecked: false },
       { id: "step6", label: "Daxili Bio-Data Hakatonuna qoşulmaq", defaultChecked: false }
@@ -161,7 +549,7 @@ const MembersPortal = {
     const savedProgress = JSON.parse(localStorage.getItem("wcu_member_progress") || "{}");
     const total = 6;
     let completed = 0;
-    const defaults = { step1: true, step2: true, step3: true };
+    const defaults = { step1: true, step2: true };
     for (let i = 1; i <= total; i++) {
       const key = "step" + i;
       const isDone = savedProgress[key] !== undefined ? savedProgress[key] : (defaults[key] || false);
@@ -200,33 +588,36 @@ const MembersPortal = {
       return;
     }
 
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+
     container.innerHTML = tasks.map(task => {
       const subs = task.submissions || [];
-      const userSub = subs[0];
+      // Əgər aktiv üzv daxil olubsa, onun öz həllini göstər
+      const userSub = member ? subs.find(s => s.studentEmail === member.email || s.studentName === member.fullName) : null;
 
       return `
         <div class="glass-panel p-6 rounded-3xl border border-slate-800 hover:border-teal-500/50 transition duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400 px-2.5 py-1 rounded-md bg-teal-950/80 border border-teal-800/60">
-                ${task.category}
+                ${escapeHtml(task.category)}
               </span>
               <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                ${task.difficulty || 'Orta'}
+                ${escapeHtml(task.difficulty || 'Orta')}
               </span>
             </div>
 
             <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-teal-300 transition leading-snug">
-              ${task.title}
+              ${escapeHtml(task.title)}
             </h4>
 
             <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
-              ${task.summary}
+              ${escapeHtml(task.summary)}
             </p>
 
             <div class="flex items-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800/60 flex-wrap">
-              <span><i class="fa-regular fa-clock text-amber-400 mr-1.5"></i> Son Tarix: <strong class="text-slate-200">${task.deadline}</strong></span>
-              <span><i class="fa-solid fa-users text-teal-400 mr-1.5"></i> ${task.targetGroup || 'Bütün Üzvlər'}</span>
+              <span><i class="fa-regular fa-clock text-amber-400 mr-1.5"></i> Son Tarix: <strong class="text-slate-200">${escapeHtml(task.deadline)}</strong></span>
+              <span><i class="fa-solid fa-users text-teal-400 mr-1.5"></i> ${escapeHtml(task.targetGroup || 'Bütün Üzvlər')}</span>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
@@ -247,12 +638,12 @@ const MembersPortal = {
                 <span class="text-slate-400">Təhvil Statusu:</span>
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold ${
                   (userSub.status || '').includes('Təsdiq') ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                }">${userSub.status}</span>
+                }">${escapeHtml(userSub.status)}</span>
               </div>
               ${userSub.presidentFeedback ? `
                 <div class="text-[11px] text-amber-300 bg-amber-950/30 p-2 rounded-lg border border-amber-900/40">
-                  <strong>👑 Sədrin Rəyi:</strong> "${userSub.presidentFeedback}"
-                  ${userSub.grade ? `<span class="block mt-1 font-bold text-teal-300">Qiymət: ${userSub.grade}</span>` : ''}
+                  <strong>👑 Sədrin Rəyi:</strong> "${escapeHtml(userSub.presidentFeedback)}"
+                  ${userSub.grade ? `<span class="block mt-1 font-bold text-teal-300">Qiymət: ${escapeHtml(userSub.grade)}</span>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -285,17 +676,17 @@ const MembersPortal = {
         <div class="pb-4 border-b border-slate-800">
           <div class="flex items-center gap-2 mb-2 flex-wrap">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-400 px-2.5 py-1 rounded bg-teal-950 border border-teal-800/60">
-              ${task.category}
+              ${escapeHtml(task.category)}
             </span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-              Çətinlik: ${task.difficulty || 'Orta'}
+              Çətinlik: ${escapeHtml(task.difficulty || 'Orta')}
             </span>
             <span class="text-xs text-amber-300 ml-auto flex items-center gap-1">
-              <i class="fa-regular fa-clock"></i> Son Tarix: <strong>${task.deadline}</strong>
+              <i class="fa-regular fa-clock"></i> Son Tarix: <strong>${escapeHtml(task.deadline)}</strong>
             </span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-black text-white">${task.title}</h3>
-          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${task.summary}</p>
+          <h3 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(task.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${escapeHtml(task.summary)}</p>
         </div>
 
         <!-- 1. ATTACHED DOCUMENT (IN-APP ZERO-DOWNLOAD VIEWER) -->
@@ -331,8 +722,8 @@ const MembersPortal = {
               <i class="fa-solid fa-image text-cyan-400"></i> Vizual İzah və Sxem:
             </h4>
             <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
-              <img src="${task.imageUrl}" alt="${task.title}" class="w-full h-56 sm:h-72 object-cover" onerror="this.parentElement.style.display='none'" />
-              ${task.imageCaption ? `<div class="p-2.5 text-xs text-slate-400 bg-slate-900/90 text-center italic border-t border-slate-800">${task.imageCaption}</div>` : ''}
+              <img src="${task.imageUrl}" alt="${escapeHtml(task.title)}" class="w-full h-56 sm:h-72 object-cover" onerror="this.parentElement.style.display='none'" />
+              ${task.imageCaption ? `<div class="p-2.5 text-xs text-slate-400 bg-slate-900/90 text-center italic border-t border-slate-800">${escapeHtml(task.imageCaption)}</div>` : ''}
             </div>
           </div>
         ` : ''}
@@ -350,11 +741,11 @@ const MembersPortal = {
             </div>
             <div class="rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video w-full max-h-80 mx-auto">
               ${task.videoEmbed ? `
-                <iframe src="${task.videoEmbed}${task.videoEmbed.includes('?') ? '&' : '?'}vq=medium" title="${task.videoTitle || 'Video dərslik'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="${task.videoEmbed}${task.videoEmbed.includes('?') ? '&' : '?'}vq=medium" title="${escapeHtml(task.videoTitle || 'Video dərslik')}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               ` : `
                 <div class="p-8 text-center flex flex-col items-center justify-center h-full">
                   <i class="fa-brands fa-youtube text-4xl text-rose-500 mb-2"></i>
-                  <p class="text-xs text-slate-300 mb-3">${task.videoTitle || 'Tapşırığın izah videosunu izləyin'}</p>
+                  <p class="text-xs text-slate-300 mb-3">${escapeHtml(task.videoTitle || 'Tapşırığın izah videosunu izləyin')}</p>
                   <a href="${task.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-2">
                     <i class="fa-solid fa-up-right-from-square"></i> Videoya YouTube-da Bax (360p)
                   </a>
@@ -425,6 +816,18 @@ const MembersPortal = {
     document.getElementById("taskSubmitTaskId").value = task.id;
     if (titleEl) titleEl.innerText = "Həlli Təhvil Ver: " + task.title;
 
+    // Əgər aktiv üzv daxil olubsa, form xanalarını avtomatik doldur
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (member) {
+      const nameInput = document.getElementById("taskSubmitStudentName");
+      const emailInput = document.getElementById("taskSubmitStudentEmail");
+      const facultyInput = document.getElementById("taskSubmitStudentFaculty");
+
+      if (nameInput) nameInput.value = member.fullName || "";
+      if (emailInput) emailInput.value = member.email || "";
+      if (facultyInput) facultyInput.value = `${member.faculty || ''} - ${member.major || ''} (${member.course || ''})`;
+    }
+
     modal.classList.remove("hidden");
   },
 
@@ -477,6 +880,11 @@ const MembersPortal = {
     document.getElementById("taskSubmitForm").reset();
     document.getElementById("memberTaskSubmitModal").classList.add("hidden");
     showToast("Tapşırığınız uğurla təhvil verildi! Klub Sədri yoxladıqdan sonra rəy bildirəcək.", "success");
+
+    // Real-time broadcast
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("TASK_SUBMISSION_ADDED", { taskId, studentName });
+    }
   },
 
   copyCode(elementId) {
@@ -489,3 +897,4 @@ const MembersPortal = {
 };
 
 window.MembersPortal = MembersPortal;
+
