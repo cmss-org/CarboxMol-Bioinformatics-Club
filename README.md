@@ -100,7 +100,7 @@ Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanm
 
 ## 📬 Əlaqə və Klub Rəhbərliyi
 * **Təsisçi və Klub Sədri:** Süleyman Mehdi oğlu Hacızadə
-* **Elmi Status:** Bioinformatika Mütəxəssisi (ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu, Hesablama Struktur Biologiyası Laboratoriyası)
+* **Elmi Status:** Bioinformatika Mütəxəssisi (Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutu, Hesablama Struktur Biologiyası Laboratoriyası)
 * **Təhsil:** Qərbi Kaspi Universiteti (Biologiya, ingilis dili, V kurs tələbəsi) | Holberton School Azerbaijan (Computer Science)
 * **Əlaqə Telefonları:** 
   * [+994 70 550 69 07](tel:+994705506907)
