@@ -16,14 +16,19 @@ DOCUMENTS = [
 ]
 
 TABLE_STYLING = """
+#set page(paper: "a4", margin: (x: 1.8cm, top: 2.2cm, bottom: 2.2cm))
+#set text(size: 9.5pt)
+#set par(justify: true, leading: 0.6em)
+
 #show table.cell: it => {
-  set text(size: 8.5pt)
-  it
+  set text(size: 8pt)
+  set par(leading: 0.52em)
+  block(breakable: false, it)
 }
 #set table(
-  stroke: (x, y) => if y == 0 { (bottom: 1pt + rgb("#0f766e")) } else { (bottom: 0.4pt + rgb("#e2e8f0")) },
+  stroke: (x, y) => if y == 0 { (bottom: 1.2pt + rgb("#0f766e")) } else { (bottom: 0.4pt + rgb("#e2e8f0")) },
   fill: (col, row) => if row == 0 { rgb("#f0fdfa") } else if calc.even(row) { rgb("#f8fafc") } else { none },
-  inset: (x: 5pt, y: 6pt),
+  inset: (x: 4.5pt, y: 5.5pt),
 )
 """
 
@@ -59,7 +64,13 @@ def build_doc(doc_name):
         flags=re.DOTALL
     )
 
-    # 4. Inject elegant table styling
+    # 4. Repeat table headers when table breaks across pages
+    fixed_typst = fixed_typst.replace("table.header(", "table.header(repeat: true, ")
+
+    # 5. Clean pagebreak before Section V (Semester II)
+    fixed_typst = re.sub(r"(=== V\. II SEMESTR)", r"#pagebreak()\n\1", fixed_typst)
+
+    # 6. Inject elegant table styling and layout
     if "#table(" in fixed_typst:
         fixed_typst = TABLE_STYLING + fixed_typst
 
