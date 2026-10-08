@@ -25,7 +25,7 @@ Tələbə İşləri Departamentinə /
 Tələbə Gənclər Təşkilatının (TGT) İdarə Heyətinə
 
 Qərbi Kaspi Universiteti, Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
-Biologiya (İngilis dili bölməsi) ixtisası, IV kurs tələbəsi
+Biologiya (İngilis dili bölməsi) ixtisası, V kurs tələbəsi
 Süleyman Mehdi oğlu Hacızadə tərəfindən
 Əlaqə nömrələri: +994 70 550 69 07 | +994 99 350 69 07
 Korporativ e-poçt: suleyman.hacizade.232bioing@wcu.edu.az
@@ -37,7 +37,7 @@ Hörmətli Rəhbərlik,
 
 Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiyalarının kəsişməsində yerləşən Bioinformatika (Hesablama Biologiyası) elmi sürətlə inkişaf etməkdə və qlobal elmi tədqiqatların mərkəzində dayanmaqdadır. 
 
-Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının IV kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
+Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının V kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
 
 Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji data analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
@@ -177,7 +177,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 ┌────────────────────────────────────────────────────────┐
 │               KLUB SƏDRİ (PRESIDENT)                   │
 │             Süleyman Mehdi oğlu Hacızadə               │
-│ (WCU Biologiya IV kurs / IMB Bioinformatika Mütəxəssisi)│
+│ (WCU Biologiya V kurs / IMB Bioinformatika Mütəxəssisi)│
 └───────────────────────────┬────────────────────────────┘
                             │
                             ▼
@@ -276,9 +276,10 @@ ewpage
 ### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
 * **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
-* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya IV kurs / AMEA Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya V kurs / AMEA Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
 * **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
 * **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
+* **İş Formatı və Metodologiya:** **Komanda İşi (Teamwork & Pair-Programming)** — Bütün fəaliyyət planı üzrə praktiki tapşırıqlar, alqoritmik kodlaşdırma və elmi layihələr tələbə komandaları şəklində birgə icra ediləcəkdir.
 * **Hədəf Auditoriyası:** Biologiya, Biotexnologiya, Kompüter Elmləri, İnformasiya Texnologiyaları və əlaqəli ixtisasların bakalavr və magistr tələbələri.
 * **İlkin Tələblər:** İlkin proqramlaşdırma tələb olunmur. Biologiya tələbələri üçün sıfırdan proqramlaşdırma, İT tələbələri üçün isə təməl molekulyar biologiya konseptləri paralel tədris olunur.
 
@@ -419,6 +420,7 @@ ewpage
    - [ ] Bakalavr — II kurs
    - [ ] Bakalavr — III kurs
    - [ ] Bakalavr — IV kurs
+   - [ ] Bakalavr — V kurs
    - [ ] Magistratura
    - [ ] Doktorantura
 

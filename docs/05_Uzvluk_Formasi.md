@@ -43,6 +43,7 @@
    - [ ] Bakalavr — II kurs
    - [ ] Bakalavr — III kurs
    - [ ] Bakalavr — IV kurs
+   - [ ] Bakalavr — V kurs
    - [ ] Magistratura
    - [ ] Doktorantura
 

@@ -107,7 +107,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 ┌────────────────────────────────────────────────────────┐
 │               KLUB SƏDRİ (PRESIDENT)                   │
 │             Süleyman Mehdi oğlu Hacızadə               │
-│ (WCU Biologiya IV kurs / IMB Bioinformatika Mütəxəssisi)│
+│ (WCU Biologiya V kurs / IMB Bioinformatika Mütəxəssisi)│
 └───────────────────────────┬────────────────────────────┘
                             │
                             ▼
