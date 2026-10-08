@@ -230,9 +230,14 @@ const MembersPortal = {
             </div>
 
             <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
-              ${task.imageUrl ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-image text-cyan-400"></i> Şəkilli İzah</span>' : ''}
-              ${task.videoUrl ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-play text-rose-400"></i> Video Dərslik</span>' : ''}
-              ${task.starterCode ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-code text-emerald-400"></i> Kod Şablonu</span>' : ''}
+              ${task.document ? `
+                <button onclick="event.stopPropagation(); inAppDocViewer.openTaskDoc('${task.id}')" class="px-2.5 py-1 rounded-lg bg-teal-950/80 hover:bg-teal-900 text-teal-300 border border-teal-800 flex items-center gap-1.5 transition font-semibold" title="Sənədi yükləmədən birbaşa saytda aç">
+                  <i class="fa-solid fa-file-lines text-teal-400"></i> ${escapeHtml(task.document.name || 'Sənədi Aç')}
+                </button>
+              ` : ''}
+              ${task.imageUrl ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-image text-cyan-400"></i> Şəkil</span>' : ''}
+              ${task.videoUrl ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-800 flex items-center gap-1.5 font-medium"><i class="fa-solid fa-play text-rose-400"></i> 360p Video (Max 5 dəq)</span>' : ''}
+              ${task.starterCode ? '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-code text-emerald-400"></i> Kod</span>' : ''}
             </div>
           </div>
 
@@ -293,6 +298,33 @@ const MembersPortal = {
           <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${task.summary}</p>
         </div>
 
+        <!-- 1. ATTACHED DOCUMENT (IN-APP ZERO-DOWNLOAD VIEWER) -->
+        ${task.document ? `
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/40 space-y-3 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-950 border border-teal-800 flex items-center justify-center text-teal-400 text-lg">
+                  <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h5 class="text-xs sm:text-sm font-bold text-white">${escapeHtml(task.document.name || 'Tapşırıq Sənədi')}</h5>
+                    <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-teal-950 border border-teal-800 text-teal-300 font-bold">${escapeHtml(task.document.type || 'Sənəd')}</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">${task.document.size ? task.document.size + ' • ' : ''}Saytdaxili & PWA Yükləməsiz Baxış</span>
+                </div>
+              </div>
+              <button onclick="inAppDocViewer.openTaskDoc('${task.id}')" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20 transition transform hover:scale-105">
+                <i class="fa-solid fa-eye"></i> Sənədi Aç (Yükləmədən)
+              </button>
+            </div>
+            <p class="text-[11px] text-teal-400/90 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check text-emerald-400"></i> Bu sənədi yükləmədən birbaşa tətbiq (Web və PWA) daxilində oxuya və istənilən an "Geri Qayıt" işarəsi ilə qayıda bilərsiniz.
+            </p>
+          </div>
+        ` : ''}
+
+        <!-- 2. ATTACHED IMAGE -->
         ${task.imageUrl ? `
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
@@ -305,25 +337,34 @@ const MembersPortal = {
           </div>
         ` : ''}
 
+        <!-- 3. ATTACHED VIDEO (MAX 5 MIN, 360P QUALITY) -->
         ${task.videoEmbed || task.videoUrl ? `
           <div class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-play text-rose-400"></i> İzahlı Video Dərslik:
-            </h4>
-            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video w-full">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-play text-rose-400"></i> İzahlı Video Dərslik:
+              </h4>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-bold flex items-center gap-1">
+                <i class="fa-solid fa-gauge-high"></i> 360p Eko-Format • Maks. 5 Dəqiqə
+              </span>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video w-full max-h-80 mx-auto">
               ${task.videoEmbed ? `
-                <iframe src="${task.videoEmbed}" title="${task.videoTitle || 'Video dərslik'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="${task.videoEmbed}${task.videoEmbed.includes('?') ? '&' : '?'}vq=medium" title="${task.videoTitle || 'Video dərslik'}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               ` : `
                 <div class="p-8 text-center flex flex-col items-center justify-center h-full">
                   <i class="fa-brands fa-youtube text-4xl text-rose-500 mb-2"></i>
                   <p class="text-xs text-slate-300 mb-3">${task.videoTitle || 'Tapşırığın izah videosunu izləyin'}</p>
                   <a href="${task.videoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-2">
-                    <i class="fa-solid fa-up-right-from-square"></i> Videoya YouTube-da Bax
+                    <i class="fa-solid fa-up-right-from-square"></i> Videoya YouTube-da Bax (360p)
                   </a>
                 </div>
               `}
             </div>
-            ${task.videoTitle ? `<div class="text-xs text-slate-400 italic">${task.videoTitle}</div>` : ''}
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span class="italic">${escapeHtml(task.videoTitle || '360p Video Dərslik')}</span>
+              <span class="text-amber-400 text-[10px]"><i class="fa-solid fa-server mr-1"></i> Server optimallaşdırması: 360p eko-format</span>
+            </div>
           </div>
         ` : ''}
 
@@ -395,6 +436,8 @@ const MembersPortal = {
     const studentFaculty = document.getElementById("taskSubmitStudentFaculty").value.trim();
     const solutionUrl = document.getElementById("taskSubmitSolutionUrl").value.trim();
     const notes = document.getElementById("taskSubmitNotes").value.trim();
+    const attachedDocName = document.getElementById("taskSubmitDocName")?.value.trim() || "";
+    const attachedVideoUrl = document.getElementById("taskSubmitVideoUrl")?.value.trim() || "";
 
     if (!studentName || !studentEmail || !solutionUrl) {
       showToast("Zəhmət olmasa tələb olunan xanaları doldurun.", "warning");
@@ -413,6 +456,8 @@ const MembersPortal = {
       studentFaculty: studentFaculty || "Qərbi Kaspi Universiteti",
       submissionDate: new Date().toLocaleDateString('az-AZ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
       solutionUrl,
+      attachedDocName,
+      attachedVideoUrl,
       notes,
       status: "Gözləyir",
       grade: "",

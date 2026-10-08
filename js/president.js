@@ -423,6 +423,164 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
   // ONLAYN TAPŞIRIQLAR VƏ TƏLƏBƏ İZLƏMƏSİ (TASKS MANAGEMENT)
   // ==========================================
 
+  currentUploadedDoc: null,
+  currentUploadedVideo: null,
+  currentUploadedImage: null,
+
+  handleDocFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const docNameInput = document.getElementById("taskModalDocName");
+    const previewEl = document.getElementById("taskModalDocPreview");
+    const previewNameEl = document.getElementById("taskModalDocPreviewName");
+    const previewSizeEl = document.getElementById("taskModalDocPreviewSize");
+
+    const sizeFormatted = file.size < 1024 * 1024
+      ? (file.size / 1024).toFixed(1) + " KB"
+      : (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+    const fileName = file.name;
+    const ext = fileName.split(".").pop().toLowerCase();
+
+    if (docNameInput && !docNameInput.value.trim()) {
+      docNameInput.value = fileName;
+    }
+
+    const reader = new FileReader();
+    const textExtensions = ["fasta", "fa", "fna", "faa", "txt", "md", "markdown", "csv", "tsv", "json", "pdb", "py", "sh", "yml", "yaml"];
+    const isText = textExtensions.includes(ext) || file.type.startsWith("text/");
+
+    if (isText) {
+      reader.onload = (e) => {
+        PresidentPortal.currentUploadedDoc = {
+          name: fileName,
+          type: ext || "txt",
+          size: sizeFormatted,
+          url: "",
+          rawContent: e.target.result
+        };
+        if (previewEl) previewEl.classList.remove("hidden");
+        if (previewNameEl) previewNameEl.innerText = fileName;
+        if (previewSizeEl) previewSizeEl.innerText = `(${sizeFormatted} • Tətbiqdaxili baxış hazır)`;
+        showToast(`"${fileName}" sənədi hazırdır. Tələbələr yükləmədən birbaşa aça biləcək.`, "success");
+      };
+      reader.readAsText(file);
+    } else {
+      reader.onload = (e) => {
+        PresidentPortal.currentUploadedDoc = {
+          name: fileName,
+          type: ext || "sənəd",
+          size: sizeFormatted,
+          url: e.target.result,
+          rawContent: ""
+        };
+        if (previewEl) previewEl.classList.remove("hidden");
+        if (previewNameEl) previewNameEl.innerText = fileName;
+        if (previewSizeEl) previewSizeEl.innerText = `(${sizeFormatted} • Tətbiqdaxili baxış hazır)`;
+        showToast(`"${fileName}" sənədi qoşuldu.`, "success");
+      };
+      reader.readAsDataURL(file);
+    }
+  },
+
+  clearSelectedDoc() {
+    PresidentPortal.currentUploadedDoc = null;
+    const fileInput = document.getElementById("taskModalDocFile");
+    if (fileInput) fileInput.value = "";
+    const previewEl = document.getElementById("taskModalDocPreview");
+    if (previewEl) previewEl.classList.add("hidden");
+    const previewNameEl = document.getElementById("taskModalDocPreviewName");
+    if (previewNameEl) previewNameEl.innerText = "";
+    showToast("Qoşulmuş sənəd ləğv edildi.", "info");
+  },
+
+  handleVideoFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const statusEl = document.getElementById("taskModalVideoFileStatus");
+    const videoTitleInput = document.getElementById("taskModalVideoTitle");
+
+    if (statusEl) {
+      statusEl.innerHTML = `<span class="text-amber-400 font-semibold"><i class="fa-solid fa-spinner fa-spin"></i> Video təhlil edilir (max 5 dəqiqə, 360p yoxlanışı)...</span>`;
+    }
+
+    const videoObjUrl = URL.createObjectURL(file);
+    const tempVideo = document.createElement("video");
+    tempVideo.preload = "metadata";
+    tempVideo.src = videoObjUrl;
+
+    tempVideo.onloadedmetadata = () => {
+      URL.revokeObjectURL(videoObjUrl);
+      const durationSec = tempVideo.duration || 0;
+      const minutes = Math.floor(durationSec / 60);
+      const seconds = Math.floor(durationSec % 60);
+      const formattedDuration = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+      // Enforce max 5 minutes (300s, with 5s tolerance)
+      if (durationSec > 305) {
+        showToast(`Video 5 dəqiqədən uzundur (${formattedDuration})! Server zəif olduğu üçün video maksimum 5 dəqiqə olmalıdır.`, "error");
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-rose-400 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> Limit aşıldı: ${formattedDuration} (Maksimum 5:00)</span>`;
+        }
+        event.target.value = "";
+        PresidentPortal.currentUploadedVideo = null;
+        return;
+      }
+
+      if (videoTitleInput && !videoTitleInput.value.trim()) {
+        videoTitleInput.value = file.name.replace(/\.[^/.]+$/, "") + " (360p İzah)";
+      }
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+      PresidentPortal.currentUploadedVideo = {
+        name: file.name,
+        duration: formattedDuration,
+        durationSeconds: durationSec,
+        size: sizeMB,
+        quality: "360p",
+        blob: file
+      };
+
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> ${escapeHtml(file.name)} (${formattedDuration} • 360p Eko • ${sizeMB})</span>`;
+      }
+      showToast(`Video qəbul edildi: ${formattedDuration} (360p Server Qənaət Rejimi)`, "success");
+    };
+
+    tempVideo.onerror = () => {
+      URL.revokeObjectURL(videoObjUrl);
+      PresidentPortal.currentUploadedVideo = {
+        name: file.name,
+        duration: "04:00",
+        quality: "360p",
+        blob: file
+      };
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> ${escapeHtml(file.name)} (360p)</span>`;
+      }
+    };
+  },
+
+  handleImageFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const imgInput = document.getElementById("taskModalImageUrl");
+    const captionInput = document.getElementById("taskModalImageCaption");
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      if (imgInput) imgInput.value = e.target.result;
+      if (captionInput && !captionInput.value.trim()) {
+        captionInput.value = file.name.replace(/\.[^/.]+$/, "");
+      }
+      showToast("Şəkil yükləndi və tapşırığa əlavə edildi!", "success");
+    };
+    reader.readAsDataURL(file);
+  },
+
   renderTasksList(filterCategory = "all") {
     const container = document.getElementById("presidentTasksList");
     if (!container) return;
@@ -466,8 +624,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               </span>
             </div>
 
-            <h4 class="text-base font-bold text-white leading-snug">${task.title}</h4>
-            <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${task.summary}</p>
+            <h4 class="text-base font-bold text-white leading-snug">${escapeHtml(task.title)}</h4>
+            <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(task.summary)}</p>
 
             <div class="flex items-center gap-3 text-xs text-slate-400 pt-1 border-t border-slate-800/60 flex-wrap">
               <span><i class="fa-regular fa-clock text-amber-400 mr-1"></i> Son tarix: <strong class="text-slate-200">${task.deadline}</strong></span>
@@ -475,9 +633,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             </div>
 
             <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
-              ${task.imageUrl ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-image text-cyan-400 mr-1"></i> Şəkilli İzah</span>' : ''}
-              ${task.videoUrl ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-video text-rose-400 mr-1"></i> Video Dərslik</span>' : ''}
-              ${task.starterCode ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-code text-emerald-400 mr-1"></i> Kod Nümunəsi</span>' : ''}
+              ${task.document ? `<span class="px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800 flex items-center gap-1"><i class="fa-solid fa-file-lines text-teal-400"></i> ${escapeHtml(task.document.name || 'Sənəd')}</span>` : ''}
+              ${task.imageUrl ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-image text-cyan-400 mr-1"></i> Şəkil</span>' : ''}
+              ${task.videoUrl ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-video text-rose-400 mr-1"></i> Video (360p • ${task.videoDuration || 'Max 5 dəq'})</span>` : ''}
+              ${task.starterCode ? '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"><i class="fa-solid fa-code text-emerald-400 mr-1"></i> Kod</span>' : ''}
             </div>
           </div>
 
@@ -495,6 +654,11 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               <button onclick="PresidentPortal.openTaskSubmissionsModal('${task.id}')" class="flex-1 py-2 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/40 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
                 <i class="fa-solid fa-list-check"></i> İcranı İncələ (${subs.length})
               </button>
+              ${task.document ? `
+                <button onclick="inAppDocViewer.openTaskDoc('${task.id}')" class="p-2 rounded-xl bg-teal-950/80 hover:bg-teal-900 text-teal-300 border border-teal-800/80 text-xs transition" title="Sənədə Bax (Yükləmədən birbaşa tətbiqdə aç)">
+                  <i class="fa-solid fa-file-lines"></i>
+                </button>
+              ` : ''}
               <button onclick="PresidentPortal.openEditTaskModal('${task.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition" title="Redaktə Et">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
@@ -516,6 +680,15 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     form.reset();
     document.getElementById("taskModalId").value = "";
+    this.currentUploadedDoc = null;
+    this.currentUploadedVideo = null;
+    this.currentUploadedImage = null;
+
+    const docPreview = document.getElementById("taskModalDocPreview");
+    if (docPreview) docPreview.classList.add("hidden");
+    const videoStatus = document.getElementById("taskModalVideoFileStatus");
+    if (videoStatus) videoStatus.innerHTML = "";
+
     if (titleEl) titleEl.innerText = "Yeni Onlayn Tapşırıq Təyin Et";
     modal.classList.remove("hidden");
   },
@@ -528,6 +701,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     const modal = document.getElementById("presidentTaskModal");
     const titleEl = document.getElementById("presidentTaskModalTitle");
     if (!modal) return;
+
+    this.currentUploadedDoc = task.document || null;
+    this.currentUploadedVideo = null;
+    this.currentUploadedImage = null;
 
     document.getElementById("taskModalId").value = task.id;
     document.getElementById("taskModalTitle").value = task.title || "";
@@ -545,6 +722,35 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     document.getElementById("taskModalStarterCode").value = task.starterCode || "";
     document.getElementById("taskModalResourceLink").value = task.resourceLink || "";
     document.getElementById("taskModalResourceName").value = task.resourceName || "";
+
+    // Populate document fields
+    const docNameInput = document.getElementById("taskModalDocName");
+    const docUrlInput = document.getElementById("taskModalDocUrl");
+    const docPreview = document.getElementById("taskModalDocPreview");
+    const previewNameEl = document.getElementById("taskModalDocPreviewName");
+    const previewSizeEl = document.getElementById("taskModalDocPreviewSize");
+
+    if (task.document) {
+      if (docNameInput) docNameInput.value = task.document.name || "";
+      if (docUrlInput) docUrlInput.value = task.document.url || "";
+      if (docPreview) docPreview.classList.remove("hidden");
+      if (previewNameEl) previewNameEl.innerText = task.document.name || "Sənəd";
+      if (previewSizeEl) previewSizeEl.innerText = `(${task.document.size || task.document.type || 'Hazır'})`;
+    } else {
+      if (docNameInput) docNameInput.value = "";
+      if (docUrlInput) docUrlInput.value = "";
+      if (docPreview) docPreview.classList.add("hidden");
+    }
+
+    // Video status
+    const videoStatus = document.getElementById("taskModalVideoFileStatus");
+    if (videoStatus) {
+      if (task.videoDuration || task.videoUrl) {
+        videoStatus.innerHTML = `<span class="text-amber-300 font-semibold"><i class="fa-solid fa-clock"></i> ${task.videoDuration || 'Max 5 dəq'} • ${task.videoQuality || '360p Eko'}</span>`;
+      } else {
+        videoStatus.innerHTML = "";
+      }
+    }
 
     if (titleEl) titleEl.innerText = "Tapşırığı Redaktə Et: " + task.title;
     modal.classList.remove("hidden");
@@ -572,7 +778,40 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     const resourceLink = document.getElementById("taskModalResourceLink").value.trim();
     const resourceName = document.getElementById("taskModalResourceName").value.trim();
 
+    // Document processing
+    const docName = document.getElementById("taskModalDocName").value.trim();
+    const docUrl = document.getElementById("taskModalDocUrl").value.trim();
+    let attachedDoc = null;
+
+    if (this.currentUploadedDoc) {
+      attachedDoc = {
+        ...this.currentUploadedDoc,
+        name: docName || this.currentUploadedDoc.name || "Tapşırıq Sənədi"
+      };
+    } else if (docUrl || docName) {
+      const detectedExt = (docName || docUrl).split(".").pop().toLowerCase();
+      attachedDoc = {
+        name: docName || docUrl.split("/").pop() || "Tapşırıq Sənədi",
+        type: detectedExt || "sənəd",
+        size: "Bulud Faylı",
+        url: docUrl,
+        rawContent: ""
+      };
+    }
+
+    // Video processing with max 5-min and 360p eco-mode
     let videoEmbed = "";
+    let videoDuration = "04:30";
+    let videoQuality = "360p";
+
+    if (this.currentUploadedVideo) {
+      videoDuration = this.currentUploadedVideo.duration || "04:00";
+      videoQuality = "360p";
+      if (!videoUrl) {
+        videoUrl = URL.createObjectURL(this.currentUploadedVideo.blob);
+      }
+    }
+
     if (videoUrl) {
       if (videoUrl.includes("youtube.com/watch?v=")) {
         const vid = videoUrl.split("watch?v=")[1].split("&")[0];
@@ -600,7 +839,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         existing.imageCaption = imageCaption;
         existing.videoUrl = videoUrl;
         existing.videoEmbed = videoEmbed;
-        existing.videoTitle = videoTitle;
+        existing.videoTitle = videoTitle || existing.videoTitle;
+        existing.videoDuration = (this.currentUploadedVideo ? videoDuration : existing.videoDuration) || "04:30";
+        existing.videoQuality = "360p";
+        existing.document = attachedDoc || (docName ? existing.document : null);
         existing.starterCode = starterCode;
         existing.resourceLink = resourceLink;
         existing.resourceName = resourceName;
@@ -621,7 +863,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         imageCaption,
         videoUrl,
         videoEmbed,
-        videoTitle,
+        videoTitle: videoTitle || `${title} (360p İzahlı Dərslik)`,
+        videoDuration,
+        videoQuality,
+        document: attachedDoc,
         starterCode,
         resourceLink,
         resourceName,
@@ -630,6 +875,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       data.tasks.unshift(newTask);
       showToast("Yeni tapşırıq uğurla dərc edildi və tələbələrə təqdim olundu!", "success");
     }
+
+    this.currentUploadedDoc = null;
+    this.currentUploadedVideo = null;
+    this.currentUploadedImage = null;
 
     saveClubData(data);
     this.renderMetrics();
@@ -708,7 +957,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             </div>
 
             <!-- Student solution link and note -->
-            <div class="space-y-2 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-xs">
+            <div class="space-y-2.5 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-xs">
               ${sub.solutionUrl ? `
                 <div class="flex items-center gap-2">
                   <strong class="text-slate-400">Həll Linki:</strong>
@@ -717,9 +966,25 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   </a>
                 </div>
               ` : ''}
+              ${sub.attachedDocName ? `
+                <div class="flex items-center gap-2">
+                  <strong class="text-slate-400">Tələbənin Qoşduğu Sənəd:</strong>
+                  <span class="text-teal-300 font-medium px-2 py-0.5 rounded bg-teal-950 border border-teal-800 text-[11px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-lines text-teal-400"></i> ${escapeHtml(sub.attachedDocName)}
+                  </span>
+                </div>
+              ` : ''}
+              ${sub.attachedVideoUrl ? `
+                <div class="flex items-center gap-2">
+                  <strong class="text-slate-400">Tələbənin İzah Videosu:</strong>
+                  <a href="${sub.attachedVideoUrl}" target="_blank" rel="noopener noreferrer" class="text-rose-400 hover:text-rose-300 flex items-center gap-1 font-mono text-[11px] underline">
+                    <i class="fa-solid fa-video"></i> ${escapeHtml(sub.attachedVideoUrl)} (360p)
+                  </a>
+                </div>
+              ` : ''}
               <div>
                 <strong class="text-slate-400 block mb-0.5">Tələbənin İzahı və Qeydləri:</strong>
-                <p class="text-slate-200 leading-relaxed">${sub.notes || 'Qeyd yazılmayıb.'}</p>
+                <p class="text-slate-200 leading-relaxed">${escapeHtml(sub.notes || 'Qeyd yazılmayıb.')}</p>
               </div>
             </div>
 

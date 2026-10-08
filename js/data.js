@@ -12,43 +12,18 @@ const INITIAL_DATA = {
     phones: ["+994 70 550 69 07", "+994 99 350 69 07"],
     contactEmail: "suleyman.hacizade.232bioing@wcu.edu.az",
     githubRepo: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    meetingLocation: "Əhməd Rəcəbli korpusu, Kompüter və Bio-laboratoriya mərkəzi"
+    meetingLocation: "Əhməd Rəcəbli korpusu, Kompüter və Bio-laboratoriya mərkəzi",
+    registrationVideo: {
+      title: "Kluba Üzvlük Qeydiyyatı Video Bələdçisi",
+      duration: "01:45",
+      quality: "360p",
+      description: "Qeydiyyat anketini düzgün və səhvsiz doldurmaq üçün addım-addım 1-2 dəqiqəlik video təlimat.",
+      videoUrl: "https://www.youtube.com/watch?v=1O_b3W_6V-w",
+      videoEmbed: "https://www.youtube.com/embed/1O_b3W_6V-w"
+    }
   },
 
   documents: [
-    {
-      id: "tam_paket",
-      title: "Tam Sənədlər Paketi",
-      subtitle: "Bütün rəsmi sənədlərin vahid toplusu",
-      category: "Ümumi",
-      pdfUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf",
-      docxUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx",
-      mdUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.md",
-      icon: "fa-folder-tree",
-      description: "Rəsmi müraciət ərizəsi, Əsasnamə, Təşkilati struktur, İllik fəaliyyət planı və Qeydiyyat anketinin vahid toplusu."
-    },
-    {
-      id: "01_erize",
-      title: "Rəsmi Müraciət Ərizəsi",
-      subtitle: "Rektorluq və TGT-yə təsis müraciəti",
-      category: "Rəsmi",
-      pdfUrl: "docs/01_Muraciet_Erizesi.pdf",
-      docxUrl: "docs/01_Muraciet_Erizesi.docx",
-      mdUrl: "docs/01_Muraciet_Erizesi.md",
-      icon: "fa-file-signature",
-      description: "Universitet rəhbərliyinə klubun rəsmi qeydiyyata alınması üçün təqdim edilən ərizə şablonu."
-    },
-    {
-      id: "02_esasname",
-      title: "Klubun Əsasnaməsi (Nizamnamə)",
-      subtitle: "Hüquqi və fəaliyyət qaydaları",
-      category: "Nizamnamə",
-      pdfUrl: "docs/02_Esasname.pdf",
-      docxUrl: "docs/02_Esasname.docx",
-      mdUrl: "docs/02_Esasname.md",
-      icon: "fa-scale-balanced",
-      description: "Klubun məqsəd və vəzifələri, fəaliyyət növləri, üzvlük hüquq və öhdəliklərini tənzimləyən əsas hüquqi sənəd."
-    },
     {
       id: "03_struktur",
       title: "Təşkilati Struktur",
@@ -72,15 +47,26 @@ const INITIAL_DATA = {
       description: "Payız və Yaz semestrləri (28 həftə): Linux/Bash, Python, Biopython, BLAST, AlphaFold, R/Bioconductor, RNA-seq, ML və WCU Hakaton planı."
     },
     {
-      id: "05_anket",
-      title: "Üzvlük və Qeydiyyat Anketi",
-      subtitle: "Tələbə qəbulu, səriştə diaqnostikası və ixtisaslaşma anketi",
-      category: "Üzvlük",
-      pdfUrl: "docs/05_Uzvluk_Formasi.pdf",
-      docxUrl: "docs/05_Uzvluk_Formasi.docx",
-      mdUrl: "docs/05_Uzvluk_Formasi.md",
-      icon: "fa-clipboard-list",
-      description: "7 bölməli ətraflı anket: Şəxsi məlumatlar, akademik status, proqramlaşdırma və biologiya səviyyəsinin diaqnostikası, tədqiqat maraqları və motivasiya."
+      id: "lab_rules",
+      title: "Bioinformatika Laboratoriya Qaydaları",
+      subtitle: "Hesablama biologiyası və etik tədqiqat təlimatı",
+      category: "Təlimat",
+      pdfUrl: "docs/03_Teshkilati_Struktur.pdf",
+      docxUrl: "docs/03_Teshkilati_Struktur.docx",
+      mdUrl: "docs/03_Teshkilati_Struktur.md",
+      icon: "fa-flask-vial",
+      description: "Hesablama laboratoriyasında bioloji verilənlərin saxlanması, FASTA/FASTQ təhlükəsizliyi və akademik dürüstlük standartları."
+    },
+    {
+      id: "biopython_protocol",
+      title: "Python & Biopython Quraşdırma Protokolu",
+      subtitle: "Lokal və Colab mühitinin hazırlanması",
+      category: "Texniki",
+      pdfUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf",
+      docxUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx",
+      mdUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md",
+      icon: "fa-code",
+      description: "Linux, macOS və Windows üçün Biopython, PyMOL və BLAST mühitlərinin sıfırdan quraşdırılması üzrə addım-addım bələdçi."
     }
   ],
 
@@ -487,8 +473,18 @@ const INITIAL_DATA = {
       imageCaption: "DNT ikili heliks modeli, translyasiya və hesablama biologiyası ardıcıllıq analizi",
       videoUrl: "https://www.youtube.com/watch?v=1O_b3W_6V-w",
       videoEmbed: "https://www.youtube.com/embed/1O_b3W_6V-w",
-      videoTitle: "Biopython ilə DNT Analizi və FASTA Oxunması (İzahlı Video Dərslik)",
-      instructions: `1. NCBI GenBank bazasından SARS-CoV-2 (Accession: NC_045512.2) FASTA sekvensini əldə edin və ya Biopython SeqIO vasitəsilə avtomatik yükləyin.
+      videoTitle: "Biopython ilə DNT Analizi və FASTA Oxunması (360p İzahlı Dərslik)",
+      videoDuration: "04:30",
+      videoQuality: "360p",
+      document: {
+        name: "SARS_CoV_2_Spike_Reference.fasta",
+        type: "fasta",
+        size: "14.2 KB",
+        url: "",
+        rawContent: `>NC_045512.2_Spike_Glycoprotein_Region Severe acute respiratory syndrome coronavirus 2
+ATGTTTGTTTTTCTTGTTTTATTGCCACTAGTCTCTAGTCAGTGTGTTAATCTTACAACCAGAACTCAATTACCCCCTGCATACACTAATTCTTTCACACGTGGTGTTTATTACCCTGACAAAGTTTTCAGATCCTCAGTTTTACATTCAACTCAGGACTTGTTCTTACCTTTCTTTTCCAATGTTACTTGGTTCCATGCTATACATGTCTCTGGGACCAATGGTACTAAGAGGTTTGATAACCCTGTCCTACCATTTAATGATGGTGTTTATTTTGCTTCCACTGAGAAGTCTAACATAATAAGAGGCTGGATTTTTGGTACTACTTTAGATTCGAAGACCCAGTCCCTACTTATTGTTAATAACGCTACTAATGTTGTTATTAAAGTCTGTGAATTTCAATTTTGTAATGATCCATTTTTGGGTGTTTATTACCACAAAAACAACAAAAGTTGGATGGAAAGTGAGTTCAGAGTTTATTCTAGTGCGAATAATTGCACTTTTGAATATGTCTCTCAGCCTTTTCTTATGGACCTTGAAGGAAAACAGGGTAATTTCAAAAATCTTAGGGAATTTGTGTTTAAGAATATTGATGGTTATTTTAAAATATATTCTAAGCACACGCCTATTAATTTAGTGCGTGATCTCCCTCAGGGTTTTTCGGCTTTAGAACCATTGGTAGATTTGCCAATAGGTATTAACATCACTAGGTTTCAAACTTTACTTGCTTTACATAGAAGTTATTTGACTCCTGGTGATTCTTCTTCAGGTTGGACAGCTGGTGCTGCAGCTTATTATGTGGGTTATCTTCAACCTAGGACTTTTCTATTAAAATATAATGAAAATGGAACCATTACAGATGCTGTAGACTGTGCACTTGACCCTCTCTCAGAAACAAAGTGTACGTTGAAATCCTTCACTGTAGAAAAAGGAATCTATCAAACTTCTAACTTTAGAGTCCAACCAACAGAATCTATTGTTAGATTTCCTAATATTACAAACTTGTGCCCTTTTGGTGAAGTTTTTAACGCCACCAGATTTGCATCTGTTTATGCTTGGAACAGGAAGAGAATCAGCAACTGTGTTGCTGATTATTCTGTCCTATATAATTCCGCATCATTTTCCACTTTTAAGTGTTATGGAGTGTCTCCTACTAAATTAAATGATCTCTGCTTTACTAATGTCTATGCAGATTCATTTGTAATTAGAGGTGATGAAGTCAGACAAATCGCTCCAGGGCAAACTGGAAAGATTGCTGATTATAATTATAAATTACCAGATGATTTTACAGGCTGCGTTATAGCTTGGAATTCTAACAATCTTGATTCTAAGGTTGGTGGTAATTATAATTACCTGTATAGATTGTTTAGGAAGTCTAATCTCAAACCTTTTGAGAGAGATATTTCAACTGAAATCTATCAGGCCGGTAGCACACCTTGTAATGGTGTTGAAGGTTTTAATTGTTACTTTCCTTTACAATCATATGGTTTCCAACCCACTAATGGTGTTGGTTACCAACCATACAGAGTAGTAGTACTTTCTTTTGAACTTCTACATGCACCAGCAACTGTTTGTGGACCTAAAAAGTCTACTAATTTGGTTAAAAACAAATGTGTCAATTTCAACTTCAATGGTTTAACAGGCACAGGTGTTCTTACTGAGTCTAACAAAAAGTTTCTGCCTTTCCAACAATTTGGCAGAGACATTGCTGACACTACTGATGCTGTCCGTGATCCACAGACACTTGAGATTCTTGACATTACACCATGTTCTTTTGGTGGTGTCAGTGTTATAACACCAGGAACAAATACTTCTAACCAGGTTGCTGTTCTTTATCAGGATGTTAACTGCACAGAAGTCCCTGTTGCTATTCATGCAGATCAACTTACTCCTACTTGGCGTGTTTATTCTACAGGTTCTAATGTTTTTCAAACACGTGCAGGCTGTTTAATAGGGGCTGAACATGTCAACAACTCATATGAGTGTGACATACCCATTGGTGCAGGTATATGCGCTAGTTATCAGACTCAGACTAATTCTCCTCGGCGGGCACGTAGTGTAGCTAGTCAATCCATCATTGCCTACACTATGTCACTTGGTGCAGAAAATTCAGTTGCTTACTCTAATAACTCTATTGCCATACCCACAAATTTTACTATTAGTGTTACCACAGAAATTCTACCAGTGTCTATGACCAAGACATCAGTAGATTGTACAATGTACATTTGTGGTGATTCAACTGAATGCAGCAATCTTTTGTTGCAATATGGCAGTTTTTGTACACAATTAAACCGTGCTTTAACTGGAATAGCTGTTGAACAAGACAAAAACACCCAAGAAGTTTTTGCACAAGTCAAACAAATTTACAAAACACCACCAATTAAAGATTTTGGTGGTTTTAATTTTTCACAAATATTACCAGATCCATCAAAACCAAGCAAGAGGTCATTTATTGAAGATCTACTTTTCAACAAAGTGACACTTGCAGATGCTGGCTTCATCAAACAATATGGTGATTGCCTTGGTGATATTGCTGCTAGAGACCTCATTTGTGCACAAAAGTTTAACGGCCTTACTGTTTTGCCACCTTTGCTCACAGATGAAATGATTGCTCAATACACTTCTGCACTGTTAGCGGGTACAATCACTTCTGGTTGGACCTTTGGTGCAGGTGCTGCATTACAAATACCATTTGCTATGCAAATGGCTTATAGGTTTAATGGTATTGGAGTTACACAGAATGTTCTCTATGAGAACCAAAAATTGATTGCCAACCAATTTAATAGTGCTATTGGCAAAATTCAAGACTCACTTTCTTCCACAGCAAGTGCACTTGGAAAACTTCAAGATGTGGTCAACCAAAATGCACAAGCTTTAAACACGCTTGTTAAACAACTTAGCTCCAATTTTGGTGCAATTTCAAGTGTTTTAAATGATATCCTTTCACGTCTTGACAAAGTTGAGGCTGAAGTGCAAATTGATAGGTTGATCACAGGCAGACTTCAAAGTTTGCAGACATATGTGACTCAACAATTAATTAGAGCTGCAGAAATCAGAGCTTCTGCTAATCTTGCTGCTACTAAAATGTCAGAGTGTGTACTTGGACAATCAAAAAGAGTTGATTTTTGTGGAAAGGGCTATCATCTTATGTCCTTCCCTCAGTCAGCACCTCATGGTGTAGTCTTCTTGCATGTGACTTATGTCCCTGCACAAGAAAAGAACTTCACAACTGCTCCTGCCATTTGTCATGATGGAAAAGCACACTTTCCTCGTGAAGGTGTCTTTGTTTCAAATGGCACACACTGGTTTGTAACACAAAGGAATTTTTATGAACCACAAATCATTACTACAGACAACACATTTGTGTCTGGTAACTGTGATGTTGTAATAGGAATTGTCAACAACACAGTTTATGATCCTTTGCAACCTGAATTAGACTCATTCAAGGAGGAGTTAGATAAATATTTTAAGAATCATACATCACCAGATGTTGATTTAGGTGACATCTCTGGCATTAATGCTTCAGTTGTAAACATTCAAAAAGAAATTGACCGCCTCAATGAGGTCGCCAAGAATTTAAATGAATCTCTCATCGATCTCCAAGAACTTGGAAAGTATGAGCAGTATATAAAATGGCCATGGTACATTTGGCTAGGTTTTATAGCTGGCTTGATTGCCATAGTAATGGTGACAATTATGCTTTGCTGTATGACCAGTTGCTGTAGTTGTCTCAAGGGCTGTTGTTCTTGTGGATCCTGCTGCAAATTTGATGAAGACGACTCTGAGCCAGTGCTCAAAGGAGTCAAATTACATTACACATAA`
+      },
+      instructions: `1. NCBI GenBank bazasından SARS-CoV-2 (Accession: NC_045512.2) FASTA sekvensini əldə edin və ya yuxarıdakı sənədi yükləmədən birbaşa tətbiq daxilində oxuyun.
 2. Seq obyekti üzərində uzunluq, GC faizi və kodon tezliyini təyin edən funksiya yazın.
 3. DNT zəncirini mRNT-yə transkripsiya edin və 6 mümkün oxu çərçivəsində (Open Reading Frame - ORF) zülallara translyasiya edin.
 4. Spike (S) zülalına uyğun gələn ən uzun zülal seqmentini seçib nəticələrinizi Google Colab və ya GitHub repozitoriyasında saxlayaraq linki təhvil verin.`,
@@ -550,7 +546,38 @@ print(f"GC nisbəti: {gc_content:.2f}%")`,
       imageCaption: "PyMOL ilə 3D zülal kristalloqrafik modeli və alfa-spiral zəncirləri",
       videoUrl: "https://www.youtube.com/watch?v=FqB8Y_Qx4lI",
       videoEmbed: "https://www.youtube.com/embed/FqB8Y_Qx4lI",
-      videoTitle: "PyMOL ilə 3D Zülal Vizuallaşdırması və Liqand Analizi (Video Dərslik)",
+      videoTitle: "PyMOL ilə 3D Zülal Vizuallaşdırması və Liqand Analizi (360p Dərslik)",
+      videoDuration: "03:45",
+      videoQuality: "360p",
+      document: {
+        name: "PyMOL_3D_Modeling_Protokol.md",
+        type: "markdown",
+        size: "6.8 KB",
+        url: "",
+        rawContent: `# PyMOL və AlphaFold ilə 3D Zülal Strukturu Analiz Protokolu
+## Məqsəd və Elmi Tələblər:
+RCSB PDB bazasından Spike qlikoprotein (6VXX) strukturunun yüklənməsi, liqand sahələrinin seçilməsi və AlphaFold DB proqnozu ilə müqayisəli qiymətləndirilməsi.
+
+### 1. PyMOL Terminal Əmrləri:
+\`\`\`bash
+fetch 6VXX
+remove solvent
+show cartoon, chain A
+color cyan, ss h
+color orange, ss s
+select rbd, chain A and resi 319-541
+show surface, rbd
+color yellow, rbd
+set ray_opaque_background, 0
+png spike_rbd_render.png, dpi=300
+\`\`\`
+
+### 2. AlphaFold pLDDT Təhlili:
+- **pLDDT > 90**: Yüksək dəqiqlikli sahələr (Mavi)
+- **70 < pLDDT < 90**: Yaxşı etibarlılıq (Açıq mavi)
+- **50 < pLDDT < 70**: Aşağı etibarlılıq (Sarı)
+- **pLDDT < 50**: Qeyri-müəyyən və ya nizamsız konformasiya (Narıncı/Qırmızı)`
+      },
       instructions: `1. RCSB PDB-dən 6VXX strukturunu PyMOL daxilində 'fetch 6VXX' əmri ilə yükləyin.
 2. Su molekullarını (remove solvent) və lazımsız heterogen atomları təmizləyin.
 3. Zülalı 'cartoon' rejimində göstərib ikincili strukturlara görə rəngləndirin (alfa-spirallar: firuzəyi, beta-qatlar: narıncı).
@@ -598,8 +625,22 @@ png spike_rbd_render.png, dpi=300`,
       imageCaption: "NCBI GenBank və BLAST ardıcıllıq uyğunlaşdırma matrisi",
       videoUrl: "https://www.youtube.com/watch?v=jW_o3bZ8FmE",
       videoEmbed: "https://www.youtube.com/embed/jW_o3bZ8FmE",
-      videoTitle: "NCBI BLAST İstifadə Qaydaları və Nəticələrin Təhlili (Video Dərslik)",
-      instructions: `1. Aşağıdakı starter kod blokundakı naməlum FASTA ardıcıllığını kopyalayın.
+      videoTitle: "NCBI BLAST İstifadə Qaydaları və Nəticələrin Təhlili (360p)",
+      videoDuration: "04:50",
+      videoQuality: "360p",
+      document: {
+        name: "Unknown_Sample_Query.fasta",
+        type: "fasta",
+        size: "1.8 KB",
+        url: "",
+        rawContent: `>Unknown_WCU_Sample_2026_Calmodulin_Like_Gene
+ATGGCTGATCAACTGACTGAGGAGCAGATTGCAGAATTCAAGGAAGCATTCTCCCTATTT
+GACAAGGATGGGGACGGCACTATCACAACAAAGGAGCTGGGCACTGTGATGCGGTCCCTG
+GGACAGAACCCTACAGAAGCAGAGCTACAGGACATGATTAATGAAGTGGATGCTGATGGA
+AATGGCACCATTGACTTCCCCGAATTTTTGACTATGATGGCTAGAAAAATGAAAGACACA
+GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`
+      },
+      instructions: `1. Aşağıdakı starter kod blokundakı naməlum FASTA ardıcıllığını kopyalayın və ya sənədi tətbiqdaxili baxışda incələyin.
 2. NCBI BLAST (blastn) rəsmi platformasına daxil olaraq ardıcıllığı daxil edin və standart nr/nt bazası üzrə axtarış başladın.
 3. Ən yüksək identiklik (Percent Identity) və 0-a yaxın E-value göstəricisinə malik ilk 3 nəticəni qeyd edin.
 4. Bu genin canlı orqanizmdə hansı bioloji və fizioloji rola malik olduğunu 3-4 cümlə ilə izah edərək təhvil verin.`,
@@ -616,7 +657,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.02.v3";
+const CURRENT_DATA_VERSION = "2026.10.08.v4";
 
 // LocalStorage Helper və Avtomatik Data Sinxronizatoru
 function getClubData() {
@@ -628,6 +669,13 @@ function getClubData() {
   }
   try {
     const parsed = JSON.parse(stored);
+
+    // Müraciət ərizəsi, Əsasnamə və Anket sənədlərini filtrləyib qətiyyən göstərməmək
+    if (parsed.documents && Array.isArray(parsed.documents)) {
+      parsed.documents = parsed.documents.filter(
+        d => !["01_erize", "02_esasname", "05_anket", "tam_paket"].includes(d.id)
+      );
+    }
 
     // Əgər data versiyası köhnəlibsə, yeni sənədlər, sillabus və tapşırıqları dərhal sinxronlaşdır
     if (parsed._dataVersion !== CURRENT_DATA_VERSION) {
@@ -656,6 +704,10 @@ function getClubData() {
           parsed.tasks[existingIdx].imageCaption = defTask.imageCaption;
           parsed.tasks[existingIdx].videoUrl = defTask.videoUrl;
           parsed.tasks[existingIdx].videoEmbed = defTask.videoEmbed;
+          parsed.tasks[existingIdx].videoTitle = defTask.videoTitle;
+          parsed.tasks[existingIdx].videoDuration = defTask.videoDuration || "04:30";
+          parsed.tasks[existingIdx].videoQuality = defTask.videoQuality || "360p";
+          parsed.tasks[existingIdx].document = defTask.document;
           parsed.tasks[existingIdx].resourceLink = defTask.resourceLink;
           parsed.tasks[existingIdx].resourceName = defTask.resourceName;
         }

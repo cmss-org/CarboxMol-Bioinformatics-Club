@@ -80,6 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initBioToolsView();
   initApplicationForm();
 
+  if (window.RegistrationVideoGuide) {
+    RegistrationVideoGuide.init();
+  }
+
   // Load initial portal states
   if (window.PresidentPortal) {
     PresidentPortal.renderMetrics();
@@ -249,83 +253,491 @@ function initDocumentsView() {
   `).join("");
 }
 
-// Modal Document Previewer
+// Modal Document Previewer (Uses inAppDocViewer for full Web & PWA back navigation)
 async function openDocumentPreview(docId) {
   const data = getClubData();
   const doc = (data.documents || []).find(d => d.id === docId);
   if (!doc) return;
 
-  const modal = document.getElementById("documentModal");
-  const modalTitle = document.getElementById("docModalTitle");
-  const modalCategory = document.getElementById("docModalCategory");
-  const modalContent = document.getElementById("docModalBody");
-  const pdfDownload = document.getElementById("docModalPdfDownload");
-  const docxDownload = document.getElementById("docModalDocxDownload");
-
-  if (!modal) return;
-
-  modalTitle.innerText = doc.title;
-  modalCategory.innerText = doc.category;
-  if (pdfDownload) {
-    pdfDownload.setAttribute("href", doc.pdfUrl);
-    pdfDownload.setAttribute("target", "_blank");
-    pdfDownload.setAttribute("rel", "noopener noreferrer");
-    pdfDownload.removeAttribute("download");
-    pdfDownload.setAttribute("title", `${doc.title} PDF-ni yeni tabda aç`);
-  }
-  if (docxDownload) docxDownload.setAttribute("href", doc.docxUrl);
-
-  modalContent.innerHTML = `<div class="text-center py-10 text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><br/>Sənəd yüklənir...</div>`;
-  modal.classList.remove("hidden");
-
-  // Check embedded cache first for 0ms offline display
   const keyMap = {
-    "tam_paket": "WCU_Bioinformatika_Klubu_Tam_Paket",
-    "01_erize": "01_Muraciet_Erizesi",
-    "02_esasname": "02_Esasname",
     "03_struktur": "03_Teshkilati_Struktur",
-    "04_plan": "04_Illik_Fealiyyet_Plani_ve_Sillabus",
-    "05_anket": "05_Uzvluk_Formasi"
+    "04_plan": "04_Illik_Fealiyyet_Plani_ve_Sillabus"
   };
   const docKey = keyMap[docId] || docId;
+  const rawText = window.DOCUMENT_CONTENTS && window.DOCUMENT_CONTENTS[docKey] ? window.DOCUMENT_CONTENTS[docKey] : "";
 
-  if (window.DOCUMENT_CONTENTS && window.DOCUMENT_CONTENTS[docKey]) {
-    const text = window.DOCUMENT_CONTENTS[docKey];
-    modalContent.innerHTML = `
-      <div class="prose prose-invert max-w-none text-xs leading-relaxed text-slate-300 font-sans space-y-3 whitespace-pre-wrap bg-slate-950 p-6 rounded-xl border border-slate-800/80 font-mono">
-${escapeHtml(text)}
+  inAppDocViewer.open({
+    title: doc.title,
+    type: doc.category || "Sənəd",
+    url: doc.pdfUrl || "",
+    rawContent: rawText || doc.description
+  });
+}
+window.openDocumentPreview = openDocumentPreview;
+
+// ==========================================
+// IN-APP DOCUMENT VIEWER CONTROLLER (WEB & PWA ZERO-DOWNLOAD READER)
+// ==========================================
+const inAppDocViewer = {
+  currentDoc: null,
+
+  openTaskDoc(taskId) {
+    const data = getClubData();
+    const task = (data.tasks || []).find(t => t.id === taskId);
+    if (!task || !task.document) {
+      showToast("Bu tapşırıqda əlavə sənəd tapılmadı.", "warning");
+      return;
+    }
+    this.open({
+      title: task.document.name || (task.title + " - Sənəd"),
+      type: task.document.type || "sənəd",
+      size: task.document.size || "",
+      url: task.document.url || "",
+      rawContent: task.document.rawContent || ""
+    });
+  },
+
+  open(doc) {
+    this.currentDoc = doc;
+    const modal = document.getElementById("inAppDocViewerModal");
+    const titleEl = document.getElementById("inAppDocViewerTitle");
+    const badgeEl = document.getElementById("inAppDocViewerTypeBadge");
+    const bodyEl = document.getElementById("inAppDocViewerBody");
+
+    if (!modal || !bodyEl) return;
+
+    if (titleEl) titleEl.innerText = doc.title || "Sənəd";
+    if (badgeEl) badgeEl.innerText = (doc.type || "DOC").toUpperCase();
+
+    // Push history state so browser & device back buttons work seamlessly in PWA and Web
+    try {
+      window.history.pushState({ inAppDocViewer: true }, "");
+    } catch (e) {}
+
+    document.body.classList.add("overflow-hidden");
+    modal.classList.remove("hidden");
+
+    this.renderContent(doc, bodyEl);
+  },
+
+  renderContent(doc, container) {
+    const type = (doc.type || "").toLowerCase();
+    const url = doc.url || "";
+    const raw = doc.rawContent || "";
+
+    // 1. FASTA / PDB / Nucleotide sequence format
+    if (type.includes("fasta") || (raw && raw.trim().startsWith(">"))) {
+      container.innerHTML = this.renderFastaViewer(doc);
+      return;
+    }
+
+    // 2. Markdown format
+    if (type.includes("markdown") || type.includes("md") || raw.includes("## ") || raw.includes("```")) {
+      container.innerHTML = this.renderMarkdownViewer(doc);
+      return;
+    }
+
+    // 3. CSV format
+    if (type.includes("csv") || (raw && raw.includes(",") && raw.split("\n").length > 3)) {
+      container.innerHTML = this.renderCsvViewer(doc);
+      return;
+    }
+
+    // 4. PDF format
+    if (type.includes("pdf") || (url && url.toLowerCase().endsWith(".pdf")) || (url && url.startsWith("data:application/pdf"))) {
+      if (url) {
+        container.innerHTML = `
+          <div class="w-full h-full min-h-[82vh] flex flex-col rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
+            <iframe src="${url}#toolbar=0" class="w-full flex-1 min-h-[82vh] border-0 bg-slate-900" title="${escapeHtml(doc.title)}"></iframe>
+          </div>
+        `;
+        return;
+      }
+    }
+
+    // 5. Office Documents (docx, xlsx, pptx) with external URL
+    if (url && (url.endsWith(".docx") || url.endsWith(".doc") || url.endsWith(".xlsx") || url.endsWith(".pptx"))) {
+      if (url.startsWith("http")) {
+        const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+        container.innerHTML = `
+          <div class="w-full h-full min-h-[82vh] flex flex-col rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
+            <iframe src="${viewerUrl}" class="w-full flex-1 min-h-[82vh] border-0" title="${escapeHtml(doc.title)}"></iframe>
+          </div>
+        `;
+        return;
+      }
+    }
+
+    // 6. Generic Text / Code / Fallback viewer
+    if (raw) {
+      container.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-4">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+            <span class="text-teal-400 font-mono"><i class="fa-solid fa-code mr-1"></i> Format: ${(doc.type || 'Mətn').toUpperCase()}</span>
+            <span class="text-slate-400">${raw.length} simvol</span>
+          </div>
+          <pre class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl text-xs font-mono text-slate-200 overflow-x-auto whitespace-pre-wrap leading-relaxed shadow-xl"><code>${escapeHtml(raw)}</code></pre>
+        </div>
+      `;
+      return;
+    }
+
+    if (url) {
+      container.innerHTML = `
+        <div class="w-full h-full min-h-[82vh] flex flex-col rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
+          <iframe src="${url}" class="w-full flex-1 min-h-[82vh] border-0" title="${escapeHtml(doc.title)}"></iframe>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="py-20 text-center text-slate-400">
+        <i class="fa-solid fa-file-circle-exclamation text-4xl mb-3 text-amber-400 block"></i>
+        <h4 class="text-lg font-bold text-white mb-1">${escapeHtml(doc.title)}</h4>
+        <p class="text-xs">Bu sənədin saytdaxili mətni hazırlanma mərhələsindədir.</p>
       </div>
     `;
-    return;
-  }
+  },
 
-  try {
-    const res = await fetch(doc.mdUrl);
-    if (!res.ok) throw new Error("Fayl tapılmadı");
-    const text = await res.text();
-    modalContent.innerHTML = `
-      <div class="prose prose-invert max-w-none text-xs leading-relaxed text-slate-300 font-sans space-y-3 whitespace-pre-wrap bg-slate-950 p-6 rounded-xl border border-slate-800/80 font-mono">
-${escapeHtml(text)}
-      </div>
-    `;
-  } catch (err) {
-    modalContent.innerHTML = `
-      <div class="p-6 bg-slate-900 rounded-xl text-center">
-        <p class="text-slate-300 text-sm mb-4">Sənədin xülasəsi:</p>
-        <p class="text-teal-400 text-xs mb-6">${doc.description}</p>
-        <div class="flex justify-center gap-3">
-          <a href="${doc.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> PDF-i Yeni Tabda Aç
-          </a>
-          <a href="${doc.docxUrl}" download class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-file-word"></i> Word Yüklə
-          </a>
+  renderFastaViewer(doc) {
+    const raw = doc.rawContent || "";
+    const lines = raw.trim().split("\n");
+    const header = lines[0].startsWith(">") ? lines[0] : ">Ardıcıllıq";
+    const seq = lines.filter(l => !l.startsWith(">")).join("").toUpperCase();
+
+    const len = seq.length;
+    const gCount = (seq.match(/G/g) || []).length;
+    const cCount = (seq.match(/C/g) || []).length;
+    const aCount = (seq.match(/A/g) || []).length;
+    const tCount = (seq.match(/T/g) || []).length;
+    const gcPct = len > 0 ? ((gCount + cCount) / len * 100).toFixed(2) : 0;
+
+    return `
+      <div class="max-w-5xl mx-auto space-y-4">
+        <!-- FASTA Header Card -->
+        <div class="bg-slate-900/95 border border-teal-500/40 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800 font-mono">FASTA Sekvens Bazası</span>
+              <h3 class="text-sm sm:text-base font-bold text-white font-mono mt-1">${escapeHtml(header)}</h3>
+            </div>
+            <button onclick="inAppDocViewer.copySequence('${seq}')" class="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow">
+              <i class="fa-regular fa-copy"></i> Sekvensi Kopyala
+            </button>
+          </div>
+
+          <!-- Sequence Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-slate-800 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <span class="text-[10px] text-slate-400 block">Uzunluq (bp):</span>
+              <strong class="text-white font-mono text-sm">${len.toLocaleString()} bp</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <span class="text-[10px] text-slate-400 block">GC Nisbəti:</span>
+              <strong class="text-teal-400 font-mono text-sm">${gcPct}%</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <span class="text-[10px] text-emerald-400 block">A (Adenin):</span>
+              <strong class="text-white font-mono text-xs">${aCount}</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <span class="text-[10px] text-rose-400 block">T (Timin):</span>
+              <strong class="text-white font-mono text-xs">${tCount}</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <span class="text-[10px] text-amber-400 block">G & C:</span>
+              <strong class="text-white font-mono text-xs">${gCount + cCount}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequence High-Tech Monospace Block -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-6 overflow-x-auto shadow-2xl">
+          <div class="font-mono text-xs text-slate-300 leading-relaxed tracking-wider break-all whitespace-pre-wrap select-all">
+            ${escapeHtml(seq)}
+          </div>
         </div>
       </div>
     `;
+  },
+
+  renderMarkdownViewer(doc) {
+    const raw = doc.rawContent || "";
+    return `
+      <div class="max-w-4xl mx-auto bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+            <span class="text-xs font-bold text-white uppercase tracking-wider">${escapeHtml(doc.title)}</span>
+          </div>
+          <span class="text-[11px] text-teal-400 font-mono">Markdown Formatı</span>
+        </div>
+        <div class="prose prose-invert max-w-none text-xs sm:text-sm text-slate-200 leading-relaxed font-sans whitespace-pre-wrap bg-slate-950 p-6 rounded-2xl border border-slate-800/80 font-mono">
+${escapeHtml(raw)}
+        </div>
+      </div>
+    `;
+  },
+
+  renderCsvViewer(doc) {
+    const raw = doc.rawContent || "";
+    const lines = raw.trim().split("\n").map(l => l.split(","));
+    if (lines.length === 0) return `<div class="text-slate-400 text-center">CSV boşdur</div>`;
+
+    const header = lines[0];
+    const rows = lines.slice(1);
+
+    return `
+      <div class="max-w-5xl mx-auto space-y-4">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+          <span class="text-teal-400 font-mono"><i class="fa-solid fa-table mr-1"></i> Cədvəl Məlumatları (${rows.length} sətir)</span>
+          <span class="text-slate-400">${header.length} sütun</span>
+        </div>
+        <div class="rounded-2xl border border-slate-800 overflow-x-auto bg-slate-950">
+          <table class="w-full text-xs text-left text-slate-300">
+            <thead class="bg-slate-900 text-teal-300 uppercase font-mono text-[11px] border-b border-slate-800">
+              <tr>${header.map(h => `<th class="px-4 py-3">${escapeHtml(h.trim())}</th>`).join("")}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 font-mono">
+              ${rows.map(r => `
+                <tr class="hover:bg-slate-900/50 transition">
+                  ${r.map(c => `<td class="px-4 py-2.5 whitespace-nowrap">${escapeHtml(c.trim())}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  },
+
+  copyContent() {
+    if (!this.currentDoc) return;
+    const textToCopy = this.currentDoc.rawContent || this.currentDoc.url || this.currentDoc.title;
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      showToast("Sənəd məzmunu kopyalandı!", "success");
+    }).catch(() => {
+      showToast("Kopyalamaq mümkün olmadı", "warning");
+    });
+  },
+
+  copySequence(seq) {
+    navigator.clipboard.writeText(seq).then(() => {
+      showToast("Sekvens ardıcıllığı kopyalandı!", "success");
+    });
+  },
+
+  toggleFullscreen() {
+    const modal = document.getElementById("inAppDocViewerModal");
+    if (!modal) return;
+    if (!document.fullscreenElement) {
+      modal.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  },
+
+  close(triggerHistory = true) {
+    const modal = document.getElementById("inAppDocViewerModal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+    if (triggerHistory && window.history.state && window.history.state.inAppDocViewer) {
+      window.history.back();
+    }
   }
-}
-window.openDocumentPreview = openDocumentPreview;
+};
+window.inAppDocViewer = inAppDocViewer;
+
+// ==========================================
+// REGISTRATION VIDEO GUIDE CONTROLLER (1-2 MIN WALKTHROUGH)
+// ==========================================
+const RegistrationVideoGuide = {
+  isPlaying: false,
+  currentTime: 0,
+  duration: 105, // 1m 45s (1-2 dəqiqə)
+  timerInterval: null,
+  isMuted: false,
+  isExternalMode: false,
+
+  steps: [
+    {
+      step: 1,
+      timeStart: 0,
+      timeEnd: 25,
+      badge: "Addım 1: Şəxsi Məlumatlar",
+      title: "1. Şəxsi və Əlaqə Məlumatları",
+      subtitle: "Ad, Soyad, Universitet E-poçtu (@wcu.edu.az) və aktiv WhatsApp nömrəsi daxil edilir.",
+      mockFields: [
+        { label: "Ad və Soyad", value: "Aysel Məmmədova" },
+        { label: "Universitet E-poçtu", value: "aysel.mammadova@wcu.edu.az" },
+        { label: "Əlaqə Nömrəsi (WhatsApp)", value: "+994 50 123 45 67" }
+      ]
+    },
+    {
+      step: 2,
+      timeStart: 25,
+      timeEnd: 50,
+      badge: "Addım 2: Fakültə və İxtisas",
+      title: "2. Akademik Təhsil və Status",
+      subtitle: "Fakültə (Yüksək Texnologiyalar və Təbiət Elmləri), ixtisas (Biologiya / İT) və təhsil kursu seçilir.",
+      mockFields: [
+        { label: "Məktəb / Fakültə", value: "Yüksək Texnologiyalar və Təbiət Elmləri" },
+        { label: "İxtisas", value: "Biotexnologiya və Gen mühəndisliyi" },
+        { label: "Təhsil Səviyyəsi", value: "Bakalavr - II Kurs" }
+      ]
+    },
+    {
+      step: 3,
+      timeStart: 50,
+      timeEnd: 75,
+      badge: "Addım 3: Səriştə Diaqnostikası",
+      title: "3. Proqramlaşdırma və Biologiya Səviyyəsi",
+      subtitle: "Python/R təcrübənizi və laboratoriya biliklərinizi qeyd edin (Sıfırdan başlayanlar da qəbul olunur!).",
+      mockFields: [
+        { label: "Python / Kodlaşdırma", value: "Başlanğıc (Öyrənmək istəyirəm)" },
+        { label: "Molekulyar Biologiya", value: "Orta (DNT / mRNT / Zülal bünövrəsi)" },
+        { label: "Həftəlik Vaxt", value: "Həftədə 4-6 saat aktiv iştirak" }
+      ]
+    },
+    {
+      step: 4,
+      timeStart: 75,
+      timeEnd: 105,
+      badge: "Addım 4: Təsdiq və Göndərmə",
+      title: "4. Tədqiqat Maraqları və Müraciətin Tamamlanması",
+      subtitle: "Maraq sahələrinizi seçin və 'Rəsmi Müraciəti Tamamla və Göndər' düyməsinə klikləyin!",
+      mockFields: [
+        { label: "Tədqiqat Marağı", value: "AlphaFold ilə Zülal Dizaynı & RNA-Seq" },
+        { label: "İllik Hədəf", value: "WCU Hakaton komandasına qoşulmaq" },
+        { label: "Status", value: "✅ Hazırdır: Sədrə yönləndirilir!" }
+      ]
+    }
+  ],
+
+  init() {
+    this.renderCurrentFrame();
+    window.addEventListener("popstate", () => {
+      const modal = document.getElementById("inAppDocViewerModal");
+      if (modal && !modal.classList.contains("hidden")) {
+        inAppDocViewer.close(false);
+      }
+    });
+  },
+
+  getCurrentStep() {
+    return this.steps.find(s => this.currentTime >= s.timeStart && this.currentTime <= s.timeEnd) || this.steps[0];
+  },
+
+  togglePlay() {
+    this.isPlaying = !this.isPlaying;
+    const icon = document.getElementById("regVideoPlayIcon");
+    if (this.isPlaying) {
+      if (icon) icon.className = "fa-solid fa-pause";
+      this.timerInterval = setInterval(() => {
+        this.currentTime += 1;
+        if (this.currentTime > this.duration) {
+          this.currentTime = 0;
+        }
+        this.updateScrubber();
+        this.renderCurrentFrame();
+      }, 1000);
+    } else {
+      if (icon) icon.className = "fa-solid fa-play";
+      clearInterval(this.timerInterval);
+    }
+  },
+
+  reset() {
+    this.currentTime = 0;
+    this.updateScrubber();
+    this.renderCurrentFrame();
+  },
+
+  seek(val) {
+    this.currentTime = parseInt(val, 10);
+    this.renderCurrentFrame();
+    this.updateScrubber();
+  },
+
+  jumpToStep(stepNum) {
+    const s = this.steps[stepNum - 1];
+    if (s) {
+      this.currentTime = s.timeStart;
+      this.updateScrubber();
+      this.renderCurrentFrame();
+    }
+  },
+
+  updateScrubber() {
+    const scrubber = document.getElementById("regVideoScrubber");
+    if (scrubber) scrubber.value = this.currentTime;
+    const timer = document.getElementById("regVideoTimerDisplay");
+    if (timer) {
+      const curM = String(Math.floor(this.currentTime / 60)).padStart(2, "0");
+      const curS = String(this.currentTime % 60).padStart(2, "0");
+      timer.innerText = `${curM}:${curS} / 01:45`;
+    }
+  },
+
+  renderCurrentFrame() {
+    const step = this.getCurrentStep();
+    const badge = document.getElementById("regVideoStepBadge");
+    const subtitle = document.getElementById("regVideoSubtitle");
+    const content = document.getElementById("regVideoStepContent");
+
+    if (badge) badge.innerText = step.badge;
+    if (subtitle) subtitle.innerText = step.subtitle;
+
+    if (content) {
+      content.innerHTML = `
+        <div class="max-w-md mx-auto space-y-3 bg-slate-900/90 p-4 sm:p-5 rounded-2xl border border-teal-500/30 text-left shadow-xl">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+            <h5 class="text-xs font-bold text-teal-300">${step.title}</h5>
+            <span class="text-[10px] text-amber-400 font-mono font-bold">${Math.round(this.currentTime)} san</span>
+          </div>
+          <div class="space-y-2">
+            ${step.mockFields.map(f => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-slate-950 border border-slate-800/80 text-[11px]">
+                <span class="text-slate-400">${f.label}:</span>
+                <span class="text-white font-semibold font-mono truncate">${f.value}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  toggleExternalMode() {
+    this.isExternalMode = !this.isExternalMode;
+    const canvasMode = document.getElementById("regVideoCanvasMode");
+    const iframeMode = document.getElementById("regVideoIframeMode");
+    const label = document.getElementById("regVideoModeLabel");
+
+    if (this.isExternalMode) {
+      if (canvasMode) canvasMode.classList.add("hidden");
+      if (iframeMode) iframeMode.classList.remove("hidden");
+      if (label) label.innerText = "İnteraktiv Bələdçiyə Keç";
+      if (this.isPlaying) this.togglePlay();
+    } else {
+      if (iframeMode) iframeMode.classList.add("hidden");
+      if (canvasMode) canvasMode.classList.remove("hidden");
+      if (label) label.innerText = "YouTube / Canlı Video";
+    }
+  },
+
+  toggleMute() {
+    this.isMuted = !this.isMuted;
+    const btn = document.getElementById("regVideoMuteBtn");
+    if (btn) {
+      btn.innerHTML = this.isMuted ? '<i class="fa-solid fa-volume-xmark text-rose-400"></i>' : '<i class="fa-solid fa-volume-high text-teal-400"></i>';
+    }
+    showToast(this.isMuted ? "Səs bağlandı" : "Səs aktivləşdirildi", "info");
+  }
+};
+window.RegistrationVideoGuide = RegistrationVideoGuide;
 
 function escapeHtml(string) {
   return String(string).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

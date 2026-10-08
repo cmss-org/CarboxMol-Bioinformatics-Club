@@ -23,7 +23,7 @@
   ],
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "favicon.png",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -79,9 +79,9 @@
       ]
     },
     {
-      "name": "Klub Əsasnaməsi",
-      "short_name": "Əsasnamə",
-      "description": "Klubun rəsmi nizamnaməsi və təşkilati strukturu",
+      "name": "Sənədlər & Sillabus",
+      "short_name": "Sənədlər",
+      "description": "Klubun təşkilati strukturu və tədris sənədləri",
       "url": "./index.html#documents",
       "icons": [
         {

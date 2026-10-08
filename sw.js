@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.2.0
+// Versiya: 1.3.0
 
-const CACHE_VERSION = 'wcu-bioclub-v1.2.0';
+const CACHE_VERSION = 'wcu-bioclub-v1.3.0';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -19,7 +19,9 @@ const PRECACHE_ASSETS = [
   './js/doc-contents.js',
   './js/pwa.js',
   './version.json',
-  './favicon.svg',
+  './favicon.png',
+  './favicon.ico',
+  './apple-touch-icon.png',
   './assets/favicon.svg',
   './apple-touch-icon.png',
   './assets/icons/apple-touch-icon.png',
@@ -29,13 +31,9 @@ const PRECACHE_ASSETS = [
   './assets/icons/icon-maskable-512.png',
   './manifest.webmanifest',
   './manifest.json',
-  // Sənəd və Əsasnamə PDF-ləri
-  './docs/01_Muraciet_Erizesi.pdf',
-  './docs/02_Esasname.pdf',
+  // Sənəd və Tədris Resursları (Təşkilati Struktur & Fəaliyyət Planı / Sillabus)
   './docs/03_Teshkilati_Struktur.pdf',
   './docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf',
-  './docs/05_Uzvluk_Formasi.pdf',
-  './docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf',
   // Əsas CDN resursları
   'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'
@@ -151,7 +149,9 @@ self.addEventListener('fetch', (event) => {
           const cached = await caches.match(request);
           if (cached) return cached;
           if (request.destination === 'image') {
-            return caches.match('./favicon.svg');
+            return caches.match('./favicon.png',
+  './favicon.ico',
+  './apple-touch-icon.png');
           }
           return new Response('Offline', { status: 503, statusText: 'Offline' });
         })

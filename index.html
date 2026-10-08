@@ -7,12 +7,12 @@
   <meta name="description" content="Qərbi Kaspi Universiteti Bioinformatika Klubu - Hesablama Biologiyası, Genomika, Python, R və Süni İntellekt üzrə Tələbə Tədqiqat Mərkəzi." />
   
   <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="alternate icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
-  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=6" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=6" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png?v=6" />
+  <link rel="shortcut icon" href="favicon.ico?v=6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=6" />
   <meta name="theme-color" content="#070e17" />
   <meta name="color-scheme" content="dark" />
 
@@ -105,7 +105,7 @@
             Ana Səhifə
           </button>
           <button data-target="documents" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
-            Əsasnamə & Sənədlər
+            Sənədlər & Sillabus
           </button>
           <button data-target="curriculum" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
             Tədris Planı
@@ -167,7 +167,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 space-y-2">
       <button data-target="home" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Ana Səhifə</button>
-      <button data-target="documents" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Əsasnamə və Sənədlər</button>
+      <button data-target="documents" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Sənədlər və Sillabus</button>
       <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
       <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
       <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
@@ -232,7 +232,7 @@
                 <i class="fa-solid fa-user-plus mr-1.5"></i> Kluba Üzv Ol
               </button>
               <button data-target="documents" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-semibold transition">
-                <i class="fa-solid fa-file-lines mr-1.5 text-teal-400"></i> Əsasnaməni Oxu
+                <i class="fa-solid fa-book-open mr-1.5 text-teal-400"></i> Sənədlər və Sillabus
               </button>
               <button data-target="biotools" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 border border-cyan-800/60 text-sm font-semibold transition">
                 <i class="fa-solid fa-flask-vial mr-1.5"></i> Canlı Bio-Alət
@@ -553,10 +553,10 @@
       <!-- Quick Document Callout -->
       <div class="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-teal-800/40 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2">
-          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi Sənədlər</span>
-          <h3 class="text-xl sm:text-2xl font-bold text-white">Klub Əsasnaməsi və Təsis Paketi Hazırdır</h3>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Akademik Resurslar</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Klubun Tədris Planı və Təşkilati Strukturu</h3>
           <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
-            Rektorluq və TGT üçün nəzərdə tutulmuş rəsmi müraciət ərizəsi, nizamnamə, sadələşdirilmiş struktur və 1 illik planı dərhal PDF və Word formatında endirin.
+            Klubun 28 həftəlik akademik fəaliyyət planı, laboratoriya sillabusu və təşkilati struktur sənədlərini dərhal incələyin və ya PDF formatında açın.
           </p>
         </div>
         <button data-target="documents" class="whitespace-nowrap px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition">
@@ -570,19 +570,19 @@
     <section id="documents" class="app-section hidden space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
-          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi və Hüquqi Baza</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Klubun Əsasnaməsi və Sənədlər Paketi</h2>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Akademik və Təşkilati Baza</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Klubun Rəsmi Sənədləri və Tədris Paketi</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-2">
-            Qərbi Kaspi Universiteti standartlarına uyğun hazırlanmış rəsmi təsis sənədlərinin tam toplusu.
+            Qərbi Kaspi Universiteti Bioinformatika Klubunun akademik planı, laboratoriya sillabusu və təşkilati struktur sənədləri.
           </p>
         </div>
 
         <div class="flex gap-2">
-          <a href="docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-file-pdf text-rose-400"></i> Tam Paket (PDF Aç)
+          <a href="docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-teal-950/80 hover:bg-teal-900 text-teal-200 border border-teal-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-pdf text-teal-400"></i> İllik Plan & Sillabus (PDF)
           </a>
-          <a href="docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx" download class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-file-word text-blue-400"></i> Tam Paket (Word)
+          <a href="docs/03_Teshkilati_Struktur.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
+            <i class="fa-solid fa-sitemap text-blue-400"></i> Struktur (PDF)
           </a>
         </div>
       </div>
@@ -1187,20 +1187,110 @@
     <section id="register" class="app-section hidden space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
-          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi Qeydiyyat və Səriştə Diaqnostikası</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">WCU Bioinformatika Klubuna Üzvlük Anketi</h2>
+          <span class="text-xs font-bold text-teal-400 uppercase tracking-widest">Rəsmi Onlayn Qeydiyyat</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">WCU Bioinformatika Klubuna Üzvlük Qeydiyyatı</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
-            Biologiya, biotexnologiya və ya İT sahəsində təhsil almağınızdan asılı olmayaraq, klubumuz hər bir maraqlı tələbə üçün açıqdır. Formanı dolduraraq fərdi inkişaf və layihə komandalarına qoşulun!
+            Biologiya, biotexnologiya və ya İT sahəsində təhsil almağınızdan asılı olmayaraq, klubumuz hər bir maraqlı tələbə üçün açıqdır. Onlayn formu dolduraraq fərdi inkişaf və layihə komandalarına qoşulun!
           </p>
         </div>
 
-        <div class="flex gap-2">
-          <a href="docs/05_Uzvluk_Formasi.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-file-pdf text-rose-400"></i> Anket Formu (PDF Aç)
-          </a>
-          <a href="docs/05_Uzvluk_Formasi.docx" download class="px-4 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-200 border border-blue-800 text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-file-word text-blue-400"></i> Anket Formu (Word)
-          </a>
+        <div class="flex items-center gap-2">
+          <span class="px-3.5 py-2 rounded-xl bg-teal-950/80 text-teal-300 border border-teal-800/80 text-xs font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-amber-400"></i> Birbaşa Saytdan Qeydiyyat
+          </span>
+        </div>
+      </div>
+
+      <!-- 1-2 MINUTE REGISTRATION VIDEO GUIDE -->
+      <div class="max-w-4xl mx-auto bg-gradient-to-br from-slate-900/95 via-slate-900 to-teal-950/40 border border-teal-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-rose-800/80 text-rose-300 font-bold text-[11px] flex items-center gap-1.5">
+                <i class="fa-solid fa-play text-rose-400 text-[10px]"></i> Video Bələdçi
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-semibold text-[11px] flex items-center gap-1">
+                <i class="fa-regular fa-clock text-[10px]"></i> 1-2 Dəqiqəlik İzah
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800/80 text-emerald-300 font-bold text-[11px] flex items-center gap-1">
+                <i class="fa-solid fa-gauge-high text-[10px]"></i> 360p Eko-Format
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Kluba Necə Qeydiyyatdan Keçmək Olar?</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Qeydiyyatı tez və düzgün tamamlamaq üçün bu 1-2 dəqiqəlik interaktiv video bələdçini izləyin.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="regVideoExternalToggleBtn" onclick="RegistrationVideoGuide.toggleExternalMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium flex items-center gap-1.5 transition">
+              <i class="fa-brands fa-youtube text-rose-400"></i> <span id="regVideoModeLabel">YouTube / Canlı Video</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Walkthrough Player Screen -->
+        <div id="regVideoScreenContainer" class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner">
+          
+          <!-- Mode 1: Interactive Animated Screen (Default 0ms offline) -->
+          <div id="regVideoCanvasMode" class="relative w-full aspect-video sm:h-80 flex flex-col justify-between p-4 sm:p-6 bg-gradient-to-b from-slate-900 to-slate-950">
+            <!-- Simulated Browser Bar -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800/60 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="text-[11px] font-mono text-teal-400 ml-2">wcu-bioinformatics.az/register</span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <span id="regVideoStepBadge" class="px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800 font-bold">Addım 1: Şəxsi Məlumatlar</span>
+              </div>
+            </div>
+
+            <!-- Animated Screen Content for Current Step -->
+            <div id="regVideoStepContent" class="my-auto py-4 text-center space-y-3">
+              <!-- Rendered dynamically by RegistrationVideoGuide -->
+            </div>
+
+            <!-- Bottom Progress & Subtitle -->
+            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="regVideoSubtitle" class="text-teal-300 font-medium">Addım 1: Ad, Soyad, @wcu.edu.az e-poçt və WhatsApp daxil edilir...</span>
+              <span id="regVideoTimerDisplay" class="font-mono text-slate-300">00:00 / 01:45</span>
+            </div>
+          </div>
+
+          <!-- Mode 2: Real Video Player (YouTube or direct MP4/WebM) -->
+          <div id="regVideoIframeMode" class="hidden w-full aspect-video sm:h-80 bg-black">
+            <iframe id="regVideoIframe" src="https://www.youtube.com/embed/1O_b3W_6V-w?rel=0&vq=medium" title="Kluba qeydiyyat video bələdçisi" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <!-- Video Controls Overlay Bar -->
+          <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+              <button id="regVideoPlayBtn" onclick="RegistrationVideoGuide.togglePlay()" class="w-8 h-8 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 flex items-center justify-center font-bold transition shadow">
+                <i id="regVideoPlayIcon" class="fa-solid fa-play"></i>
+              </button>
+              <button onclick="RegistrationVideoGuide.reset()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition" title="Əvvələ qayıt">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+
+            <!-- Scrubber Track -->
+            <div class="flex-1 flex items-center gap-2">
+              <input id="regVideoScrubber" type="range" min="0" max="105" value="0" oninput="RegistrationVideoGuide.seek(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400" />
+            </div>
+
+            <!-- Step jump badges -->
+            <div class="hidden md:flex items-center gap-1.5 text-[11px]">
+              <button onclick="RegistrationVideoGuide.jumpToStep(1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-teal-950 text-slate-300 hover:text-teal-300 transition">1. Şəxsi</button>
+              <button onclick="RegistrationVideoGuide.jumpToStep(2)" class="px-2 py-1 rounded bg-slate-800 hover:bg-teal-950 text-slate-300 hover:text-teal-300 transition">2. Təhsil</button>
+              <button onclick="RegistrationVideoGuide.jumpToStep(3)" class="px-2 py-1 rounded bg-slate-800 hover:bg-teal-950 text-slate-300 hover:text-teal-300 transition">3. Səriştə</button>
+              <button onclick="RegistrationVideoGuide.jumpToStep(4)" class="px-2 py-1 rounded bg-slate-800 hover:bg-teal-950 text-slate-300 hover:text-teal-300 transition">4. Göndər</button>
+            </div>
+
+            <button onclick="RegistrationVideoGuide.toggleMute()" id="regVideoMuteBtn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Səsi aç/bağla">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1456,7 +1546,7 @@
             <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-300">
               <input type="checkbox" id="appPledgeCheck" required checked class="mt-0.5 text-teal-500 rounded focus:ring-teal-500" />
               <span>
-                Qərbi Kaspi Universitetinin daxili intizam qaydalarına, Klub Əsasnaməsinə və akademik dürüstlük prinsiplərinə sadiq qalacağımı, klub komandasında qarşılıqlı hörmət və elmi etika mühitini qoruyacağımı təsdiq edirəm. *
+                Qərbi Kaspi Universitetinin daxili intizam qaydalarına, Klubun daxili qaydalarına və akademik dürüstlük prinsiplərinə sadiq qalacağımı, klub komandasında qarşılıqlı hörmət və elmi etika mühitini qoruyacağımı təsdiq edirəm. *
               </span>
             </label>
           </div>
@@ -1669,31 +1759,110 @@
           <textarea id="taskModalInstructions" rows="4" required placeholder="Tapşırığın mərhələləri, tələbləri və elmi məqsədlərini addım-addım yazın..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-400 font-mono text-xs"></textarea>
         </div>
 
-        <!-- Media: Image & Video Details -->
-        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
-          <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
-            <i class="fa-solid fa-photo-film text-amber-400"></i> Vizual və Video İzahlar (Şəkil & Video Dərslik)
-          </h4>
+        <!-- Media & Document Attachments: Document, Video, Image -->
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+            <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-paperclip text-amber-400"></i> Tapşırıq Resursları (Sənəd, Video və Şəkil)
+            </h4>
+            <span class="text-[11px] text-teal-400 font-medium">Saytdaxili & PWA Yükləməsiz Baxış</span>
+          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-slate-300 mb-1">İzahlı Şəkil URL (Diagram / PDB Struktur):</label>
-              <input type="url" id="taskModalImageUrl" placeholder="https://example.com/structure.png" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+          <!-- 1. DOCUMENT ATTACHMENT (ANY TYPE: PDF, DOCX, TXT, CSV, FASTA, PDB, ETC.) -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-teal-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-slate-200 font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-file-lines text-teal-400"></i> Sənəd Yerləşdir (İstənilən sənəd növü):
+              </label>
+              <span class="text-[10px] text-teal-300 px-2 py-0.5 rounded bg-teal-950 border border-teal-800/80">PDF, Word, TXT, CSV, FASTA, PDB</span>
             </div>
-            <div>
-              <label class="block text-slate-300 mb-1">Şəkil Başlığı / Açıqlaması:</label>
-              <input type="text" id="taskModalImageCaption" placeholder="Məs: 3D zülal kristalloqrafik modeli" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <input type="text" id="taskModalDocName" placeholder="Sənədin adı (Məs: Protokol_SARS_CoV2.fasta)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="file" id="taskModalDocFile" class="hidden" onchange="PresidentPortal.handleDocFileUpload(event)" />
+                <button type="button" onclick="document.getElementById('taskModalDocFile').click()" class="px-3 py-2 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 text-teal-300 border border-teal-500/40 text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+                  <i class="fa-solid fa-arrow-up-from-bracket"></i> Fayl Seç
+                </button>
+                <input type="text" id="taskModalDocUrl" placeholder="və ya sənəd linki (URL)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+              </div>
+            </div>
+
+            <!-- Selected Document Preview Status -->
+            <div id="taskModalDocPreview" class="hidden p-2 rounded-lg bg-teal-950/40 border border-teal-800/40 flex items-center justify-between text-xs text-slate-300">
+              <div class="flex items-center gap-2 truncate">
+                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                <span id="taskModalDocPreviewName" class="font-bold text-white truncate"></span>
+                <span id="taskModalDocPreviewSize" class="text-slate-400 text-[10px]"></span>
+              </div>
+              <button type="button" onclick="PresidentPortal.clearSelectedDoc()" class="text-rose-400 hover:text-rose-300 p-1" title="Sənədi çıxar">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 italic">
+              * Tələbələr bu sənədi yükləmədən birbaşa saytda və ya PWA-da tam aça və "Geri Qayıt" işarəsi ilə qayıda biləcəklər.
+            </p>
+          </div>
+
+          <!-- 2. VIDEO ATTACHMENT (MAX 5 MIN, 360P QUALITY FOR LOW BANDWIDTH/SERVER) -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <label class="block text-slate-200 font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-play text-rose-400"></i> Video Dərslik (Maksimum 5 dəqiqə, 360p):
+              </label>
+              <span class="text-[10px] text-amber-300 px-2 py-0.5 rounded bg-amber-950 border border-amber-800 font-bold flex items-center gap-1">
+                <i class="fa-solid fa-gauge-high"></i> Max 5 Dəqiqə • 360p Eko-Format
+              </span>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-amber-950/30 border border-amber-800/40 text-[11px] text-amber-200 flex items-start gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>
+              <span><strong>Server Qaydası:</strong> Zəif server və trafik qənaəti üçün video müddəti <u>maksimum 5 dəqiqə</u> olmalı və <u>360p keyfiyyətində</u> yüklənməlidir.</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 text-[11px] mb-1">Video Dərslik URL (YouTube / MP4 / Cloud):</label>
+                <input type="url" id="taskModalVideoUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+              </div>
+              <div>
+                <label class="block text-slate-400 text-[11px] mb-1">Video Başlığı və İzahı:</label>
+                <input type="text" id="taskModalVideoTitle" placeholder="Məs: Biopython dərslik videosu (360p)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="file" id="taskModalVideoFile" accept="video/*" class="hidden" onchange="PresidentPortal.handleVideoFileUpload(event)" />
+              <button type="button" onclick="document.getElementById('taskModalVideoFile').click()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-video"></i> Video Faylı Yüklə (Max 5 dəq, 360p)
+              </button>
+              <span id="taskModalVideoFileStatus" class="text-[11px] text-slate-400 truncate"></span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-slate-300 mb-1">Video Dərslik URL (YouTube / Vimeo):</label>
-              <input type="url" id="taskModalVideoUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+          <!-- 3. IMAGE ATTACHMENT (SCHEMATIC / 3D STRUCTURE / DIAGRAM) -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-slate-200 font-bold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-image text-cyan-400"></i> İzahlı Şəkil / Sxem (İstənilən Şəkil):
+              </label>
             </div>
-            <div>
-              <label class="block text-slate-300 mb-1">Video Dərsliyin Başlığı:</label>
-              <input type="text" id="taskModalVideoTitle" placeholder="Məs: Biopython dərslik videosu" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <input type="url" id="taskModalImageUrl" placeholder="https://... şəkil linki" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+                  <input type="file" id="taskModalImageFile" accept="image/*" class="hidden" onchange="PresidentPortal.handleImageFileUpload(event)" />
+                  <button type="button" onclick="document.getElementById('taskModalImageFile').click()" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition" title="Kompüterdən şəkil seç">
+                    <i class="fa-solid fa-upload"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <input type="text" id="taskModalImageCaption" placeholder="Şəkil açıqlaması (Məs: 3D zülal kristalloqrafik modeli)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+              </div>
             </div>
           </div>
         </div>
@@ -1807,6 +1976,17 @@
           <textarea id="taskSubmitNotes" rows="3" placeholder="Tapşırığı necə həll etdiyinizi, əldə etdiyiniz bioloji nəticələri və ya rast gəldiyiniz çətinlikləri qeyd edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500"></textarea>
         </div>
 
+        <!-- Student Optional Attachment Options (Document, Video, Image) -->
+        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <label class="block text-slate-300 font-semibold text-[11px] flex items-center gap-1.5">
+            <i class="fa-solid fa-paperclip text-teal-400"></i> Əlavə Resurslar (Sənəd, Şəkil və ya 360p Video):
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="taskSubmitDocName" placeholder="Sənəd adı və ya faylı (PDF, FASTA, Colab)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" />
+            <input type="url" id="taskSubmitVideoUrl" placeholder="Video izah linki (Max 5 dəq, 360p)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" />
+          </div>
+        </div>
+
         <div class="pt-2 flex items-center justify-end gap-3">
           <button type="button" onclick="document.getElementById('memberTaskSubmitModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
             Ləğv Et
@@ -1816,6 +1996,57 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 9. IN-APP DOCUMENT VIEWER MODAL (SƏNƏDİ YÜKLƏMƏDƏN SAYTDA / PWA-DA AÇMAQ & GERİ QAYITMAQ) -->
+  <div id="inAppDocViewerModal" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col hidden select-text">
+    <!-- Top Sticky Header -->
+    <header class="p-3 sm:p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-3 sticky top-0 z-20 shadow-xl">
+      <div class="flex items-center gap-3">
+        <!-- Prominent Back Button (Works on both Web & PWA) -->
+        <button id="inAppDocViewerBackBtn" onclick="inAppDocViewer.close()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-teal-500/30 transition transform hover:-translate-x-1 active:scale-95" title="Tapşırığa geri qayıt">
+          <i class="fa-solid fa-arrow-left text-base"></i>
+          <span>Geri Qayıt</span>
+        </button>
+
+        <div class="hidden sm:block h-6 w-px bg-slate-800"></div>
+
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h4 id="inAppDocViewerTitle" class="text-xs sm:text-sm font-bold text-white truncate max-w-[200px] sm:max-w-md">Sənəd</h4>
+            <span id="inAppDocViewerTypeBadge" class="uppercase font-mono text-[10px] px-2 py-0.5 rounded bg-teal-950 border border-teal-800 text-teal-300 font-bold">PDF</span>
+          </div>
+          <span class="text-[10px] text-slate-400 hidden sm:inline">
+            <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Saytdaxili / PWA Birbaşa Baxış (Yükləmədən Oxu)
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="inAppDocCopyBtn" onclick="inAppDocViewer.copyContent()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Sənəd məzmununu kopyala">
+          <i class="fa-regular fa-copy"></i>
+          <span class="hidden sm:inline">Kopyala</span>
+        </button>
+        <button onclick="inAppDocViewer.toggleFullscreen()" class="p-2 sm:p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition" title="Tam ekran">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <button onclick="inAppDocViewer.close()" class="p-2 sm:p-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/80 text-xs transition" title="Sənədi bağla və geri qayıt">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- In-App Viewer Content Body -->
+    <main id="inAppDocViewerBody" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-950 relative">
+      <!-- Dynamic viewer content: PDF iframe, formatted FASTA/code, markdown reader, etc. -->
+    </main>
+
+    <!-- Mobile Floating "Geri Qayıt" Button for instant one-thumb navigation in PWA -->
+    <div class="sm:hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 z-30 pointer-events-auto shadow-2xl">
+      <button onclick="inAppDocViewer.close()" class="px-6 py-3 rounded-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs shadow-2xl shadow-teal-500/50 flex items-center gap-2 border-2 border-white/20 active:scale-95 transition">
+        <i class="fa-solid fa-arrow-left text-sm"></i> Geri Qayıt
+      </button>
     </div>
   </div>
 
@@ -1842,7 +2073,7 @@
           <h5 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Sürətli Keçidlər</h5>
           <ul class="space-y-2">
             <li><button data-target="home" class="hover:text-teal-300 transition">Ana Səhifə</button></li>
-            <li><button data-target="documents" class="hover:text-teal-300 transition">Klub Əsasnaməsi</button></li>
+            <li><button data-target="documents" class="hover:text-teal-300 transition">Sənədlər & Sillabus</button></li>
             <li><button data-target="curriculum" class="hover:text-teal-300 transition">İllik Tədris Planı</button></li>
             <li><button data-target="biotools" class="hover:text-teal-300 transition">Canlı Bio-Alət</button></li>
             <li><button data-target="register" class="hover:text-teal-300 transition">Üzvlük Müraciəti</button></li>
@@ -1915,7 +2146,7 @@
     <div class="bg-slate-900 border border-teal-500/40 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
-          <img src="favicon.svg" alt="WCU BioClub" class="w-8 h-8 rounded-lg" />
+          <img src="favicon.png?v=6" alt="WCU BioClub" class="w-8 h-8 rounded-full object-contain bg-white p-0.5" />
           <h3 class="text-base font-bold text-white">Tətbiqi Telefona Quraşdırın</h3>
         </div>
         <button onclick="closeIosInstallModal()" class="text-slate-400 hover:text-white p-1 text-base">
