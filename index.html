@@ -1442,7 +1442,10 @@
                 <i class="fa-solid fa-play text-rose-400 text-[10px]"></i> Video Bələdçi
               </span>
               <span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-semibold text-[11px] flex items-center gap-1">
-                <i class="fa-regular fa-clock text-[10px]"></i> 1-2 Dəqiqəlik İzah
+                <i class="fa-regular fa-clock text-[10px]"></i> 36 Saniyəlik İzah
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-950/80 border border-teal-800/80 text-teal-300 font-bold text-[11px] flex items-center gap-1">
+                <i class="fa-solid fa-volume-high text-[10px]"></i> Səsli Bələdçi
               </span>
               <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800/80 text-emerald-300 font-bold text-[11px] flex items-center gap-1">
                 <i class="fa-solid fa-gauge-high text-[10px]"></i> 360p Eko-Format
@@ -1450,7 +1453,7 @@
             </div>
             <h3 class="text-base sm:text-lg font-bold text-white">Kluba Necə Qeydiyyatdan Keçmək Olar?</h3>
             <p class="text-xs text-slate-300 mt-0.5">
-              Qeydiyyatı tez və düzgün tamamlamaq üçün bu 1-2 dəqiqəlik interaktiv video bələdçini izləyin.
+              Qeydiyyatı tez və düzgün tamamlamaq üçün bu 36 saniyəlik səsli interaktiv video bələdçini izləyin.
             </p>
           </div>
         </div>
@@ -1481,7 +1484,7 @@
             <!-- Bottom Progress & Subtitle -->
             <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
               <span id="regVideoSubtitle" class="text-teal-300 font-medium">Addım 1: Ad, Soyad, @wcu.edu.az e-poçt və WhatsApp daxil edilir...</span>
-              <span id="regVideoTimerDisplay" class="font-mono text-slate-300">00:00 / 01:45</span>
+              <span id="regVideoTimerDisplay" class="font-mono text-slate-300">00:00 / 00:36</span>
             </div>
           </div>
 
@@ -1498,7 +1501,7 @@
 
             <!-- Scrubber Track -->
             <div class="flex-1 flex items-center gap-2">
-              <input id="regVideoScrubber" type="range" min="0" max="105" value="0" oninput="RegistrationVideoGuide.seek(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400" />
+              <input id="regVideoScrubber" type="range" min="0" max="36" value="0" oninput="RegistrationVideoGuide.seek(this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-400" />
             </div>
 
             <!-- Step jump badges -->

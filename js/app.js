@@ -718,24 +718,27 @@ ${escapeHtml(raw)}
 window.inAppDocViewer = inAppDocViewer;
 
 // ==========================================
-// REGISTRATION VIDEO GUIDE CONTROLLER (1-2 MIN WALKTHROUGH)
+// REGISTRATION VIDEO GUIDE CONTROLLER (36 SAN SƏSLİ BƏLƏDÇİ)
 // ==========================================
 const RegistrationVideoGuide = {
   isPlaying: false,
   currentTime: 0,
-  duration: 105, // 1m 45s (1-2 dəqiqə)
+  duration: 36, // 36 saniyəlik optimal, səliqəli və yığcam izah
   timerInterval: null,
   isMuted: false,
   isExternalMode: false,
+  audioCtx: null,
+  lastSpokenStep: null,
 
   steps: [
     {
       step: 1,
       timeStart: 0,
-      timeEnd: 25,
+      timeEnd: 9,
       badge: "Addım 1: Şəxsi Məlumatlar",
       title: "1. Şəxsi və Əlaqə Məlumatları",
       subtitle: "Ad, Soyad, Universitet E-poçtu (@wcu.edu.az) və aktiv WhatsApp nömrəsi daxil edilir.",
+      narration: "Birinci addım: Şəxsi və əlaqə məlumatları. Zəhmət olmasa ad, soyad, universitet elektron poçtu və əlaqə nömrənizi qeyd edin.",
       mockFields: [
         { label: "Ad və Soyad", value: "Aysel Məmmədova" },
         { label: "Universitet E-poçtu", value: "aysel.mammadova@wcu.edu.az" },
@@ -744,11 +747,12 @@ const RegistrationVideoGuide = {
     },
     {
       step: 2,
-      timeStart: 25,
-      timeEnd: 50,
+      timeStart: 9,
+      timeEnd: 18,
       badge: "Addım 2: Fakültə və İxtisas",
       title: "2. Akademik Təhsil və Status",
       subtitle: "Fakültə (Yüksək Texnologiyalar və Təbiət Elmləri), ixtisas (Biologiya / İT) və təhsil kursu seçilir.",
+      narration: "İkinci addım: Təhsil məlumatları. Fakültənizi, ixtisasınızı və təhsil aldığınız kursu qeyd edin.",
       mockFields: [
         { label: "Məktəb / Fakültə", value: "Yüksək Texnologiyalar və Təbiət Elmləri" },
         { label: "İxtisas", value: "Biotexnologiya və Gen mühəndisliyi" },
@@ -757,11 +761,12 @@ const RegistrationVideoGuide = {
     },
     {
       step: 3,
-      timeStart: 50,
-      timeEnd: 75,
+      timeStart: 18,
+      timeEnd: 27,
       badge: "Addım 3: Səriştə Diaqnostikası",
       title: "3. Proqramlaşdırma və Biologiya Səviyyəsi",
       subtitle: "Python/R təcrübənizi və laboratoriya biliklərinizi qeyd edin (Sıfırdan başlayanlar da qəbul olunur!).",
+      narration: "Üçüncü addım: Səriştə səviyyəsi. Proqramlaşdırma və biologiya sahəsində cari biliklərinizi göstərin.",
       mockFields: [
         { label: "Python / Kodlaşdırma", value: "Başlanğıc (Öyrənmək istəyirəm)" },
         { label: "Molekulyar Biologiya", value: "Orta (DNT / mRNT / Zülal bünövrəsi)" },
@@ -770,11 +775,12 @@ const RegistrationVideoGuide = {
     },
     {
       step: 4,
-      timeStart: 75,
-      timeEnd: 105,
+      timeStart: 27,
+      timeEnd: 36,
       badge: "Addım 4: Təsdiq və Göndərmə",
       title: "4. Tədqiqat Maraqları və Müraciətin Tamamlanması",
       subtitle: "Maraq sahələrinizi seçin və 'Rəsmi Müraciəti Tamamla və Göndər' düyməsinə klikləyin!",
+      narration: "Dördüncü addım: Təsdiq və göndərmə. Tədqiqat maraqlarınızı seçərək müraciəti tamamlayın və göndərin.",
       mockFields: [
         { label: "Tədqiqat Marağı", value: "AlphaFold ilə Zülal Dizaynı & RNA-Seq" },
         { label: "İllik Hədəf", value: "WCU Hakaton komandasına qoşulmaq" },
@@ -785,6 +791,13 @@ const RegistrationVideoGuide = {
 
   init() {
     this.renderCurrentFrame();
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.onvoiceschanged = () => {
+          try { window.speechSynthesis.getVoices(); } catch (e) {}
+        };
+      } catch (e) {}
+    }
     window.addEventListener("popstate", () => {
       const modal = document.getElementById("inAppDocViewerModal");
       if (modal && !modal.classList.contains("hidden")) {
@@ -794,7 +807,65 @@ const RegistrationVideoGuide = {
   },
 
   getCurrentStep() {
-    return this.steps.find(s => this.currentTime >= s.timeStart && this.currentTime <= s.timeEnd) || this.steps[0];
+    return this.steps.find(s => this.currentTime >= s.timeStart && this.currentTime < s.timeEnd) || this.steps[this.steps.length - 1];
+  },
+
+  playChime() {
+    if (this.isMuted) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!this.audioCtx) this.audioCtx = new AudioCtx();
+      if (this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume();
+      }
+      const now = this.audioCtx.currentTime;
+      const osc = this.audioCtx.createOscillator();
+      const gain = this.audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now); // D5
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(this.audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    } catch (e) {
+      // AudioContext unavailable or restricted
+    }
+  },
+
+  speakStep(step) {
+    if (this.isMuted || !this.isPlaying) return;
+    if (!('speechSynthesis' in window)) return;
+
+    try {
+      window.speechSynthesis.cancel();
+      const text = step.narration || step.subtitle;
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      const voices = window.speechSynthesis.getVoices() || [];
+      const azVoice = voices.find(v => v.lang && (v.lang.toLowerCase().startsWith('az')));
+      const trVoice = voices.find(v => v.lang && (v.lang.toLowerCase().startsWith('tr')));
+      if (azVoice) {
+        utterance.voice = azVoice;
+        utterance.lang = azVoice.lang;
+      } else if (trVoice) {
+        utterance.voice = trVoice;
+        utterance.lang = trVoice.lang;
+      } else {
+        utterance.lang = 'az-AZ';
+      }
+
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      console.warn("[Voice Guide] Speech synthesis error:", e);
+    }
   },
 
   togglePlay() {
@@ -802,10 +873,16 @@ const RegistrationVideoGuide = {
     const icon = document.getElementById("regVideoPlayIcon");
     if (this.isPlaying) {
       if (icon) icon.className = "fa-solid fa-pause";
+      const currentStep = this.getCurrentStep();
+      this.lastSpokenStep = currentStep.step;
+      this.playChime();
+      this.speakStep(currentStep);
+
       this.timerInterval = setInterval(() => {
         this.currentTime += 1;
-        if (this.currentTime > this.duration) {
+        if (this.currentTime >= this.duration) {
           this.currentTime = 0;
+          this.lastSpokenStep = null;
         }
         this.updateScrubber();
         this.renderCurrentFrame();
@@ -813,27 +890,53 @@ const RegistrationVideoGuide = {
     } else {
       if (icon) icon.className = "fa-solid fa-play";
       clearInterval(this.timerInterval);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     }
   },
 
   reset() {
     this.currentTime = 0;
+    this.lastSpokenStep = null;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     this.updateScrubber();
     this.renderCurrentFrame();
+    if (this.isPlaying) {
+      const step = this.getCurrentStep();
+      this.lastSpokenStep = step.step;
+      this.playChime();
+      this.speakStep(step);
+    }
   },
 
   seek(val) {
     this.currentTime = parseInt(val, 10);
-    this.renderCurrentFrame();
     this.updateScrubber();
+    const step = this.getCurrentStep();
+    if (this.lastSpokenStep !== step.step) {
+      this.lastSpokenStep = step.step;
+      if (this.isPlaying) {
+        this.playChime();
+        this.speakStep(step);
+      }
+    }
+    this.renderCurrentFrame();
   },
 
   jumpToStep(stepNum) {
     const s = this.steps[stepNum - 1];
     if (s) {
       this.currentTime = s.timeStart;
+      this.lastSpokenStep = s.step;
       this.updateScrubber();
       this.renderCurrentFrame();
+      if (this.isPlaying) {
+        this.playChime();
+        this.speakStep(s);
+      }
     }
   },
 
@@ -844,7 +947,9 @@ const RegistrationVideoGuide = {
     if (timer) {
       const curM = String(Math.floor(this.currentTime / 60)).padStart(2, "0");
       const curS = String(this.currentTime % 60).padStart(2, "0");
-      timer.innerText = `${curM}:${curS} / 01:45`;
+      const totM = String(Math.floor(this.duration / 60)).padStart(2, "0");
+      const totS = String(this.duration % 60).padStart(2, "0");
+      timer.innerText = `${curM}:${curS} / ${totM}:${totS}`;
     }
   },
 
@@ -856,6 +961,12 @@ const RegistrationVideoGuide = {
 
     if (badge) badge.innerText = step.badge;
     if (subtitle) subtitle.innerText = step.subtitle;
+
+    if (this.isPlaying && this.lastSpokenStep !== step.step) {
+      this.lastSpokenStep = step.step;
+      this.playChime();
+      this.speakStep(step);
+    }
 
     if (content) {
       content.innerHTML = `
@@ -886,6 +997,15 @@ const RegistrationVideoGuide = {
     const btn = document.getElementById("regVideoMuteBtn");
     if (btn) {
       btn.innerHTML = this.isMuted ? '<i class="fa-solid fa-volume-xmark text-rose-400"></i>' : '<i class="fa-solid fa-volume-high text-teal-400"></i>';
+    }
+    if (this.isMuted) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } else if (this.isPlaying) {
+      const step = this.getCurrentStep();
+      this.playChime();
+      this.speakStep(step);
     }
     showToast(this.isMuted ? "Səs bağlandı" : "Səs aktivləşdirildi", "info");
   }

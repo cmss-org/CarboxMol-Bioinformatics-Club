@@ -15,9 +15,9 @@ const INITIAL_DATA = {
     meetingLocation: "Əhməd Rəcəbli korpusu, Kompüter və Bio-laboratoriya mərkəzi",
     registrationVideo: {
       title: "Kluba Üzvlük Qeydiyyatı Video Bələdçisi",
-      duration: "01:45",
+      duration: "00:36",
       quality: "360p",
-      description: "Qeydiyyat anketini düzgün və səhvsiz doldurmaq üçün addım-addım 1-2 dəqiqəlik video təlimat.",
+      description: "Qeydiyyat anketini düzgün və səhvsiz doldurmaq üçün addım-addım 36 saniyəlik səsli video təlimat.",
       videoUrl: "https://www.youtube.com/watch?v=1O_b3W_6V-w",
       videoEmbed: "https://www.youtube.com/embed/1O_b3W_6V-w"
     }
@@ -514,7 +514,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.09.v7_date_update";
+const CURRENT_DATA_VERSION = "2026.10.09.v8_voice_guide";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
