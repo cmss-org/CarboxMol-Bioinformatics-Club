@@ -1,6 +1,6 @@
 {
-  "version": "1.4.7",
-  "build": "20261009-1647",
-  "timestamp": 1791550020000,
-  "description": "WCU Bioinformatika Klubu - Klub Sədrinin rəsmi portret fotosunun əlavə edilməsi, 2021–2026 Ali Təhsil dövrünün sənədlər və portallarda yenilənməsi, fərdi GitHub profil linkinin inteqrasiyası"
+  "version": "1.4.8",
+  "build": "20261009-1735",
+  "timestamp": 1791552900000,
+  "description": "WCU Bioinformatika Klubu - Üzv profil şəkillərinin yüklənməsi və canlı qarşılıqlı sinxronizasiyası, fəaliyyət istiqamətlərinin 6 əsas istiqamətə optimizasiyası, üfüqi sürüşmə (horizontal scroll/shift) xətasının tam həlli və qeydiyyat URL yenilənməsi"
 }

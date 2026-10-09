@@ -32,19 +32,225 @@ const MembersPortal = {
       const userEl = document.getElementById("activeMemberUsername");
       const metaEl = document.getElementById("activeMemberMeta");
       const statusEl = document.getElementById("activeMemberStatus");
+      const avatarEl = document.getElementById("activeMemberAvatar");
+      const removeBtn = document.getElementById("btnRemoveMemberAvatar");
 
       if (nameEl) nameEl.innerText = member.fullName || "Klub Üzvü";
       if (userEl) userEl.innerText = "@" + (member.username || "uzv");
       if (metaEl) metaEl.innerText = `${member.faculty || ''} • ${member.major || ''} (${member.course || ''})`;
       if (statusEl) statusEl.innerText = member.status || "Aktiv Üzv";
 
+      if (avatarEl) {
+        if (member.photo) {
+          avatarEl.src = member.photo;
+          if (removeBtn) removeBtn.classList.remove("hidden");
+        } else {
+          avatarEl.src = "favicon.svg";
+          if (removeBtn) removeBtn.classList.add("hidden");
+        }
+      }
+
       this.renderMemberCustomTasks();
       this.renderMemberNotes();
     }
 
+    this.renderMembersDirectory();
     this.renderTasks();
     this.renderDiscussions();
     this.renderProgressTracker();
+  },
+
+  // ==========================================
+  // ÜZV ŞƏKİL İDARƏETMƏSİ VƏ SİNXRONİZASİYA
+  // ==========================================
+
+  handleAvatarUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("Zəhmət olmasa şəkil faylı seçin (PNG, JPG, WEBP).", "warning");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const rawData = e.target.result;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxSize = 256;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          }
+        } else {
+          if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+        const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+        if (!active) {
+          showToast("Zəhmət olmasa əvvəlcə üzv hesabınıza daxil olun.", "warning");
+          return;
+        }
+
+        const data = getClubData();
+        data.members = data.members || [];
+        const mem = data.members.find(m => m.id === active.id || m.username === active.username);
+        if (mem) {
+          mem.photo = compressedDataUrl;
+        }
+        active.photo = compressedDataUrl;
+        saveClubData(data);
+        localStorage.setItem("wcu_active_member", JSON.stringify(active));
+
+        MembersPortal.renderMemberDashboard();
+        if (typeof updateAuthUI === "function") updateAuthUI();
+        showToast("Profil şəkliniz uğurla yeniləndi və klub şəbəkəsinə sinxronlaşdırıldı!", "success");
+
+        if (window.SyncEngine) {
+          window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+            memberId: active.id,
+            username: active.username,
+            photo: compressedDataUrl
+          });
+        }
+      };
+      img.src = rawData;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = "";
+  },
+
+  removeAvatar() {
+    const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!active) return;
+    if (!confirm("Profil şəklinizi silmək istədiyinizə əminsiniz?")) return;
+
+    const data = getClubData();
+    data.members = data.members || [];
+    const mem = data.members.find(m => m.id === active.id || m.username === active.username);
+    if (mem) {
+      delete mem.photo;
+    }
+    delete active.photo;
+    saveClubData(data);
+    localStorage.setItem("wcu_active_member", JSON.stringify(active));
+
+    this.renderMemberDashboard();
+    if (typeof updateAuthUI === "function") updateAuthUI();
+    showToast("Profil şəkli silindi.", "info");
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+        memberId: active.id,
+        username: active.username,
+        photo: null
+      });
+    }
+  },
+
+  // ==========================================
+  // BÜTÜN KLUB ÜZVLƏRİ VƏ KOMANDA DİREKTORİYASI (MUTUAL VISIBILITY)
+  // ==========================================
+
+  renderMembersDirectory() {
+    const container = document.getElementById("membersDirectoryGrid");
+    const countBadge = document.getElementById("membersDirectoryCount");
+    if (!container) return;
+
+    const data = getClubData();
+    const members = data.members || [];
+    const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+
+    if (countBadge) {
+      countBadge.innerText = `${members.length} Üzv`;
+    }
+
+    if (members.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-10 text-center bg-slate-950/60 rounded-3xl border border-dashed border-slate-800 text-slate-400 space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-teal-950/60 border border-teal-800/60 flex items-center justify-center mx-auto text-teal-400 text-2xl">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h4 class="text-base font-bold text-white">Hələlik qeydiyyatdan keçmiş üzv yoxdur</h4>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">
+            Kluba üzvlük üçün onlayn qeydiyyatdan keçin və profil şəklinizi əlavə edərək burada ilk yerinizi tutun!
+          </p>
+          <button onclick="navigateTo('register')" class="mt-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-user-plus mr-1"></i> Kluba Üzvlük Qeydiyyatı
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = members.map(m => {
+      const isMe = active && (active.id === m.id || active.username === m.username);
+      const initials = (m.fullName || "Ü")
+        .split(" ")
+        .map(w => w[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+
+      return `
+        <div class="bg-slate-950/80 p-5 rounded-3xl border ${isMe ? 'border-teal-400 ring-2 ring-teal-500/20 shadow-teal-950/40' : 'border-slate-800 hover:border-teal-500/40'} transition flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden group">
+          ${isMe ? `
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-500/20 text-teal-300 border border-teal-500/40">
+              Siz (Cari Hesab)
+            </div>
+          ` : `
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'Aktiv' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+              ${escapeHtml(m.status || 'Aktiv')}
+            </div>
+          `}
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5 shadow-lg shrink-0 overflow-hidden relative">
+              ${m.photo ? `
+                <img src="${m.photo}" alt="${escapeHtml(m.fullName)}" class="w-full h-full object-cover rounded-[14px]" />
+              ` : `
+                <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center font-bold text-teal-300 text-sm">
+                  ${escapeHtml(initials)}
+                </div>
+              `}
+            </div>
+
+            <div class="min-w-0 pr-12">
+              <h5 class="text-sm font-extrabold text-white truncate leading-snug" title="${escapeHtml(m.fullName)}">
+                ${escapeHtml(m.fullName)}
+              </h5>
+              <div class="text-[11px] font-mono font-bold text-cyan-400">@${escapeHtml(m.username || 'uzv')}</div>
+              <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(m.major || 'Biologiya / İT')}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-900 space-y-1.5 text-[11px] text-slate-300">
+            <div class="flex items-center gap-1.5 text-slate-400 truncate">
+              <i class="fa-solid fa-graduation-cap text-teal-400/80 text-[10px]"></i>
+              <span>${escapeHtml(m.faculty || 'WCU')} • ${escapeHtml(m.course || 'Tələbə')}</span>
+            </div>
+            ${m.email ? `
+              <div class="flex items-center gap-1.5 text-slate-400 truncate font-mono text-[10px]">
+                <i class="fa-regular fa-envelope text-slate-500 text-[10px]"></i>
+                <span class="truncate">${escapeHtml(m.email)}</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join("");
   },
 
   // ==========================================

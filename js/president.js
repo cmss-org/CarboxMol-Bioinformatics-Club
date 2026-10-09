@@ -89,8 +89,19 @@ const PresidentPortal = {
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-sm">
           <td class="py-3 px-4 text-slate-400 font-mono">#${idx + 1}</td>
           <td class="py-3 px-4">
-            <div class="font-semibold text-white">${app.fullName}</div>
-            <div class="text-xs text-slate-400">${app.email}</div>
+            <div class="flex items-center gap-2.5">
+              ${app.photo ? `
+                <img src="${app.photo}" alt="${app.fullName}" class="w-8 h-8 rounded-lg object-cover border border-teal-500/30 shrink-0" />
+              ` : `
+                <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 text-xs shrink-0">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+              `}
+              <div class="min-w-0">
+                <div class="font-semibold text-white truncate">${app.fullName}</div>
+                <div class="text-xs text-slate-400 truncate">${app.email}</div>
+              </div>
+            </div>
           </td>
           <td class="py-3 px-4 text-slate-300">
             <div>${app.faculty}</div>
@@ -136,9 +147,15 @@ const PresidentPortal = {
 
     content.innerHTML = `
       <div class="space-y-4 text-sm">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-          <div>
-            <h4 class="text-xl font-bold text-white">${app.fullName}</h4>
+        <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5 shrink-0 overflow-hidden">
+            ${app.photo 
+              ? `<img src="${app.photo}" alt="${app.fullName}" class="w-full h-full object-cover rounded-[14px]" />`
+              : `<div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center text-teal-400 text-lg"><i class="fa-solid fa-user"></i></div>`
+            }
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xl font-bold text-white truncate">${app.fullName}</h4>
             <p class="text-teal-400 text-xs">${app.email} • ${app.phone || 'Nömrə qeyd edilməyib'}</p>
           </div>
           <span class="px-3 py-1 text-xs rounded-full border font-medium ${
@@ -1093,8 +1110,21 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs">
         <td class="py-3 px-4 text-slate-400 font-mono">#${idx + 1}</td>
         <td class="py-3 px-4">
-          <div class="font-bold text-white">${escapeHtml(m.fullName)}</div>
-          <div class="text-[11px] text-teal-400">${escapeHtml(m.faculty || '')} • ${escapeHtml(m.major || '')} (${escapeHtml(m.course || '')})</div>
+          <div class="flex items-center gap-3">
+            <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-slate-900 border border-teal-500/30 shrink-0 shadow-md">
+              ${m.photo 
+                ? `<img src="${m.photo}" alt="${escapeHtml(m.fullName)}" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-900/60 to-cyan-900/60 text-teal-300 font-bold text-xs">${escapeHtml((m.fullName || 'U').charAt(0).toUpperCase())}</div>`
+              }
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="truncate">${escapeHtml(m.fullName)}</span>
+                ${m.photo ? `<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Profil şəkli aktivdir"></span>` : ''}
+              </div>
+              <div class="text-[11px] text-teal-400 truncate">${escapeHtml(m.faculty || '')} • ${escapeHtml(m.major || '')} (${escapeHtml(m.course || '')})</div>
+            </div>
+          </div>
         </td>
         <td class="py-3 px-4">
           <div class="text-slate-300 font-mono text-[11px]">${escapeHtml(m.email)}</div>
@@ -1116,6 +1146,9 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         </td>
         <td class="py-3 px-4 text-right">
           <div class="inline-flex gap-1.5">
+            <button onclick="PresidentPortal.openEditMemberPhotoModal('${m.id}')" title="Üzvün Profil Şəklini Yenilə / Dəyiş" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 transition">
+              <i class="fa-solid fa-camera"></i>
+            </button>
             <button onclick="PresidentPortal.openEditMemberPasswordModal('${m.id}')" title="Şifrəni Dəyiş" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
@@ -1129,6 +1162,109 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         </td>
       </tr>
     `).join("");
+  },
+
+  openEditMemberPhotoModal(memberId) {
+    const data = getClubData();
+    const member = (data.members || []).find(m => m.id === memberId);
+    if (!member) return;
+
+    // Create a dynamic file input for photo upload
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.style.display = "none";
+    document.body.appendChild(input);
+
+    input.onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        document.body.removeChild(input);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (loadEvt) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = 256;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            }
+          } else {
+            if (h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL("image/jpeg", 0.82);
+
+          member.photo = compressed;
+          saveClubData(data);
+
+          // If current logged-in member is this user, update localStorage too
+          const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+          if (active && (active.id === member.id || active.username === member.username)) {
+            active.photo = compressed;
+            localStorage.setItem("wcu_active_member", JSON.stringify(active));
+          }
+
+          PresidentPortal.renderMembersAccountsTable();
+          if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
+            MembersPortal.renderMembersDirectory();
+          }
+          showToast(`${member.fullName} üçün profil şəkli yeniləndi!`, "success");
+
+          if (window.SyncEngine) {
+            window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+              memberId: member.id,
+              username: member.username,
+              photo: compressed
+            });
+          }
+        };
+        img.src = loadEvt.target.result;
+      };
+      reader.readAsDataURL(file);
+      document.body.removeChild(input);
+    };
+
+    if (member.photo) {
+      const confirmRemove = confirm(`"${member.fullName}" üçün mövcud şəkli silmək istəyirsiniz?\n(Ləğv etsəniz, yeni şəkil seçmək üçün pəncərə açılacaq)`);
+      if (confirmRemove) {
+        delete member.photo;
+        saveClubData(data);
+        const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+        if (active && (active.id === member.id || active.username === member.username)) {
+          delete active.photo;
+          localStorage.setItem("wcu_active_member", JSON.stringify(active));
+        }
+        PresidentPortal.renderMembersAccountsTable();
+        if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
+          MembersPortal.renderMembersDirectory();
+        }
+        showToast(`${member.fullName} üçün şəkil silindi.`, "info");
+        if (window.SyncEngine) {
+          window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+            memberId: member.id,
+            username: member.username,
+            photo: null
+          });
+        }
+        document.body.removeChild(input);
+        return;
+      }
+    }
+
+    input.click();
   },
 
   openEditMemberPasswordModal(memberId) {

@@ -52,9 +52,11 @@
 </head>
 <body class="bg-[#070e17] text-slate-100 min-h-screen flex flex-col selection:bg-teal-500 selection:text-black">
 
-  <!-- Ambient Light Effects -->
-  <div class="gradient-blob blob-1"></div>
-  <div class="gradient-blob blob-2"></div>
+  <!-- Ambient Light Effects (Contained to prevent any horizontal overflow) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="gradient-blob blob-1"></div>
+    <div class="gradient-blob blob-2"></div>
+  </div>
 
   <!-- OFFLINE STATUS BANNER -->
   <div id="offlineBanner" class="hidden fixed top-0 inset-x-0 z-50 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950 px-4 py-2.5 text-center text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300">
@@ -73,89 +75,91 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- TOP NAVIGATION BAR -->
-  <nav class="sticky top-0 z-40 glass-nav transition duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <nav class="sticky top-0 z-40 glass-nav transition duration-300 w-full max-w-full overflow-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
+      <div class="flex items-center justify-between h-20 gap-2">
         
         <!-- Logo & University Badge -->
-        <a href="#home" data-target="home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition shrink-0">
+        <a href="#home" data-target="home" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition shrink-0">
             <img src="favicon.svg" alt="WCU Bioinformatika Klubu Loqosu" class="w-full h-full object-contain rounded-[14px]" />
           </div>
-          <div>
-            <div class="flex items-center gap-1.5 sm:gap-2">
-              <span class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white group-hover:text-teal-300 transition whitespace-nowrap">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-teal-300 transition whitespace-nowrap">
                 WCU Bioinformatika
               </span>
-              <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 hidden sm:inline-block">
+              <span class="text-[9px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 hidden md:inline-block">
                 Klub
               </span>
             </div>
-            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium">Western Caspian University</p>
+            <p class="text-[9px] sm:text-[10px] text-slate-400 font-medium truncate">Western Caspian University</p>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium">
-          <button data-target="home" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition text-teal-400 border-b-2 border-teal-400">
+        <!-- Desktop Navigation Links (Responsive compact padding) -->
+        <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
+          <button data-target="home" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition text-teal-400 border-b-2 border-teal-400 whitespace-nowrap">
             Ana Səhifə
           </button>
-          <button data-target="documents" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
-            Sənədlər & Sillabus
+          <button data-target="documents" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+            <span class="xl:hidden">Sənədlər</span><span class="hidden xl:inline">Sənədlər & Sillabus</span>
           </button>
-          <button data-target="curriculum" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+          <button data-target="curriculum" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Tədris Planı
           </button>
-          <button data-target="biotools" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+          <button data-target="biotools" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Bio-Alət
           </button>
-          <button data-target="events" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+          <button data-target="events" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Tədbirlər
           </button>
-          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-2.5 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Üzvlər Paneli
           </button>
         </div>
 
         <!-- Right Side: Separate Student Register & Member Login & Single President Login -->
-        <div class="hidden sm:flex items-center gap-2 xl:gap-2.5 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 xl:gap-2 shrink-0">
 
           <!-- PWA Install Button (Desktop) -->
-          <button id="pwaInstallBtn" class="hidden px-3 py-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-bold items-center gap-1.5 transition shadow-sm hover:scale-105 whitespace-nowrap" title="Proqramı cihazınıza quraşdırın (Oflayn işləyir)">
+          <button id="pwaInstallBtn" class="hidden 2xl:flex px-2.5 py-1.5 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-bold items-center gap-1.5 transition shadow-sm hover:scale-105 whitespace-nowrap" title="Proqramı cihazınıza quraşdırın (Oflayn işləyir)">
             <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i>
             <span>Tətbiqi Quraşdır</span>
           </button>
 
           <!-- 1. Dedicated Student Membership Registration Button -->
-          <button data-target="register" class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5 whitespace-nowrap">
-            <i class="fa-solid fa-user-plus text-slate-950"></i> <span class="hidden md:inline">Kluba </span>Üzvlük
+          <button data-target="register" class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-user-plus text-slate-950"></i> <span class="hidden xl:inline">Kluba </span>Üzvlük
           </button>
 
           <!-- 2. Dedicated Member Portal Login Button -->
-          <button id="navMemberLoginBtn" onclick="openMemberLoginModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900 border border-teal-500/50 hover:border-teal-400 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
-            <i class="fa-solid fa-user-lock text-teal-400"></i> Üzv Girişi
+          <button id="navMemberLoginBtn" onclick="openMemberLoginModal()" class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-slate-900 border border-teal-500/50 hover:border-teal-400 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
+            <i class="fa-solid fa-user-lock text-teal-400"></i> <span class="hidden xl:inline">Üzv </span>Girişi
           </button>
-          <button id="navMemberBadge" data-target="members-portal" class="hidden px-3.5 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
-            <i class="fa-solid fa-circle-user text-teal-400"></i> <span id="navMemberBadgeText">@uzv</span>
+          <button id="navMemberBadge" data-target="members-portal" class="hidden px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
+            <img id="navMemberBadgeImg" src="favicon.svg" alt="Avatar" class="w-4 h-4 rounded-full object-cover hidden" />
+            <i id="navMemberBadgeIcon" class="fa-solid fa-circle-user text-teal-400"></i>
+            <span id="navMemberBadgeText">@uzv</span>
           </button>
 
           <!-- 3. Single Unified Login for Club President -->
-          <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
-            <i class="fa-solid fa-lock text-amber-400"></i> Sədr Girişi
+          <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
+            <i class="fa-solid fa-lock text-amber-400"></i> <span class="hidden xl:inline">Sədr </span>Girişi
           </button>
 
           <!-- When President is Logged In -->
-          <button id="navPresidentPortalBtn" data-target="president-portal" class="hidden px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold items-center gap-1.5 transition">
-            <i class="fa-solid fa-crown text-amber-400"></i> Sədr Paneli
+          <button id="navPresidentPortalBtn" data-target="president-portal" class="hidden px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
+            <i class="fa-solid fa-crown text-amber-400"></i> <span class="hidden xl:inline">Sədr </span>Paneli
           </button>
-          <button id="navPresidentLogoutBtn" onclick="logoutPresident()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold items-center gap-1.5 transition" title="Sistemdən Çıxış">
+          <button id="navPresidentLogoutBtn" onclick="logoutPresident()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold items-center gap-1.5 transition whitespace-nowrap" title="Sistemdən Çıxış">
             <i class="fa-solid fa-right-from-bracket"></i> Çıxış
           </button>
         </div>
 
         <!-- Mobile Menu Toggle Button -->
         <div class="flex items-center gap-2 lg:hidden">
-          <button id="mobileMenuToggle" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+          <button id="mobileMenuToggle" class="p-2 sm:p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Menyu">
             <i class="fa-solid fa-bars text-lg"></i>
           </button>
         </div>
@@ -434,51 +438,41 @@
           </div>
         </div>
 
-        <!-- 8 Core Club Activities -->
+        <!-- 6 Core Club Activities -->
         <div class="space-y-4">
           <h3 class="text-lg font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-network-wired text-cyan-400"></i> Klubun Fəaliyyət İstiqamətləri (Club Activities)
           </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-teal-500/40 transition">
               <i class="fa-solid fa-users-gear text-teal-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Komanda Layihələri</h4>
               <p class="text-[11px] text-slate-400">Real Omics verilənləri üzərində qrup şəklində tədqiqat və kodlaşdırma layihələri.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-cyan-500/40 transition">
               <i class="fa-solid fa-snowflake text-cyan-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Yay & Qış Məktəbləri</h4>
               <p class="text-[11px] text-slate-400">Tətillərdə "Genomics Winter School" və "Structural Biology Summer School" düşərgələri.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-emerald-500/40 transition">
               <i class="fa-solid fa-compass-drafting text-emerald-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Elmi Ekspedisiyalar</h4>
               <p class="text-[11px] text-slate-400">Elm və Təhsil Nazirliyinin institutlarına (IMB) və genetik laboratoriyalara ekskursiyalar.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-blue-500/40 transition">
               <i class="fa-solid fa-handshake text-blue-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Universitetlər Tərəfdaşlığı</h4>
               <p class="text-[11px] text-slate-400">Yerli və beynəlxalq tələbə bioinformatika cəmiyyətləri (ISCB) ilə əməkdaşlıq.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-amber-500/40 transition">
               <i class="fa-solid fa-chalkboard-user text-amber-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Təlimlər & Seminarlar</h4>
               <p class="text-[11px] text-slate-400">Python, R, Biopython, AlphaFold və Linux üzrə ustad dərsləri və elmi konfranslar.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 hover:border-purple-500/40 transition">
               <i class="fa-solid fa-newspaper text-purple-400 text-lg"></i>
               <h4 class="text-xs font-bold text-white">Journal Club & Bio-Quiz</h4>
               <p class="text-[11px] text-slate-400">Nature və Science məqalələrinin müzakirəsi, intellektual kvizlər və Bio-Hakatonlar.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-              <i class="fa-solid fa-rocket text-rose-400 text-lg"></i>
-              <h4 class="text-xs font-bold text-white">Sərgilər & TEKNOFEST</h4>
-              <p class="text-[11px] text-slate-400">Respublika və beynəlxalq elm festivallarında biotexnologiya həlləri ilə iştirak.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-              <i class="fa-solid fa-heart text-pink-400 text-lg"></i>
-              <h4 class="text-xs font-bold text-white">Sosial-Mədəni İnkişaf</h4>
-              <p class="text-[11px] text-slate-400">Klub üzvlərinin asudə vaxtının səmərəli təşkili, elmi şəbəkələşmə və fərdi inkişaf.</p>
             </div>
           </div>
         </div>
@@ -893,9 +887,15 @@
         <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-500/40 relative overflow-hidden bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div class="flex items-center gap-4">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5 shadow-xl shrink-0">
-                <img src="favicon.svg" alt="Logo" class="w-full h-full object-contain rounded-[14px]" />
+              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5 shadow-xl shrink-0 group cursor-pointer overflow-hidden" onclick="document.getElementById('memberAvatarFileInput').click()" title="Profil şəklinizi dəyişmək üçün klikləyin">
+                <img id="activeMemberAvatar" src="favicon.svg" alt="Üzv Fotosu" class="w-full h-full object-cover rounded-[14px]" />
+                <div class="absolute inset-0 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-[10px] font-bold rounded-[14px]">
+                  <i class="fa-solid fa-camera text-sm mb-0.5 text-teal-300"></i>
+                  <span>Dəyiş</span>
+                </div>
               </div>
+              <input type="file" id="memberAvatarFileInput" accept="image/*" class="hidden" onchange="MembersPortal.handleAvatarUpload(event)" />
+
               <div class="space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 id="activeMemberName" class="text-xl sm:text-2xl font-extrabold text-white">Klub Üzvü</h2>
@@ -903,9 +903,14 @@
                   <span id="activeMemberStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Aktiv Üzv</span>
                 </div>
                 <p id="activeMemberMeta" class="text-xs text-slate-300">Western Caspian University</p>
-                <p class="text-[11px] text-teal-400/90 flex items-center gap-1.5">
-                  <i class="fa-solid fa-circle-check text-emerald-400"></i> Klub Sədri Süleyman Hacızadə ilə canlı sinxron əlaqə aktivdir.
-                </p>
+                <div class="flex items-center gap-2 pt-1 flex-wrap">
+                  <button onclick="document.getElementById('memberAvatarFileInput').click()" class="px-2.5 py-1 rounded-lg bg-teal-950 text-teal-300 hover:bg-teal-900 border border-teal-700 text-[11px] font-semibold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-camera text-teal-400"></i> Şəkil Yüklə / Dəyiş
+                  </button>
+                  <button id="btnRemoveMemberAvatar" onclick="MembersPortal.removeAvatar()" class="hidden px-2.5 py-1 rounded-lg bg-slate-900 text-rose-300 hover:bg-rose-950/50 border border-slate-700 text-[11px] font-semibold items-center gap-1.5 transition">
+                    <i class="fa-solid fa-trash-can text-rose-400"></i> Şəkli Sil
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -966,6 +971,31 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Section: Club Members & Peer Directory (Mutual Visibility with photos) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-800/40 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950 text-teal-300 text-xs font-semibold mb-1">
+              <i class="fa-solid fa-users text-teal-400"></i> Elmi Şəbəkə və Komanda
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white">Klub Üzvləri və Tədqiqatçı Heyət</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Klubun aktiv üzvləri və onların fərdi profilləri. Üzvlər və Klub Sədri bir-birlərinin şəkillərini və elmi fəaliyyətlərini canlı olaraq görə bilirlər.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="membersDirectoryCount" class="px-3 py-1 rounded-xl bg-teal-950/80 text-teal-300 border border-teal-800 font-bold text-xs">
+              0 Üzv
+            </span>
+          </div>
+        </div>
+
+        <!-- Members Grid Container -->
+        <div id="membersDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Dynamically rendered by MembersPortal.renderMembersDirectory() -->
+        </div>
       </div>
 
       <!-- General Welcome Banner & Progress Widget (Shared for all members) -->
@@ -1472,7 +1502,7 @@
                 <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
                 <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
                 <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                <span class="text-[11px] font-mono text-teal-400 ml-2">wcu-bioinformatics.az/register</span>
+                <span class="text-[11px] font-mono text-teal-400 ml-2">https://wcu-bioinformatics-club.vercel.app/#register</span>
               </div>
               <div class="flex items-center gap-2 text-[11px]">
                 <span id="regVideoStepBadge" class="px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800 font-bold">Addım 1: Şəxsi Məlumatlar</span>
@@ -1550,9 +1580,20 @@
                 <input type="tel" id="appPhone" required placeholder="+994 50 123 45 67" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn və ya GitHub Profili (əgər varsa):</label>
-              <input type="url" id="appProfileUrl" placeholder="https://linkedin.com/in/... və ya https://github.com/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn və ya GitHub Profili (əgər varsa):</label>
+                <input type="url" id="appProfileUrl" placeholder="https://linkedin.com/in/... və ya https://github.com/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Profil Şəkli (İstəyə bağlı, üzv portalında görünəcək):</label>
+                <div class="flex items-center gap-3">
+                  <div id="appPhotoPreviewBox" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center text-slate-500 shrink-0">
+                    <i class="fa-solid fa-camera text-sm"></i>
+                  </div>
+                  <input type="file" id="appPhotoInput" accept="image/*" class="text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-600/30 file:text-teal-300 hover:file:bg-teal-600/50 cursor-pointer" onchange="handleRegistrationPhotoSelect(event)" />
+                </div>
+              </div>
             </div>
           </div>
 

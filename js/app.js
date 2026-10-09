@@ -190,18 +190,34 @@ function updateAuthUI() {
   if (navMemberLoginBtn) navMemberLoginBtn.classList.toggle("hidden", !!member);
   if (navMemberBadge) {
     navMemberBadge.classList.toggle("hidden", !member);
-    if (member) navMemberBadge.innerText = "@" + (member.username || "uzv");
+    if (member) {
+      if (member.photo) {
+        navMemberBadge.innerHTML = `<img src="${member.photo}" class="w-4 h-4 rounded-full object-cover inline-block mr-1 border border-teal-400/50"> @${escapeHtml(member.username || "uzv")}`;
+      } else {
+        navMemberBadge.innerHTML = `<i class="fa-solid fa-user-check mr-1 text-teal-400"></i> @${escapeHtml(member.username || "uzv")}`;
+      }
+    }
   }
 
-  if (mobileMemberLoginBtn) mobileMemberLoginBtn.classList.toggle("hidden", !!member);
   if (mobileMemberBadge) {
     mobileMemberBadge.classList.toggle("hidden", !member);
-    if (member) mobileMemberBadge.innerText = "@" + (member.username || "uzv");
+    if (member) {
+      if (member.photo) {
+        mobileMemberBadge.innerHTML = `<img src="${member.photo}" class="w-4 h-4 rounded-full object-cover inline-block mr-1 border border-teal-400/50"> @${escapeHtml(member.username || "uzv")}`;
+      } else {
+        mobileMemberBadge.innerHTML = `<i class="fa-solid fa-user-check mr-1 text-teal-400"></i> @${escapeHtml(member.username || "uzv")}`;
+      }
+    }
   }
 }
 window.updateAuthUI = updateAuthUI;
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Prevent any horizontal drift on page load
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollLeft = 0;
+  document.body.scrollLeft = 0;
+
   initNavigation();
   updateAuthUI();
   initDocumentsView();
@@ -212,6 +228,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (window.RegistrationVideoGuide) {
     RegistrationVideoGuide.init();
+  }
+
+  if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
+    MembersPortal.renderMembersDirectory();
   }
 
   // Real-time Sinxronizasiya Dinləyicisi (BroadcastChannel & storage)
@@ -226,8 +246,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
         if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
       }
-      if (window.MembersPortal && typeof MembersPortal.renderMemberDashboard === "function") {
-        MembersPortal.renderMemberDashboard();
+      if (window.MembersPortal) {
+        if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
+        if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
+      }
+      if (typeof updateAuthUI === "function") {
+        updateAuthUI();
       }
     });
   }
@@ -316,7 +340,9 @@ function navigateTo(sectionId) {
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
   }
 
   const activeLink = document.querySelector(`[data-target="${sectionId}"]`);
@@ -351,6 +377,9 @@ function navigateTo(sectionId) {
       if (MembersPortal.renderTasks) MembersPortal.renderTasks();
       MembersPortal.renderDiscussions();
       MembersPortal.renderProgressTracker();
+    }
+    if (typeof MembersPortal.renderMembersDirectory === "function") {
+      MembersPortal.renderMembersDirectory();
     }
   }
 }
@@ -1243,7 +1272,55 @@ function copyTextById(elementId, label = "Mətn") {
 }
 window.copyTextById = copyTextById;
 
-// Application Form Processing
+// Application Form Processing & Profile Photo Selection
+let selectedRegistrationPhoto = null;
+
+function handleRegistrationPhotoSelect(event) {
+  const file = event.target.files && event.target.files[0];
+  const previewBox = document.getElementById("appPhotoPreviewBox");
+  if (!file) {
+    selectedRegistrationPhoto = null;
+    if (previewBox) previewBox.innerHTML = '<i class="fa-solid fa-camera text-sm"></i>';
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    showToast("Zəhmət olmasa şəkil formatında fayl seçin.", "warning");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 256;
+      let w = img.width;
+      let h = img.height;
+      if (w > h) {
+        if (w > maxSize) {
+          h = Math.round((h * maxSize) / w);
+          w = maxSize;
+        }
+      } else {
+        if (h > maxSize) {
+          w = Math.round((w * maxSize) / h);
+          h = maxSize;
+        }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      selectedRegistrationPhoto = canvas.toDataURL("image/jpeg", 0.82);
+      if (previewBox) {
+        previewBox.innerHTML = `<img src="${selectedRegistrationPhoto}" class="w-full h-full object-cover rounded-xl" />`;
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+window.handleRegistrationPhotoSelect = handleRegistrationPhotoSelect;
+
 function initApplicationForm() {
   const form = document.getElementById("membershipApplicationForm");
   if (!form) return;
@@ -1330,6 +1407,7 @@ function initApplicationForm() {
       fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
       email,
       phone,
+      photo: selectedRegistrationPhoto || "",
       profileUrl,
       faculty,
       major,
@@ -1359,6 +1437,7 @@ function initApplicationForm() {
       fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
       email,
       phone,
+      photo: selectedRegistrationPhoto || "",
       faculty,
       major,
       course,
@@ -1378,7 +1457,12 @@ function initApplicationForm() {
 
     // Tələbəni dərhal öz daxili panelinə daxil et
     localStorage.setItem("wcu_active_member_id", memberId);
+    localStorage.setItem("wcu_active_member", JSON.stringify(newMember));
     updateAuthUI();
+
+    if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
+      MembersPortal.renderMembersDirectory();
+    }
 
     // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API (Primary + CC)
     const emailPayload = {
@@ -1436,8 +1520,11 @@ function initApplicationForm() {
       submitBtn.innerHTML = originalBtnText;
     }
 
-    // Reset Form
+    // Reset Form & Photo Preview
     form.reset();
+    selectedRegistrationPhoto = null;
+    const previewBox = document.getElementById("appPhotoPreviewBox");
+    if (previewBox) previewBox.innerHTML = '<i class="fa-solid fa-camera text-sm"></i>';
 
     // Broadcast across tabs and portals
     if (window.SyncEngine) {
