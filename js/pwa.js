@@ -270,33 +270,10 @@ function initNetworkStatus() {
 
 function updateNetworkUI(isOnline) {
   const banner = document.getElementById('offlineBanner');
-  const dot = document.getElementById('netStatusDot');
-  const text = document.getElementById('netStatusText');
-  const indicator = document.getElementById('netStatusIndicator');
-
-  if (indicator) {
-    indicator.classList.remove('hidden');
-    indicator.classList.add('flex');
-  }
-
   if (isOnline) {
     if (banner) banner.classList.add('hidden');
-    if (dot) {
-      dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]';
-    }
-    if (text) {
-      text.innerText = 'Onlayn';
-      text.className = 'text-emerald-400 font-semibold';
-    }
   } else {
     if (banner) banner.classList.remove('hidden');
-    if (dot) {
-      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shadow-[0_0_8px_rgba(251,191,36,0.8)]';
-    }
-    if (text) {
-      text.innerText = 'Oflayn';
-      text.className = 'text-amber-400 font-semibold';
-    }
   }
 }
 

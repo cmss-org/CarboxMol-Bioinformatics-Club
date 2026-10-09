@@ -78,20 +78,20 @@
       <div class="flex items-center justify-between h-20">
         
         <!-- Logo & University Badge -->
-        <a href="#home" data-target="home" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition">
+        <a href="#home" data-target="home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition shrink-0">
             <img src="favicon.svg" alt="WCU Bioinformatika Klubu Loqosu" class="w-full h-full object-contain rounded-[14px]" />
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-teal-300 transition">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white group-hover:text-teal-300 transition whitespace-nowrap">
                 WCU Bioinformatika
               </span>
               <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 hidden sm:inline-block">
                 Klub
               </span>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium">Western Caspian University</p>
+            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium">Western Caspian University</p>
           </div>
         </a>
 
@@ -106,46 +106,41 @@
           <button data-target="curriculum" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
             Tədris Planı
           </button>
-          <button data-target="biotools" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-flask-vial text-cyan-400"></i> Bio-Alət
+          <button data-target="biotools" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+            Bio-Alət
           </button>
           <button data-target="events" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
             Tədbirlər
           </button>
-          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-users-viewfinder text-teal-400"></i> Üzvlər Paneli
+          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-3 py-2 text-slate-300 hover:text-teal-300 transition">
+            Üzvlər Paneli
           </button>
         </div>
 
         <!-- Right Side: Separate Student Register & Member Login & Single President Login -->
-        <div class="hidden sm:flex items-center gap-2.5">
-          <!-- Network Status Indicator Badge -->
-          <div id="netStatusIndicator" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-medium" title="Şəbəkə statusu">
-            <span id="netStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="netStatusText" class="text-slate-300">Onlayn</span>
-          </div>
+        <div class="hidden sm:flex items-center gap-2 xl:gap-2.5 shrink-0">
 
           <!-- PWA Install Button (Desktop) -->
-          <button id="pwaInstallBtn" class="hidden px-3 py-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-bold items-center gap-1.5 transition shadow-sm hover:scale-105" title="Proqramı cihazınıza quraşdırın (Oflayn işləyir)">
+          <button id="pwaInstallBtn" class="hidden px-3 py-2 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 text-xs font-bold items-center gap-1.5 transition shadow-sm hover:scale-105 whitespace-nowrap" title="Proqramı cihazınıza quraşdırın (Oflayn işləyir)">
             <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i>
             <span>Tətbiqi Quraşdır</span>
           </button>
 
           <!-- 1. Dedicated Student Membership Registration Button -->
-          <button data-target="register" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5">
-            <i class="fa-solid fa-user-plus text-slate-950"></i> Kluba Üzvlük
+          <button data-target="register" class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-teal-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-user-plus text-slate-950"></i> <span class="hidden md:inline">Kluba </span>Üzvlük
           </button>
 
           <!-- 2. Dedicated Member Portal Login Button -->
-          <button id="navMemberLoginBtn" onclick="openMemberLoginModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-teal-500/50 hover:border-teal-400 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md">
+          <button id="navMemberLoginBtn" onclick="openMemberLoginModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900 border border-teal-500/50 hover:border-teal-400 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
             <i class="fa-solid fa-user-lock text-teal-400"></i> Üzv Girişi
           </button>
-          <button id="navMemberBadge" data-target="members-portal" class="hidden px-3.5 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-bold items-center gap-1.5 transition">
+          <button id="navMemberBadge" data-target="members-portal" class="hidden px-3.5 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
             <i class="fa-solid fa-circle-user text-teal-400"></i> <span id="navMemberBadgeText">@uzv</span>
           </button>
 
           <!-- 3. Single Unified Login for Club President -->
-          <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md">
+          <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap">
             <i class="fa-solid fa-lock text-amber-400"></i> Sədr Girişi
           </button>
 
@@ -175,8 +170,8 @@
       <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
       <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
       <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
-      <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold flex items-center gap-2">
-        <i class="fa-solid fa-users-viewfinder text-teal-400"></i> Üzvlər Paneli
+      <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">
+        Üzvlər Paneli
       </button>
 
       <!-- Separate Registration & President Login for Mobile -->
@@ -2632,7 +2627,7 @@
     <div class="bg-slate-900 border border-teal-500/40 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
-          <img src="favicon.png?v=6" alt="WCU BioClub" class="w-8 h-8 rounded-full object-contain bg-white p-0.5" />
+          <img src="favicon.svg" alt="WCU BioClub" class="w-8 h-8 rounded-full object-contain bg-white p-0.5" />
           <h3 class="text-base font-bold text-white">Tətbiqi Telefona Quraşdırın</h3>
         </div>
         <button onclick="closeIosInstallModal()" class="text-slate-400 hover:text-white p-1 text-base">
