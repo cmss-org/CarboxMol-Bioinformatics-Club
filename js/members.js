@@ -113,6 +113,9 @@ const MembersPortal = {
         active.photo = compressedDataUrl;
         saveClubData(data);
         localStorage.setItem("wcu_active_member", JSON.stringify(active));
+        if (window.ClubDatabase) {
+          window.ClubDatabase.provisionMember(active);
+        }
 
         MembersPortal.renderMemberDashboard();
         if (typeof updateAuthUI === "function") updateAuthUI();
@@ -146,6 +149,9 @@ const MembersPortal = {
     delete active.photo;
     saveClubData(data);
     localStorage.setItem("wcu_active_member", JSON.stringify(active));
+    if (window.ClubDatabase) {
+      window.ClubDatabase.provisionMember(active);
+    }
 
     this.renderMemberDashboard();
     if (typeof updateAuthUI === "function") updateAuthUI();
@@ -497,14 +503,25 @@ const MembersPortal = {
       return;
     }
 
-    const title = (document.getElementById("memberNoteTitle")?.value || "").trim();
-    const category = document.getElementById("memberNoteCategory")?.value || "Hesablama Biologiyası";
-    const content = (document.getElementById("memberNoteContent")?.value || "").trim();
+    if (window.ClubSecurity) {
+      const rateCheck = window.ClubSecurity.checkRateLimit("note_submission", { maxAttempts: 5, lockoutMs: 15000 });
+      if (!rateCheck.allowed) {
+        showToast(rateCheck.reason, "error");
+        return;
+      }
+    }
 
-    if (!title || !content) {
+    const rawTitle = (document.getElementById("memberNoteTitle")?.value || "").trim();
+    const category = document.getElementById("memberNoteCategory")?.value || "Hesablama Biologiyası";
+    const rawContent = (document.getElementById("memberNoteContent")?.value || "").trim();
+
+    if (!rawTitle || !rawContent) {
       showToast("Başlıq və məzmun daxil edin.", "warning");
       return;
     }
+
+    const title = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawTitle) : rawTitle;
+    const content = window.ClubSecurity ? window.ClubSecurity.sanitizeHtml(rawContent) : rawContent;
 
     const data = getClubData();
     data.memberNotes = data.memberNotes || [];
@@ -522,6 +539,14 @@ const MembersPortal = {
 
     data.memberNotes.unshift(newNote);
     saveClubData(data);
+
+    // IndexedDB bazasında daimi saxla
+    if (window.ClubDatabase && window.ClubDatabase.db) {
+      try {
+        const tx = window.ClubDatabase.db.transaction(["notes"], "readwrite");
+        tx.objectStore("notes").put(newNote);
+      } catch (e) {}
+    }
 
     document.getElementById("memberNoteModal")?.classList.add("hidden");
     this.renderMemberNotes();
@@ -1039,19 +1064,36 @@ const MembersPortal = {
 
   submitTaskSolution(e) {
     if (e) e.preventDefault();
-    const taskId = document.getElementById("taskSubmitTaskId").value;
-    const studentName = document.getElementById("taskSubmitStudentName").value.trim();
-    const studentEmail = document.getElementById("taskSubmitStudentEmail").value.trim();
-    const studentFaculty = document.getElementById("taskSubmitStudentFaculty").value.trim();
-    const solutionUrl = document.getElementById("taskSubmitSolutionUrl").value.trim();
-    const notes = document.getElementById("taskSubmitNotes").value.trim();
-    const attachedDocName = document.getElementById("taskSubmitDocName")?.value.trim() || "";
-    const attachedVideoUrl = document.getElementById("taskSubmitVideoUrl")?.value.trim() || "";
 
-    if (!studentName || !studentEmail || !solutionUrl) {
+    if (window.ClubSecurity) {
+      const rateCheck = window.ClubSecurity.checkRateLimit("task_submission", { maxAttempts: 5, lockoutMs: 20000 });
+      if (!rateCheck.allowed) {
+        showToast(rateCheck.reason, "error");
+        return;
+      }
+    }
+
+    const taskId = document.getElementById("taskSubmitTaskId").value;
+    const rawStudentName = document.getElementById("taskSubmitStudentName").value.trim();
+    const rawStudentEmail = document.getElementById("taskSubmitStudentEmail").value.trim();
+    const rawFaculty = document.getElementById("taskSubmitStudentFaculty").value.trim();
+    const rawSolutionUrl = document.getElementById("taskSubmitSolutionUrl").value.trim();
+    const rawNotes = document.getElementById("taskSubmitNotes").value.trim();
+    const rawDocName = document.getElementById("taskSubmitDocName")?.value.trim() || "";
+    const rawVideoUrl = document.getElementById("taskSubmitVideoUrl")?.value.trim() || "";
+
+    if (!rawStudentName || !rawStudentEmail || !rawSolutionUrl) {
       showToast("Zəhmət olmasa tələb olunan xanaları doldurun.", "warning");
       return;
     }
+
+    const studentName = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawStudentName) : rawStudentName;
+    const studentEmail = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawStudentEmail) : rawStudentEmail;
+    const studentFaculty = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawFaculty) : rawFaculty;
+    const solutionUrl = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawSolutionUrl) : rawSolutionUrl;
+    const notes = window.ClubSecurity ? window.ClubSecurity.sanitizeHtml(rawNotes) : rawNotes;
+    const attachedDocName = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawDocName) : rawDocName;
+    const attachedVideoUrl = window.ClubSecurity ? window.ClubSecurity.sanitizeText(rawVideoUrl) : rawVideoUrl;
 
     const data = getClubData();
     const task = (data.tasks || []).find(t => t.id === taskId);
@@ -1076,6 +1118,34 @@ const MembersPortal = {
 
     task.submissions.unshift(newSub);
     saveClubData(data);
+
+    // IndexedDB bazasında daimi qeyd et
+    if (window.ClubDatabase && window.ClubDatabase.db) {
+      try {
+        const tx = window.ClubDatabase.db.transaction(["submissions"], "readwrite");
+        const store = tx.objectStore("submissions");
+        const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+        store.put({
+          ...newSub,
+          memberId: (active && active.id) || "anonymous",
+          taskId: taskId
+        });
+      } catch (e) {}
+    }
+
+    // Edge API Sinxronizasiyası
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "TASK_SUBMISSION",
+          taskId,
+          studentName,
+          solutionUrl
+        })
+      }).catch(() => {});
+    }
 
     this.renderTasks();
     if (window.PresidentPortal && window.PresidentPortal.renderTasksList) {

@@ -86,8 +86,27 @@ window.getActiveMemberId = getActiveMemberId;
 function getActiveMember() {
   const id = getActiveMemberId();
   if (!id) return null;
+  const cleanId = String(id).toLowerCase().replace(/^@/, "");
   const data = getClubData();
-  return (data.members || []).find(m => m.id === id || m.username === id) || null;
+  data.members = data.members || [];
+  let found = data.members.find(m => 
+    m.id === id || 
+    (m.username && m.username.toLowerCase().replace(/^@/, "") === cleanId)
+  ) || null;
+
+  if (!found) {
+    const raw = localStorage.getItem("wcu_active_member");
+    if (raw) {
+      try {
+        found = JSON.parse(raw);
+        if (found && !data.members.some(m => m.id === found.id)) {
+          data.members.unshift(found);
+          saveClubData(data);
+        }
+      } catch (e) {}
+    }
+  }
+  return found;
 }
 window.getActiveMember = getActiveMember;
 
@@ -114,35 +133,93 @@ function closeMemberLoginModal() {
 }
 window.closeMemberLoginModal = closeMemberLoginModal;
 
-function handleMemberLogin(e) {
+async function handleMemberLogin(e) {
   if (e) e.preventDefault();
+
   const userInput = document.getElementById("memberLoginUsername");
   const passInput = document.getElementById("memberLoginPassword");
-  const username = (userInput ? userInput.value : "").trim().toLowerCase();
-  const password = (passInput ? passInput.value : "").trim();
+  const gwUserInput = document.getElementById("memberLoginUsernameGateway");
+  const gwPassInput = document.getElementById("memberLoginPasswordGateway");
+
+  let rawUser = ((userInput && userInput.value) || (gwUserInput && gwUserInput.value) || "").trim();
+  let rawPass = ((passInput && passInput.value) || (gwPassInput && gwPassInput.value) || "").trim();
+
+  const username = rawUser.toLowerCase().replace(/^@/, "");
+  const password = rawPass;
 
   if (!username || !password) {
     showToast("İstifadəçi adı və şifrənizi daxil edin.", "warning");
     return;
   }
 
+  // Təhlükəsizlik və Anti-Brute-Force Dərəcə Məhdudlaşdırılması (Rate Limiting)
+  if (window.ClubSecurity) {
+    const rateCheck = window.ClubSecurity.checkRateLimit("member_login", {
+      maxAttempts: 5,
+      windowMs: 60000,
+      lockoutMs: 60000
+    });
+    if (!rateCheck.allowed) {
+      showToast(rateCheck.reason, "error");
+      return;
+    }
+  }
+
   const data = getClubData();
-  const member = (data.members || []).find(m => 
-    (m.username && m.username.toLowerCase() === username) || 
-    (m.email && m.email.toLowerCase() === username)
+  data.members = data.members || [];
+
+  // Axtarış: username (@ ilə və ya olmadan), email və ya telefon nömrəsi üzrə
+  let member = data.members.find(m => 
+    (m.username && m.username.toLowerCase().replace(/^@/, "") === username) || 
+    (m.email && m.email.toLowerCase() === username) ||
+    (m.phone && m.phone.replace(/[\s\-\(\)\+]/g, "") === username.replace(/[\s\-\(\)\+]/g, ""))
   );
 
+  // Əgər LocalStorage-da tapılmadısa, IndexedDB persistent bazadan bərpa cəhdi
+  if (!member && window.ClubDatabase) {
+    member = await window.ClubDatabase.getMember(username);
+    if (member) {
+      const exists = data.members.some(m => m.id === member.id || m.username === member.username);
+      if (!exists) {
+        data.members.unshift(member);
+        saveClubData(data);
+      }
+    }
+  }
+
   if (!member) {
+    if (window.ClubSecurity) {
+      window.ClubSecurity.recordAttempt("member_login", false);
+      window.ClubSecurity.log("LOGIN_FAIL_USER_NOT_FOUND", { username }, "WARNING");
+    }
     showToast("Bu istifadəçi adı ilə qeydiyyatdan keçmiş üzv tapılmadı. Zəhmət olmasa qeydiyyat formasından müraciət edin.", "error");
     return;
   }
 
   if (member.password !== password) {
+    if (window.ClubSecurity) {
+      window.ClubSecurity.recordAttempt("member_login", false);
+      window.ClubSecurity.log("LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+    }
     showToast("Giriş şifrəsi yanlışdır!", "error");
     return;
   }
 
+  // Uğurlu giriş - Brute force sayğacını sıfırla və bazanı təmin et
+  if (window.ClubSecurity) {
+    window.ClubSecurity.recordAttempt("member_login", true);
+    window.ClubSecurity.log("LOGIN_SUCCESS", { username, memberId: member.id }, "INFO");
+  }
+
+  // Tələbənin daimi yaddaşda itməməsi üçün aktiv üzv kimi saxla
   localStorage.setItem("wcu_active_member_id", member.id);
+  localStorage.setItem("wcu_active_member", JSON.stringify(member));
+
+  // IndexedDB daimi verilənlər bazasını avtomatik təmin et və yenilə
+  if (window.ClubDatabase) {
+    window.ClubDatabase.provisionMember(member);
+  }
+
   closeMemberLoginModal();
   updateAuthUI();
   showToast(`Xoş gəldiniz, ${member.fullName}! Üzv paneliniz aktivləşdirildi.`, "success");
@@ -1334,13 +1411,38 @@ function initApplicationForm() {
   const form = document.getElementById("membershipApplicationForm");
   if (!form) return;
 
+  if (window.ClubSecurity) {
+    window.ClubSecurity.registerFormRender("membershipApplicationForm");
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    // 1. Kiber Təhlükəsizlik və Anti-Spam Dərəcə Məhdudiyyəti (Rate Limiting)
+    if (window.ClubSecurity) {
+      const rateCheck = window.ClubSecurity.checkRateLimit("app_submission", {
+        maxAttempts: 3,
+        windowMs: 60000,
+        lockoutMs: 30000
+      });
+      if (!rateCheck.allowed) {
+        showToast(rateCheck.reason, "error");
+        return;
+      }
+
+      // 2. Anti-Bot Honeypot və Dwell-Time yoxlanışı
+      const hp = document.getElementById("appHoneypot")?.value || "";
+      const botCheck = window.ClubSecurity.verifyFormSubmission("membershipApplicationForm", hp);
+      if (!botCheck.isHuman) {
+        showToast(botCheck.reason, "error");
+        return;
+      }
+    }
 
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn ? submitBtn.innerHTML : "Müraciəti Göndər";
 
-    const fullName = document.getElementById("appFullName").value.trim();
+    const fullName = window.ClubSecurity ? window.ClubSecurity.sanitizeText(document.getElementById("appFullName").value) : document.getElementById("appFullName").value.trim();
     const patronymic = document.getElementById("appPatronymic")?.value.trim() || "";
     const email = document.getElementById("appEmail").value.trim();
     const phone = document.getElementById("appPhone").value.trim();
@@ -1463,6 +1565,26 @@ function initApplicationForm() {
 
     data.members.unshift(newMember);
     saveClubData(data);
+
+    // HƏR BİR ÜZV ÜÇÜN FƏRDİ QALICI VERİLƏNLƏR BAZASININ YARADILMASI (IndexedDB)
+    if (window.ClubDatabase) {
+      window.ClubDatabase.provisionMember(newMember);
+      window.ClubDatabase.provisionMember(newApp);
+    }
+
+    // Edge API Sinxronizasiyası
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "REGISTER_MEMBER",
+          memberId: memberId,
+          username: rawUsername,
+          data: { fullName, email, faculty, major, course }
+        })
+      }).catch(() => {});
+    }
 
     // Tələbəni dərhal öz daxili panelinə daxil et
     localStorage.setItem("wcu_active_member_id", memberId);

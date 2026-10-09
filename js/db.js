@@ -1,0 +1,267 @@
+// WCU Bioinformatika Klubu - Avtomatlaşdırılmış Çoxqatlı Tələbə Verilənlər Bazası (IndexedDB & Multi-Layer Persistent Database Engine)
+// Hər bir üzv qeydiyyatdan keçdikdə onun üçün fərdi databaza qeydi yaranır və daimi yaddaşda qorunur.
+
+const DB_NAME = "WCU_Bioinformatics_Database";
+const DB_VERSION = 3;
+
+class ClubDatabaseEngine {
+  constructor() {
+    this.db = null;
+    this.isReady = false;
+    this.initPromise = null;
+  }
+
+  async init() {
+    if (this.initPromise) return this.initPromise;
+
+    this.initPromise = new Promise((resolve) => {
+      // 1. Brauzerdən qalıcı və silinməyən yaddaş tələb et (Persistent Storage API)
+      if (typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().then((persistent) => {
+          console.log(`[ClubDatabase] Qalıcı Yaddaş Təminatı: ${persistent ? 'Aktivdir (Davamlı Baza)' : 'Standart'}`);
+        }).catch((err) => {
+          console.warn("[ClubDatabase] Storage persist bildirişi:", err);
+        });
+      }
+
+      if (typeof window === "undefined" || !window.indexedDB) {
+        console.warn("[ClubDatabase] IndexedDB mövcud deyil, LocalStorage ehtiyat bazası istifadə edilir.");
+        this.isReady = true;
+        resolve(this);
+        return;
+      }
+
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = (event) => {
+        const db = event.target.result;
+
+        // 1. Üzvlər Cədvəli (Members Table)
+        if (!db.objectStoreNames.contains("members")) {
+          const memberStore = db.createObjectStore("members", { keyPath: "id" });
+          memberStore.createIndex("username", "username", { unique: false });
+          memberStore.createIndex("email", "email", { unique: false });
+        }
+
+        // 2. Müraciətlər Cədvəli (Applications Table)
+        if (!db.objectStoreNames.contains("applications")) {
+          const appStore = db.createObjectStore("applications", { keyPath: "id" });
+          appStore.createIndex("email", "email", { unique: false });
+          appStore.createIndex("username", "username", { unique: false });
+        }
+
+        // 3. Tələbə Laboratoriya Həlləri (Submissions Table)
+        if (!db.objectStoreNames.contains("submissions")) {
+          const subStore = db.createObjectStore("submissions", { keyPath: "id" });
+          subStore.createIndex("memberId", "memberId", { unique: false });
+          subStore.createIndex("taskId", "taskId", { unique: false });
+        }
+
+        // 4. Laboratoriya Qeydləri və Məqalələr (Notes Table)
+        if (!db.objectStoreNames.contains("notes")) {
+          const noteStore = db.createObjectStore("notes", { keyPath: "id" });
+          noteStore.createIndex("memberId", "memberId", { unique: false });
+          noteStore.createIndex("username", "username", { unique: false });
+        }
+
+        // 5. Təhlükəsizlik və DDoS / Giriş Audit Jurnalı (Security Logs)
+        if (!db.objectStoreNames.contains("security_logs")) {
+          const secStore = db.createObjectStore("security_logs", { keyPath: "id", autoIncrement: true });
+          secStore.createIndex("timestamp", "timestamp", { unique: false });
+          secStore.createIndex("action", "action", { unique: false });
+        }
+      };
+
+      request.onsuccess = async (event) => {
+        this.db = event.target.result;
+        this.isReady = true;
+        console.log("[ClubDatabase] IndexedDB Verilənlər Bazası uğurla aktivləşdirildi.");
+        await this.syncWithLocalStorage();
+        resolve(this);
+      };
+
+      request.onerror = (event) => {
+        console.warn("[ClubDatabase] IndexedDB qoşulma xətası:", event.target.error);
+        this.isReady = true;
+        resolve(this);
+      };
+    });
+
+    return this.initPromise;
+  }
+
+  // IndexedDB və LocalStorage arasında avtomatik iki-tərəfli sinxronizasiya
+  async syncWithLocalStorage() {
+    if (!this.db) return;
+
+    try {
+      // 1. LocalStorage-dan cari məlumatları götür
+      const localData = typeof getClubData === "function" ? getClubData() : null;
+      if (!localData) return;
+
+      const tx = this.db.transaction(["members", "applications", "notes"], "readwrite");
+      const memberStore = tx.objectStore("members");
+      const appStore = tx.objectStore("applications");
+      const noteStore = tx.objectStore("notes");
+
+      // LocalStorage-da olan üzvləri IndexedDB-yə yaz
+      if (Array.isArray(localData.members)) {
+        for (const mem of localData.members) {
+          if (mem && mem.id) {
+            memberStore.put(mem);
+          }
+        }
+      }
+
+      // LocalStorage-da olan müraciətləri IndexedDB-yə yaz
+      if (Array.isArray(localData.applications)) {
+        for (const app of localData.applications) {
+          if (app && app.id) {
+            appStore.put(app);
+          }
+        }
+      }
+
+      // Qeydləri IndexedDB-yə yaz
+      if (Array.isArray(localData.memberNotes)) {
+        for (const note of localData.memberNotes) {
+          if (note && note.id) {
+            noteStore.put(note);
+          }
+        }
+      }
+
+      // 2. Əgər IndexedDB-də olan amma LocalStorage-da olmayan üzv varsa, LocalStorage-a qaytar (Geri bərpa)
+      const getAllRequest = memberStore.getAll();
+      getAllRequest.onsuccess = () => {
+        const dbMembers = getAllRequest.result || [];
+        let updated = false;
+
+        dbMembers.forEach((dbMem) => {
+          const exists = (localData.members || []).some(
+            (m) => m.id === dbMem.id || (m.username && m.username.toLowerCase() === (dbMem.username || "").toLowerCase())
+          );
+          if (!exists) {
+            localData.members.unshift(dbMem);
+            updated = true;
+          }
+        });
+
+        if (updated && typeof saveClubData === "function") {
+          saveClubData(localData);
+          console.log("[ClubDatabase] İtmiş üzvlər IndexedDB bazasından uğurla bərpa edildi.");
+        }
+      };
+    } catch (err) {
+      console.warn("[ClubDatabase] Sinxronizasiya bildirişi:", err);
+    }
+  }
+
+  // Yeni üzv üçün fərdi databaza qeydini yarat və saxla
+  async provisionMember(member) {
+    if (!member || !member.id) return;
+
+    // 1. IndexedDB-də saxla
+    if (this.db) {
+      try {
+        const tx = this.db.transaction(["members"], "readwrite");
+        const store = tx.objectStore("members");
+        store.put(member);
+      } catch (e) {
+        console.warn("[ClubDatabase] provisionMember IndexedDB xətası:", e);
+      }
+    }
+
+    // 2. LocalStorage massivində saxla
+    if (typeof getClubData === "function" && typeof saveClubData === "function") {
+      const data = getClubData();
+      data.members = data.members || [];
+      const idx = data.members.findIndex(
+        (m) => m.id === member.id || (m.username && m.username.toLowerCase() === (member.username || "").toLowerCase())
+      );
+      if (idx === -1) {
+        data.members.unshift(member);
+      } else {
+        data.members[idx] = { ...data.members[idx], ...member };
+      }
+      saveClubData(data);
+    }
+
+    console.log(`[ClubDatabase] Üzv @${member.username} üçün fərdi verilənlər bazası təmin edildi.`);
+  }
+
+  // Üzvü axtar (ID, username və ya email üzrə)
+  async getMember(query) {
+    if (!query) return null;
+    const cleanQ = query.trim().toLowerCase().replace(/^@/, "");
+
+    // Əvvəlcə LocalStorage-da axtar
+    if (typeof getClubData === "function") {
+      const data = getClubData();
+      const found = (data.members || []).find(
+        (m) =>
+          m.id === cleanQ ||
+          (m.username && m.username.toLowerCase() === cleanQ) ||
+          (m.email && m.email.toLowerCase() === cleanQ)
+      );
+      if (found) return found;
+    }
+
+    // Əgər LocalStorage-da tapılmadısa, IndexedDB-dən oxu
+    if (this.db) {
+      return new Promise((resolve) => {
+        try {
+          const tx = this.db.transaction(["members"], "readonly");
+          const store = tx.objectStore("members");
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const all = req.result || [];
+            const match = all.find(
+              (m) =>
+                m.id === cleanQ ||
+                (m.username && m.username.toLowerCase() === cleanQ) ||
+                (m.email && m.email.toLowerCase() === cleanQ)
+            );
+            resolve(match || null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    return null;
+  }
+
+  // Təhlükəsizlik audit hadisəsini qeyd et
+  async logSecurityEvent(eventData) {
+    if (!this.db) return;
+    try {
+      const tx = this.db.transaction(["security_logs"], "readwrite");
+      const store = tx.objectStore("security_logs");
+      store.add({
+        ...eventData,
+        timestamp: Date.now(),
+        dateFormatted: new Date().toISOString()
+      });
+    } catch (e) {
+      // səssiz
+    }
+  }
+
+  // Tam verilənlər bazasının JSON nüsxəsini çıxart (Export / Backup)
+  exportBackup() {
+    if (typeof getClubData === "function") {
+      const data = getClubData();
+      return JSON.stringify(data, null, 2);
+    }
+    return "{}";
+  }
+}
+
+// Qlobal obyekt kimi qeydiyyatdan keçir
+window.ClubDatabase = new ClubDatabaseEngine();
+document.addEventListener("DOMContentLoaded", () => {
+  window.ClubDatabase.init();
+});

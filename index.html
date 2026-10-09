@@ -1557,6 +1557,11 @@
 
       <div class="max-w-4xl mx-auto glass-panel p-6 sm:p-10 rounded-3xl border border-slate-800">
         <form id="membershipApplicationForm" class="space-y-8 text-sm">
+          <!-- Anti-Bot Security Honeypot (Gizli Təhlükəsizlik Tələsi) -->
+          <div style="display:none !important; position:absolute !important; left:-9999px !important; top:-9999px !important;" aria-hidden="true">
+            <label for="appHoneypot">Zəhmət olmasa bu xananı boş buraxın:</label>
+            <input type="text" id="appHoneypot" name="website_trap_hp" tabindex="-1" autocomplete="off" />
+          </div>
           
           <!-- Section 1: Personal Info -->
           <div class="space-y-4">
@@ -2711,6 +2716,8 @@
 
   <!-- Application Scripts -->
   <script src="js/data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/security.js"></script>
   <script src="js/doc-contents.js"></script>
   <script src="js/bio-tools.js"></script>
   <script src="js/canvas.js"></script>

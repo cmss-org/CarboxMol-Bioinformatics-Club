@@ -514,10 +514,61 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       resourceName: "NCBI BLAST Aləti",
       submissions: []
     }
-  ]
+  ],
+
+  members: [
+    {
+      id: "mem_sefanya_01",
+      fullName: "Səfanya Hacızadə",
+      username: "sefanyahajizadeh",
+      email: "sefanyahajizadeh@gmail.com",
+      phone: "+994 99 350 69 07",
+      password: "Sefanya993506907",
+      role: "Klub Üzvü",
+      faculty: "Təbiət Elmləri və Mühəndislik",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      joinDate: "09.10.2026",
+      registeredAt: "2026-10-09",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sefanyahajizadeh",
+      photo: "",
+      skills: ["Python", "Genomika", "Bioinformatika", "DNT Analizi"],
+      customTasks: [],
+      notes: []
+    }
+  ],
+
+  applications: [
+    {
+      id: "app-sefanya-01",
+      memberId: "mem_sefanya_01",
+      fullName: "Səfanya Hacızadə",
+      email: "sefanyahajizadeh@gmail.com",
+      phone: "+994 99 350 69 07",
+      username: "sefanyahajizadeh",
+      password: "Sefanya993506907",
+      faculty: "Təbiət Elmləri və Mühəndislik",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      studyLang: "İngilis bölməsi",
+      programmingSkill: "Orta səviyyə (Python)",
+      tools: ["Python", "Biopython", "Git/GitHub"],
+      bioTools: ["NCBI", "UniProt", "PDB"],
+      researchTracks: ["Struktur Bioinformatikası", "Genom Analizi"],
+      roleInterest: "Aktiv Tələbə / İştirakçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Bioinformatika və genomika sahəsində praktiki təcrübə qazanmaq və klubun laboratoriya layihələrində fəal iştirak etmək.",
+      dateApplied: "2026-10-09",
+      status: "Qəbul Edildi",
+      adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
+    }
+  ],
+
+  memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.09.v8_voice_guide";
+const CURRENT_DATA_VERSION = "2026.10.10.v9_persistent_db_security";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -682,8 +733,42 @@ function getClubData() {
     }
 
     parsed.members = parsed.members || [];
+    parsed.applications = parsed.applications || [];
     parsed.memberCustomTasks = parsed.memberCustomTasks || [];
     parsed.memberNotes = parsed.memberNotes || [];
+
+    // Daimi təsdiqlənmiş ilkin üzvlərin (Seed Members) avtomatik qorunması və bərpası
+    if (Array.isArray(INITIAL_DATA.members)) {
+      INITIAL_DATA.members.forEach((seedMem) => {
+        const existingIdx = parsed.members.findIndex(
+          (m) =>
+            (m.username && m.username.toLowerCase() === seedMem.username.toLowerCase()) ||
+            m.id === seedMem.id
+        );
+        if (existingIdx === -1) {
+          parsed.members.unshift(JSON.parse(JSON.stringify(seedMem)));
+        } else {
+          // Əgər şifrə boşdursa və ya natamamdırsa, seed məlumatı ilə zəmanət ver
+          if (!parsed.members[existingIdx].password) {
+            parsed.members[existingIdx].password = seedMem.password;
+          }
+          if (!parsed.members[existingIdx].fullName) {
+            parsed.members[existingIdx].fullName = seedMem.fullName;
+          }
+        }
+      });
+    }
+
+    if (Array.isArray(INITIAL_DATA.applications)) {
+      INITIAL_DATA.applications.forEach((seedApp) => {
+        const exists = parsed.applications.some(
+          (a) => a.id === seedApp.id || (a.username && a.username.toLowerCase() === seedApp.username.toLowerCase())
+        );
+        if (!exists) {
+          parsed.applications.unshift(JSON.parse(JSON.stringify(seedApp)));
+        }
+      });
+    }
 
     return parsed;
   } catch (e) {

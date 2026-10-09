@@ -1,6 +1,6 @@
 {
-  "version": "1.4.9",
-  "build": "20261009-1750",
-  "timestamp": 1791553800000,
-  "description": "WCU Bioinformatika Klubu - 100% standart miqyasda (zoom) tam responsiv dizayn optimizasiyası: naviqasiya zolağı və hero bölməsinin bütün ekranlarda və cihazlarda rahat yerləşməsi, dinamik font miqyası və üfüqi sürüşmənin tam bloklanması"
+  "version": "1.5.0",
+  "build": "20261010-0015",
+  "timestamp": 1791557700000,
+  "description": "WCU Bioinformatika Klubu - Daimi Çoxqatlı Tələbə Verilənlər Bazası (IndexedDB & Persistent Storage API), Üzv Hesablarının və Şifrələrin (sefanyahajizadeh) Bərpası və Hərtərəfli Kiber Təhlükəsizlik (DDoS Shield, Anti-Brute-Force, Anti-Bot Honeypot, XSS Sanitizer və Edge Security Headers)"
 }
