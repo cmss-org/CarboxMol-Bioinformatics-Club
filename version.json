@@ -1,6 +1,6 @@
 {
-  "version": "1.4.8",
-  "build": "20261009-1735",
-  "timestamp": 1791552900000,
-  "description": "WCU Bioinformatika Klubu - Üzv profil şəkillərinin yüklənməsi və canlı qarşılıqlı sinxronizasiyası, fəaliyyət istiqamətlərinin 6 əsas istiqamətə optimizasiyası, üfüqi sürüşmə (horizontal scroll/shift) xətasının tam həlli və qeydiyyat URL yenilənməsi"
+  "version": "1.4.9",
+  "build": "20261009-1750",
+  "timestamp": 1791553800000,
+  "description": "WCU Bioinformatika Klubu - 100% standart miqyasda (zoom) tam responsiv dizayn optimizasiyası: naviqasiya zolağı və hero bölməsinin bütün ekranlarda və cihazlarda rahat yerləşməsi, dinamik font miqyası və üfüqi sürüşmənin tam bloklanması"
 }

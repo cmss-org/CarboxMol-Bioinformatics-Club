@@ -285,6 +285,15 @@ window.addEventListener("hashchange", () => {
   navigateTo(hash);
 });
 
+// Strict Horizontal Scroll Clamping across all devices, viewports & zoom levels
+window.addEventListener("scroll", () => {
+  if (window.scrollX !== 0 || document.documentElement.scrollLeft !== 0 || document.body.scrollLeft !== 0) {
+    window.scrollTo(0, window.scrollY);
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
+  }
+}, { passive: true });
+
 // Toast System
 function showToast(message, type = "info") {
   const container = document.getElementById("toastContainer");

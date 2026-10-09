@@ -295,6 +295,30 @@ img, svg, video, canvas {
   }
 }
 
+/* Responsive Base Root Scaling so 100% Zoom feels perfectly fitted & spacious */
+@media screen and (min-width: 1024px) and (max-width: 1440px) {
+  html {
+    font-size: 14.5px; /* Scales interface by ~9% to fit 100% laptop viewports naturally */
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  html {
+    font-size: 14.5px;
+  }
+}
+
+/* Strict Container Viewport Containment */
+main, section, header, nav, footer {
+  max-width: 100% !important;
+}
+
 /* PWA Standalone Mode on iOS / Android */
 @media (display-mode: standalone) {
   nav.glass-nav {

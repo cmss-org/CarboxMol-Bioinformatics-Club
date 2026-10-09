@@ -16,7 +16,7 @@
 
   function resize() {
     width = canvas.width = canvas.parentElement.clientWidth;
-    height = canvas.height = canvas.parentElement.clientHeight || 550;
+    height = canvas.height = canvas.parentElement.clientHeight || 380;
     initHelix();
   }
 
