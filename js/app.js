@@ -878,21 +878,7 @@ const RegistrationVideoGuide = {
   },
 
   toggleExternalMode() {
-    this.isExternalMode = !this.isExternalMode;
-    const canvasMode = document.getElementById("regVideoCanvasMode");
-    const iframeMode = document.getElementById("regVideoIframeMode");
-    const label = document.getElementById("regVideoModeLabel");
-
-    if (this.isExternalMode) {
-      if (canvasMode) canvasMode.classList.add("hidden");
-      if (iframeMode) iframeMode.classList.remove("hidden");
-      if (label) label.innerText = "İnteraktiv Bələdçiyə Keç";
-      if (this.isPlaying) this.togglePlay();
-    } else {
-      if (iframeMode) iframeMode.classList.add("hidden");
-      if (canvasMode) canvasMode.classList.remove("hidden");
-      if (label) label.innerText = "YouTube / Canlı Video";
-    }
+    // Rejim dəyişdirilməsi ləğv edildi
   },
 
   toggleMute() {
