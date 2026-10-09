@@ -1,6 +1,6 @@
 {
-  "version": "1.4.4",
-  "build": "20261009-1538",
-  "timestamp": 1791545900000,
-  "description": "WCU Bioinformatika Klubu - Qeydiyyat videosuna səliqəli səsli izahın əlavə edilməsi və müddətin 36 saniyəyə endirilməsi"
+  "version": "1.4.5",
+  "build": "20261009-1554",
+  "timestamp": 1791546840000,
+  "description": "WCU Bioinformatika Klubu - Video bələdçiyə təmiz Azərbaycan kişi səsi (BabekNeural) audio inteqrasiyası"
 }

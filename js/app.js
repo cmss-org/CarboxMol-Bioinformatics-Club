@@ -729,12 +729,15 @@ const RegistrationVideoGuide = {
   isExternalMode: false,
   audioCtx: null,
   lastSpokenStep: null,
+  currentAudio: null,
+  audioCache: {},
 
   steps: [
     {
       step: 1,
       timeStart: 0,
       timeEnd: 9,
+      audioSrc: "assets/audio/guide/step1.mp3",
       badge: "Addım 1: Şəxsi Məlumatlar",
       title: "1. Şəxsi və Əlaqə Məlumatları",
       subtitle: "Ad, Soyad, Universitet E-poçtu (@wcu.edu.az) və aktiv WhatsApp nömrəsi daxil edilir.",
@@ -749,6 +752,7 @@ const RegistrationVideoGuide = {
       step: 2,
       timeStart: 9,
       timeEnd: 18,
+      audioSrc: "assets/audio/guide/step2.mp3",
       badge: "Addım 2: Fakültə və İxtisas",
       title: "2. Akademik Təhsil və Status",
       subtitle: "Fakültə (Yüksək Texnologiyalar və Təbiət Elmləri), ixtisas (Biologiya / İT) və təhsil kursu seçilir.",
@@ -763,6 +767,7 @@ const RegistrationVideoGuide = {
       step: 3,
       timeStart: 18,
       timeEnd: 27,
+      audioSrc: "assets/audio/guide/step3.mp3",
       badge: "Addım 3: Səriştə Diaqnostikası",
       title: "3. Proqramlaşdırma və Biologiya Səviyyəsi",
       subtitle: "Python/R təcrübənizi və laboratoriya biliklərinizi qeyd edin (Sıfırdan başlayanlar da qəbul olunur!).",
@@ -777,6 +782,7 @@ const RegistrationVideoGuide = {
       step: 4,
       timeStart: 27,
       timeEnd: 36,
+      audioSrc: "assets/audio/guide/step4.mp3",
       badge: "Addım 4: Təsdiq və Göndərmə",
       title: "4. Tədqiqat Maraqları və Müraciətin Tamamlanması",
       subtitle: "Maraq sahələrinizi seçin və 'Rəsmi Müraciəti Tamamla və Göndər' düyməsinə klikləyin!",
@@ -791,17 +797,25 @@ const RegistrationVideoGuide = {
 
   init() {
     this.renderCurrentFrame();
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.onvoiceschanged = () => {
-          try { window.speechSynthesis.getVoices(); } catch (e) {}
-        };
-      } catch (e) {}
-    }
+    this.preloadAudio();
     window.addEventListener("popstate", () => {
       const modal = document.getElementById("inAppDocViewerModal");
       if (modal && !modal.classList.contains("hidden")) {
         inAppDocViewer.close(false);
+      }
+    });
+  },
+
+  preloadAudio() {
+    this.audioCache = {};
+    this.steps.forEach(s => {
+      if (s.audioSrc) {
+        try {
+          const a = new Audio();
+          a.preload = "auto";
+          a.src = s.audioSrc;
+          this.audioCache[s.step] = a;
+        } catch (e) {}
       }
     });
   },
@@ -836,36 +850,58 @@ const RegistrationVideoGuide = {
     }
   },
 
-  speakStep(step) {
+  playStepVoice(step) {
     if (this.isMuted || !this.isPlaying) return;
-    if (!('speechSynthesis' in window)) return;
 
+    if (this.currentAudio) {
+      try {
+        this.currentAudio.pause();
+        this.currentAudio.currentTime = 0;
+      } catch (e) {}
+    }
+
+    if (step && step.audioSrc) {
+      try {
+        let audio = this.audioCache[step.step];
+        if (!audio) {
+          audio = new Audio(step.audioSrc);
+          this.audioCache[step.step] = audio;
+        }
+        audio.currentTime = 0;
+        audio.volume = 1.0;
+        this.currentAudio = audio;
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            this.speakStepFallback(step);
+          });
+        }
+      } catch (e) {
+        this.speakStepFallback(step);
+      }
+    } else {
+      this.speakStepFallback(step);
+    }
+  },
+
+  speakStepFallback(step) {
+    if (this.isMuted || !this.isPlaying || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       const text = step.narration || step.subtitle;
       const utterance = new SpeechSynthesisUtterance(text);
-
       const voices = window.speechSynthesis.getVoices() || [];
-      const azVoice = voices.find(v => v.lang && (v.lang.toLowerCase().startsWith('az')));
-      const trVoice = voices.find(v => v.lang && (v.lang.toLowerCase().startsWith('tr')));
+      const azVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('az'));
+      const trVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('tr') && v.name && v.name.toLowerCase().includes('male'));
       if (azVoice) {
         utterance.voice = azVoice;
-        utterance.lang = azVoice.lang;
       } else if (trVoice) {
         utterance.voice = trVoice;
-        utterance.lang = trVoice.lang;
-      } else {
-        utterance.lang = 'az-AZ';
       }
-
       utterance.rate = 1.0;
-      utterance.pitch = 1.0;
-      utterance.volume = 1.0;
-
+      utterance.pitch = 0.85;
       window.speechSynthesis.speak(utterance);
-    } catch (e) {
-      console.warn("[Voice Guide] Speech synthesis error:", e);
-    }
+    } catch (e) {}
   },
 
   togglePlay() {
@@ -876,7 +912,7 @@ const RegistrationVideoGuide = {
       const currentStep = this.getCurrentStep();
       this.lastSpokenStep = currentStep.step;
       this.playChime();
-      this.speakStep(currentStep);
+      this.playStepVoice(currentStep);
 
       this.timerInterval = setInterval(() => {
         this.currentTime += 1;
@@ -890,6 +926,9 @@ const RegistrationVideoGuide = {
     } else {
       if (icon) icon.className = "fa-solid fa-play";
       clearInterval(this.timerInterval);
+      if (this.currentAudio) {
+        try { this.currentAudio.pause(); } catch (e) {}
+      }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -899,6 +938,12 @@ const RegistrationVideoGuide = {
   reset() {
     this.currentTime = 0;
     this.lastSpokenStep = null;
+    if (this.currentAudio) {
+      try {
+        this.currentAudio.pause();
+        this.currentAudio.currentTime = 0;
+      } catch (e) {}
+    }
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -908,7 +953,7 @@ const RegistrationVideoGuide = {
       const step = this.getCurrentStep();
       this.lastSpokenStep = step.step;
       this.playChime();
-      this.speakStep(step);
+      this.playStepVoice(step);
     }
   },
 
@@ -920,7 +965,7 @@ const RegistrationVideoGuide = {
       this.lastSpokenStep = step.step;
       if (this.isPlaying) {
         this.playChime();
-        this.speakStep(step);
+        this.playStepVoice(step);
       }
     }
     this.renderCurrentFrame();
@@ -935,7 +980,7 @@ const RegistrationVideoGuide = {
       this.renderCurrentFrame();
       if (this.isPlaying) {
         this.playChime();
-        this.speakStep(s);
+        this.playStepVoice(s);
       }
     }
   },
@@ -965,7 +1010,7 @@ const RegistrationVideoGuide = {
     if (this.isPlaying && this.lastSpokenStep !== step.step) {
       this.lastSpokenStep = step.step;
       this.playChime();
-      this.speakStep(step);
+      this.playStepVoice(step);
     }
 
     if (content) {
@@ -999,13 +1044,16 @@ const RegistrationVideoGuide = {
       btn.innerHTML = this.isMuted ? '<i class="fa-solid fa-volume-xmark text-rose-400"></i>' : '<i class="fa-solid fa-volume-high text-teal-400"></i>';
     }
     if (this.isMuted) {
+      if (this.currentAudio) {
+        try { this.currentAudio.pause(); } catch (e) {}
+      }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
     } else if (this.isPlaying) {
       const step = this.getCurrentStep();
       this.playChime();
-      this.speakStep(step);
+      this.playStepVoice(step);
     }
     showToast(this.isMuted ? "Səs bağlandı" : "Səs aktivləşdirildi", "info");
   }

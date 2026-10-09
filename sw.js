@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.4.4
+// Versiya: 1.4.5
 
-const CACHE_VERSION = 'wcu-bioclub-v1.4.4';
+const CACHE_VERSION = 'wcu-bioclub-v1.4.5';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -26,6 +26,10 @@ const PRECACHE_ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-192.png',
   './assets/icons/icon-maskable-512.png',
+  './assets/audio/guide/step1.mp3',
+  './assets/audio/guide/step2.mp3',
+  './assets/audio/guide/step3.mp3',
+  './assets/audio/guide/step4.mp3',
   './manifest.webmanifest',
   './manifest.json',
   // Sənəd və Tədris Resursları (Təşkilati Struktur & Fəaliyyət Planı / Sillabus)
