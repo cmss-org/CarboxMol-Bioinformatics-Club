@@ -75,7 +75,7 @@ const INITIAL_DATA = {
       id: "ev-1",
       title: "Klubun Böyük Açılış Tədbiri və Info-Session",
       category: "Açıq Tədbir",
-      date: "10 Oktyabr 2026",
+      date: "20 Oktyabr 2026",
       time: "15:00 - 16:30",
       location: "WCU Əsas Korpus, Konfrans Zalı",
       badge: "Tezliklə",
@@ -514,7 +514,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.08.v6_clean_real";
+const CURRENT_DATA_VERSION = "2026.10.09.v7_date_update";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
