@@ -15,10 +15,10 @@ flowchart TD
 #### 1. Təsisçi və Klub Sədri (President)
 * **Ad, Soyad:** Süleyman Mehdi oğlu Hacızadə
 * **Akademik & Elmi Status:** 
-  * Qərbi Kaspi Universiteti, Biologiya (İngilis dili bölməsi), V kurs tələbəsi;
+  * Western Caspian University, Biologiya (İngilis dili), 2021–2026 (V kurs tələbəsi);
   * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi (Bioinformatics Specialist)**;
   * Holberton School Azerbaijan, Kompüter Elmləri məzunu.
-* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
+* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az | GitHub: [SuleimanHajizadeh](https://github.com/SuleimanHajizadeh)
 * **Vəzifə Öhdəlikləri:**
   * **Rəsmi Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
   * **Elmi və Tədris Rəhbərliyi:** Seminarların, vörkşopların və elmi araşdırmaların proqramını tərtib edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.

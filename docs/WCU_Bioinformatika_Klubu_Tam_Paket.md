@@ -25,10 +25,10 @@ Tələbə İşləri Departamentinə /
 Tələbə Gənclər Təşkilatının (TGT) İdarə Heyətinə
 
 Qərbi Kaspi Universiteti, Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
-Biologiya (İngilis dili bölməsi) ixtisası, V kurs tələbəsi
+Biologiya (İngilis dili bölməsi) ixtisası, 2021–2026 (V kurs tələbəsi)
 Süleyman Mehdi oğlu Hacızadə tərəfindən
 Əlaqə nömrələri: +994 70 550 69 07 | +994 99 350 69 07
-Korporativ e-poçt: suleyman.hacizade.232bioing@wcu.edu.az
+Korporativ e-poçt: suleyman.hacizade.232bioing@wcu.edu.az | GitHub: https://github.com/SuleimanHajizadeh
 
 
 Ə R İ Z Ə / M Ü R A C İ Ə T
@@ -37,7 +37,7 @@ Hörmətli Rəhbərlik,
 
 Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiyalarının kəsişməsində yerləşən Bioinformatika (Hesablama Biologiyası) elmi sürətlə inkişaf etməkdə və qlobal elmi tədqiqatların mərkəzində dayanmaqdadır. 
 
-Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının V kurs tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
+Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının 2021–2026 (V kurs) tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərir və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
 
 Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji data analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
@@ -177,7 +177,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 ┌────────────────────────────────────────────────────────┐
 │               KLUB SƏDRİ (PRESIDENT)                   │
 │             Süleyman Mehdi oğlu Hacızadə               │
-│ (WCU Biologiya V kurs / IMB Bioinformatika Mütəxəssisi)│
+│(WCU Biologiya 2021–2026, V kurs / IMB Bioinformatika Mütəxəssisi)│
 └───────────────────────────┬────────────────────────────┘
                             │
                             ▼
@@ -189,7 +189,7 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 ```
 
 **5.1. Təsisçi və Klub Sədri (Founder & President):**  
-- Klubun təsisçisi və ilk rəhbəri Qərbi Kaspi Universitetinin Biologiya (İngilis dili) ixtisası tələbəsi, Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
+- Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (İngilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
 - **Səlahiyyət və Öhdəlikləri:**
   - Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
   - Klubun illik və semestrlik fəaliyyət planını, dərslərin elmi məzmununu və dəvət olunacaq qonaq spikerləri müəyyənləşdirir;
@@ -220,7 +220,7 @@ Süleyman Mehdi oğlu Hacızadə
 İmza: _______________________  
 Tarix: ____ / ____ / 2026-cı il  
 Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
-E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  
+E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | GitHub: https://github.com/SuleimanHajizadeh  
 
 
 
@@ -243,10 +243,10 @@ flowchart TD
 #### 1. Təsisçi və Klub Sədri (President)
 * **Ad, Soyad:** Süleyman Mehdi oğlu Hacızadə
 * **Akademik & Elmi Status:** 
-  * Qərbi Kaspi Universiteti, Biologiya (İngilis dili bölməsi), V kurs tələbəsi;
+  * Western Caspian University, Biologiya (İngilis dili), 2021–2026 (V kurs tələbəsi);
   * Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi (Bioinformatics Specialist)**;
   * Holberton School Azerbaijan, Kompüter Elmləri məzunu.
-* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az
+* **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az | GitHub: [SuleimanHajizadeh](https://github.com/SuleimanHajizadeh)
 * **Vəzifə Öhdəlikləri:**
   * **Rəsmi Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
   * **Elmi və Tədris Rəhbərliyi:** Seminarların, vörkşopların və elmi araşdırmaların proqramını tərtib edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.
@@ -276,7 +276,7 @@ ewpage
 ### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
 * **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
-* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya V kurs / Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (Western Caspian University, Biologiya 2021–2026, V kurs / Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
 * **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
 * **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
 * **İş Formatı və Metodologiya:** **Komanda İşi (Teamwork & Pair-Programming)** — Bütün fəaliyyət planı üzrə praktiki tapşırıqlar, alqoritmik kodlaşdırma və elmi layihələr tələbə komandaları şəklində birgə icra ediləcəkdir.

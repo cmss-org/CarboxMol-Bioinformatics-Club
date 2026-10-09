@@ -7,7 +7,7 @@
 ### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
 * **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
-* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (WCU Biologiya V kurs / Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (Western Caspian University, Biologiya 2021–2026, V kurs / Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
 * **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
 * **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
 * **İş Formatı və Metodologiya:** **Komanda İşi (Teamwork & Pair-Programming)** — Bütün fəaliyyət planı üzrə praktiki tapşırıqlar, alqoritmik kodlaşdırma və elmi layihələr tələbə komandaları şəklində birgə icra ediləcəkdir.
@@ -98,6 +98,6 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 **Tərtib etdi və Təsdiq üçün təqdim etdi:**  
 Təsisçi və Klub Sədri: **Süleyman Mehdi oğlu Hacızadə**  
 İmza: _______________________  
-Tarix: ____ / ____ / 2026-cı il  
 Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
 E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  
+GitHub: https://github.com/SuleimanHajizadeh  
