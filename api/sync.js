@@ -376,8 +376,30 @@ module.exports = async function handler(req, res) {
               hasRemoteUpdates = true;
             }
           }
+        } else if (msg.action === "UPDATE_MEMBER_DOSSIER" || msg.action === "MEMBER_PROFILE_UPDATED") {
+          if (msg.application && msg.application.id) {
+            const aIdx = syncStore.applications.findIndex(a => a.id === msg.application.id || (a.username && msg.application.username && a.username.toLowerCase() === msg.application.username.toLowerCase()));
+            if (aIdx !== -1) {
+              syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...msg.application };
+              hasRemoteUpdates = true;
+            } else {
+              syncStore.applications.unshift(msg.application);
+              hasRemoteUpdates = true;
+            }
+          }
+          if (msg.member && msg.member.username) {
+            const mIdx = syncStore.members.findIndex(m => m.id === msg.member.id || (m.username && msg.member.username && m.username.toLowerCase() === msg.member.username.toLowerCase()));
+            if (mIdx !== -1) {
+              syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...msg.member };
+              hasRemoteUpdates = true;
+            } else {
+              syncStore.members.unshift(msg.member);
+              hasRemoteUpdates = true;
+            }
+          }
         }
       });
+
       if (hasRemoteUpdates) {
         saveSyncStore(syncStore);
       }
@@ -506,6 +528,34 @@ module.exports = async function handler(req, res) {
               updated = true;
             }
           });
+        }
+      }
+
+      // C) Üzv Fərdi Müraciət və Dossye Redaktəsi (Gündə 1 dəfə yenilənmə)
+      if (action === "UPDATE_MEMBER_DOSSIER" || action === "MEMBER_PROFILE_UPDATED") {
+        if (member && member.username) {
+          const mIdx = syncStore.members.findIndex(
+            m => m.id === member.id || (m.username && m.username.toLowerCase() === member.username.toLowerCase())
+          );
+          if (mIdx !== -1) {
+            syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...member };
+            updated = true;
+          } else {
+            syncStore.members.unshift(member);
+            updated = true;
+          }
+        }
+        if (application && application.id) {
+          const aIdx = syncStore.applications.findIndex(
+            a => a.id === application.id || (a.username && application.username && a.username.toLowerCase() === application.username.toLowerCase())
+          );
+          if (aIdx !== -1) {
+            syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...application };
+            updated = true;
+          } else {
+            syncStore.applications.unshift(application);
+            updated = true;
+          }
         }
       }
 

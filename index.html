@@ -918,6 +918,9 @@
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="MembersPortal.openEditProfileModal()" id="btnHeaderEditProfile" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md transition" title="Müraciət Anketini Redaktə Et (Gündə 1 Dəfə)">
+                <i class="fa-solid fa-user-pen"></i> Məlumatları Redaktə Et
+              </button>
               <button onclick="MembersPortal.openCreateCustomTaskModal()" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition">
                 <i class="fa-solid fa-plus"></i> Fərdi Tapşırıq Əlavə Et
               </button>
@@ -931,6 +934,34 @@
                 <i class="fa-solid fa-right-from-bracket text-xs"></i>
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Section: Member's Application Dossier & 1-Per-Day Editing (Rəsmi Anket Dossyesi) -->
+        <div id="memberDossierSection" class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-500/40 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-bold text-teal-400 uppercase tracking-widest flex items-center gap-1.5">
+                <i class="fa-solid fa-address-card text-teal-400"></i> Rəsmi Üzvlük Dossyesi & Anket
+              </span>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-1">Müraciət və Təhsil Məlumatlarım</h3>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Qeydiyyat zamanı təqdim etdiyiniz bütün akademik, texniki və əlaqə məlumatları burada qorunur. Gündə 1 dəfə məlumatlarınızı redaktə edib yeniləyə bilərsiniz.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <div id="memberDossierLimitBadge">
+                <!-- Rendered dynamically by members.js -->
+              </div>
+              <button onclick="MembersPortal.openEditProfileModal()" id="btnOpenEditProfile" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg transition">
+                <i class="fa-solid fa-user-pen"></i> Məlumatları Redaktə Et
+              </button>
+            </div>
+          </div>
+
+          <!-- Dossier Overview Grid -->
+          <div id="memberDossierOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Dynamically populated by MembersPortal.renderMemberDossier() -->
           </div>
         </div>
 
@@ -1265,8 +1296,9 @@
         </div>
 
         <!-- Table Container -->
-        <div class="overflow-x-auto rounded-xl border border-slate-800">
-          <table class="w-full text-left border-collapse">
+        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-teal-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <table class="responsive-table min-w-[720px] w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
                 <th class="py-3 px-4">#</th>
@@ -1306,8 +1338,9 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-800">
-          <table class="w-full text-left border-collapse">
+        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-amber-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <table class="responsive-table min-w-[760px] w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
                 <th class="py-3 px-4">#</th>
@@ -2457,6 +2490,429 @@
           </button>
           <button type="submit" class="w-2/3 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold transition">
             Şifrəni Saxla
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.1 Member Edit Profile & Application Dossier Modal (Gündə 1 Dəfə Redaktə Limiti) -->
+  <div id="memberEditProfileModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-3xl w-full max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-950/60 via-slate-900 to-cyan-950/40 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/40 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-user-pen"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-950 border border-teal-800/60">Üzv Profili</span>
+              <span class="text-[10px] font-semibold text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/50">Gündə 1 Dəfə Limit</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">Üzvlük və Anket Məlumatlarını Redaktə Et</h3>
+          </div>
+        </div>
+        <button onclick="MembersPortal.closeEditProfileModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition" aria-label="Bağla">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable form) -->
+      <form id="memberEditProfileForm" onsubmit="MembersPortal.submitProfileEdit(event)" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6 text-xs">
+        
+        <!-- Eligibility Alert Status Box -->
+        <div id="mepEligibilityAlertBox">
+          <!-- Dynamically populated by members.js based on lastProfileEditedAt -->
+        </div>
+
+        <!-- Section 1: Personal Info -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-user-tag text-teal-400"></i> 1. Şəxsi və Əlaqə Məlumatları
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1">Ad və Soyad: *</label>
+              <input type="text" id="mepFullName" required placeholder="Daxil edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Ata Adı:</label>
+              <input type="text" id="mepPatronymic" placeholder="Daxil edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">E-poçt (Dəyişdirilə bilməz - Əsas Hesab ID):</label>
+              <input type="email" id="mepEmail" disabled class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-400 cursor-not-allowed text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Əlaqə Nömrəsi (WhatsApp aktiv): *</label>
+              <input type="tel" id="mepPhone" required placeholder="+994 50 123 45 67" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn və ya GitHub Profili:</label>
+              <input type="url" id="mepProfileUrl" placeholder="https://linkedin.com/in/... və ya https://github.com/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Profil Şəkli:</label>
+              <div class="flex items-center gap-3">
+                <div id="mepPhotoPreviewBox" class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-700 overflow-hidden flex items-center justify-center text-slate-500 shrink-0">
+                  <i class="fa-solid fa-camera text-sm"></i>
+                </div>
+                <input type="file" id="mepPhotoInput" accept="image/*" class="text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-600/30 file:text-teal-300 hover:file:bg-teal-600/50 cursor-pointer" onchange="MembersPortal.handleProfileEditPhotoSelect(event)" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Academic Info -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-teal-400"></i> 2. Akademik Təhsil Məlumatları
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Universitet / Elmi-Tədqiqat İnstitutu / Fakültə: *</label>
+              <select id="mepFaculty" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <optgroup label="Qərbi Kaspi Universiteti (WCU)">
+                  <option value="(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi">(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi</option>
+                  <option value="(WCU) - Mühəndislik Məktəbi">(WCU) - Mühəndislik Məktəbi</option>
+                  <option value="(WCU) - Biznes və İqtisadiyyat Məktəbi">(WCU) - Biznes və İqtisadiyyat Məktəbi</option>
+                  <option value="(WCU) - Humanitar və Sosial Elmlər Məktəbi">(WCU) - Humanitar və Sosial Elmlər Məktəbi</option>
+                  <option value="(WCU) - Dizayn və Memarlıq Məktəbi">(WCU) - Dizayn və Memarlıq Məktəbi</option>
+                  <option value="(WCU) - Filologiya və Tərcümə Məktəbi">(WCU) - Filologiya və Tərcümə Məktəbi</option>
+                </optgroup>
+                <optgroup label="Azərbaycanın Digər Ali Təhsil Müəssisələri (Universitetlər)">
+                  <option value="Bakı Dövlət Universiteti (BDU)">Bakı Dövlət Universiteti (BDU)</option>
+                  <option value="Azərbaycan Tibb Universiteti (ATU)">Azərbaycan Tibb Universiteti (ATU)</option>
+                  <option value="Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)">Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)</option>
+                  <option value="ADA Universiteti">ADA Universiteti</option>
+                  <option value="Bakı Mühəndislik Universiteti (BMU)">Bakı Mühəndislik Universiteti (BMU)</option>
+                  <option value="Bakı Ali Neft Məktəbi (BANM)">Bakı Ali Neft Məktəbi (BANM)</option>
+                  <option value="Azərbaycan Dövlət İqtisad Universiteti (UNEC)">Azərbaycan Dövlət İqtisad Universiteti (UNEC)</option>
+                  <option value="Xəzər Universiteti">Xəzər Universiteti</option>
+                  <option value="Azərbaycan Texniki Universiteti (AzTU)">Azərbaycan Texniki Universiteti (AzTU)</option>
+                  <option value="Fransız-Azərbaycan Universiteti (UFAZ)">Fransız-Azərbaycan Universiteti (UFAZ)</option>
+                  <option value="Azərbaycan Dövlət Pedaqoji Universiteti (ADPU)">Azərbaycan Dövlət Pedaqoji Universiteti (ADPU)</option>
+                  <option value="Azərbaycan Dillər Universiteti (ADU)">Azərbaycan Dillər Universiteti (ADU)</option>
+                  <option value="Bakı Slavyan Universiteti (BSU)">Bakı Slavyan Universiteti (BSU)</option>
+                  <option value="Azərbaycan Memarlıq və İnşaat Universiteti (AzMİU)">Azərbaycan Memarlıq və İnşaat Universiteti (AzMİU)</option>
+                  <option value="Dövlət İdarəçilik Akademiyası (DİA)">Dövlət İdarəçilik Akademiyası (DİA)</option>
+                  <option value="Milli Aviasiya Akademiyası (MAA)">Milli Aviasiya Akademiyası (MAA)</option>
+                  <option value="Qarabağ Universiteti">Qarabağ Universiteti</option>
+                  <option value="Azərbaycan Dövlət Aqrar Universiteti (ADAU)">Azərbaycan Dövlət Aqrar Universiteti (ADAU)</option>
+                  <option value="Gəncə Dövlət Universiteti (GDU)">Gəncə Dövlət Universiteti (GDU)</option>
+                  <option value="Sumqayıt Dövlət Universiteti (SDU)">Sumqayıt Dövlət Universiteti (SDU)</option>
+                  <option value="Lənkəran Dövlət Universiteti (LDU)">Lənkəran Dövlət Universiteti (LDU)</option>
+                  <option value="Naxçıvan Dövlət Universiteti (NDU)">Naxçıvan Dövlət Universiteti (NDU)</option>
+                  <option value="Mingəçevir Dövlət Universiteti (MDU)">Mingəçevir Dövlət Universiteti (MDU)</option>
+                  <option value="Azərbaycan Universiteti">Azərbaycan Universiteti</option>
+                  <option value="Odlar Yurdu Universiteti">Odlar Yurdu Universiteti</option>
+                  <option value="Bakı Biznes Universiteti">Bakı Biznes Universiteti</option>
+                  <option value="Bakı Avrasiya Universiteti">Bakı Avrasiya Universiteti</option>
+                  <option value="Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti (ADMİU)">Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti (ADMİU)</option>
+                  <option value="Azərbaycan Dövlət Bədən Tərbiyəsi və İdman Akademiyası (ADBTİA)">Azərbaycan Dövlət Bədən Tərbiyəsi və İdman Akademiyası (ADBTİA)</option>
+                  <option value="Azərbaycan Dövlət Dəniz Akademiyası (ADDA)">Azərbaycan Dövlət Dəniz Akademiyası (ADDA)</option>
+                  <option value="M.V. Lomonosov adına MDU Bakı filialı">M.V. Lomonosov adına MDU Bakı filialı</option>
+                  <option value="İ.M. Seçenov adına BMTU Bakı filialı">İ.M. Seçenov adına BMTU Bakı filialı</option>
+                  <option value="Digər Ali Məktəb / Universitet">Digər Ali Məktəb / Universitet</option>
+                </optgroup>
+                <optgroup label="Elmi-Tədqiqat İnstitutları (Biologiya, Tibb və Biotexnologiya)">
+                  <option value="Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ)">Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ)</option>
+                  <option value="Genetik Ehtiyatlar İnstitutu (GEİ)">Genetik Ehtiyatlar İnstitutu (GEİ)</option>
+                  <option value="Biofizika İnstitutu">Biofizika İnstitutu</option>
+                  <option value="Botanika İnstitutu">Botanika İnstitutu</option>
+                  <option value="Zoologiya İnstitutu">Zoologiya İnstitutu</option>
+                  <option value="Mikrobiologiya İnstitutu">Mikrobiologiya İnstitutu</option>
+                  <option value="Akademik Abdulla Qarayev adına Fiziologiya İnstitutu">Akademik Abdulla Qarayev adına Fiziologiya İnstitutu</option>
+                  <option value="Torpaqşünaslıq və Aqrokimya İnstitutu">Torpaqşünaslıq və Aqrokimya İnstitutu</option>
+                  <option value="Dendrologiya İnstitutu">Dendrologiya İnstitutu</option>
+                  <option value="Milli Onkologiya Mərkəzi (MOM)">Milli Onkologiya Mərkəzi (MOM)</option>
+                  <option value="V.Y. Axundov adına Elmi-Tədqiqat Tibbi Profilaktika İnstitutu">V.Y. Axundov adına Elmi-Tədqiqat Tibbi Profilaktika İnstitutu</option>
+                  <option value="Akademik C.M. Abdullayev adına Elmi-Tədqiqat Kardiologiya İnstitutu">Akademik C.M. Abdullayev adına Elmi-Tədqiqat Kardiologiya İnstitutu</option>
+                  <option value="B.Ə. Eyvazov adına Elmi-Tədqiqat Hematologiya və Transfuziologiya İnstitutu">B.Ə. Eyvazov adına Elmi-Tədqiqat Hematologiya və Transfuziologiya İnstitutu</option>
+                  <option value="Elmi-Tədqiqat Ağciyər Xəstəlikləri İnstitutu">Elmi-Tədqiqat Ağciyər Xəstəlikləri İnstitutu</option>
+                  <option value="Akademik Zərifə Əliyeva adına Milli Oftalmologiya Mərkəzi">Akademik Zərifə Əliyeva adına Milli Oftalmologiya Mərkəzi</option>
+                  <option value="Elmi-Tədqiqat Travmatologiya və Ortopediya İnstitutu">Elmi-Tədqiqat Travmatologiya və Ortopediya İnstitutu</option>
+                  <option value="K.Y. Fərəcova adına Elmi-Tədqiqat Pediatriya İnstitutu">K.Y. Fərəcova adına Elmi-Tədqiqat Pediatriya İnstitutu</option>
+                  <option value="Elmi-Tədqiqat Mamalıq və Ginekologiya İnstitutu">Elmi-Tədqiqat Mamalıq və Ginekologiya İnstitutu</option>
+                  <option value="Akademik M.A. Topçubaşov adına Elmi Cərrahiyyə Mərkəzi">Akademik M.A. Topçubaşov adına Elmi Cərrahiyyə Mərkəzi</option>
+                  <option value="İctimai Səhiyyə və İslahatlar Mərkəzi (İSİM)">İctimai Səhiyyə və İslahatlar Mərkəzi (İSİM)</option>
+                  <option value="Əziz Əliyev adına Azərbaycan Dövlət Həkimləri Təkmilləşdirmə İnstitutu (ADHTİ)">Əziz Əliyev adına Azərbaycan Dövlət Həkimləri Təkmilləşdirmə İnstitutu (ADHTİ)</option>
+                </optgroup>
+                <optgroup label="Elmi-Tədqiqat İnstitutları (Dəqiq Elmlər, Texnologiya və Fizika)">
+                  <option value="İnformasiya Texnologiyaları İnstitutu (İTİ)">İnformasiya Texnologiyaları İnstitutu (İTİ)</option>
+                  <option value="İdarəetmə Sistemləri İnstitutu (İSİ)">İdarəetmə Sistemləri İnstitutu (İSİ)</option>
+                  <option value="Fizika İnstitutu">Fizika İnstitutu</option>
+                  <option value="Radiasiya Problemləri İnstitutu (RPİ)">Radiasiya Problemləri İnstitutu (RPİ)</option>
+                  <option value="Riyaziyyat və Mexanika İnstitutu (RMİ)">Riyaziyyat və Mexanika İnstitutu (RMİ)</option>
+                  <option value="Tətbiqi Riyaziyyat Elmi-Tədqiqat İnstitutu">Tətbiqi Riyaziyyat Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Nəsirəddin Tusi adına Şamaxı Astrofizika Rəsədxanası (ŞAR)">Nəsirəddin Tusi adına Şamaxı Astrofizika Rəsədxanası (ŞAR)</option>
+                  <option value="Geologiya və Geofizika İnstitutu">Geologiya və Geofizika İnstitutu</option>
+                  <option value="Respublika Seysmoloji Xidmət Mərkəzi (RSXM)">Respublika Seysmoloji Xidmət Mərkəzi (RSXM)</option>
+                  <option value="Akademik Həsən Əliyev adına Coğrafiya İnstitutu">Akademik Həsən Əliyev adına Coğrafiya İnstitutu</option>
+                  <option value="Neft və Qaz İnstitutu">Neft və Qaz İnstitutu</option>
+                  <option value="Təbii Ehtiyatlar İnstitutu">Təbii Ehtiyatlar İnstitutu</option>
+                </optgroup>
+                <optgroup label="Elmi-Tədqiqat İnstitutları (Kimya və Materialşünaslıq)">
+                  <option value="Akademik M.Nağıyev adına Kataliz və Qeyri-üzvi Kimya İnstitutu">Akademik M.Nağıyev adına Kataliz və Qeyri-üzvi Kimya İnstitutu</option>
+                  <option value="Akademik Y.Məmmədəliyev adına Neft-Kimya Prosesləri İnstitutu">Akademik Y.Məmmədəliyev adına Neft-Kimya Prosesləri İnstitutu</option>
+                  <option value="Akademik Ə.Quliyev adına Aşqarlar Kimyası İnstitutu">Akademik Ə.Quliyev adına Aşqarlar Kimyası İnstitutu</option>
+                  <option value="Polimer Materialları İnstitutu">Polimer Materialları İnstitutu</option>
+                </optgroup>
+                <optgroup label="Elmi-Tədqiqat İnstitutları (Kənd Təsərrüfatı və Aqrar Sahə)">
+                  <option value="Əkinçilik Elmi-Tədqiqat İnstitutu">Əkinçilik Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Tərəvəzçilik Elmi-Tədqiqat İnstitutu">Tərəvəzçilik Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Meyvəçilik və Çayçılıq Elmi-Tədqiqat İnstitutu">Meyvəçilik və Çayçılıq Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Baytarlıq Elmi-Tədqiqat İnstitutu">Baytarlıq Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Heyvandarlıq Elmi-Tədqiqat İnstitutu">Heyvandarlıq Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Bitki Mühafizə və Texniki Bitkilər Elmi-Tədqiqat İnstitutu">Bitki Mühafizə və Texniki Bitkilər Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Üzümçülük və Şərabçılıq Elmi-Tədqiqat İnstitutu">Üzümçülük və Şərabçılıq Elmi-Tədqiqat İnstitutu</option>
+                  <option value="Aqrar Elm və İnnovasiya Mərkəzi (AEİM)">Aqrar Elm və İnnovasiya Mərkəzi (AEİM)</option>
+                  <option value="Aqromexanika Elmi-Tədqiqat İnstitutu">Aqromexanika Elmi-Tədqiqat İnstitutu</option>
+                </optgroup>
+                <optgroup label="Elmi-Tədqiqat İnstitutları (Humanitar, İctimai və Regional Elm Mərkəzləri)">
+                  <option value="Nizami Gəncəvi adına Ədəbiyyat İnstitutu">Nizami Gəncəvi adına Ədəbiyyat İnstitutu</option>
+                  <option value="Nəsimi adına Dilçilik İnstitutu">Nəsimi adına Dilçilik İnstitutu</option>
+                  <option value="Məhəmməd Füzuli adına Əlyazmalar İnstitutu">Məhəmməd Füzuli adına Əlyazmalar İnstitutu</option>
+                  <option value="Memarlıq və İncəsənət İnstitutu">Memarlıq və İncəsənət İnstitutu</option>
+                  <option value="Folklor İnstitutu">Folklor İnstitutu</option>
+                  <option value="Abbasqulu Ağa Bakıxanov adına Tarix və Etnologiya İnstitutu">Abbasqulu Ağa Bakıxanov adına Tarix və Etnologiya İnstitutu</option>
+                  <option value="Arxeologiya və Antropologiya İnstitutu">Arxeologiya və Antropologiya İnstitutu</option>
+                  <option value="Fəlsəfə və Sosiologiya İnstitutu">Fəlsəfə və Sosiologiya İnstitutu</option>
+                  <option value="İqtisadiyyat İnstitutu">İqtisadiyyat İnstitutu</option>
+                  <option value="Hüquq və İnsan Haqları İnstitutu">Hüquq və İnsan Haqları İnstitutu</option>
+                  <option value="Qafqazşünaslıq İnstitutu">Qafqazşünaslıq İnstitutu</option>
+                  <option value="Akademik Z.Bünyadov adına Şərqşünaslıq İnstitutu">Akademik Z.Bünyadov adına Şərqşünaslıq İnstitutu</option>
+                  <option value="Elm Tarixi İnstitutu">Elm Tarixi İnstitutu</option>
+                  <option value="AMEA Naxçıvan Bölməsi Bioresurslar İnstitutu">AMEA Naxçıvan Bölməsi Bioresurslar İnstitutu</option>
+                  <option value="AMEA Naxçıvan Bölməsi Tarix, Etnoqrafiya və Arxeologiya İnstitutu">AMEA Naxçıvan Bölməsi Tarix, Etnoqrafiya və Arxeologiya İnstitutu</option>
+                  <option value="AMEA Gəncə Bölməsi Ekologiya və Təbii Ehtiyatlar İnstitutu">AMEA Gəncə Bölməsi Ekologiya və Təbii Ehtiyatlar İnstitutu</option>
+                  <option value="AMEA Gəncə Bölməsi Nizami Gəncəvi Mərkəzi">AMEA Gəncə Bölməsi Nizami Gəncəvi Mərkəzi</option>
+                  <option value="Digər Elmi-Tədqiqat İnstitutu və ya Mərkəzi">Digər Elmi-Tədqiqat İnstitutu və ya Mərkəzi</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">İxtisasınız: *</label>
+              <input type="text" id="mepMajor" required placeholder="Biotexnologiya, Biologiya, İT, və s." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Təhsil pilləsi və Kurs: *</label>
+              <select id="mepCourse" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Bakalavr (I kurs)">Bakalavr (I kurs)</option>
+                <option value="Bakalavr (II kurs)">Bakalavr (II kurs)</option>
+                <option value="Bakalavr (III kurs)">Bakalavr (III kurs)</option>
+                <option value="Bakalavr (IV kurs)">Bakalavr (IV kurs)</option>
+                <option value="Bakalavr (V kurs)">Bakalavr (V kurs)</option>
+                <option value="Magistratura">Magistratura</option>
+                <option value="Doktorantura">Doktorantura</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Tədris Dili:</label>
+              <select id="mepStudyLang" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                <option value="İngilis bölməsi">İngilis bölməsi</option>
+                <option value="Rus bölməsi">Rus bölməsi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Cari ÜÖMG / GPA:</label>
+              <input type="text" id="mepGpa" placeholder="Məsələn: 82.4 / 100" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Technical Skills & Diagnostic -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-laptop-code text-teal-400"></i> 3. Texniki və Elmi Səriştənin İlkin Diaqnostikası
+          </h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-2">Proqramlaşdırma təcrübəniz hansı səviyyədədir?:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                <input type="radio" name="mepProgSkill" value="Heç biri (Sıfırdan öyrənmək istəyirəm)" class="text-teal-500 focus:ring-teal-500" />
+                <span>Heç bir təcrübəm yoxdur (Sıfırdan öyrənmək istəyirəm)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                <input type="radio" name="mepProgSkill" value="Başlanğıc (Təməl sintaksisi bilirəm)" class="text-teal-500 focus:ring-teal-500" />
+                <span>Başlanğıc (Təməl sintaksis, dəyişənlər və şərtlər)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                <input type="radio" name="mepProgSkill" value="Orta (Python/R skriptləri yaza bilirəm)" class="text-teal-500 focus:ring-teal-500" />
+                <span>Orta (Python və ya R ilə skriptlər yaza bilirəm)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+                <input type="radio" name="mepProgSkill" value="İrəli (OOP, data analizi, alqoritmlər)" class="text-teal-500 focus:ring-teal-500" />
+                <span>İrəli (OOP, data analizi, mürəkkəb alqoritmlər)</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-2">Bələd olduğunuz və ya istifadə etdiyiniz proqramlaşdırma dilləri və alətlər:</label>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="Python" class="text-teal-500" /> Python (və ya Biopython)
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="R / RStudio" class="text-teal-500" /> R / RStudio
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="Linux / Bash" class="text-teal-500" /> Linux / Bash Terminal
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="Git & GitHub" class="text-teal-500" /> Git & GitHub
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="C / C++" class="text-teal-500" /> C / C++
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-teal-500/50">
+                <input type="checkbox" name="mepToolsCheck" value="SQL" class="text-teal-500" /> SQL Verilənlər Bazası
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-2">Bioloji verilənlər bazaları və proqram təminatı ilə tanışlığınız:</label>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="NCBI / BLAST" class="text-cyan-500" /> NCBI (GenBank, BLAST)
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="UniProt" class="text-cyan-500" /> UniProt
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="RCSB PDB" class="text-cyan-500" /> RCSB PDB (Protein Data Bank)
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="PyMOL / ChimeraX" class="text-cyan-500" /> PyMOL / UCSF Chimera
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="AlphaFold DB" class="text-cyan-500" /> AlphaFold Database
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
+                <input type="checkbox" name="mepBioToolsCheck" value="Ensembl" class="text-cyan-500" /> Ensembl Genome Browser
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Bioloji və tibbi baza fənləri üzrə bilik səviyyəniz:</label>
+              <select id="mepBioKnowledge" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Güclü biologiya bazam var (Genetika, Molekulyar biologiya)">Güclü biologiya bazam var (Genetika, Molekulyar biologiya)</option>
+                <option value="Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)">Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)</option>
+                <option value="İT / Mühəndislik yönümlüyəm (Bioloji konseptləri sıfırdan öyrənmək istəyirəm)">İT / Mühəndislik yönümlüyəm (Bioloji konseptləri öyrənmək istəyirəm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">İstifadə etdiyiniz əməliyyat sistemi:</label>
+              <select id="mepOsType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Windows">Windows (10/11)</option>
+                <option value="macOS">macOS (Apple Silicon / Intel)</option>
+                <option value="Linux / Ubuntu">Linux (Ubuntu / Debian / digər)</option>
+                <option value="Yalnız universitet laboratoriyası">Şəxsi noutbukum yoxdur (Universitet kompüterləri)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Research Tracks -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-dna text-teal-400"></i> 4. Maraq Dairəsi və İxtisaslaşma İstiqamətləri
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+              <input type="checkbox" name="mepTracksCheck" value="Genomika və NGS Analizi" class="text-teal-500" />
+              <span>Genomika və NGS Ardıcıllıq Analizi (DNT/RNT sekvensləri)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+              <input type="checkbox" name="mepTracksCheck" value="Struktur Biologiyası və Dərman Dizaynı" class="text-teal-500" />
+              <span>Struktur Biologiyası & AlphaFold Dərman Dizaynı (Dokinq)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+              <input type="checkbox" name="mepTracksCheck" value="Transkriptomika və RNA-Seq" class="text-teal-500" />
+              <span>Transkriptomika və RNA-Seq Gen İfadəsi (R/Bioconductor)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500/50 cursor-pointer">
+              <input type="checkbox" name="mepTracksCheck" value="Süni İntellekt və Biotibb ML" class="text-teal-500" />
+              <span>Bioinformatikada Süni İntellekt və Maşın Öyrənməsi (AI/ML)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500/50 cursor-pointer sm:col-span-2">
+              <input type="checkbox" name="mepTracksCheck" value="Filogenetika və Təkamül Ağacları" class="text-teal-500" />
+              <span>Filogenetika və Təkamül Biologiyası (Çoxsaylı hizalama və ağaclar)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 5: Role & Time -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-users-gear text-teal-400"></i> 5. Klubda İştirak Statusu və Vaxt
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Klubda hansı statusda yer almaq istərdiniz?: *</label>
+              <select id="mepRoleInterest" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Aktiv Tələbə / Təlim və Seminar İştirakçısı">Aktiv Tələbə / Təlim və Seminar İştirakçısı</option>
+                <option value="Tədqiqatçı / Layihə və Hakaton Komandası Üzvü">Tədqiqatçı / Layihə və Hakaton Komandası Üzvü</option>
+                <option value="Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn və Texniki dəstək)">Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn, Texniki dəstək)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Həftəlik kluba ayıra biləcəyiniz təxmini vaxt: *</label>
+              <select id="mepWeeklyTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
+                <option value="Həftədə 2–4 saat">Həftədə 2–4 saat</option>
+                <option value="Həftədə 4–6 saat">Həftədə 4–6 saat</option>
+                <option value="Həftədə 6 saatdan çox">Həftədə 6 saatdan çox</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: Motivation -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-heart text-teal-400"></i> 6. Motivasiya Məktubu və Gözləntilər
+          </h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Niyə məhz WCU Bioinformatika Klubu?: *</label>
+            <textarea id="mepMotivation" rows="3" required placeholder="Gözləntiləriniz, öyrənmək istədiyiniz elmi sahələr və motivasiyanız barədə ətraflı yazın..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">1 illik fəaliyyətdən sonra əldə etmək istədiyiniz konkret hədəf:</label>
+            <textarea id="mepYearGoal" rows="2" placeholder="Məs: Şəxsi elmi məqalə hazırlamaq, AlphaFold ilə dərman modeli qurmaq, və ya Hakatonda qalib gəlmək..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 text-xs leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- Section 7: Password change (Optional) -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-2 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-key text-teal-400"></i> 7. Giriş Şifrəsinin Yenilənməsi (İstəyə bağlı)
+          </h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Yeni Giriş Şifrəniz (Dəyişmək istəmirsinizsə boş buraxın):</label>
+            <input type="password" id="mepNewPassword" placeholder="Yeni şifrənizi daxil edin (min. 4 simvol)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs font-mono" />
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 sticky bottom-0 bg-slate-900/95 py-2">
+          <button type="button" onclick="MembersPortal.closeEditProfileModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+            Bağla
+          </button>
+          <button type="submit" id="btnSaveMemberProfile" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+            <i class="fa-solid fa-floppy-disk"></i> Yadda Saxla və Yenilə (Gündə 1 Dəfə)
           </button>
         </div>
       </form>

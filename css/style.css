@@ -352,3 +352,87 @@ main, section, header, nav, footer {
   }
 }
 
+/* ========================================================
+   RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS (TABLES, MODALS, GRIDS)
+   ======================================================== */
+
+/* Table Horizontal Containment & Scroll Indicators */
+.responsive-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 1rem;
+  position: relative;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.responsive-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.table-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .table-scroll-hint {
+    display: none !important;
+  }
+}
+
+/* Universal Modal Responsiveness & Keyboards */
+.app-modal-dialog {
+  width: 100%;
+  max-width: 95vw;
+  max-height: min(92vh, 92dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+.app-modal-dialog > .modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Mobile Touch Optimization & Tap Target Compliance */
+@media screen and (max-width: 640px) {
+  .mobile-tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Make sure inputs and buttons fit comfortably */
+  .grid-mobile-stack {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Compact padding on very small devices */
+  .p-mobile-tight {
+    padding: 0.75rem !important;
+  }
+}
+
+/* Prevent accidental horizontal overflow from long words or URLs */
+.break-words-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Mobile Bottom Navigation Dock Safe Area */
+#mobileBottomNav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 10px)) !important;
+}

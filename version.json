@@ -1,6 +1,6 @@
 {
-  "version": "1.5.7",
-  "build": "20261011-1630",
-  "timestamp": 1791722000000,
-  "description": "WCU Bioinformatika Klubu - Canlı bulud sinxronizasiyası, ntfy yayım şini, avtomatik Sədr paneli polling-i və 'Gözləyir/Təsdiq/İmtina' təsdiqləmə mexanizmi"
+  "version": "1.5.8",
+  "build": "20261011-1640",
+  "timestamp": 1791722400000,
+  "description": "WCU Bioinformatika Klubu - Bütün platforma üçün tam adaptiv (responsive) interfeys, Üzv profil/ərizə dosyesi redaktəsi (gündə 1 dəfə limitli) və canlı Sədr sinxronizasiyası"
 }

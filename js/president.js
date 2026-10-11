@@ -1527,6 +1527,31 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   targetApp.status = payload.status;
                   updatedCount++;
                 }
+              } else if (payload && (payload.action === "UPDATE_MEMBER_DOSSIER" || payload.action === "MEMBER_PROFILE_UPDATED")) {
+                const updatedApp = payload.application;
+                const updatedMem = payload.member;
+                if (updatedApp && updatedApp.id) {
+                  const aIdx = data.applications.findIndex(a => a.id === updatedApp.id || (a.username && updatedApp.username && a.username.toLowerCase() === updatedApp.username.toLowerCase()));
+                  if (aIdx !== -1) {
+                    data.applications[aIdx] = { ...data.applications[aIdx], ...updatedApp };
+                    updatedCount++;
+                  } else {
+                    data.applications.unshift(updatedApp);
+                    updatedCount++;
+                  }
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedApp);
+                }
+                if (updatedMem && updatedMem.username) {
+                  const mIdx = data.members.findIndex(m => m.id === updatedMem.id || (m.username && updatedMem.username && m.username.toLowerCase() === updatedMem.username.toLowerCase()));
+                  if (mIdx !== -1) {
+                    data.members[mIdx] = { ...data.members[mIdx], ...updatedMem };
+                    updatedCount++;
+                  } else {
+                    data.members.unshift(updatedMem);
+                    updatedCount++;
+                  }
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedMem);
+                }
               }
             } catch (e) {}
           });

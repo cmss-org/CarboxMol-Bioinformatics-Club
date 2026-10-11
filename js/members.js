@@ -52,6 +52,7 @@ const MembersPortal = {
 
       this.renderMemberCustomTasks();
       this.renderMemberNotes();
+      this.renderMemberDossier();
     }
 
     this.renderMembersDirectory();
@@ -607,6 +608,642 @@ const MembersPortal = {
       }
     }
   },
+
+  // ==========================================
+  // ÜZV MÜRACİƏT DOSYESİ VƏ GÜNDƏLİK 1 DƏFƏ REDAKTƏ LİMİTİ
+  // ==========================================
+
+  getProfileEditLimitStatus(member) {
+    if (!member || !member.lastProfileEditedAt) {
+      return { allowed: true, hoursLeft: 0, minsLeft: 0, lastEditedStr: "" };
+    }
+
+    const lastTime = new Date(member.lastProfileEditedAt).getTime();
+    if (isNaN(lastTime)) {
+      return { allowed: true, hoursLeft: 0, minsLeft: 0, lastEditedStr: "" };
+    }
+
+    const elapsed = Date.now() - lastTime;
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+    if (elapsed >= ONE_DAY_MS) {
+      return { 
+        allowed: true, 
+        hoursLeft: 0, 
+        minsLeft: 0, 
+        lastEditedStr: new Date(lastTime).toLocaleString('az-AZ') 
+      };
+    }
+
+    const remainingMs = ONE_DAY_MS - elapsed;
+    const hoursLeft = Math.floor(remainingMs / (1000 * 60 * 60));
+    const minsLeft = Math.ceil((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    return {
+      allowed: false,
+      hoursLeft,
+      minsLeft,
+      lastEditedStr: new Date(lastTime).toLocaleString('az-AZ')
+    };
+  },
+
+  renderMemberDossier() {
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    const container = document.getElementById("memberDossierOverviewGrid");
+    const limitBadge = document.getElementById("memberDossierLimitBadge");
+    if (!member || !container) return;
+
+    const data = getClubData();
+    const app = (data.applications || []).find(
+      a => (member.id && a.memberId === member.id) ||
+           (member.username && a.username && a.username.toLowerCase() === member.username.toLowerCase()) ||
+           (member.email && a.email && a.email.toLowerCase() === member.email.toLowerCase())
+    ) || {};
+
+    const limit = this.getProfileEditLimitStatus(member);
+    if (limitBadge) {
+      if (limit.allowed) {
+        limitBadge.innerHTML = `
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i> Bu gün redaktə hüququnuz aktivdir (Gündə 1 dəfə)
+          </span>
+        `;
+      } else {
+        limitBadge.innerHTML = `
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> Gündəlik limit dolub • Qalan: ${limit.hoursLeft}s ${limit.minsLeft}d
+          </span>
+        `;
+      }
+    }
+
+    const fullName = member.fullName || app.fullName || "Qeyd edilməyib";
+    const faculty = member.faculty || app.faculty || "Qeyd edilməyib";
+    const major = member.major || app.major || "Qeyd edilməyib";
+    const course = member.course || app.course || "Qeyd edilməyib";
+    const studyLang = member.studyLang || app.studyLang || "Azərbaycan bölməsi";
+    const gpa = member.gpa || app.gpa || "";
+    const phone = member.phone || app.phone || "Qeyd edilməyib";
+    const email = member.email || app.email || "Qeyd edilməyib";
+    const profileUrl = member.profileUrl || app.profileUrl || "";
+    const progSkill = member.programmingSkill || app.programmingSkill || "Məlumat daxil edilməyib";
+    const tools = (member.tools && member.tools.length) ? member.tools : (app.tools || []);
+    const bioTools = (member.bioTools && member.bioTools.length) ? member.bioTools : (app.bioTools || []);
+    const bioKnowledge = member.bioKnowledge || app.bioKnowledge || "Məlumat yoxdur";
+    const osType = member.osType || app.osType || "Windows";
+    const researchTracks = (member.researchTracks && member.researchTracks.length) ? member.researchTracks : (app.researchTracks || []);
+    const roleInterest = member.roleInterest || app.roleInterest || "Aktiv Tələbə";
+    const weeklyTime = member.weeklyTime || app.weeklyTime || "Həftədə 2–4 saat";
+    const motivation = member.motivation || app.motivation || "Motivasiya mətni yazılmayıb.";
+    const yearGoal = member.yearGoal || app.yearGoal || "";
+
+    container.innerHTML = `
+      <!-- Card 1: Akademik Məlumatlar -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md hover:border-teal-500/40 transition">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Akademik Təhsil</h4>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div>
+            <span class="text-slate-400 block text-[11px]">Universitet / İnstitut:</span>
+            <span class="text-teal-300 font-semibold break-words-anywhere">${escapeHtml(faculty)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">İxtisas və Kurs:</span>
+            <span class="text-white font-medium break-words-anywhere">${escapeHtml(major)} • ${escapeHtml(course)}</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-300 pt-1">
+            <span>Tədris Dili: <strong>${escapeHtml(studyLang)}</strong></span>
+            ${gpa ? `<span>GPA: <strong class="text-cyan-400">${escapeHtml(gpa)}</strong></span>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Texniki və Proqramlaşdırma Səriştəsi -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md hover:border-cyan-500/40 transition">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Texniki Səriştə</h4>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div>
+            <span class="text-slate-400 block text-[11px]">Proqramlaşdırma Səviyyəsi:</span>
+            <span class="text-cyan-300 font-semibold">${escapeHtml(progSkill)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">Bələd Olduğu Dillər & Alətlər:</span>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${tools.length ? tools.map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-teal-300 border border-slate-700 text-[10px] font-medium">${escapeHtml(t)}</span>`).join('') : '<span class="text-slate-500">Qeyd edilməyib</span>'}
+            </div>
+          </div>
+          <div class="text-slate-300 pt-1">
+            <span>Əməliyyat Sistemi: <strong>${escapeHtml(osType)}</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Bioloji Baza & Tədqiqat Sahələri -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md hover:border-emerald-500/40 transition">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Bioinformatika & Tədqiqat</h4>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div>
+            <span class="text-slate-400 block text-[11px]">Bioloji Baza Biliyi:</span>
+            <span class="text-emerald-300 font-medium">${escapeHtml(bioKnowledge)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">Bioloji Verilənlər Bazaları:</span>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${bioTools.length ? bioTools.map(bt => `<span class="px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 text-[10px] font-medium">${escapeHtml(bt)}</span>`).join('') : '<span class="text-slate-500">Qeyd edilməyib</span>'}
+            </div>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">İxtisaslaşma İstiqamətləri:</span>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${researchTracks.length ? researchTracks.map(rt => `<span class="px-2 py-0.5 rounded bg-teal-950/60 text-teal-300 border border-teal-800/60 text-[10px] font-medium">${escapeHtml(rt)}</span>`).join('') : '<span class="text-slate-500">Ümumi</span>'}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Əlaqə və Klubda İştirak -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md hover:border-amber-500/40 transition">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Əlaqə & İştirak</h4>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div>
+            <span class="text-slate-400 block text-[11px]">Əlaqə Nömrəsi (WhatsApp):</span>
+            <span class="text-white font-medium">${escapeHtml(phone)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">E-poçt Ünvanı:</span>
+            <span class="text-slate-300 font-mono text-[11px] break-words-anywhere">${escapeHtml(email)}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">Klub Rolu & Vaxt:</span>
+            <span class="text-amber-300 font-medium">${escapeHtml(roleInterest)} • ${escapeHtml(weeklyTime)}</span>
+          </div>
+          ${profileUrl ? `
+          <div class="pt-1">
+            <a href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 underline font-mono text-[11px]">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Profil Linki (LinkedIn/GitHub)
+            </a>
+          </div>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- Card 5: Motivasiya Məktubu və 1 İllik Hədəf (Full Width) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 sm:col-span-2 lg:col-span-4 shadow-md">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Motivasiya və Fərdi Hədəflər</h4>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="text-slate-400 block text-[11px] mb-1">Klub üçün Motivasiya Məktubunuz:</span>
+            <p class="text-slate-200 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 italic leading-relaxed break-words-anywhere">
+              "${escapeHtml(motivation)}"
+            </p>
+          </div>
+          ${yearGoal ? `
+          <div>
+            <span class="text-slate-400 block text-[11px] mb-1">1 İllik Fərdi Elmi Hədəfiniz:</span>
+            <p class="text-amber-200 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 leading-relaxed break-words-anywhere">
+              ${escapeHtml(yearGoal)}
+            </p>
+          </div>
+          ` : `
+          <div>
+            <span class="text-slate-400 block text-[11px] mb-1">1 İllik Fərdi Elmi Hədəfiniz:</span>
+            <p class="text-slate-500 bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 italic leading-relaxed">
+              Konkret hədəf daxil edilməyib. "Məlumatları Redaktə Et" düyməsindən əlavə edə bilərsiniz.
+            </p>
+          </div>
+          `}
+        </div>
+      </div>
+    `;
+  },
+
+  handleProfileEditPhotoSelect(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("Zəhmət olmasa şəkil faylı seçin (PNG, JPG, WEBP).", "warning");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxSize = 256;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          }
+        } else {
+          if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL("image/jpeg", 0.82);
+        window._tempProfileEditPhoto = compressed;
+        
+        const previewBox = document.getElementById("mepPhotoPreviewBox");
+        if (previewBox) {
+          previewBox.innerHTML = `<img src="${compressed}" class="w-full h-full object-cover rounded-xl" />`;
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
+  openEditProfileModal() {
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) {
+      showToast("Zəhmət olmasa əvvəlcə üzv hesabınıza daxil olun.", "warning");
+      return;
+    }
+
+    const modal = document.getElementById("memberEditProfileModal");
+    if (!modal) return;
+
+    window._tempProfileEditPhoto = member.photo || "";
+
+    const data = getClubData();
+    const app = (data.applications || []).find(
+      a => (member.id && a.memberId === member.id) ||
+           (member.username && a.username && a.username.toLowerCase() === member.username.toLowerCase()) ||
+           (member.email && a.email && a.email.toLowerCase() === member.email.toLowerCase())
+    ) || {};
+
+    const limit = this.getProfileEditLimitStatus(member);
+    const alertBox = document.getElementById("mepEligibilityAlertBox");
+    const saveBtn = document.getElementById("btnSaveMemberProfile");
+    const form = document.getElementById("memberEditProfileForm");
+
+    if (alertBox) {
+      if (limit.allowed) {
+        alertBox.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-500/50 text-emerald-300 text-xs flex items-start gap-3 shadow-md">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="font-bold text-emerald-200">Gündəlik Redaktə Hüququnuz Aktivdir:</strong>
+              <p class="mt-0.5 text-slate-300">Bu gün məlumatlarınızı redaktə edə bilərsiniz. Dəyişiklikləri yadda saxladıqdan sonra növbəti redaktə hüququ 24 saat sonra açılacaq. Dəyişikliklər həmçinin Sədr panelində canlı yenilənir.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        alertBox.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-amber-950/70 border border-amber-500/50 text-amber-300 text-xs flex items-start gap-3 shadow-md">
+            <i class="fa-solid fa-clock-rotate-left text-amber-400 text-base shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="font-bold text-amber-200">Gündəlik Limit Aktivdir (Son redaktə: ${limit.lastEditedStr || 'Bu gün'}):</strong>
+              <p class="mt-0.5 text-slate-300">Qaydalara əsasən, məlumatlarınızı gündə ən çox 1 dəfə yeniləyə bilərsiniz. Növbəti redaktə üçün qalan vaxt: <span class="font-bold text-amber-300 underline">${limit.hoursLeft} saat ${limit.minsLeft} dəqiqə</span>. Hal-hazırda yalnız nəzərdən keçirə bilərsiniz.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Populate inputs
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val || "";
+    };
+
+    setVal("mepFullName", member.fullName || app.fullName || "");
+    setVal("mepPatronymic", member.patronymic || app.patronymic || "");
+    setVal("mepEmail", member.email || app.email || "");
+    setVal("mepPhone", member.phone || app.phone || "");
+    setVal("mepProfileUrl", member.profileUrl || app.profileUrl || "");
+    setVal("mepMajor", member.major || app.major || "");
+    setVal("mepCourse", member.course || app.course || "Bakalavr (I kurs)");
+    setVal("mepStudyLang", member.studyLang || app.studyLang || "Azərbaycan bölməsi");
+    setVal("mepGpa", member.gpa || app.gpa || "");
+    setVal("mepBioKnowledge", member.bioKnowledge || app.bioKnowledge || "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)");
+    setVal("mepOsType", member.osType || app.osType || "Windows");
+    setVal("mepRoleInterest", member.roleInterest || app.roleInterest || "Aktiv Tələbə / Təlim və Seminar İştirakçısı");
+    setVal("mepWeeklyTime", member.weeklyTime || app.weeklyTime || "Həftədə 2–4 saat");
+    setVal("mepMotivation", member.motivation || app.motivation || "");
+    setVal("mepYearGoal", member.yearGoal || app.yearGoal || "");
+    setVal("mepNewPassword", "");
+
+    // Set faculty
+    const facSelect = document.getElementById("mepFaculty");
+    if (facSelect) {
+      const targetFac = member.faculty || app.faculty || "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi";
+      facSelect.value = targetFac;
+      if (!facSelect.value) {
+        for (let opt of facSelect.options) {
+          if (opt.value === targetFac || opt.text === targetFac) {
+            facSelect.value = opt.value;
+            break;
+          }
+        }
+      }
+    }
+
+    // Programming skill radio
+    const targetProg = member.programmingSkill || app.programmingSkill || "Heç biri (Sıfırdan öyrənmək istəyirəm)";
+    document.querySelectorAll('input[name="mepProgSkill"]').forEach(radio => {
+      radio.checked = (radio.value === targetProg || radio.value.includes(targetProg.slice(0, 8)));
+    });
+
+    // Checkboxes for tools
+    const curTools = (member.tools && member.tools.length) ? member.tools : (app.tools || []);
+    document.querySelectorAll('input[name="mepToolsCheck"]').forEach(cb => {
+      cb.checked = curTools.includes(cb.value);
+    });
+
+    // Checkboxes for bioTools
+    const curBioTools = (member.bioTools && member.bioTools.length) ? member.bioTools : (app.bioTools || []);
+    document.querySelectorAll('input[name="mepBioToolsCheck"]').forEach(cb => {
+      cb.checked = curBioTools.includes(cb.value);
+    });
+
+    // Checkboxes for researchTracks
+    const curTracks = (member.researchTracks && member.researchTracks.length) ? member.researchTracks : (app.researchTracks || []);
+    document.querySelectorAll('input[name="mepTracksCheck"]').forEach(cb => {
+      cb.checked = curTracks.includes(cb.value);
+    });
+
+    // Photo preview
+    const previewBox = document.getElementById("mepPhotoPreviewBox");
+    if (previewBox) {
+      const p = member.photo || app.photo || "";
+      if (p) {
+        previewBox.innerHTML = `<img src="${p}" class="w-full h-full object-cover rounded-xl" />`;
+      } else {
+        previewBox.innerHTML = `<i class="fa-solid fa-camera text-sm"></i>`;
+      }
+    }
+
+    // Control enable/disable state based on daily limit
+    if (form) {
+      const inputs = form.querySelectorAll("input:not(#mepEmail), select, textarea");
+      inputs.forEach(el => {
+        el.disabled = !limit.allowed;
+      });
+      const emailField = document.getElementById("mepEmail");
+      if (emailField) emailField.disabled = true;
+    }
+
+    if (saveBtn) {
+      if (limit.allowed) {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Yadda Saxla və Yenilə (Gündə 1 Dəfə)`;
+        saveBtn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition cursor-pointer";
+      } else {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Gündəlik Limit Dolub (${limit.hoursLeft}s ${limit.minsLeft}d)`;
+        saveBtn.className = "w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-bold text-xs flex items-center justify-center gap-2 cursor-not-allowed opacity-75";
+      }
+    }
+
+    modal.classList.remove("hidden");
+  },
+
+  closeEditProfileModal() {
+    const modal = document.getElementById("memberEditProfileModal");
+    if (modal) modal.classList.add("hidden");
+  },
+
+  submitProfileEdit(e) {
+    if (e) e.preventDefault();
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+    if (!member) return;
+
+    // Strict Rate Limit Verification (1-per-day limit)
+    const limit = this.getProfileEditLimitStatus(member);
+    if (!limit.allowed) {
+      showToast(`Gündəlik limit dolub! Məlumatları gündə yalnız 1 dəfə yeniləmək olar. Növbəti redaktə üçün ${limit.hoursLeft} saat ${limit.minsLeft} dəqiqə gözləməlisiniz.`, "warning");
+      return;
+    }
+
+    const fullName = (document.getElementById("mepFullName")?.value || "").trim();
+    const patronymic = (document.getElementById("mepPatronymic")?.value || "").trim();
+    const phone = (document.getElementById("mepPhone")?.value || "").trim();
+    const profileUrl = (document.getElementById("mepProfileUrl")?.value || "").trim();
+    const faculty = document.getElementById("mepFaculty")?.value || "";
+    const major = (document.getElementById("mepMajor")?.value || "").trim();
+    const course = document.getElementById("mepCourse")?.value || "";
+    const studyLang = document.getElementById("mepStudyLang")?.value || "Azərbaycan bölməsi";
+    const gpa = (document.getElementById("mepGpa")?.value || "").trim();
+    const bioKnowledge = document.getElementById("mepBioKnowledge")?.value || "";
+    const osType = document.getElementById("mepOsType")?.value || "Windows";
+    const roleInterest = document.getElementById("mepRoleInterest")?.value || "";
+    const weeklyTime = document.getElementById("mepWeeklyTime")?.value || "";
+    const motivation = (document.getElementById("mepMotivation")?.value || "").trim();
+    const yearGoal = (document.getElementById("mepYearGoal")?.value || "").trim();
+    const newPassword = (document.getElementById("mepNewPassword")?.value || "").trim();
+
+    const progSkill = document.querySelector('input[name="mepProgSkill"]:checked')?.value || "Heç biri (Sıfırdan öyrənmək istəyirəm)";
+
+    const tools = [];
+    document.querySelectorAll('input[name="mepToolsCheck"]:checked').forEach(cb => tools.push(cb.value));
+
+    const bioTools = [];
+    document.querySelectorAll('input[name="mepBioToolsCheck"]:checked').forEach(cb => bioTools.push(cb.value));
+
+    const tracks = [];
+    document.querySelectorAll('input[name="mepTracksCheck"]:checked').forEach(cb => tracks.push(cb.value));
+
+    if (!fullName || !major || !faculty) {
+      showToast("Zəhmət olmasa tələb olunan bütün xanaları doldurun.", "warning");
+      return;
+    }
+
+    if (newPassword && newPassword.length < 4) {
+      showToast("Giriş şifrəsi ən azı 4 simvol olmalıdır.", "warning");
+      return;
+    }
+
+    const editTimestamp = new Date().toISOString();
+
+    const data = getClubData();
+    data.members = data.members || [];
+    data.applications = data.applications || [];
+
+    // Find and update member
+    const memIdx = data.members.findIndex(m => m.id === member.id || (m.username && m.username.toLowerCase() === member.username.toLowerCase()));
+    const targetMember = memIdx !== -1 ? data.members[memIdx] : member;
+
+    targetMember.fullName = fullName;
+    targetMember.patronymic = patronymic;
+    targetMember.phone = phone;
+    targetMember.profileUrl = profileUrl;
+    targetMember.faculty = faculty;
+    targetMember.major = major;
+    targetMember.course = course;
+    targetMember.studyLang = studyLang;
+    targetMember.gpa = gpa;
+    targetMember.programmingSkill = progSkill;
+    targetMember.tools = tools;
+    targetMember.bioTools = bioTools;
+    targetMember.bioKnowledge = bioKnowledge;
+    targetMember.osType = osType;
+    targetMember.researchTracks = tracks;
+    targetMember.roleInterest = roleInterest;
+    targetMember.weeklyTime = weeklyTime;
+    targetMember.motivation = motivation;
+    targetMember.yearGoal = yearGoal;
+    targetMember.lastProfileEditedAt = editTimestamp;
+
+    if (window._tempProfileEditPhoto) {
+      targetMember.photo = window._tempProfileEditPhoto;
+    }
+    if (newPassword) {
+      targetMember.password = newPassword;
+    }
+
+    if (memIdx !== -1) {
+      data.members[memIdx] = targetMember;
+    }
+
+    // Find and update corresponding application record
+    const appIdx = data.applications.findIndex(
+      a => (targetMember.id && a.memberId === targetMember.id) ||
+           (targetMember.username && a.username && a.username.toLowerCase() === targetMember.username.toLowerCase()) ||
+           (targetMember.email && a.email && a.email.toLowerCase() === targetMember.email.toLowerCase())
+    );
+
+    let targetApp = null;
+    if (appIdx !== -1) {
+      targetApp = data.applications[appIdx];
+      targetApp.fullName = fullName;
+      targetApp.patronymic = patronymic;
+      targetApp.phone = phone;
+      targetApp.profileUrl = profileUrl;
+      targetApp.faculty = faculty;
+      targetApp.major = major;
+      targetApp.course = course;
+      targetApp.studyLang = studyLang;
+      targetApp.gpa = gpa;
+      targetApp.programmingSkill = progSkill;
+      targetApp.tools = tools;
+      targetApp.bioTools = bioTools;
+      targetApp.bioKnowledge = bioKnowledge;
+      targetApp.osType = osType;
+      targetApp.researchTracks = tracks;
+      targetApp.roleInterest = roleInterest;
+      targetApp.weeklyTime = weeklyTime;
+      targetApp.motivation = motivation;
+      targetApp.yearGoal = yearGoal;
+      targetApp.lastProfileEditedAt = editTimestamp;
+      if (window._tempProfileEditPhoto) targetApp.photo = window._tempProfileEditPhoto;
+      if (newPassword) targetApp.password = newPassword;
+      data.applications[appIdx] = targetApp;
+    } else {
+      targetApp = {
+        id: "app-" + Date.now(),
+        memberId: targetMember.id,
+        fullName,
+        patronymic,
+        email: targetMember.email,
+        phone,
+        profileUrl,
+        photo: targetMember.photo || "",
+        faculty,
+        major,
+        course,
+        studyLang,
+        gpa,
+        username: targetMember.username,
+        password: targetMember.password,
+        programmingSkill: progSkill,
+        tools,
+        bioTools,
+        bioKnowledge,
+        osType,
+        researchTracks: tracks,
+        roleInterest,
+        weeklyTime,
+        motivation,
+        yearGoal,
+        dateApplied: targetMember.registeredAt || new Date().toISOString().slice(0, 10),
+        status: targetMember.status || "Gözləyir",
+        adminNotes: "",
+        lastProfileEditedAt: editTimestamp
+      };
+      data.applications.unshift(targetApp);
+    }
+
+    // Persist to local caches
+    saveClubData(data);
+    localStorage.setItem("wcu_active_member", JSON.stringify(targetMember));
+
+    if (window.ClubDatabase) {
+      window.ClubDatabase.provisionMember(targetMember);
+      window.ClubDatabase.provisionMember(targetApp);
+    }
+
+    // Sync broadcast to edge and real-time cloud bus
+    const syncPayload = {
+      action: "UPDATE_MEMBER_DOSSIER",
+      memberId: targetMember.id,
+      username: targetMember.username,
+      member: targetMember,
+      application: targetApp,
+      timestamp: Date.now()
+    };
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("UPDATE_MEMBER_DOSSIER", syncPayload);
+    }
+
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(syncPayload)
+      }).catch(err => console.warn("API sync error:", err));
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(syncPayload)
+      }).catch(err => console.warn("ntfy publish error:", err));
+    }
+
+    this.closeEditProfileModal();
+    this.renderMemberDashboard();
+
+    if (window.PresidentPortal && typeof window.PresidentPortal.renderApplicationsTable === "function") {
+      window.PresidentPortal.renderApplicationsTable();
+      window.PresidentPortal.renderMembersAccountsTable();
+    }
+
+    showToast("Müraciət və anket məlumatlarınız uğurla yeniləndi və Sədr panelinə göndərildi! Gündəlik limit aktivləşdirildi (növbəti redaktə 24 saat sonra).", "success");
+  },
+
 
   // ==========================================
   // MÜZAKİRƏLƏR VƏ JOURNAL CLUB
