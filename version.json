@@ -1,6 +1,6 @@
 {
-  "version": "1.5.6",
-  "build": "20261011-1522",
-  "timestamp": 1791698500000,
-  "description": "WCU Bioinformatika Klubu - Qeydiyyat formasında Azərbaycanın bütün elmi-tədqiqat institutlarının (ETN, SN, KTN, AMEA) sistemli şəkildə əlavə edilməsi"
+  "version": "1.5.7",
+  "build": "20261011-1630",
+  "timestamp": 1791722000000,
+  "description": "WCU Bioinformatika Klubu - Canlı bulud sinxronizasiyası, ntfy yayım şini, avtomatik Sədr paneli polling-i və 'Gözləyir/Təsdiq/İmtina' təsdiqləmə mexanizmi"
 }

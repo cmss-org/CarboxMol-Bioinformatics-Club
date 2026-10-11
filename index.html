@@ -2102,8 +2102,8 @@
             <div>
               <label class="block font-semibold text-slate-300 mb-1">Status</label>
               <select id="asStatus" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
-                <option value="Təsdiqləndi" selected>Təsdiqləndi (Aktiv Klub Üzvü)</option>
-                <option value="Gözləyir">Gözləyir (Müraciət İncələmədədir)</option>
+                <option value="Gözləyir" selected>Gözləyir (Müraciət İncələmədədir - Tövsiyə Olunur)</option>
+                <option value="Təsdiqləndi">Təsdiqləndi (Aktiv Klub Üzvü)</option>
               </select>
             </div>
 
@@ -2148,18 +2148,23 @@
 
   <!-- 3. Application Success Modal -->
   <div id="appSuccessModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
-      <div class="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-3xl mx-auto">
-        <i class="fa-solid fa-check"></i>
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-md w-full p-8 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-amber-950/80 border border-amber-500/50 flex items-center justify-center text-amber-400 text-3xl mx-auto shadow-lg shadow-amber-950/50">
+        <i class="fa-solid fa-hourglass-half"></i>
       </div>
-      <h3 class="text-xl font-bold text-white">Müraciətiniz Qəbul Edildi!</h3>
+      <div>
+        <h3 class="text-xl font-bold text-white">Müraciətiniz Qəbul Edildi!</h3>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 mt-2 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs">
+          <i class="fa-solid fa-clock"></i> Status: Gözləyir (Klub Sədrinin Təsdiqi Gözlənilir)
+        </div>
+      </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Hörmətli <span id="successApplicantName" class="font-bold text-teal-300"></span>, müraciətiniz sistemə yazıldı və rəsmi olaraq Klub Sədri <strong>Süleyman Hacızadənin</strong> elektron poçt ünvanına (<span class="text-teal-400 font-mono">suleyman.hacizade.232bioing@wcu.edu.az</span>) göndərildi.
+        Hörmətli <span id="successApplicantName" class="font-bold text-teal-300"></span>, müraciətiniz sistemə qeyd edildi və Klub Sədri <strong>Süleyman Hacızadənin</strong> nəzərinə göndərildi. Təhlükəsizlik qaydalarına əsasən, müraciətiniz Sədr tərəfindən təsdiq edildikdən sonra daxil ola biləcəksiniz.
       </p>
 
       <!-- Credentials display -->
       <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800 text-left space-y-1.5 text-xs">
-        <span class="text-[10px] uppercase font-bold text-teal-400 block tracking-wider">Şəxsi Daxili Panel Girişiniz:</span>
+        <span class="text-[10px] uppercase font-bold text-amber-400 block tracking-wider">Təyin Edilmiş Şəxsi Giriş Məlumatlarınız:</span>
         <div class="flex items-center justify-between font-mono">
           <span class="text-slate-400">Login:</span>
           <strong id="successApplicantUser" class="text-cyan-300">@istifadeci</strong>
@@ -2171,8 +2176,8 @@
       </div>
       
       <div class="pt-2 space-y-2">
-        <button onclick="document.getElementById('appSuccessModal').classList.add('hidden'); navigateTo('members-portal');" class="w-full py-3 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950/40 transition">
-          <i class="fa-solid fa-users-viewfinder"></i> Birbaşa Üzv Panelinə Keç
+        <button onclick="document.getElementById('appSuccessModal').classList.add('hidden'); navigateTo('home');" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="fa-solid fa-check"></i> Anladım (Əsas Səhifəyə Qayıt)
         </button>
         <a id="successWhatsAppBtn" href="#" target="_blank" class="w-full py-2.5 bg-slate-900 border border-emerald-700/60 hover:bg-emerald-950 text-emerald-300 font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition">
           <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Sədrə WhatsApp ilə Bildir (+994 70 550 69 07)

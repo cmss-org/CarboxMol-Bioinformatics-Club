@@ -1,6 +1,64 @@
 // WCU Bioinformatika Klubu - Vercel Serverless Kiber Təhlükəsizlik, Bulud Sinxronizasiyası və DDoS Qorunma Şlüzü
 const fs = require("fs");
 const path = require("path");
+const https = require("https");
+
+const NTFY_TOPIC_URL = "https://ntfy.sh/wcu_bioinfo_cloud_bus_v1";
+
+function fetchNtfyMessages() {
+  return new Promise((resolve) => {
+    https.get(`${NTFY_TOPIC_URL}/json?poll=1`, { timeout: 3500 }, (res) => {
+      let data = "";
+      res.on("data", (chunk) => (data += chunk));
+      res.on("end", () => {
+        try {
+          const lines = data.trim().split("\n").filter(Boolean);
+          const messages = lines
+            .map((line) => {
+              try {
+                const item = JSON.parse(line);
+                return item.message ? JSON.parse(item.message) : null;
+              } catch (e) {
+                return null;
+              }
+            })
+            .filter(Boolean);
+          resolve(messages);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }).on("error", () => resolve([]));
+  });
+}
+
+function publishNtfyMessage(payload) {
+  return new Promise((resolve) => {
+    try {
+      const data = JSON.stringify(payload);
+      const req = https.request(
+        `${NTFY_TOPIC_URL}/publish`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Content-Length": Buffer.byteLength(data)
+          },
+          timeout: 3500
+        },
+        (res) => {
+          res.on("data", () => {});
+          res.on("end", () => resolve(true));
+        }
+      );
+      req.on("error", () => resolve(false));
+      req.write(data);
+      req.end();
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
 
 const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 60000; // 1 dəqiqə
@@ -265,6 +323,68 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     const action = req.query && req.query.action ? req.query.action : "GET_ALL";
 
+    try {
+      const remoteMsgs = await fetchNtfyMessages();
+      let hasRemoteUpdates = false;
+      remoteMsgs.forEach((msg) => {
+        if (!msg) return;
+        if (msg.action === "REGISTER_STUDENT" || msg.action === "REGISTER_MEMBER") {
+          const studentApp = msg.application;
+          const studentMember = msg.member;
+          if (studentApp && studentApp.id) {
+            const exists = syncStore.applications.some(
+              (a) =>
+                a.id === studentApp.id ||
+                (a.username && studentApp.username && a.username.toLowerCase() === studentApp.username.toLowerCase()) ||
+                (a.email && studentApp.email && a.email.toLowerCase() === studentApp.email.toLowerCase())
+            );
+            if (!exists) {
+              if (studentApp.status !== "Təsdiqləndi" && studentApp.status !== "Rədd edildi") {
+                studentApp.status = "Gözləyir";
+              }
+              syncStore.applications.unshift(studentApp);
+              hasRemoteUpdates = true;
+            }
+          }
+          if (studentMember && studentMember.username) {
+            const exists = syncStore.members.some(
+              (m) =>
+                m.id === studentMember.id ||
+                (m.username && m.username.toLowerCase() === studentMember.username.toLowerCase()) ||
+                (m.email && studentMember.email && m.email.toLowerCase() === studentMember.email.toLowerCase())
+            );
+            if (!exists) {
+              if (studentMember.status !== "Aktiv" && studentMember.status !== "Rədd edildi") {
+                studentMember.status = "Gözləyir";
+              }
+              syncStore.members.unshift(studentMember);
+              hasRemoteUpdates = true;
+            }
+          }
+        } else if (msg.action === "UPDATE_STATUS") {
+          if (msg.appId && msg.status) {
+            const app = syncStore.applications.find((a) => a.id === msg.appId);
+            if (app) {
+              app.status = msg.status;
+              hasRemoteUpdates = true;
+            }
+            const mem = syncStore.members.find(
+              (m) => (app && app.memberId && m.id === app.memberId) || (app && app.username && m.username && m.username.toLowerCase() === app.username.toLowerCase())
+            );
+            if (mem) {
+              mem.status = msg.status === "Təsdiqləndi" ? "Aktiv" : msg.status;
+              hasRemoteUpdates = true;
+            }
+          }
+        }
+      });
+      if (hasRemoteUpdates) {
+        saveSyncStore(syncStore);
+      }
+    } catch (err) {
+      console.warn("[Sync Gateway] ntfy sync bildirişi:", err);
+    }
+
     return res.status(200).json({
       success: true,
       status: "operational",
@@ -319,6 +439,9 @@ module.exports = async function handler(req, res) {
           studentMember.username = sanitizeText(studentMember.username);
           studentMember.fullName = sanitizeText(studentMember.fullName);
           studentMember.email = sanitizeText(studentMember.email);
+          if (studentMember.status !== "Aktiv" && studentMember.status !== "Rədd edildi") {
+            studentMember.status = "Gözləyir";
+          }
 
           const idx = syncStore.members.findIndex(
             m => m.id === studentMember.id || (m.username && m.username.toLowerCase() === studentMember.username.toLowerCase())
@@ -335,6 +458,9 @@ module.exports = async function handler(req, res) {
           studentApp.fullName = sanitizeText(studentApp.fullName);
           studentApp.email = sanitizeText(studentApp.email);
           studentApp.username = sanitizeText(studentApp.username);
+          if (studentApp.status !== "Təsdiqləndi" && studentApp.status !== "Rədd edildi") {
+            studentApp.status = "Gözləyir";
+          }
 
           const appIdx = syncStore.applications.findIndex(
             a => a.id === studentApp.id || (a.username && a.username.toLowerCase() === (studentApp.username || "").toLowerCase())
@@ -386,6 +512,9 @@ module.exports = async function handler(req, res) {
       if (updated) {
         saveSyncStore(syncStore);
       }
+
+      // Canlı bulud yayım şininə təhlükəsiz şəkildə yönləndir
+      await publishNtfyMessage(body);
 
       return res.status(200).json({
         success: true,

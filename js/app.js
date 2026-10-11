@@ -257,6 +257,16 @@ async function handleMemberLogin(e) {
     return;
   }
 
+  if (member.status === "Gözləyir") {
+    showToast(`Hörmətli ${member.fullName}, qeydiyyat müraciətiniz qəbul edilib və hazırda Sədrin təsdiqini gözləyir. Sədr təsdiq etdikdən dərhal sonra şəxsi kabinetiniz aktivləşəcək.`, "warning");
+    return;
+  }
+
+  if (member.status === "Rədd edildi") {
+    showToast(`Hörmətli ${member.fullName}, müraciətiniz təsdiqlənməyib. Ətraflı məlumat üçün klub rəhbərliyi ilə əlaqə saxlayın.`, "error");
+    return;
+  }
+
   // Uğurlu giriş - Brute force sayğacını sıfırla və bazanı təmin et
   if (window.ClubSecurity) {
     window.ClubSecurity.recordAttempt("member_login", true);
@@ -507,7 +517,10 @@ function navigateTo(sectionId) {
     if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
     if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
     if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
-    if (PresidentPortal.syncFromCloud) PresidentPortal.syncFromCloud(true);
+    if (PresidentPortal.startAutoSync) PresidentPortal.startAutoSync();
+    else if (PresidentPortal.syncFromCloud) PresidentPortal.syncFromCloud(true);
+  } else if (window.PresidentPortal && PresidentPortal.stopAutoSync) {
+    PresidentPortal.stopAutoSync();
   }
   if (sectionId === "members-portal" && window.MembersPortal) {
     if (MembersPortal.renderMemberDashboard) {
@@ -1803,7 +1816,7 @@ function initApplicationForm() {
       adminNotes: ""
     };
 
-    // Yeni üzvü birbaşa aktiv hesab olaraq members massivinə əlavə et
+    // Yeni üzv hesabını ilkin "Gözləyir" statusunda members bazasına əlavə et (Sədr təsdiqi gözlənilir)
     const newMember = {
       id: memberId,
       fullName: fullName + (patronymic ? ` (${patronymic})` : ""),
@@ -1816,7 +1829,7 @@ function initApplicationForm() {
       username: rawUsername,
       password: rawPassword,
       registeredAt: new Date().toISOString().slice(0, 10),
-      status: "Aktiv",
+      status: "Gözləyir",
       customTasks: [],
       notes: []
     };
@@ -1833,31 +1846,34 @@ function initApplicationForm() {
       window.ClubDatabase.provisionMember(newApp);
     }
 
-    // Edge Cloud API Sinxronizasiyası (Serverless Bulud Mərkəzinə Göndər)
+    // Edge Cloud API & Canlı ntfy Bulud Şini Sinxronizasiyası
+    const registrationPayload = {
+      action: "REGISTER_STUDENT",
+      memberId: memberId,
+      username: rawUsername,
+      member: newMember,
+      application: newApp,
+      data: { fullName, email, faculty, major, course },
+      timestamp: Date.now()
+    };
+
     if (typeof fetch === "function") {
       fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "REGISTER_STUDENT",
-          memberId: memberId,
-          username: rawUsername,
-          member: newMember,
-          application: newApp,
-          data: { fullName, email, faculty, major, course }
-        })
+        body: JSON.stringify(registrationPayload)
       }).catch((err) => {
         console.warn("[Cloud Sync] Offline fallback aktivdir:", err);
       });
-    }
 
-    // Tələbəni dərhal öz daxili panelinə daxil et
-    localStorage.setItem("wcu_active_member_id", memberId);
-    localStorage.setItem("wcu_active_member", JSON.stringify(newMember));
-    updateAuthUI();
-
-    if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
-      MembersPortal.renderMembersDirectory();
+      // Canlı bulud şininə dərhal yönləndir ki, Sədr panelinə avtomatik sinxron düşsün
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(registrationPayload)
+      }).catch((err) => {
+        console.warn("[ntfy Bus] Göndərilmə gecikməsi:", err);
+      });
     }
 
     // Send Real-time notification to Suleyman Hajizadeh via FormSubmit API (Primary + CC)

@@ -124,15 +124,18 @@ const PresidentPortal = {
             </span>
           </td>
           <td class="py-3 px-4 text-right">
-            <div class="inline-flex gap-1">
-              <button onclick="PresidentPortal.viewAppDetail('${app.id}')" title="Ətraflı Bax" class="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition">
-                <i class="fa-solid fa-eye"></i>
+            <div class="inline-flex items-center gap-1">
+              <button onclick="PresidentPortal.viewAppDetail('${app.id}')" title="Ətraflı Bax" class="p-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition text-xs flex items-center gap-1 font-medium">
+                <i class="fa-solid fa-eye"></i> <span class="hidden xl:inline">Bax</span>
               </button>
-              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi')" title="Təsdiq Et" class="p-1.5 rounded bg-emerald-950/60 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/50 transition">
-                <i class="fa-solid fa-check"></i>
+              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi')" title="Təsdiq Et (Qəbul)" class="p-1.5 px-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/60 transition text-xs flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-check"></i> <span class="hidden xl:inline">Təsdiq</span>
               </button>
-              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Rədd edildi')" title="Rədd Et" class="p-1.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-400 border border-rose-800/50 transition">
-                <i class="fa-solid fa-xmark"></i>
+              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Gözləyir')" title="Gözləmədə Saxla" class="p-1.5 px-2 rounded-lg bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-800/60 transition text-xs flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-clock"></i> <span class="hidden xl:inline">Gözlət</span>
+              </button>
+              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Rədd edildi')" title="İmtina Et (Rədd)" class="p-1.5 px-2 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-400 border border-rose-800/60 transition text-xs flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-xmark"></i> <span class="hidden xl:inline">İmtina</span>
               </button>
             </div>
           </td>
@@ -248,12 +251,15 @@ const PresidentPortal = {
           <button onclick="PresidentPortal.saveAdminNotes('${app.id}')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded text-xs transition">
             <i class="fa-solid fa-floppy-disk mr-1"></i> Qeydi Saxla
           </button>
-          <div class="flex gap-2">
-            <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi'); document.getElementById('appDetailModal').classList.add('hidden');" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold transition">
-              Təsdiq Et
+          <div class="flex items-center gap-2">
+            <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi'); document.getElementById('appDetailModal').classList.add('hidden');" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-check"></i> Təsdiq Et
             </button>
-            <button onclick="PresidentPortal.updateStatus('${app.id}', 'Rədd edildi'); document.getElementById('appDetailModal').classList.add('hidden');" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded text-xs font-semibold transition">
-              Rədd Et
+            <button onclick="PresidentPortal.updateStatus('${app.id}', 'Gözləyir'); document.getElementById('appDetailModal').classList.add('hidden');" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-clock"></i> Gözlət
+            </button>
+            <button onclick="PresidentPortal.updateStatus('${app.id}', 'Rədd edildi'); document.getElementById('appDetailModal').classList.add('hidden');" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-xmark"></i> İmtina Et
             </button>
           </div>
         </div>
@@ -284,14 +290,14 @@ const PresidentPortal = {
 
     app.status = newStatus;
 
-    // Təsdiqləndikdə avtomatik aktiv üzv hesabı yarat və ya yenilə
+    data.members = data.members || [];
+    const memIdx = data.members.findIndex(m => 
+      (app.memberId && m.id === app.memberId) ||
+      (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+      (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+    );
+
     if (newStatus === "Təsdiqləndi") {
-      data.members = data.members || [];
-      const memIdx = data.members.findIndex(m => 
-        (app.memberId && m.id === app.memberId) ||
-        (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
-        (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
-      );
       if (memIdx === -1) {
         const newMember = {
           id: app.memberId || ("mem-" + Date.now()),
@@ -318,6 +324,16 @@ const PresidentPortal = {
         data.members[memIdx].status = "Aktiv";
         if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
       }
+    } else if (newStatus === "Gözləyir") {
+      if (memIdx !== -1) {
+        data.members[memIdx].status = "Gözləyir";
+        if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
+      }
+    } else if (newStatus === "Rədd edildi") {
+      if (memIdx !== -1) {
+        data.members[memIdx].status = "Rədd edildi";
+        if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
+      }
     }
 
     saveClubData(data);
@@ -325,7 +341,16 @@ const PresidentPortal = {
     this.renderApplicationsTable();
     this.renderMembersAccountsTable();
 
-    // Bulud bazasına təsdiqlənmiş statusu göndər
+    // Bulud şininə və API-yə canlı yenilənməni göndər
+    const syncStatusPayload = {
+      action: "UPDATE_STATUS",
+      appId: app.id,
+      status: newStatus,
+      application: app,
+      member: memIdx !== -1 ? data.members[memIdx] : null,
+      timestamp: Date.now()
+    };
+
     if (typeof fetch === "function") {
       fetch("/api/sync", {
         method: "POST",
@@ -336,9 +361,20 @@ const PresidentPortal = {
           members: data.members
         })
       }).catch(() => {});
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(syncStatusPayload)
+      }).catch(() => {});
     }
 
-    showToast(`${app.fullName} müraciəti "${newStatus}" olaraq yeniləndi.`, newStatus === 'Təsdiqləndi' ? 'success' : 'info');
+    let statusMsg = "müraciəti yeniləndi";
+    if (newStatus === "Təsdiqləndi") statusMsg = "təsdiqləndi və hesabı aktivləşdirildi.";
+    else if (newStatus === "Gözləyir") statusMsg = "gözləmə statusunda saxlanıldı.";
+    else if (newStatus === "Rədd edildi") statusMsg = "müraciətinə imtina edildi və hesabı deaktiv edildi.";
+
+    showToast(`${app.fullName} ${statusMsg}`, newStatus === 'Təsdiqləndi' ? 'success' : (newStatus === 'Gözləyir' ? 'info' : 'warning'));
   },
 
   exportToCSV() {
@@ -1373,62 +1409,130 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
   async syncFromCloud(silent = false) {
     const btn = document.getElementById("btnCloudSyncPresident");
     const originalBtnHtml = btn ? btn.innerHTML : "";
-    if (btn) {
+    if (btn && !silent) {
       btn.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-cyan-400 text-sm"></i> Sinxronlaşdırılır...`;
       btn.disabled = true;
     }
 
     try {
       if (typeof fetch !== "function") return;
-      const res = await fetch("/api/sync?action=GET_ALL");
-      if (!res.ok) throw new Error("HTTP error " + res.status);
-      const result = await res.json();
-      if (!result || !result.success) throw new Error("Sync failed");
 
       const data = getClubData();
+      data.members = data.members || [];
+      data.applications = data.applications || [];
       let updatedCount = 0;
+      let newIncomingNames = [];
 
-      // 1. Buluddan gələn üzv hesablarını birləşdir
-      if (Array.isArray(result.members)) {
-        data.members = data.members || [];
-        result.members.forEach((serverMem) => {
-          if (!serverMem || !serverMem.username) return;
-          const idx = data.members.findIndex(
-            (m) =>
-              m.id === serverMem.id ||
-              (m.username && m.username.toLowerCase() === serverMem.username.toLowerCase()) ||
-              (m.email && serverMem.email && m.email.toLowerCase() === serverMem.email.toLowerCase())
-          );
-          if (idx === -1) {
-            data.members.unshift(serverMem);
-            updatedCount++;
-            if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverMem);
-          } else {
-            // Şifrə və ya məlumatlar yenilənibsə
-            if (serverMem.password && !data.members[idx].password) {
-              data.members[idx].password = serverMem.password;
+      // 1. Edge Serverless Gateway (/api/sync) ilə sinxronizasiya
+      try {
+        const res = await fetch("/api/sync?action=GET_ALL");
+        if (res.ok) {
+          const result = await res.json();
+          if (result && result.success) {
+            // A) Üzvlər
+            if (Array.isArray(result.members)) {
+              result.members.forEach((serverMem) => {
+                if (!serverMem || !serverMem.username) return;
+                const idx = data.members.findIndex(
+                  (m) =>
+                    m.id === serverMem.id ||
+                    (m.username && m.username.toLowerCase() === serverMem.username.toLowerCase()) ||
+                    (m.email && serverMem.email && m.email.toLowerCase() === serverMem.email.toLowerCase())
+                );
+                if (idx === -1) {
+                  data.members.unshift(serverMem);
+                  updatedCount++;
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverMem);
+                } else if (serverMem.password && !data.members[idx].password) {
+                  data.members[idx].password = serverMem.password;
+                }
+              });
+            }
+
+            // B) Müraciətlər
+            if (Array.isArray(result.applications)) {
+              result.applications.forEach((serverApp) => {
+                if (!serverApp || !serverApp.id) return;
+                const idx = data.applications.findIndex(
+                  (a) =>
+                    a.id === serverApp.id ||
+                    (a.username && serverApp.username && a.username.toLowerCase() === serverApp.username.toLowerCase()) ||
+                    (a.email && serverApp.email && a.email.toLowerCase() === serverApp.email.toLowerCase())
+                );
+                if (idx === -1) {
+                  if (serverApp.status !== "Təsdiqləndi" && serverApp.status !== "Rədd edildi") {
+                    serverApp.status = "Gözləyir";
+                  }
+                  data.applications.unshift(serverApp);
+                  updatedCount++;
+                  newIncomingNames.push(serverApp.fullName);
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
+                }
+              });
             }
           }
-        });
+        }
+      } catch (errApi) {
+        console.warn("[PresidentPortal] /api/sync oxuma bildirişi:", errApi);
       }
 
-      // 2. Buluddan gələn müraciətləri birləşdir
-      if (Array.isArray(result.applications)) {
-        data.applications = data.applications || [];
-        result.applications.forEach((serverApp) => {
-          if (!serverApp || !serverApp.id) return;
-          const idx = data.applications.findIndex(
-            (a) =>
-              a.id === serverApp.id ||
-              (a.username && serverApp.username && a.username.toLowerCase() === serverApp.username.toLowerCase()) ||
-              (a.email && serverApp.email && a.email.toLowerCase() === serverApp.email.toLowerCase())
-          );
-          if (idx === -1) {
-            data.applications.unshift(serverApp);
-            updatedCount++;
-            if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
-          }
-        });
+      // 2. Canlı ntfy Bulud Şinindən (Real-time Cloud Bus) birbaşa oxu
+      try {
+        const ntfyRes = await fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/json?poll=1");
+        if (ntfyRes.ok) {
+          const text = await ntfyRes.text();
+          const lines = text.trim().split("\n").filter(Boolean);
+          lines.forEach((line) => {
+            try {
+              const parsed = JSON.parse(line);
+              const payload = parsed.message ? JSON.parse(parsed.message) : parsed;
+              if (payload && (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER")) {
+                const incomingApp = payload.application;
+                const incomingMem = payload.member;
+                if (incomingApp && incomingApp.id) {
+                  const exists = data.applications.some(
+                    (a) =>
+                      a.id === incomingApp.id ||
+                      (a.username && incomingApp.username && a.username.toLowerCase() === incomingApp.username.toLowerCase()) ||
+                      (a.email && incomingApp.email && a.email.toLowerCase() === incomingApp.email.toLowerCase())
+                  );
+                  if (!exists) {
+                    if (incomingApp.status !== "Təsdiqləndi" && incomingApp.status !== "Rədd edildi") {
+                      incomingApp.status = "Gözləyir";
+                    }
+                    data.applications.unshift(incomingApp);
+                    updatedCount++;
+                    newIncomingNames.push(incomingApp.fullName);
+                    if (window.ClubDatabase) window.ClubDatabase.provisionMember(incomingApp);
+                  }
+                }
+                if (incomingMem && incomingMem.username) {
+                  const memExists = data.members.some(
+                    (m) =>
+                      m.id === incomingMem.id ||
+                      (m.username && m.username.toLowerCase() === incomingMem.username.toLowerCase()) ||
+                      (m.email && incomingMem.email && m.email.toLowerCase() === incomingMem.email.toLowerCase())
+                  );
+                  if (!memExists) {
+                    if (incomingMem.status !== "Aktiv" && incomingMem.status !== "Rədd edildi") {
+                      incomingMem.status = "Gözləyir";
+                    }
+                    data.members.unshift(incomingMem);
+                    if (window.ClubDatabase) window.ClubDatabase.provisionMember(incomingMem);
+                  }
+                }
+              } else if (payload && payload.action === "UPDATE_STATUS" && payload.appId && payload.status) {
+                const targetApp = data.applications.find(a => a.id === payload.appId);
+                if (targetApp && targetApp.status !== payload.status) {
+                  targetApp.status = payload.status;
+                  updatedCount++;
+                }
+              }
+            } catch (e) {}
+          });
+        }
+      } catch (errNtfy) {
+        console.warn("[PresidentPortal] ntfy bus oxuma bildirişi:", errNtfy);
       }
 
       if (updatedCount > 0) {
@@ -1436,7 +1540,9 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
-        if (!silent) {
+        if (newIncomingNames.length > 0) {
+          showToast(`🔔 Yeni müraciət daxil oldu: ${newIncomingNames.join(", ")} (Status: Gözləyir)`, "success");
+        } else if (!silent) {
           showToast(`Buluddan ${updatedCount} yeni qeydiyyat uğurla sinxronlaşdırıldı!`, "success");
         }
       } else {
@@ -1453,10 +1559,31 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         showToast("Bulud serveri ilə əlaqə qurula bilmədi (Lokal bazadan istifadə edilir).", "warning");
       }
     } finally {
-      if (btn) {
+      if (btn && !silent) {
         btn.innerHTML = originalBtnHtml;
         btn.disabled = false;
       }
+    }
+  },
+
+  autoSyncTimer: null,
+
+  startAutoSync() {
+    if (this.autoSyncTimer) return;
+    this.syncFromCloud(true);
+    this.autoSyncTimer = setInterval(() => {
+      const presSec = document.getElementById("president-portal");
+      const isVisible = presSec && !presSec.classList.contains("hidden") && presSec.style.display !== "none";
+      if (!document.hidden && navigator.onLine && isVisible) {
+        this.syncFromCloud(true);
+      }
+    }, 8000);
+  },
+
+  stopAutoSync() {
+    if (this.autoSyncTimer) {
+      clearInterval(this.autoSyncTimer);
+      this.autoSyncTimer = null;
     }
   },
 
@@ -1534,7 +1661,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     const phone = (document.getElementById("asPhone")?.value || "").trim();
     let username = (document.getElementById("asUsername")?.value || "").trim().toLowerCase().replace(/^@/, "");
     const password = (document.getElementById("asPassword")?.value || "").trim();
-    const status = document.getElementById("asStatus")?.value || "Təsdiqləndi";
+    const status = document.getElementById("asStatus")?.value || "Gözləyir";
     const faculty = (document.getElementById("asFaculty")?.value || "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi").trim();
     const major = (document.getElementById("asMajor")?.value || "Biologiya (Bakalavr)").trim();
     const progSkill = (document.getElementById("asProgSkill")?.value || "Orta səviyyə (Python)").trim();
@@ -1622,19 +1749,27 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       window.ClubDatabase.provisionMember(newApp);
     }
 
-    // Bulud serverinə göndər
+    // Bulud serverinə və ntfy yayım şininə göndər
     if (typeof fetch === "function") {
+      const studentPayload = {
+        action: "REGISTER_STUDENT",
+        memberId,
+        username,
+        member: newMember,
+        application: newApp,
+        timestamp: Date.now()
+      };
       fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "REGISTER_STUDENT",
-          memberId,
-          username,
-          member: newMember,
-          application: newApp
-        })
+        body: JSON.stringify(studentPayload)
       }).catch((err) => console.warn("Cloud sync error:", err));
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(studentPayload)
+      }).catch((err) => console.warn("ntfy publish error:", err));
     }
 
     if (window.SyncEngine) {
