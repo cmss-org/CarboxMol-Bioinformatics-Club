@@ -858,8 +858,8 @@ const RegistrationVideoGuide = {
       subtitle: "Ad, Soyad, Universitet E-poçtu (@wcu.edu.az) və aktiv WhatsApp nömrəsi daxil edilir.",
       narration: "Birinci addım: Şəxsi və əlaqə məlumatları. Zəhmət olmasa ad, soyad, universitet elektron poçtu və əlaqə nömrənizi qeyd edin.",
       mockFields: [
-        { label: "Ad və Soyad", value: "Aysel Məmmədova" },
-        { label: "Universitet E-poçtu", value: "aysel.mammadova@wcu.edu.az" },
+        { label: "Ad və Soyad", value: "Ad, Soyad və Ata adı" },
+        { label: "Universitet E-poçtu", value: "ad.soyad@wcu.edu.az" },
         { label: "Əlaqə Nömrəsi (WhatsApp)", value: "+994 50 123 45 67" }
       ]
     },
@@ -870,10 +870,10 @@ const RegistrationVideoGuide = {
       audioSrc: "assets/audio/guide/step2.mp3",
       badge: "Addım 2: Fakültə və İxtisas",
       title: "2. Akademik Təhsil və Status",
-      subtitle: "Fakültə (Yüksək Texnologiyalar və Təbiət Elmləri), ixtisas (Biologiya / İT) və təhsil kursu seçilir.",
+      subtitle: "Fakültə ((WCU) - Yüksək Texnologiyalar və Təbiət Elmləri), ixtisas (Biologiya / İT) və təhsil kursu seçilir.",
       narration: "İkinci addım: Təhsil məlumatları. Fakültənizi, ixtisasınızı və təhsil aldığınız kursu qeyd edin.",
       mockFields: [
-        { label: "Məktəb / Fakültə", value: "Yüksək Texnologiyalar və Təbiət Elmləri" },
+        { label: "Məktəb / Fakültə", value: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri" },
         { label: "İxtisas", value: "Biotexnologiya və Gen mühəndisliyi" },
         { label: "Təhsil Səviyyəsi", value: "Bakalavr - II Kurs" }
       ]

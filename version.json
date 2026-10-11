@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
-  "build": "20261010-0015",
-  "timestamp": 1791557700000,
-  "description": "WCU Bioinformatika Klubu - Daimi Çoxqatlı Tələbə Verilənlər Bazası (IndexedDB & Persistent Storage API), Üzv Hesablarının və Şifrələrin (sefanyahajizadeh) Bərpası və Hərtərəfli Kiber Təhlükəsizlik (DDoS Shield, Anti-Brute-Force, Anti-Bot Honeypot, XSS Sanitizer və Edge Security Headers)"
+  "version": "1.5.1",
+  "build": "20261011-0925",
+  "timestamp": 1791677100000,
+  "description": "WCU Bioinformatika Klubu - Nümunə adların (Aysel Məmmədova, Rəşad qızı) təmizlənməsi, Azərbaycanın bütün universitetlərinin və Qərbi Kaspi Universiteti (WCU) fakültələrinin qeydiyyat siyahısına inteqrasiyası"
 }

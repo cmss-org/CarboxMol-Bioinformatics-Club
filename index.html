@@ -1571,11 +1571,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="sm:col-span-2">
                 <label class="block text-xs font-medium text-slate-300 mb-1">Ad və Soyad: *</label>
-                <input type="text" id="appFullName" required placeholder="Məs: Aysel Məmmədova" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+                <input type="text" id="appFullName" required placeholder="Daxil edin..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">Ata Adı:</label>
-                <input type="text" id="appPatronymic" placeholder="Məs: Rəşad qızı" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
+                <input type="text" id="appPatronymic" placeholder="Daxil edin..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1612,12 +1612,51 @@
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Məktəb / Fakültə: *</label>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Universitet / Məktəb / Fakültə: *</label>
                 <select id="appFaculty" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs">
-                  <option value="Yüksək Texnologiyalar və Təbiət Elmləri">Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi</option>
-                  <option value="Mühəndislik Məktəbi">Mühəndislik Məktəbi</option>
-                  <option value="Biznes və İqtisadiyyat Məktəbi">Biznes və İqtisadiyyat Məktəbi</option>
-                  <option value="Digər">Digər Məktəb</option>
+                  <optgroup label="Qərbi Kaspi Universiteti (WCU)">
+                    <option value="(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi">(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi</option>
+                    <option value="(WCU) - Mühəndislik Məktəbi">(WCU) - Mühəndislik Məktəbi</option>
+                    <option value="(WCU) - Biznes və İqtisadiyyat Məktəbi">(WCU) - Biznes və İqtisadiyyat Məktəbi</option>
+                    <option value="(WCU) - Humanitar və Sosial Elmlər Məktəbi">(WCU) - Humanitar və Sosial Elmlər Məktəbi</option>
+                    <option value="(WCU) - Dizayn və Memarlıq Məktəbi">(WCU) - Dizayn və Memarlıq Məktəbi</option>
+                    <option value="(WCU) - Filologiya və Tərcümə Məktəbi">(WCU) - Filologiya və Tərcümə Məktəbi</option>
+                  </optgroup>
+                  <optgroup label="Azərbaycanın Digər Ali Təhsil Müəssisələri (Universitetlər)">
+                    <option value="Bakı Dövlət Universiteti (BDU)">Bakı Dövlət Universiteti (BDU)</option>
+                    <option value="Azərbaycan Tibb Universiteti (ATU)">Azərbaycan Tibb Universiteti (ATU)</option>
+                    <option value="Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)">Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)</option>
+                    <option value="ADA Universiteti">ADA Universiteti</option>
+                    <option value="Bakı Mühəndislik Universiteti (BMU)">Bakı Mühəndislik Universiteti (BMU)</option>
+                    <option value="Bakı Ali Neft Məktəbi (BANM)">Bakı Ali Neft Məktəbi (BANM)</option>
+                    <option value="Azərbaycan Dövlət İqtisad Universiteti (UNEC)">Azərbaycan Dövlət İqtisad Universiteti (UNEC)</option>
+                    <option value="Xəzər Universiteti">Xəzər Universiteti</option>
+                    <option value="Azərbaycan Texniki Universiteti (AzTU)">Azərbaycan Texniki Universiteti (AzTU)</option>
+                    <option value="Fransız-Azərbaycan Universiteti (UFAZ)">Fransız-Azərbaycan Universiteti (UFAZ)</option>
+                    <option value="Azərbaycan Dövlət Pedaqoji Universiteti (ADPU)">Azərbaycan Dövlət Pedaqoji Universiteti (ADPU)</option>
+                    <option value="Azərbaycan Dillər Universiteti (ADU)">Azərbaycan Dillər Universiteti (ADU)</option>
+                    <option value="Bakı Slavyan Universiteti (BSU)">Bakı Slavyan Universiteti (BSU)</option>
+                    <option value="Azərbaycan Memarlıq və İnşaat Universiteti (AzMİU)">Azərbaycan Memarlıq və İnşaat Universiteti (AzMİU)</option>
+                    <option value="Dövlət İdarəçilik Akademiyası (DİA)">Dövlət İdarəçilik Akademiyası (DİA)</option>
+                    <option value="Milli Aviasiya Akademiyası (MAA)">Milli Aviasiya Akademiyası (MAA)</option>
+                    <option value="Qarabağ Universiteti">Qarabağ Universiteti</option>
+                    <option value="Azərbaycan Dövlət Aqrar Universiteti (ADAU)">Azərbaycan Dövlət Aqrar Universiteti (ADAU)</option>
+                    <option value="Gəncə Dövlət Universiteti (GDU)">Gəncə Dövlət Universiteti (GDU)</option>
+                    <option value="Sumqayıt Dövlət Universiteti (SDU)">Sumqayıt Dövlət Universiteti (SDU)</option>
+                    <option value="Lənkəran Dövlət Universiteti (LDU)">Lənkəran Dövlət Universiteti (LDU)</option>
+                    <option value="Naxçıvan Dövlət Universiteti (NDU)">Naxçıvan Dövlət Universiteti (NDU)</option>
+                    <option value="Mingəçevir Dövlət Universiteti (MDU)">Mingəçevir Dövlət Universiteti (MDU)</option>
+                    <option value="Azərbaycan Universiteti">Azərbaycan Universiteti</option>
+                    <option value="Odlar Yurdu Universiteti">Odlar Yurdu Universiteti</option>
+                    <option value="Bakı Biznes Universiteti">Bakı Biznes Universiteti</option>
+                    <option value="Bakı Avrasiya Universiteti">Bakı Avrasiya Universiteti</option>
+                    <option value="Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti (ADMİU)">Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti (ADMİU)</option>
+                    <option value="Azərbaycan Dövlət Bədən Tərbiyəsi və İdman Akademiyası (ADBTİA)">Azərbaycan Dövlət Bədən Tərbiyəsi və İdman Akademiyası (ADBTİA)</option>
+                    <option value="Azərbaycan Dövlət Dəniz Akademiyası (ADDA)">Azərbaycan Dövlət Dəniz Akademiyası (ADDA)</option>
+                    <option value="M.V. Lomonosov adına MDU Bakı filialı">M.V. Lomonosov adına MDU Bakı filialı</option>
+                    <option value="İ.M. Seçenov adına BMTU Bakı filialı">İ.M. Seçenov adına BMTU Bakı filialı</option>
+                    <option value="Digər Ali Məktəb / Universitet">Digər Ali Məktəb / Universitet</option>
+                  </optgroup>
                 </select>
               </div>
               <div>
@@ -1832,7 +1871,7 @@
                 <label class="block text-xs font-medium text-slate-300 mb-1">İstifadəçi Adı (Login / username): *</label>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-mono text-xs">@</span>
-                  <input type="text" id="appUsername" required placeholder="ad_soyad (məs: nurlan_a)" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs font-mono" />
+                  <input type="text" id="appUsername" required placeholder="Daxil edin..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-2.5 text-white focus:outline-none focus:border-teal-500 text-xs font-mono" />
                 </div>
                 <span class="text-[10px] text-slate-500 mt-1 block">Yalnız kiçik hərflər, rəqəmlər və alt-xətt (_)</span>
               </div>
