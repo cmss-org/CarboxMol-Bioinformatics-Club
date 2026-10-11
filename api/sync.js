@@ -218,7 +218,8 @@ const SEED_DATA = {
       status: "Gözləyir",
       adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
     }
-  ]
+  ],
+  tasks: []
 };
 
 let inMemorySyncCache = null;
@@ -231,6 +232,7 @@ function loadSyncStore() {
       const content = fs.readFileSync(SYNC_FILE_PATH, "utf8");
       const parsed = JSON.parse(content);
       if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.applications)) {
+        parsed.tasks = parsed.tasks || [];
         let changed = false;
         SEED_DATA.applications.forEach((seedApp) => {
           const exists = parsed.applications.some(
@@ -250,6 +252,17 @@ function loadSyncStore() {
             changed = true;
           }
         });
+        parsed.applications = (parsed.applications || []).filter(a => !(
+          (a.email && a.email.toLowerCase() === "test@wcu.edu.az") ||
+          (a.fullName && a.fullName.toLowerCase().includes("test tələbə")) ||
+          (a.fullName && a.fullName.toLowerCase().includes("test telebe"))
+        ));
+        parsed.members = (parsed.members || []).filter(m => !(
+          (m.email && m.email.toLowerCase() === "test@wcu.edu.az") ||
+          (m.fullName && m.fullName.toLowerCase().includes("test tələbə")) ||
+          (m.fullName && m.fullName.toLowerCase().includes("test telebe"))
+        ));
+
         if (changed) saveSyncStore(parsed);
         inMemorySyncCache = parsed;
         return inMemorySyncCache;
@@ -397,6 +410,58 @@ module.exports = async function handler(req, res) {
               hasRemoteUpdates = true;
             }
           }
+        } else if (msg.action === "DELETE_APPLICATION" || msg.action === "APPLICATION_DELETED") {
+          if (msg.appId) {
+            const beforeLen = syncStore.applications.length;
+            syncStore.applications = syncStore.applications.filter(a => a.id !== msg.appId);
+            if (syncStore.applications.length !== beforeLen) hasRemoteUpdates = true;
+          }
+          if (msg.memberId) {
+            const beforeMemLen = syncStore.members.length;
+            syncStore.members = syncStore.members.filter(m => m.id !== msg.memberId);
+            if (syncStore.members.length !== beforeMemLen) hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "DELETE_MEMBER" || msg.action === "MEMBER_DELETED") {
+          if (msg.memberId) {
+            const beforeMemLen = syncStore.members.length;
+            syncStore.members = syncStore.members.filter(m => m.id !== msg.memberId);
+            if (syncStore.members.length !== beforeMemLen) hasRemoteUpdates = true;
+          }
+          if (msg.appId) {
+            const beforeLen = syncStore.applications.length;
+            syncStore.applications = syncStore.applications.filter(a => a.id !== msg.appId);
+            if (syncStore.applications.length !== beforeLen) hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "TASK_CREATED" || msg.action === "TASK_UPDATED") {
+          if (msg.task && msg.task.id) {
+            syncStore.tasks = syncStore.tasks || [];
+            const tIdx = syncStore.tasks.findIndex(t => t.id === msg.task.id);
+            if (tIdx === -1) {
+              syncStore.tasks.unshift(msg.task);
+            } else {
+              syncStore.tasks[tIdx] = { ...syncStore.tasks[tIdx], ...msg.task };
+            }
+            hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "TASK_DELETED") {
+          if (msg.taskId) {
+            syncStore.tasks = syncStore.tasks || [];
+            const beforeLen = syncStore.tasks.length;
+            syncStore.tasks = syncStore.tasks.filter(t => t.id !== msg.taskId);
+            if (syncStore.tasks.length !== beforeLen) hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "TASK_SUBMISSION_ADDED") {
+          if (msg.taskId && msg.submission) {
+            syncStore.tasks = syncStore.tasks || [];
+            const targetTask = syncStore.tasks.find(t => t.id === msg.taskId);
+            if (targetTask) {
+              targetTask.submissions = targetTask.submissions || [];
+              const subIdx = targetTask.submissions.findIndex(s => s.id === msg.submission.id || (s.studentEmail && s.studentEmail === msg.submission.studentEmail));
+              if (subIdx === -1) targetTask.submissions.push(msg.submission);
+              else targetTask.submissions[subIdx] = { ...targetTask.submissions[subIdx], ...msg.submission };
+              hasRemoteUpdates = true;
+            }
+          }
         }
       });
 
@@ -414,8 +479,10 @@ module.exports = async function handler(req, res) {
       action: action,
       members: syncStore.members || [],
       applications: syncStore.applications || [],
+      tasks: syncStore.tasks || [],
       totalMembers: (syncStore.members || []).length,
       totalApplications: (syncStore.applications || []).length,
+      totalTasks: (syncStore.tasks || []).length,
       security: {
         ddosProtection: "Active",
         indexedDBFallback: "Enabled",
@@ -559,6 +626,85 @@ module.exports = async function handler(req, res) {
         }
       }
 
+      // D) Müraciət və ya Üzvün Tamamilə Silinməsi (Sədr hüququ)
+      if (action === "DELETE_APPLICATION" || action === "APPLICATION_DELETED") {
+        const targetAppId = body.appId || body.id;
+        const targetMemberId = body.memberId;
+        if (targetAppId) {
+          syncStore.applications = syncStore.applications.filter(a => a.id !== targetAppId);
+          updated = true;
+        }
+        if (targetMemberId) {
+          syncStore.members = syncStore.members.filter(m => m.id !== targetMemberId);
+          updated = true;
+        }
+      }
+
+      if (action === "DELETE_MEMBER" || action === "MEMBER_DELETED") {
+        const targetMemberId = body.memberId || body.id;
+        const targetAppId = body.appId;
+        if (targetMemberId) {
+          syncStore.members = syncStore.members.filter(m => m.id !== targetMemberId);
+          updated = true;
+        }
+        if (targetAppId) {
+          syncStore.applications = syncStore.applications.filter(a => a.id !== targetAppId);
+          updated = true;
+        }
+      }
+
+      // E) Tapşırıqların Yaradılması, Yenilənməsi və Silinməsi
+      if (action === "TASK_CREATED" || action === "TASK_UPDATED") {
+        if (body.task && body.task.id) {
+          syncStore.tasks = syncStore.tasks || [];
+          const tIdx = syncStore.tasks.findIndex(t => t.id === body.task.id);
+          if (tIdx === -1) {
+            syncStore.tasks.unshift(body.task);
+          } else {
+            syncStore.tasks[tIdx] = { ...syncStore.tasks[tIdx], ...body.task };
+          }
+          updated = true;
+        }
+      }
+
+      if (action === "TASK_DELETED") {
+        if (body.taskId) {
+          syncStore.tasks = syncStore.tasks || [];
+          syncStore.tasks = syncStore.tasks.filter(t => t.id !== body.taskId);
+          updated = true;
+        }
+      }
+
+      if (action === "TASK_SUBMISSION_ADDED") {
+        if (body.taskId && body.submission) {
+          syncStore.tasks = syncStore.tasks || [];
+          const targetTask = syncStore.tasks.find(t => t.id === body.taskId);
+          if (targetTask) {
+            targetTask.submissions = targetTask.submissions || [];
+            const subIdx = targetTask.submissions.findIndex(s => s.id === body.submission.id || (s.studentEmail && s.studentEmail === body.submission.studentEmail));
+            if (subIdx === -1) targetTask.submissions.push(body.submission);
+            else targetTask.submissions[subIdx] = { ...targetTask.submissions[subIdx], ...body.submission };
+            updated = true;
+          }
+        }
+      }
+
+      // F) SYNC_PUSH ilə tapşırıqlar siyahısının ötürülməsi
+      if ((action === "SYNC_PUSH" || action === "SYNC_ALL") && Array.isArray(body.tasks)) {
+        syncStore.tasks = syncStore.tasks || [];
+        body.tasks.forEach(inTask => {
+          if (!inTask || !inTask.id) return;
+          const tIdx = syncStore.tasks.findIndex(t => t.id === inTask.id);
+          if (tIdx === -1) {
+            syncStore.tasks.unshift(inTask);
+            updated = true;
+          } else {
+            syncStore.tasks[tIdx] = { ...syncStore.tasks[tIdx], ...inTask };
+            updated = true;
+          }
+        });
+      }
+
       if (updated) {
         saveSyncStore(syncStore);
       }
@@ -572,6 +718,7 @@ module.exports = async function handler(req, res) {
         action: action || "SYNC",
         totalMembers: syncStore.members.length,
         totalApplications: syncStore.applications.length,
+        totalTasks: (syncStore.tasks || []).length,
         timestamp: now,
         signature: "SECURE_WCU_" + Math.random().toString(36).substring(2, 10).toUpperCase()
       });

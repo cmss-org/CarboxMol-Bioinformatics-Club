@@ -650,7 +650,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.11.v12_pending_students";
+const CURRENT_DATA_VERSION = "2026.10.11.v13_clean_purge";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -687,14 +687,18 @@ function purgeMockData(data) {
     "leyla məmmədova", "leyla mammadova",
     "rəşad əliyev", "rashad aliyev",
     "aytən quliyeva", "ayten quliyeva",
-    "kamran nəsirov", "kamran nasirov"
+    "kamran nəsirov", "kamran nasirov",
+    "test tələbə", "test telebe", "test student"
   ];
+  const mockEmails = ["test@wcu.edu.az", "test@test.com"];
   const mockAppIds = ["app-101", "app-102", "app-103", "app-104"];
 
   // 1. Tətbiqləri təmizlə
   if (Array.isArray(data.applications)) {
     data.applications = data.applications.filter(app => {
       if (mockAppIds.includes(app.id)) return false;
+      const lowerEmail = (app.email || "").toLowerCase();
+      if (mockEmails.includes(lowerEmail)) return false;
       const lowerName = (app.fullName || "").toLowerCase();
       if (mockNames.some(m => lowerName.includes(m))) return false;
       return true;
@@ -706,6 +710,8 @@ function purgeMockData(data) {
   // 2. Mock üzvləri təmizlə
   if (Array.isArray(data.members)) {
     data.members = data.members.filter(mem => {
+      const lowerEmail = (mem.email || "").toLowerCase();
+      if (mockEmails.includes(lowerEmail)) return false;
       const lowerName = (mem.fullName || "").toLowerCase();
       return !mockNames.some(m => lowerName.includes(m));
     });

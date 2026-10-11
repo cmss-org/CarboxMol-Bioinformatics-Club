@@ -390,12 +390,214 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.MembersPortal) {
         if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
         if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
+        if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
       }
       if (typeof updateAuthUI === "function") {
         updateAuthUI();
       }
     });
   }
+
+  // 3. Canlı Bulud SSE və Avtomatik Sinxronizasiya Şlüzü (Cross-Device Real-time SSE Sync)
+  function initRealtimeCloudSSE() {
+    if (typeof EventSource === "undefined") return;
+    try {
+      const sse = new EventSource("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/sse");
+      sse.onmessage = (event) => {
+        try {
+          const item = JSON.parse(event.data);
+          if (item && item.message) {
+            const payload = typeof item.message === "string" ? JSON.parse(item.message) : item.message;
+            if (!payload || !payload.action) return;
+
+            const data = getClubData();
+            let changed = false;
+
+            if (payload.action === "TASK_CREATED" || payload.action === "TASK_UPDATED") {
+              if (payload.task && payload.task.id) {
+                data.tasks = data.tasks || [];
+                const idx = data.tasks.findIndex(t => t.id === payload.task.id);
+                if (idx === -1) {
+                  data.tasks.unshift(payload.task);
+                } else {
+                  data.tasks[idx] = { ...data.tasks[idx], ...payload.task };
+                }
+                changed = true;
+
+                // Show notification if it's for current active member
+                const active = typeof getActiveMember === "function" ? getActiveMember() : null;
+                if (active) {
+                  const isForMe = !payload.task.assignedTo || payload.task.assignedTo === "all" || payload.task.assignedTo === active.id || payload.task.assignedTo === active.username;
+                  if (isForMe && payload.action === "TASK_CREATED") {
+                    showToast(`🔔 Sədrdən yeni tapşırıq: "${payload.task.title}"`, "info");
+                  }
+                }
+              }
+            } else if (payload.action === "TASK_DELETED") {
+              if (payload.taskId) {
+                data.tasks = data.tasks || [];
+                data.tasks = data.tasks.filter(t => t.id !== payload.taskId);
+                changed = true;
+              }
+            } else if (payload.action === "TASK_SUBMISSION_ADDED") {
+              if (payload.taskId && payload.submission) {
+                data.tasks = data.tasks || [];
+                const t = data.tasks.find(x => x.id === payload.taskId);
+                if (t) {
+                  t.submissions = t.submissions || [];
+                  const sIdx = t.submissions.findIndex(s => s.id === payload.submission.id || (s.studentEmail && s.studentEmail === payload.submission.studentEmail));
+                  if (sIdx === -1) t.submissions.push(payload.submission);
+                  else t.submissions[sIdx] = { ...t.submissions[sIdx], ...payload.submission };
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER") {
+              if (payload.application && payload.application.id) {
+                data.applications = data.applications || [];
+                const exists = data.applications.some(a => a.id === payload.application.id || (a.username && payload.application.username && a.username.toLowerCase() === payload.application.username.toLowerCase()));
+                if (!exists) {
+                  data.applications.unshift(payload.application);
+                  changed = true;
+                }
+              }
+              if (payload.member && payload.member.username) {
+                data.members = data.members || [];
+                const exists = data.members.some(m => m.id === payload.member.id || (m.username && m.username.toLowerCase() === payload.member.username.toLowerCase()));
+                if (!exists) {
+                  data.members.unshift(payload.member);
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "UPDATE_MEMBER_DOSSIER" || payload.action === "MEMBER_PROFILE_UPDATED") {
+              if (payload.member && payload.member.username) {
+                data.members = data.members || [];
+                const mIdx = data.members.findIndex(m => m.id === payload.member.id || (m.username && m.username.toLowerCase() === payload.member.username.toLowerCase()));
+                if (mIdx !== -1) {
+                  data.members[mIdx] = { ...data.members[mIdx], ...payload.member };
+                  changed = true;
+                }
+              }
+              if (payload.application && payload.application.id) {
+                data.applications = data.applications || [];
+                const aIdx = data.applications.findIndex(a => a.id === payload.application.id || (a.username && payload.application.username && a.username.toLowerCase() === payload.application.username.toLowerCase()));
+                if (aIdx !== -1) {
+                  data.applications[aIdx] = { ...data.applications[aIdx], ...payload.application };
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "DELETE_APPLICATION" || payload.action === "APPLICATION_DELETED") {
+              if (payload.appId) {
+                data.applications = (data.applications || []).filter(a => a.id !== payload.appId);
+                changed = true;
+              }
+              if (payload.memberId) {
+                data.members = (data.members || []).filter(m => m.id !== payload.memberId);
+                changed = true;
+              }
+            } else if (payload.action === "DELETE_MEMBER" || payload.action === "MEMBER_DELETED") {
+              if (payload.memberId) {
+                data.members = (data.members || []).filter(m => m.id !== payload.memberId);
+                changed = true;
+              }
+              if (payload.appId) {
+                data.applications = (data.applications || []).filter(a => a.id !== payload.appId);
+                changed = true;
+              }
+            }
+
+            if (changed) {
+              saveClubData(data);
+              if (window.PresidentPortal) {
+                PresidentPortal.renderMetrics();
+                PresidentPortal.renderApplicationsTable();
+                if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
+                if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+              }
+              if (window.MembersPortal) {
+                if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
+                if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
+                if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
+              }
+              if (typeof updateAuthUI === "function") updateAuthUI();
+            }
+          }
+        } catch (e) {}
+      };
+      sse.onerror = () => {
+        // SSE reconnects automatically by browser spec
+      };
+    } catch (e) {}
+  }
+  initRealtimeCloudSSE();
+
+  // Background Periodic Sync (15 saniyə)
+  setInterval(() => {
+    if (!document.hidden && navigator.onLine && typeof fetch === "function") {
+      fetch("/api/sync?action=GET_ALL")
+        .then(res => res.json())
+        .then(res => {
+          if (!res || !res.success) return;
+          const data = getClubData();
+          let changed = false;
+
+          if (Array.isArray(res.tasks)) {
+            data.tasks = data.tasks || [];
+            res.tasks.forEach(st => {
+              if (!st || !st.id) return;
+              const idx = data.tasks.findIndex(t => t.id === st.id);
+              if (idx === -1) {
+                data.tasks.unshift(st);
+                changed = true;
+              } else if (JSON.stringify(data.tasks[idx]) !== JSON.stringify(st)) {
+                data.tasks[idx] = { ...data.tasks[idx], ...st };
+                changed = true;
+              }
+            });
+          }
+
+          if (Array.isArray(res.applications)) {
+            data.applications = data.applications || [];
+            res.applications.forEach(sa => {
+              if (!sa || !sa.id) return;
+              const idx = data.applications.findIndex(a => a.id === sa.id);
+              if (idx === -1) {
+                data.applications.unshift(sa);
+                changed = true;
+              }
+            });
+          }
+
+          if (Array.isArray(res.members)) {
+            data.members = data.members || [];
+            res.members.forEach(sm => {
+              if (!sm || !sm.username) return;
+              const idx = data.members.findIndex(m => m.id === sm.id || (m.username && m.username.toLowerCase() === sm.username.toLowerCase()));
+              if (idx === -1) {
+                data.members.unshift(sm);
+                changed = true;
+              }
+            });
+          }
+
+          if (changed) {
+            saveClubData(data);
+            if (window.PresidentPortal) {
+              PresidentPortal.renderMetrics();
+              PresidentPortal.renderApplicationsTable();
+              if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
+              if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+            }
+            if (window.MembersPortal) {
+              if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
+              if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
+              if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
+            }
+            if (typeof updateAuthUI === "function") updateAuthUI();
+          }
+        })
+        .catch(() => {});
+    }
+  }, 15000);
 
   // Handle URL hash routing with strict authentication guard
   const initialHash = (window.location.hash || "").replace("#", "");

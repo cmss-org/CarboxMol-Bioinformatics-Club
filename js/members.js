@@ -1458,21 +1458,42 @@ const MembersPortal = {
 
     const member = typeof getActiveMember === "function" ? getActiveMember() : null;
 
+    if (member) {
+      tasks = tasks.filter(t => {
+        if (!t.assignedTo || t.assignedTo === "all") return true;
+        return t.assignedTo === member.id || t.assignedTo === member.username || (member.email && t.assignedTo === member.email);
+      });
+    }
+
     container.innerHTML = tasks.map(task => {
       const subs = task.submissions || [];
       // Əgər aktiv üzv daxil olubsa, onun öz həllini göstər
       const userSub = member ? subs.find(s => s.studentEmail === member.email || s.studentName === member.fullName) : null;
+      const isPersonal = task.assignedTo && task.assignedTo !== "all";
 
       return `
-        <div class="glass-panel p-6 rounded-3xl border border-slate-800 hover:border-teal-500/50 transition duration-300 flex flex-col justify-between space-y-5 group shadow-lg">
+        <div class="glass-panel p-6 rounded-3xl border transition duration-300 flex flex-col justify-between space-y-5 group shadow-lg ${
+          isPersonal ? 'bg-gradient-to-b from-amber-950/20 to-slate-900/90 border-amber-500/40 hover:border-amber-400' : 'border-slate-800 hover:border-teal-500/50'
+        }">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400 px-2.5 py-1 rounded-md bg-teal-950/80 border border-teal-800/60">
                 ${escapeHtml(task.category)}
               </span>
-              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                ${escapeHtml(task.difficulty || 'Orta')}
-              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${isPersonal ? `
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/50 flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-bullseye text-amber-400"></i> 🎯 Fərdi Tapşırıq (Sizin Üçün)
+                  </span>
+                ` : `
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 flex items-center gap-1">
+                    <i class="fa-solid fa-globe text-teal-400"></i> 🌐 Ümumi Klub
+                  </span>
+                `}
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  ${escapeHtml(task.difficulty || 'Orta')}
+                </span>
+              </div>
             </div>
 
             <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-teal-300 transition leading-snug">
@@ -1485,7 +1506,7 @@ const MembersPortal = {
 
             <div class="flex items-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800/60 flex-wrap">
               <span><i class="fa-regular fa-clock text-amber-400 mr-1.5"></i> Son Tarix: <strong class="text-slate-200">${escapeHtml(task.deadline)}</strong></span>
-              <span><i class="fa-solid fa-users text-teal-400 mr-1.5"></i> ${escapeHtml(task.targetGroup || 'Bütün Üzvlər')}</span>
+              <span><i class="fa-solid fa-users text-teal-400 mr-1.5"></i> ${isPersonal ? '<strong class="text-amber-300">🎯 Yalnız Sizin Panelə Təyin Edilib</strong>' : escapeHtml(task.targetGroup || 'Bütün Üzvlər')}</span>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
@@ -1776,8 +1797,9 @@ const MembersPortal = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "TASK_SUBMISSION",
+          action: "TASK_SUBMISSION_ADDED",
           taskId,
+          submission: newSub,
           studentName,
           solutionUrl
         })
@@ -1796,7 +1818,7 @@ const MembersPortal = {
 
     // Real-time broadcast
     if (window.SyncEngine) {
-      window.SyncEngine.broadcast("TASK_SUBMISSION_ADDED", { taskId, studentName });
+      window.SyncEngine.broadcast("TASK_SUBMISSION_ADDED", { taskId, submission: newSub, studentName });
     }
   },
 

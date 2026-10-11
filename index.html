@@ -395,7 +395,7 @@
                 <h4 class="text-base font-bold text-white">Açıq Üzvlük Qaydası</h4>
               </div>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Klub üzvlüyü Qərbi Kaspi Universitetinin bütün fakültə və kurslarında təhsil alan, bioinformatika, biologiya, genetika və proqramlaşdırmaya marağı olan <strong>hər bir tələbəsi üçün tam açıqdır</strong>.
+                Klub üzvlüyü Qərbi Kaspi Universiteti ilə yanaşı, Azərbaycanın və xarici ölkələrin bütün <strong>Universitetlərinin</strong> və <strong>Elmi-Tədqiqat İnstitutlarının</strong> (MBBİ, GEİ, Biofizika və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları üçün <strong>tam açıq və bərabərhüquqludur</strong>.
               </p>
               <div class="mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] text-slate-400">
                 <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Əvvəlcədən kodlaşdırma təcrübəsi tələb olunmur; öyrənmək və araşdırmaq istəyi kifayətdir.
@@ -2925,6 +2925,197 @@
     </div>
   </div>
 
+  <!-- 4.5. President Full Dossier Edit Modal (Unlimited Edit & Delete Authority) -->
+  <div id="presidentEditDossierModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-3xl max-w-3xl w-full max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/60 via-slate-900 to-teal-950/40 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 px-2 py-0.5 rounded bg-amber-950 border border-amber-800/60">Sədr İdarəetməsi</span>
+              <span class="text-[10px] font-semibold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">Limitsiz Redaktə Hüququ</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">Tələbə / Üzv Dossyesinin Tam Redaktəsi</h3>
+          </div>
+        </div>
+        <button onclick="PresidentPortal.closeEditDossierModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition" aria-label="Bağla">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable form) -->
+      <form id="presidentEditDossierForm" onsubmit="PresidentPortal.saveEditDossier(event)" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 text-xs">
+        <input type="hidden" id="pedTargetId" value="" />
+        <input type="hidden" id="pedTargetType" value="application" />
+
+        <!-- Info Notice -->
+        <div class="p-3.5 rounded-2xl bg-amber-950/40 border border-amber-800/60 flex items-center gap-3">
+          <i class="fa-solid fa-shield-halved text-amber-400 text-xl shrink-0"></i>
+          <p class="text-[11px] text-amber-200/90 leading-relaxed">
+            <strong>Sədr Səlahiyyəti:</strong> Bu pəncərədə tələbənin bütün məlumatlarını (ad, e-poçt, telefon, universitet, status, şifrə və s.) istədiyiniz vaxt limitsiz sayda dəyişə və ya tələbəni sistemdən tamamilə silə bilərsiniz.
+          </p>
+        </div>
+
+        <!-- Section 1: Basic Identity & Credentials -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 pb-1.5 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-amber-400"></i> 1. Şəxsi Məlumatlar və Giriş Məlumatları
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Ad, Soyad və Ata adı: *</label>
+              <input type="text" id="pedFullName" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Tələbə E-poçtu: *</label>
+              <input type="email" id="pedEmail" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-400 text-xs font-mono" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Əlaqə Nömrəsi (WhatsApp):</label>
+              <input type="tel" id="pedPhone" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-amber-400 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Login (@username): *</label>
+              <input type="text" id="pedUsername" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-cyan-300 font-mono font-bold focus:outline-none focus:border-amber-400 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Giriş Şifrəsi: *</label>
+              <input type="text" id="pedPassword" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: University & Academic -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-400 pb-1.5 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-teal-400"></i> 2. Ali Təhsil / Elmi-Tədqiqat İnstitutu və Fakültə
+          </h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Universitet / Elmi-Tədqiqat İnstitutu: *</label>
+            <select id="pedFaculty" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs">
+              <!-- Reuses options from template or populated dynamically -->
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1">İxtisas: *</label>
+              <input type="text" id="pedMajor" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Kurs:</label>
+              <select id="pedCourse" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs">
+                <option value="I Kurs">I Kurs</option>
+                <option value="II Kurs">II Kurs</option>
+                <option value="III Kurs">III Kurs</option>
+                <option value="IV Kurs">IV Kurs</option>
+                <option value="Magistrant I">Magistrant (I kurs)</option>
+                <option value="Magistrant II">Magistrant (II kurs)</option>
+                <option value="Doktorant">Doktorant</option>
+                <option value="Elmi Tədqiqatçı">Elmi Tədqiqatçı</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">ÜOMG (GPA):</label>
+              <input type="text" id="pedGpa" placeholder="məs: 88.5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Tədris Dili:</label>
+              <select id="pedStudyLang" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs">
+                <option value="Azərbaycan bölməsi">Azərbaycan bölməsi</option>
+                <option value="İngilis bölməsi">İngilis bölməsi</option>
+                <option value="Rus bölməsi">Rus bölməsi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Proqramlaşdırma Səviyyəsi:</label>
+              <select id="pedProgrammingSkill" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-teal-400 text-xs">
+                <option value="Heç bilmirəm (Sıfırdan öyrənmək istəyirəm)">Heç bilmirəm (Sıfırdan öyrənmək)</option>
+                <option value="Başlanğıc (Baza sintaksis)">Başlanğıc (Baza sintaksis)</option>
+                <option value="Orta səviyyə (Python, R skriptləri)">Orta səviyyə (Python, R)</option>
+                <option value="Yaxşı / İrəli (OOP, Alqoritmlər, Data Analiz)">Yaxşı / İrəli</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Status & Leadership Role -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 pb-1.5 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-user-gear text-cyan-400"></i> 3. Klub Statusu və Vəzifəsi
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Müraciət / Üzvlük Statusu: *</label>
+              <select id="pedStatus" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-cyan-400 text-xs font-semibold">
+                <option value="Gözləyir">Gözləyir (Müraciət Nəzərdən Keçirilir)</option>
+                <option value="Təsdiqləndi">Təsdiqləndi / Aktiv (Klub Üzvü)</option>
+                <option value="Rədd edildi">Rədd edildi (İmtina)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Klubdakı Rolu / Maraq:</label>
+              <select id="pedRoleInterest" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-cyan-400 text-xs">
+                <option value="Aktiv Tələbə / İştirakçı">Aktiv Tələbə / İştirakçı</option>
+                <option value="Tədqiqatçı / Layihə İştirakçısı">Tədqiqatçı / Layihə İştirakçısı</option>
+                <option value="Texniki Dəstək / Data Analitik">Texniki Dəstək / Data Analitik</option>
+                <option value="Təşkilatçı / Koordinator">Təşkilatçı / Koordinator</option>
+                <option value="Mentor / Təlimçi">Mentor / Təlimçi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Həftəlik Ayıracağı Vaxt:</label>
+              <select id="pedWeeklyTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-cyan-400 text-xs">
+                <option value="Həftədə 2–4 saat">Həftədə 2–4 saat</option>
+                <option value="Həftədə 4–6 saat">Həftədə 4–6 saat</option>
+                <option value="Həftədə 6–8 saat">Həftədə 6–8 saat</option>
+                <option value="Həftədə 10+ saat">Həftədə 10+ saat</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Sədrin Rəsmi Qeydləri (Admin Notes):</label>
+            <input type="text" id="pedAdminNotes" placeholder="Sədr qeydi..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-cyan-400 text-xs" />
+          </div>
+        </div>
+
+        <!-- Section 4: Motivation & Goals -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 pb-1.5 border-b border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots text-slate-400"></i> 4. Motivasiya və Məqsəd
+          </h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Motivasiya:</label>
+            <textarea id="pedMotivation" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white focus:outline-none focus:border-slate-500 text-xs"></textarea>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 sticky bottom-0 bg-slate-900/95 py-2">
+          <button type="button" onclick="PresidentPortal.deleteFromEditModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-950/90 hover:bg-red-900 text-red-300 hover:text-white border border-red-700/80 font-bold text-xs flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-trash-can text-red-400"></i> Bu Şəxsi / Müraciəti Tam Sil
+          </button>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button type="button" onclick="PresidentPortal.closeEditDossierModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+              Ləğv Et
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-teal-500 hover:from-amber-400 hover:to-teal-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg transition">
+              <i class="fa-solid fa-check-double"></i> Yadda Saxla (Dərhal Tətbiq Et)
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 5. President Task Create / Edit Modal -->
   <div id="presidentTaskModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
     <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -2987,6 +3178,23 @@
               <option value="Arxiv">Arxiv</option>
             </select>
           </div>
+        </div>
+
+        <!-- Tapşırığın Təyin Olunacağı Şəxs (Hamısına və ya Fərdi Üzvə) -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/30 to-slate-950 border border-amber-500/30 space-y-1.5">
+          <label class="block text-amber-300 font-bold text-xs flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-user-check text-amber-400"></i> Tapşırıq Təyinatı (Kimin Panelinə Göndərilsin): *
+            </span>
+            <span class="text-[10px] text-slate-400 font-normal">Hamısına və ya Seçilmiş Fərdi Üzvə</span>
+          </label>
+          <select id="taskModalAssignedTo" onchange="PresidentPortal.onTaskAssignedToChange(this.value)" class="w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-white font-medium focus:outline-none focus:border-amber-400 text-xs">
+            <option value="all">🌐 Bütün Klub Üzvlərinə (Hamısına Açıq Ümumi Tapşırıq)</option>
+            <!-- Dinamik olaraq bütün aktiv klub üzvləri yüklənəcək -->
+          </select>
+          <p id="taskModalAssignedInfo" class="text-[11px] text-slate-400 italic">
+            Bu seçimlə tapşırıq klubun bütün üzvlərinin panelində ümumi laboratoriya tapşırığı kimi dərc olunacaq.
+          </p>
         </div>
 
         <div>

@@ -43,7 +43,7 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 | Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
 | :--- | :--- | :--- |
 | **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
-| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
+| **Klub Üzvləri (Members)** | **Universitet və Elmi-Tədqiqat İnstitutu Tələbələri & Tədqiqatçıları** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
 
 ---
 
@@ -56,8 +56,8 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ## 🤝 Necə Qoşulmaq Olar?
 
-1. Qərbi Kaspi Universitetinin istənilən ixtisasında təhsil alan tələbələr müraciət edə bilər.
-2. [docs/05_Uzvluk_Formasi.md](docs/05_Uzvluk_Formasi.md) faylındakı anket linki vasitəsilə qeydiyyatdan keçin.
+1. Qərbi Kaspi Universiteti ilə yanaşı, Azərbaycanın və xarici ölkələrin bütün **Universitetlərinin** (BDU, ATU, ADNSU, ADA, BMU və s.) və **Elmi-Tədqiqat İnstitutlarının** (MBBİ, GEİ, Biofizika və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları tamhüquqlu üzv ola bilər.
+2. [docs/05_Uzvluk_Formasi.md](docs/05_Uzvluk_Formasi.md) faylındakı anket linki və ya veb-sayt üzərindən canlı qeydiyyatdan keçin.
 3. Həm proqramlaşdırma bilməyən biologiya tələbələri, həm də biologiya bilməyən İT tələbələri üçün xüsusi mentorluq təşkil olunur!
 
 ---

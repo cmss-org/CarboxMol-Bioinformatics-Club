@@ -31,7 +31,7 @@ Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin
 ---
 
 #### 2. Klub Üzvləri (Members)
-* **Tərkib:** Qərbi Kaspi Universitetinin Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları və digər maraqlı ixtisaslarında təhsil alan tələbələr.
+* **Tərkib və Geniş Əhatə Dairəsi:** Klub açıq və inteqrativ elmi platformadır. Kluba təkcə Qərbi Kaspi Universitetinin (WCU) tələbələri deyil, eyni zamanda Azərbaycanın və beynəlxalq səviyyədə bütün **Universitetlərinin** (BDU, ATU, ADNSU, ADA, BMU, Xəzər Universiteti və digər ali məktəblər) və **Elmi-Tədqiqat İnstitutlarının** (Molekulyar Biologiya və Biotexnologiyalar İnstitutu - AR ETN MBBİ, Genetik Ehtiyatlar İnstitutu, Biofizika İnstitutu, Fiziologiya İnstitutu və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları tamhüquqlu və bərabərhüquqlu üzv qismində qoşula, layihələrdə iştirak edə bilərlər.
 * **İştirak Hüququ:** Klubun təşkil etdiyi bütün açıq dərslərdə, laboratoriya vörkşoplarında, elmi seminarlarda və "Journal Club" məqalə müzakirələrində iştirak edirlər.
 * **Təşəbbüskarlıq və Layihələr:** Fərdi və ya qrup şəklində bioinformatika, data analizi və elmi modelləşdirmə layihələri irəli sürə, hakaton komandalarında yer ala bilərlər.
 * **Təşkilati Dəstək:** Tədbirlərin təşkilində, texniki təminatda, dizayn və ya təbliğat işlərində fəal şəkildə dəstək göstərirlər.

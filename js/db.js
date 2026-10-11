@@ -250,6 +250,30 @@ class ClubDatabaseEngine {
     }
   }
 
+  // Üzvü IndexedDB-dən sil
+  async deleteMember(memberId) {
+    if (!memberId || !this.db) return;
+    try {
+      const tx = this.db.transaction(["members"], "readwrite");
+      tx.objectStore("members").delete(memberId);
+      console.log(`[ClubDatabase] Üzv ${memberId} IndexedDB bazasından silindi.`);
+    } catch (e) {
+      console.warn("[ClubDatabase] deleteMember IndexedDB xətası:", e);
+    }
+  }
+
+  // Müraciəti IndexedDB-dən sil
+  async deleteApplication(appId) {
+    if (!appId || !this.db) return;
+    try {
+      const tx = this.db.transaction(["applications"], "readwrite");
+      tx.objectStore("applications").delete(appId);
+      console.log(`[ClubDatabase] Müraciət ${appId} IndexedDB bazasından silindi.`);
+    } catch (e) {
+      console.warn("[ClubDatabase] deleteApplication IndexedDB xətası:", e);
+    }
+  }
+
   // Tam verilənlər bazasının JSON nüsxəsini çıxart (Export / Backup)
   exportBackup() {
     if (typeof getClubData === "function") {

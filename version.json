@@ -1,6 +1,6 @@
 {
-  "version": "1.5.9",
-  "build": "20261011-1645",
-  "timestamp": 1791722700000,
-  "description": "WCU Bioinformatika Klubu - Geniş ekran və noutbuklar üçün tam adaptiv (responsive) naviqasiya zolağı (navbar), sola yönəldilmiş loqo və tam görünən Çıxış düyməsi"
+  "version": "1.6.0",
+  "build": "20261011-1725",
+  "timestamp": 1791725100000,
+  "description": "WCU Bioinformatika Klubu v1.6.0 - Sədr və Üzv panelləri arasında ikiqat canlı sinxronizasiya (SSE & BroadcastChannel), fərdi və ümumi tapşırıq təyinatı, test tələbəsinin tam təmizlənməsi və bütün universitet/institutların əhatə olunması"
 }

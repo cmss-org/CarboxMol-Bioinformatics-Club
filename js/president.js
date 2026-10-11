@@ -128,6 +128,9 @@ const PresidentPortal = {
               <button onclick="PresidentPortal.viewAppDetail('${app.id}')" title="Ətraflı Bax" class="p-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition text-xs flex items-center gap-1 font-medium">
                 <i class="fa-solid fa-eye"></i> <span class="hidden xl:inline">Bax</span>
               </button>
+              <button onclick="PresidentPortal.openEditDossierModal('${app.id}', 'application')" title="Müraciət Dossyesini Limitsiz Redaktə Et" class="p-1.5 px-2 rounded-lg bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 transition text-xs flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-user-pen"></i> <span class="hidden xl:inline">Redaktə</span>
+              </button>
               <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi')" title="Təsdiq Et (Qəbul)" class="p-1.5 px-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/60 transition text-xs flex items-center gap-1 font-semibold">
                 <i class="fa-solid fa-check"></i> <span class="hidden xl:inline">Təsdiq</span>
               </button>
@@ -136,6 +139,9 @@ const PresidentPortal = {
               </button>
               <button onclick="PresidentPortal.updateStatus('${app.id}', 'Rədd edildi')" title="İmtina Et (Rədd)" class="p-1.5 px-2 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-400 border border-rose-800/60 transition text-xs flex items-center gap-1 font-semibold">
                 <i class="fa-solid fa-xmark"></i> <span class="hidden xl:inline">İmtina</span>
+              </button>
+              <button onclick="PresidentPortal.deleteApplication('${app.id}')" title="Müraciəti Tamamilə Sil" class="p-1.5 px-2 rounded-lg bg-red-950/90 hover:bg-red-900 text-red-400 hover:text-white border border-red-800/80 transition text-xs flex items-center gap-1 font-bold">
+                <i class="fa-solid fa-trash-can"></i> <span class="hidden xl:inline">Sil</span>
               </button>
             </div>
           </td>
@@ -727,11 +733,22 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-800/60">
                 ${task.category}
               </span>
-              <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${
-                task.status === 'Aktiv' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'
-              }">
-                ${task.status}
-              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${task.assignedTo && task.assignedTo !== 'all' ? `
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1" title="Fərdi olaraq yalnız bu üzvün panelinə göndərilib">
+                    <i class="fa-solid fa-bullseye text-amber-400"></i> Fərdi: <strong>${escapeHtml(task.assignedToName || 'Xüsusi Üzv')}</strong>
+                  </span>
+                ` : `
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center gap-1" title="Bütün klub üzvlərinin panelində görünür">
+                    <i class="fa-solid fa-globe text-teal-400"></i> Hamısına (Açıq)
+                  </span>
+                `}
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                  task.status === 'Aktiv' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'
+                }">
+                  ${task.status}
+                </span>
+              </div>
             </div>
 
             <h4 class="text-base font-bold text-white leading-snug">${escapeHtml(task.title)}</h4>
@@ -782,6 +799,40 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     }).join("");
   },
 
+  populateTaskAssignedToOptions(selectedVal = "all") {
+    const select = document.getElementById("taskModalAssignedTo");
+    if (!select) return;
+
+    const data = getClubData();
+    const members = (data.members || []).filter(m => m.status === "Aktiv" || !m.status);
+
+    let html = `<option value="all">🌐 Bütün Klub Üzvlərinə (Hamısına Açıq Ümumi Tapşırıq)</option>`;
+    members.forEach(m => {
+      const isSelected = (selectedVal === m.id || selectedVal === m.username || selectedVal === m.email) ? "selected" : "";
+      const inst = m.faculty || m.major || "WCU";
+      html += `<option value="${m.id}" ${isSelected}>👤 ${escapeHtml(m.fullName)} (@${escapeHtml(m.username)}) - ${escapeHtml(inst)}</option>`;
+    });
+
+    select.innerHTML = html;
+    select.value = selectedVal || "all";
+    this.onTaskAssignedToChange(select.value);
+  },
+
+  onTaskAssignedToChange(val) {
+    const info = document.getElementById("taskModalAssignedInfo");
+    if (!info) return;
+    if (val === "all") {
+      info.innerHTML = `🌐 Bu seçimlə tapşırıq klubun <strong>bütün üzvlərinin</strong> panelində ümumi laboratoriya tapşırığı kimi dərc olunacaq.`;
+      info.className = "text-[11px] text-teal-400 italic";
+    } else {
+      const data = getClubData();
+      const target = (data.members || []).find(m => m.id === val || m.username === val);
+      const name = target ? target.fullName : "Seçilmiş Üzv";
+      info.innerHTML = `🎯 <strong>Fərdi Təyinat:</strong> Bu tapşırıq YALNIZ <strong>${escapeHtml(name)}</strong> şəxsinin üzv panelində xüsusi fərdi nişanla görünəcək və yalnız o təhvil verə biləcək.`;
+      info.className = "text-[11px] text-amber-300 font-medium";
+    }
+  },
+
   openCreateTaskModal() {
     const modal = document.getElementById("presidentTaskModal");
     const form = document.getElementById("presidentTaskForm");
@@ -793,6 +844,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     this.currentUploadedDoc = null;
     this.currentUploadedVideo = null;
     this.currentUploadedImage = null;
+
+    this.populateTaskAssignedToOptions("all");
 
     const docPreview = document.getElementById("taskModalDocPreview");
     if (docPreview) docPreview.classList.add("hidden");
@@ -815,6 +868,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     this.currentUploadedDoc = task.document || null;
     this.currentUploadedVideo = null;
     this.currentUploadedImage = null;
+
+    this.populateTaskAssignedToOptions(task.assignedTo || "all");
 
     document.getElementById("taskModalId").value = task.id;
     document.getElementById("taskModalTitle").value = task.title || "";
@@ -934,6 +989,16 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       }
     }
 
+    // Assignment targeting (Hamısına və ya Fərdi Üzvə)
+    const assignedTo = (document.getElementById("taskModalAssignedTo") ? document.getElementById("taskModalAssignedTo").value : "all") || "all";
+    let assignedToName = "Bütün Klub Üzvləri";
+    if (assignedTo !== "all") {
+      const assignedMem = (data.members || []).find(m => m.id === assignedTo || m.username === assignedTo);
+      assignedToName = assignedMem ? assignedMem.fullName : "Seçilmiş Üzv";
+    }
+
+    let finalTask = null;
+
     if (taskId) {
       const existing = data.tasks.find(t => t.id === taskId);
       if (existing) {
@@ -942,6 +1007,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         existing.difficulty = difficulty;
         existing.deadline = deadline;
         existing.targetGroup = targetGroup;
+        existing.assignedTo = assignedTo;
+        existing.assignedToName = assignedToName;
         existing.status = status;
         existing.summary = summary;
         existing.instructions = instructions;
@@ -956,8 +1023,9 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         existing.starterCode = starterCode;
         existing.resourceLink = resourceLink;
         existing.resourceName = resourceName;
+        finalTask = existing;
       }
-      showToast("Tapşırıq uğurla yeniləndi!", "success");
+      showToast("Tapşırıq uğurla yeniləndi və sinxronlaşdırıldı!", "success");
     } else {
       const newTask = {
         id: "task-" + Date.now(),
@@ -966,6 +1034,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         difficulty,
         deadline,
         targetGroup,
+        assignedTo,
+        assignedToName,
         status,
         summary,
         instructions,
@@ -983,7 +1053,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         submissions: []
       };
       data.tasks.unshift(newTask);
-      showToast("Yeni tapşırıq uğurla dərc edildi və tələbələrə təqdim olundu!", "success");
+      finalTask = newTask;
+      showToast("Yeni tapşırıq uğurla dərc edildi və təyin olunmuş üzv panelinə canlı göndərildi!", "success");
     }
 
     this.currentUploadedDoc = null;
@@ -991,6 +1062,29 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     this.currentUploadedImage = null;
 
     saveClubData(data);
+    if (window.ClubDatabase) {
+      window.ClubDatabase.setSetting("tasks", data.tasks);
+    }
+
+    // 1. Cross-Tab & PWA Real-time Broadcast
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast(taskId ? "TASK_UPDATED" : "TASK_CREATED", {
+        task: finalTask,
+        tasks: data.tasks
+      });
+    }
+
+    // 2. Cloud Serverless & ntfy Bus Real-time Sync
+    fetch("/api/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: taskId ? "TASK_UPDATED" : "TASK_CREATED",
+        task: finalTask,
+        tasks: data.tasks
+      })
+    }).catch(err => console.warn("[PresidentPortal] Task cloud push bildirişi:", err));
+
     this.renderMetrics();
     this.renderTasksList();
     if (window.MembersPortal && window.MembersPortal.renderTasks) {
@@ -1006,12 +1100,32 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     const data = getClubData();
     data.tasks = (data.tasks || []).filter(t => t.id !== taskId);
     saveClubData(data);
+    if (window.ClubDatabase) {
+      window.ClubDatabase.setSetting("tasks", data.tasks);
+    }
+
+    // 1. Cross-Tab & PWA Real-time Broadcast
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("TASK_DELETED", { taskId, tasks: data.tasks });
+    }
+
+    // 2. Cloud Serverless & ntfy Bus Real-time Sync
+    fetch("/api/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "TASK_DELETED",
+        taskId,
+        tasks: data.tasks
+      })
+    }).catch(err => console.warn("[PresidentPortal] Task cloud delete bildirişi:", err));
+
     this.renderMetrics();
     this.renderTasksList();
     if (window.MembersPortal && window.MembersPortal.renderTasks) {
       window.MembersPortal.renderTasks();
     }
-    showToast("Tapşırıq silindi.", "info");
+    showToast("Tapşırıq silindi və sinxronlaşdırıldı.", "info");
   },
 
   openTaskSubmissionsModal(taskId) {
@@ -1239,6 +1353,9 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         </td>
         <td class="py-3 px-4 text-right">
           <div class="inline-flex gap-1.5">
+            <button onclick="PresidentPortal.openEditDossierModal('${m.id}', 'member')" title="Üzvün Bütün Məlumatlarını Limitsiz Redaktə Et (Sədr Hüququ)" class="p-1.5 rounded-lg bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 transition">
+              <i class="fa-solid fa-user-pen"></i>
+            </button>
             <button onclick="PresidentPortal.openEditMemberPhotoModal('${m.id}')" title="Üzvün Profil Şəklini Yenilə / Dəyiş" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 transition">
               <i class="fa-solid fa-camera"></i>
             </button>
@@ -1387,19 +1504,304 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_STATUS_CHANGED", { memberId });
   },
 
+  deleteApplication(appId) {
+    const data = getClubData();
+    const app = (data.applications || []).find(a => a.id === appId);
+    if (!app) return;
+
+    if (!confirm(`"${app.fullName}" adlı namizədin müraciətini və əlaqəli məlumatlarını sistemdən tamamilə silmək istədiyinizə əminsiniz?`)) return;
+
+    // 1. data.applications-dan sil
+    data.applications = (data.applications || []).filter(a => a.id !== appId);
+
+    // 2. data.members-də əlaqəli üzv varsa, onu da sil
+    const member = (data.members || []).find(m => 
+      m.id === app.memberId || 
+      (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+      (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+    );
+    const memberId = member ? member.id : null;
+    if (memberId) {
+      data.members = (data.members || []).filter(m => m.id !== memberId);
+      if (window.ClubDatabase && typeof window.ClubDatabase.deleteMember === "function") {
+        window.ClubDatabase.deleteMember(memberId);
+      }
+    }
+
+    if (window.ClubDatabase && typeof window.ClubDatabase.deleteApplication === "function") {
+      window.ClubDatabase.deleteApplication(appId);
+    }
+
+    saveClubData(data);
+    this.renderApplicationsTable();
+    this.renderMembersAccountsTable();
+    this.renderMetrics();
+    showToast(`"${app.fullName}" müraciəti sistemdən tamamilə silindi!`, "info");
+
+    if (window.SyncEngine) window.SyncEngine.broadcast("APPLICATION_DELETED", { appId, memberId });
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "DELETE_APPLICATION",
+          appId,
+          memberId,
+          timestamp: Date.now()
+        })
+      }).catch(e => console.warn("Delete application sync warning:", e));
+    } catch (e) {}
+  },
+
   deleteMember(memberId) {
     const data = getClubData();
     const member = (data.members || []).find(m => m.id === memberId);
     if (!member) return;
 
-    if (!confirm(`"${member.fullName}" üzvünü silmək istədiyinizə əminsiniz?`)) return;
+    if (!confirm(`"${member.fullName}" üzvünü və əlaqəli bütün müraciət məlumatlarını sistemdən tamamilə silmək istədiyinizə əminsiniz?`)) return;
 
     data.members = (data.members || []).filter(m => m.id !== memberId);
+
+    let appId = null;
+    data.applications = (data.applications || []).filter(a => {
+      if (
+        a.memberId === memberId ||
+        (a.username && member.username && a.username.toLowerCase() === member.username.toLowerCase()) ||
+        (a.email && member.email && a.email.toLowerCase() === member.email.toLowerCase())
+      ) {
+        appId = a.id;
+        return false;
+      }
+      return true;
+    });
+
+    if (window.ClubDatabase) {
+      if (typeof window.ClubDatabase.deleteMember === "function") window.ClubDatabase.deleteMember(memberId);
+      if (appId && typeof window.ClubDatabase.deleteApplication === "function") window.ClubDatabase.deleteApplication(appId);
+    }
+
     saveClubData(data);
     this.renderMembersAccountsTable();
+    this.renderApplicationsTable();
     this.renderMetrics();
-    showToast("Üzv silindi.", "info");
-    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_DELETED", { memberId });
+    showToast(`"${member.fullName}" üzvü sistemdən silindi.`, "info");
+
+    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_DELETED", { memberId, appId });
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "DELETE_MEMBER",
+          memberId,
+          appId,
+          timestamp: Date.now()
+        })
+      }).catch(e => console.warn("Delete member sync warning:", e));
+    } catch (e) {}
+  },
+
+  openEditDossierModal(id, type = "application") {
+    const data = getClubData();
+    let app = null;
+    let member = null;
+
+    if (type === "member") {
+      member = (data.members || []).find(m => m.id === id);
+      if (member) {
+        app = (data.applications || []).find(a => 
+          a.memberId === member.id || 
+          (a.username && member.username && a.username.toLowerCase() === member.username.toLowerCase()) ||
+          (a.email && member.email && a.email.toLowerCase() === member.email.toLowerCase())
+        );
+      }
+    } else {
+      app = (data.applications || []).find(a => a.id === id);
+      if (app) {
+        member = (data.members || []).find(m => 
+          m.id === app.memberId || 
+          (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+          (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+        );
+      }
+    }
+
+    const item = app || member;
+    if (!item) {
+      showToast("Məlumat tapılmadı!", "error");
+      return;
+    }
+
+    // Clone university/institute options from appFaculty if pedFaculty is empty
+    const pedFacultySelect = document.getElementById("pedFaculty");
+    const sourceSelect = document.getElementById("appFaculty") || document.getElementById("mepFaculty");
+    if (pedFacultySelect && sourceSelect && pedFacultySelect.options.length <= 1) {
+      pedFacultySelect.innerHTML = sourceSelect.innerHTML;
+    }
+
+    document.getElementById("pedTargetId").value = id;
+    document.getElementById("pedTargetType").value = type;
+    document.getElementById("pedFullName").value = item.fullName || "";
+    document.getElementById("pedEmail").value = item.email || "";
+    document.getElementById("pedPhone").value = item.phone || "";
+    document.getElementById("pedUsername").value = (item.username || "").replace(/^@/, "");
+    document.getElementById("pedPassword").value = item.password || (member ? member.password : "") || "wcu2026";
+    if (pedFacultySelect) pedFacultySelect.value = item.faculty || "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi";
+    document.getElementById("pedMajor").value = item.major || "";
+    document.getElementById("pedCourse").value = item.course || "III Kurs";
+    document.getElementById("pedGpa").value = item.gpa || "";
+    document.getElementById("pedStudyLang").value = item.studyLang || "Azərbaycan bölməsi";
+    document.getElementById("pedProgrammingSkill").value = item.programmingSkill || "Baza səviyyə (Python)";
+    document.getElementById("pedStatus").value = item.status === "Aktiv" ? "Təsdiqləndi" : (item.status || "Gözləyir");
+    document.getElementById("pedRoleInterest").value = item.roleInterest || "Aktiv Tələbə / İştirakçı";
+    document.getElementById("pedWeeklyTime").value = item.weeklyTime || "Həftədə 4–6 saat";
+    document.getElementById("pedAdminNotes").value = item.adminNotes || "";
+    document.getElementById("pedMotivation").value = item.motivation || "";
+
+    const modal = document.getElementById("presidentEditDossierModal");
+    if (modal) modal.classList.remove("hidden");
+  },
+
+  closeEditDossierModal() {
+    const modal = document.getElementById("presidentEditDossierModal");
+    if (modal) modal.classList.add("hidden");
+  },
+
+  deleteFromEditModal() {
+    const targetId = document.getElementById("pedTargetId").value;
+    const targetType = document.getElementById("pedTargetType").value;
+    this.closeEditDossierModal();
+    if (targetType === "member") {
+      this.deleteMember(targetId);
+    } else {
+      this.deleteApplication(targetId);
+    }
+  },
+
+  saveEditDossier(event) {
+    if (event) event.preventDefault();
+
+    const targetId = document.getElementById("pedTargetId").value;
+    const targetType = document.getElementById("pedTargetType").value;
+
+    const fullName = document.getElementById("pedFullName").value.trim();
+    const email = document.getElementById("pedEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("pedPhone").value.trim();
+    const username = document.getElementById("pedUsername").value.trim().replace(/^@/, "").toLowerCase();
+    const password = document.getElementById("pedPassword").value.trim();
+    const faculty = document.getElementById("pedFaculty").value;
+    const major = document.getElementById("pedMajor").value.trim();
+    const course = document.getElementById("pedCourse").value;
+    const gpa = document.getElementById("pedGpa").value.trim();
+    const studyLang = document.getElementById("pedStudyLang").value;
+    const programmingSkill = document.getElementById("pedProgrammingSkill").value;
+    const rawStatus = document.getElementById("pedStatus").value;
+    const roleInterest = document.getElementById("pedRoleInterest").value;
+    const weeklyTime = document.getElementById("pedWeeklyTime").value;
+    const adminNotes = document.getElementById("pedAdminNotes").value.trim();
+    const motivation = document.getElementById("pedMotivation").value.trim();
+
+    const data = getClubData();
+    data.applications = data.applications || [];
+    data.members = data.members || [];
+
+    // Find application and member
+    let app = null;
+    let member = null;
+
+    if (targetType === "member") {
+      member = data.members.find(m => m.id === targetId);
+      if (member) {
+        app = data.applications.find(a => 
+          a.memberId === member.id || 
+          (a.username && member.username && a.username.toLowerCase() === member.username.toLowerCase()) ||
+          (a.email && member.email && a.email.toLowerCase() === member.email.toLowerCase())
+        );
+      }
+    } else {
+      app = data.applications.find(a => a.id === targetId);
+      if (app) {
+        member = data.members.find(m => 
+          m.id === app.memberId || 
+          (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+          (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+        );
+      }
+    }
+
+    const appStatus = rawStatus;
+    const memberStatus = rawStatus === "Təsdiqləndi" || rawStatus === "Qəbul Edildi" ? "Aktiv" : rawStatus;
+
+    if (app) {
+      app.fullName = fullName;
+      app.email = email;
+      app.phone = phone;
+      app.username = username;
+      app.password = password;
+      app.faculty = faculty;
+      app.major = major;
+      app.course = course;
+      app.gpa = gpa;
+      app.studyLang = studyLang;
+      app.programmingSkill = programmingSkill;
+      app.status = appStatus;
+      app.roleInterest = roleInterest;
+      app.weeklyTime = weeklyTime;
+      app.adminNotes = adminNotes;
+      if (motivation) app.motivation = motivation;
+      app.lastEditedByAdminAt = new Date().toISOString();
+    }
+
+    if (member) {
+      member.fullName = fullName;
+      member.email = email;
+      member.phone = phone;
+      member.username = username;
+      member.password = password;
+      member.faculty = faculty;
+      member.major = major;
+      member.course = course;
+      member.gpa = gpa;
+      member.studyLang = studyLang;
+      member.programmingSkill = programmingSkill;
+      member.status = memberStatus;
+      member.roleInterest = roleInterest;
+      member.weeklyTime = weeklyTime;
+      member.adminNotes = adminNotes;
+      if (motivation) member.motivation = motivation;
+      member.lastEditedByAdminAt = new Date().toISOString();
+
+      if (window.ClubDatabase && typeof window.ClubDatabase.provisionMember === "function") {
+        window.ClubDatabase.provisionMember(member);
+      }
+    }
+
+    saveClubData(data);
+    this.closeEditDossierModal();
+    this.renderApplicationsTable();
+    this.renderMembersAccountsTable();
+    this.renderMetrics();
+    showToast(`"${fullName}" məlumatları Sədr tərəfindən uğurla yeniləndi!`, "success");
+
+    // Canlı yayım və bulud sinxronizasiyası
+    const syncPayload = {
+      action: "UPDATE_MEMBER_DOSSIER",
+      application: app,
+      member: member,
+      timestamp: Date.now()
+    };
+
+    if (window.SyncEngine) window.SyncEngine.broadcast("UPDATE_MEMBER_DOSSIER", syncPayload);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(syncPayload)
+      }).catch(e => console.warn("Admin dossier update sync warning:", e));
+    } catch (e) {}
   },
 
   // ==========================================
@@ -1467,6 +1869,21 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   updatedCount++;
                   newIncomingNames.push(serverApp.fullName);
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
+                }
+              });
+            }
+
+            // C) Tapşırıqlar
+            if (Array.isArray(result.tasks)) {
+              data.tasks = data.tasks || [];
+              result.tasks.forEach((serverTask) => {
+                if (!serverTask || !serverTask.id) return;
+                const idx = data.tasks.findIndex(t => t.id === serverTask.id);
+                if (idx === -1) {
+                  data.tasks.unshift(serverTask);
+                  updatedCount++;
+                } else {
+                  data.tasks[idx] = { ...data.tasks[idx], ...serverTask };
                 }
               });
             }
@@ -1552,6 +1969,33 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   }
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedMem);
                 }
+              } else if (payload && (payload.action === "TASK_CREATED" || payload.action === "TASK_UPDATED")) {
+                if (payload.task && payload.task.id) {
+                  data.tasks = data.tasks || [];
+                  const tIdx = data.tasks.findIndex(t => t.id === payload.task.id);
+                  if (tIdx === -1) {
+                    data.tasks.unshift(payload.task);
+                    updatedCount++;
+                  } else {
+                    data.tasks[tIdx] = { ...data.tasks[tIdx], ...payload.task };
+                    updatedCount++;
+                  }
+                }
+              } else if (payload && payload.action === "TASK_DELETED" && payload.taskId) {
+                data.tasks = data.tasks || [];
+                const bLen = data.tasks.length;
+                data.tasks = data.tasks.filter(t => t.id !== payload.taskId);
+                if (data.tasks.length !== bLen) updatedCount++;
+              } else if (payload && payload.action === "TASK_SUBMISSION_ADDED" && payload.taskId && payload.submission) {
+                data.tasks = data.tasks || [];
+                const targetTask = data.tasks.find(t => t.id === payload.taskId);
+                if (targetTask) {
+                  targetTask.submissions = targetTask.submissions || [];
+                  const sIdx = targetTask.submissions.findIndex(s => s.id === payload.submission.id || (s.studentEmail && s.studentEmail === payload.submission.studentEmail));
+                  if (sIdx === -1) targetTask.submissions.push(payload.submission);
+                  else targetTask.submissions[sIdx] = { ...targetTask.submissions[sIdx], ...payload.submission };
+                  updatedCount++;
+                }
               }
             } catch (e) {}
           });
@@ -1565,15 +2009,17 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
+        this.renderTasksList();
         if (newIncomingNames.length > 0) {
           showToast(`🔔 Yeni müraciət daxil oldu: ${newIncomingNames.join(", ")} (Status: Gözləyir)`, "success");
         } else if (!silent) {
-          showToast(`Buluddan ${updatedCount} yeni qeydiyyat uğurla sinxronlaşdırıldı!`, "success");
+          showToast(`Buluddan ${updatedCount} yeni qeydiyyat/tapşırıq uğurla sinxronlaşdırıldı!`, "success");
         }
       } else {
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
+        this.renderTasksList();
         if (!silent) {
           showToast("Məlumatlar artıq bulud mərkəzi ilə tam sinxron vəziyyətdədir.", "info");
         }
