@@ -3,10 +3,9 @@
 
 Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır.
 
-```mermaid
-flowchart TD
-    P["Klub Sədri (President)<br/><b>Süleyman Hacızadə</b><br/>(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)"] --> M["Klub Üzvləri (Members)<br/>(Biologiya, Biotexnologiya və İT Tələbələri)"]
-```
+### 🏛️ Təşkilati İyerarxiya:
+* 👑 **Klub Sədri (President):** **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)*
+  └── 👥 **Klub Üzvləri (Members):** *(Biologiya, Biotexnologiya və İT Tələbələri)*
 
 ---
 

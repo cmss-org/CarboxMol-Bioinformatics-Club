@@ -48,28 +48,6 @@ const INITIAL_DATA = {
       mdUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md",
       icon: "fa-calendar-check",
       description: "Payız və Yaz semestrləri (28 həftə): Linux/Bash, Python, Biopython, BLAST, AlphaFold, R/Bioconductor, RNA-seq, ML və WCU Hakaton planı."
-    },
-    {
-      id: "lab_rules",
-      title: "Bioinformatika Laboratoriya Qaydaları",
-      subtitle: "Hesablama biologiyası və etik tədqiqat təlimatı",
-      category: "Təlimat",
-      pdfUrl: "docs/03_Teshkilati_Struktur.pdf",
-      docxUrl: "docs/03_Teshkilati_Struktur.docx",
-      mdUrl: "docs/03_Teshkilati_Struktur.md",
-      icon: "fa-flask-vial",
-      description: "Hesablama laboratoriyasında bioloji verilənlərin saxlanması, FASTA/FASTQ təhlükəsizliyi və akademik dürüstlük standartları."
-    },
-    {
-      id: "biopython_protocol",
-      title: "Python & Biopython Quraşdırma Protokolu",
-      subtitle: "Lokal və Colab mühitinin hazırlanması",
-      category: "Texniki",
-      pdfUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf",
-      docxUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx",
-      mdUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md",
-      icon: "fa-code",
-      description: "Linux, macOS və Windows üçün Biopython, PyMOL və BLAST mühitlərinin sıfırdan quraşdırılması üzrə addım-addım bələdçi."
     }
   ],
 
@@ -568,7 +546,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.10.v9_persistent_db_security";
+const CURRENT_DATA_VERSION = "2026.10.11.v10_clean_docs";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -673,11 +651,16 @@ function getClubData() {
   try {
     const parsed = JSON.parse(stored);
 
-    // Müraciət ərizəsi, Əsasnamə və Anket sənədlərini filtrləyib qətiyyən göstərməmək
+    // Yalnız Təşkilati Struktur və İllik Fəaliyyət Planı və Sillabus sənədlərini göstər (digərlərini filtrlə)
     if (parsed.documents && Array.isArray(parsed.documents)) {
       parsed.documents = parsed.documents.filter(
-        d => !["01_erize", "02_esasname", "05_anket", "tam_paket"].includes(d.id)
+        d => ["03_struktur", "04_plan"].includes(d.id)
       );
+      if (parsed.documents.length === 0) {
+        parsed.documents = JSON.parse(JSON.stringify(INITIAL_DATA.documents));
+      }
+    } else {
+      parsed.documents = JSON.parse(JSON.stringify(INITIAL_DATA.documents));
     }
 
     // Əgər data versiyası köhnədirsə və ya təmizlənməyibsə, mock dataları tam təmizlə

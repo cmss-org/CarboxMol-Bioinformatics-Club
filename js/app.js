@@ -744,8 +744,216 @@ const inAppDocViewer = {
     `;
   },
 
+  formatMarkdown(raw) {
+    if (!raw) return "";
+
+    // Replace any legacy flowchart/mermaid raw blocks if present
+    raw = raw.replace(/```mermaid[\s\S]*?```/g, "");
+    raw = raw.replace(/flowchart TD[\s\S]*?(\n\n|$)/g, "");
+
+    const lines = raw.split("\n");
+    let html = "";
+    let inList = false;
+    let listType = "ul";
+    let inTable = false;
+    let tableRows = [];
+    let inCode = false;
+    let codeBuffer = [];
+
+    const closeList = () => {
+      if (inList) {
+        html += listType === "ul" ? "</ul>" : "</ol>";
+        inList = false;
+      }
+    };
+
+    const formatInline = (text) => {
+      let t = escapeHtml(text);
+      t = t.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+      t = t.replace(/\*(.+?)\*/g, '<em class="text-slate-300">$1</em>');
+      t = t.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-teal-300 font-mono text-[11px]">$1</code>');
+      t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 underline font-medium">$1</a>');
+      return t;
+    };
+
+    const flushTable = () => {
+      if (!inTable || tableRows.length === 0) return;
+      const headerRow = tableRows[0];
+      const dataRows = tableRows.slice(1).filter(r => !r.every(c => /^[-:\s]+$/.test(c)));
+      
+      html += `
+        <div class="overflow-x-auto my-6 rounded-2xl border border-slate-800 bg-slate-950/90 shadow-2xl">
+          <table class="w-full text-xs text-left text-slate-200">
+            <thead class="bg-slate-900/90 text-teal-300 uppercase font-semibold text-[11px] border-b border-slate-800">
+              <tr>
+                ${headerRow.map(c => `<th class="px-4 py-3 whitespace-nowrap">${formatInline(c.trim())}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60">
+              ${dataRows.map(row => `
+                <tr class="hover:bg-slate-900/40 transition">
+                  ${row.map(c => `<td class="px-4 py-2.5 leading-relaxed">${formatInline(c.trim())}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      inTable = false;
+      tableRows = [];
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      // Code blocks
+      if (trimmed.startsWith("```")) {
+        if (inCode) {
+          html += `<pre class="my-4 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs overflow-x-auto text-emerald-400"><code>${escapeHtml(codeBuffer.join("\n"))}</code></pre>`;
+          codeBuffer = [];
+          inCode = false;
+        } else {
+          closeList();
+          flushTable();
+          inCode = true;
+        }
+        continue;
+      }
+      if (inCode) {
+        codeBuffer.push(line);
+        continue;
+      }
+
+      // Detect hierarchy section and render high-tech org chart card
+      if (trimmed.includes("Təşkilati İyerarxiya") || (trimmed.includes("Klub Sədri") && trimmed.includes("President") && lines[i + 1] && (lines[i + 1].includes("Klub Üzvləri") || lines[i + 1].includes("└──")))) {
+        closeList();
+        flushTable();
+        html += `
+          <div class="my-6 p-6 rounded-2xl bg-gradient-to-b from-slate-900/90 via-slate-900 to-slate-950 border border-teal-500/30 shadow-2xl">
+            <div class="text-[11px] font-bold text-teal-400 uppercase tracking-widest text-center mb-4 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-sitemap"></i> Təşkilati İdarəetmə Strukturu
+            </div>
+            <div class="flex flex-col items-center gap-3 max-w-lg mx-auto">
+              <div class="w-full p-4 rounded-2xl bg-gradient-to-r from-teal-950/80 via-slate-900 to-teal-950/80 border border-teal-500/40 text-center shadow-lg">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 uppercase tracking-wider mb-1.5">
+                  <i class="fa-solid fa-crown text-amber-400 mr-1"></i> Klub Sədri (President)
+                </span>
+                <h5 class="text-base font-extrabold text-white">Süleyman Mehdi oğlu Hacızadə</h5>
+                <p class="text-xs text-slate-300 mt-0.5">WCU Biologiya &amp; IMB Bioinformatika Mütəxəssisi</p>
+              </div>
+              <div class="flex flex-col items-center text-teal-400 my-0.5">
+                <div class="w-0.5 h-6 bg-gradient-to-b from-teal-400 to-teal-500"></div>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </div>
+              <div class="w-full p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-center shadow-lg">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-teal-300 border border-slate-700 uppercase tracking-wider mb-1.5">
+                  <i class="fa-solid fa-users text-teal-400 mr-1"></i> Klub Üzvləri (Members)
+                </span>
+                <p class="text-xs text-slate-200 font-medium">Biologiya, Biotexnologiya və İT Tələbələri</p>
+              </div>
+            </div>
+          </div>
+        `;
+        if (lines[i + 1] && (lines[i + 1].includes("Klub Üzvləri") || lines[i + 1].includes("└──"))) i++;
+        continue;
+      }
+
+      // Tree node
+      if (trimmed.startsWith("└──")) {
+        closeList();
+        flushTable();
+        html += `<div class="ml-6 my-1.5 pl-3 border-l-2 border-teal-500/40 text-teal-300 text-xs sm:text-sm font-medium flex items-center gap-2">${formatInline(trimmed.replace(/^└──\s*/, ""))}</div>`;
+        continue;
+      }
+
+      // Tables
+      if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+        closeList();
+        inTable = true;
+        const cells = trimmed.split("|").slice(1, -1);
+        tableRows.push(cells);
+        continue;
+      } else if (inTable) {
+        flushTable();
+      }
+
+      // Empty line
+      if (!trimmed) {
+        closeList();
+        continue;
+      }
+
+      // Horizontal rule
+      if (trimmed === "---" || trimmed === "***" || trimmed === "___") {
+        closeList();
+        html += '<hr class="my-6 border-slate-800" />';
+        continue;
+      }
+
+      // Headings
+      if (trimmed.startsWith("#### ")) {
+        closeList();
+        html += `<h4 class="text-sm sm:text-base font-semibold text-teal-400 mt-5 mb-2">${formatInline(trimmed.slice(5))}</h4>`;
+        continue;
+      }
+      if (trimmed.startsWith("### ")) {
+        closeList();
+        html += `<h3 class="text-base sm:text-lg font-bold text-white mt-6 mb-2.5 flex items-center gap-2">${formatInline(trimmed.slice(4))}</h3>`;
+        continue;
+      }
+      if (trimmed.startsWith("## ")) {
+        closeList();
+        html += `<h2 class="text-lg sm:text-xl font-bold text-teal-300 mt-7 mb-3">${formatInline(trimmed.slice(3))}</h2>`;
+        continue;
+      }
+      if (trimmed.startsWith("# ")) {
+        closeList();
+        html += `<h1 class="text-xl sm:text-2xl font-black text-white mt-8 mb-4 pb-2 border-b border-slate-800">${formatInline(trimmed.slice(2))}</h1>`;
+        continue;
+      }
+
+      // Unordered lists
+      if (trimmed.startsWith("* ") || trimmed.startsWith("- ") || trimmed.startsWith("+ ")) {
+        if (!inList || listType !== "ul") {
+          closeList();
+          inList = true;
+          listType = "ul";
+          html += '<ul class="space-y-1.5 my-2">';
+        }
+        const indentMatch = line.match(/^(\s*)/);
+        const indentLevel = indentMatch && indentMatch[1].length >= 2 ? "ml-8" : "ml-4";
+        html += `<li class="${indentLevel} list-disc text-slate-300 leading-relaxed text-xs sm:text-sm pl-1">${formatInline(trimmed.slice(2))}</li>`;
+        continue;
+      }
+
+      // Ordered lists
+      const numMatch = trimmed.match(/^(\d+)\.\s+(.*)/);
+      if (numMatch) {
+        if (!inList || listType !== "ol") {
+          closeList();
+          inList = true;
+          listType = "ol";
+          html += '<ol class="space-y-1.5 my-2">';
+        }
+        html += `<li class="ml-5 list-decimal text-slate-300 leading-relaxed text-xs sm:text-sm pl-1">${formatInline(numMatch[2])}</li>`;
+        continue;
+      }
+
+      // Normal paragraph
+      closeList();
+      html += `<p class="my-2.5 text-slate-300 text-xs sm:text-sm leading-relaxed">${formatInline(trimmed)}</p>`;
+    }
+
+    closeList();
+    flushTable();
+
+    return html;
+  },
+
   renderMarkdownViewer(doc) {
     const raw = doc.rawContent || "";
+    const formattedHtml = this.formatMarkdown(raw);
     return `
       <div class="max-w-4xl mx-auto bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -753,10 +961,10 @@ const inAppDocViewer = {
             <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
             <span class="text-xs font-bold text-white uppercase tracking-wider">${escapeHtml(doc.title)}</span>
           </div>
-          <span class="text-[11px] text-teal-400 font-mono">Markdown Formatı</span>
+          <span class="text-[11px] text-teal-400 font-mono">Rəsmi Sənəd</span>
         </div>
-        <div class="prose prose-invert max-w-none text-xs sm:text-sm text-slate-200 leading-relaxed font-sans whitespace-pre-wrap bg-slate-950 p-6 rounded-2xl border border-slate-800/80 font-mono">
-${escapeHtml(raw)}
+        <div class="prose prose-invert max-w-none text-xs sm:text-sm text-slate-200 leading-relaxed font-sans bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800/80">
+          ${formattedHtml}
         </div>
       </div>
     `;

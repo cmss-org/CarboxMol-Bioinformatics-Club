@@ -40,10 +40,8 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ## 🏛️ Təşkilati Struktur Qrafiki
 
-```mermaid
-flowchart TD
-    P["Klub Sədri (President)"] --> M["Klub Üzvləri (Members)"]
-```
+* 👑 **Klub Sədri (President):** **Süleyman Mehdi oğlu Hacızadə**
+  └── 👥 **Klub Üzvləri (Members):** Biologiya, Biotexnologiya və İT Tələbələri
 
 ---
 
