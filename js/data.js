@@ -538,7 +538,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       weeklyTime: "Həftədə 4–6 saat",
       motivation: "Bioinformatika və genomika sahəsində praktiki təcrübə qazanmaq və klubun laboratoriya layihələrində fəal iştirak etmək.",
       dateApplied: "2026-10-09",
-      status: "Qəbul Edildi",
+      status: "Təsdiqləndi",
       adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
     }
   ],
@@ -546,7 +546,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.11.v10_clean_docs";
+const CURRENT_DATA_VERSION = "2026.10.11.v11_sync_members";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -720,7 +720,17 @@ function getClubData() {
     parsed.memberCustomTasks = parsed.memberCustomTasks || [];
     parsed.memberNotes = parsed.memberNotes || [];
 
-    // Daimi təsdiqlənmiş ilkin üzvlərin (Seed Members) avtomatik qorunması və bərpası
+    let hasStorageUpdates = false;
+
+    // 1. Status uyğunlaşdırılması: Bütün "Qəbul Edildi" statuslarını rəsmi "Təsdiqləndi" statusuna keçir
+    parsed.applications.forEach((a) => {
+      if (a.status === "Qəbul Edildi") {
+        a.status = "Təsdiqləndi";
+        hasStorageUpdates = true;
+      }
+    });
+
+    // 2. Daimi təsdiqlənmiş ilkin üzvlərin (Seed Members) avtomatik qorunması və bərpası
     if (Array.isArray(INITIAL_DATA.members)) {
       INITIAL_DATA.members.forEach((seedMem) => {
         const existingIdx = parsed.members.findIndex(
@@ -730,13 +740,16 @@ function getClubData() {
         );
         if (existingIdx === -1) {
           parsed.members.unshift(JSON.parse(JSON.stringify(seedMem)));
+          hasStorageUpdates = true;
         } else {
           // Əgər şifrə boşdursa və ya natamamdırsa, seed məlumatı ilə zəmanət ver
           if (!parsed.members[existingIdx].password) {
             parsed.members[existingIdx].password = seedMem.password;
+            hasStorageUpdates = true;
           }
           if (!parsed.members[existingIdx].fullName) {
             parsed.members[existingIdx].fullName = seedMem.fullName;
+            hasStorageUpdates = true;
           }
         }
       });
@@ -749,8 +762,86 @@ function getClubData() {
         );
         if (!exists) {
           parsed.applications.unshift(JSON.parse(JSON.stringify(seedApp)));
+          hasStorageUpdates = true;
         }
       });
+    }
+
+    // 3. Tələbə Hesabları və Müraciətlər arasında ikitərəfli zəmanətli sinxronizasiya
+    // A) Hər bir aktiv üzvün "Müraciətlər" cədvəlində tam profili olsun
+    parsed.members.forEach((mem) => {
+      const appExists = parsed.applications.some(
+        (a) =>
+          (a.memberId && a.memberId === mem.id) ||
+          (a.username && mem.username && a.username.toLowerCase() === mem.username.toLowerCase()) ||
+          (a.email && mem.email && a.email.toLowerCase() === mem.email.toLowerCase())
+      );
+      if (!appExists) {
+        parsed.applications.unshift({
+          id: "app-" + (mem.id || Date.now()),
+          memberId: mem.id,
+          fullName: mem.fullName,
+          email: mem.email,
+          phone: mem.phone || "",
+          photo: mem.photo || "",
+          username: mem.username,
+          password: mem.password,
+          faculty: mem.faculty || "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+          major: mem.major || "Biologiya",
+          course: mem.course || "III Kurs",
+          studyLang: "Azərbaycan bölməsi",
+          programmingSkill: "Orta səviyyə",
+          tools: mem.skills || ["Python"],
+          bioTools: ["NCBI", "UniProt"],
+          researchTracks: ["Genom Analizi"],
+          roleInterest: mem.role || "Klub Üzvü",
+          weeklyTime: "Həftədə 4–6 saat",
+          motivation: "Rəsmi qeydiyyatdan keçmiş klub üzvü.",
+          dateApplied: mem.registeredAt || "2026-10-09",
+          status: "Təsdiqləndi",
+          adminNotes: "Rəsmi üzv hesabı aktivdir."
+        });
+        hasStorageUpdates = true;
+      }
+    });
+
+    // B) Təsdiqlənmiş hər bir müraciətin "Üzvlər və Giriş Hesabları" cədvəlində tam hesabı olsun
+    parsed.applications.forEach((app) => {
+      if (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") {
+        const memExists = parsed.members.some(
+          (m) =>
+            (m.id && m.id === app.memberId) ||
+            (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+            (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+        );
+        if (!memExists) {
+          parsed.members.unshift({
+            id: app.memberId || ("mem-" + Date.now()),
+            fullName: app.fullName,
+            username: app.username || (app.email ? app.email.split("@")[0] : "user"),
+            email: app.email,
+            phone: app.phone || "",
+            photo: app.photo || "",
+            password: app.password || ("wcu" + Math.floor(1000 + Math.random() * 9000)),
+            role: "Klub Üzvü",
+            faculty: app.faculty,
+            major: app.major,
+            course: app.course,
+            joinDate: app.dateApplied || "2026-10-09",
+            registeredAt: app.dateApplied || "2026-10-09",
+            status: "Aktiv",
+            skills: app.tools || ["Python", "Bioinformatika"],
+            customTasks: [],
+            notes: []
+          });
+          hasStorageUpdates = true;
+        }
+      }
+    });
+
+    if (hasStorageUpdates) {
+      parsed._dataVersion = CURRENT_DATA_VERSION;
+      localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));
     }
 
     return parsed;

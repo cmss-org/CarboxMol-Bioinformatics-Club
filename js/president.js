@@ -14,8 +14,9 @@ const PresidentPortal = {
   renderMetrics() {
     const data = getClubData();
     const apps = data.applications || [];
+    const members = data.members || [];
     const pending = apps.filter(a => a.status === "Gözləyir").length;
-    const approved = apps.filter(a => a.status === "Təsdiqləndi").length;
+    const approved = apps.filter(a => a.status === "Təsdiqləndi" || a.status === "Qəbul Edildi").length || members.length;
     const eventsCount = (data.events || []).length;
 
     const tasks = data.tasks || [];
@@ -37,7 +38,7 @@ const PresidentPortal = {
     const elTotalSubs = document.getElementById("metricTotalSubmissions");
     const elPendingSubs = document.getElementById("metricPendingTaskReviews");
 
-    if (elTotal) elTotal.innerText = apps.length;
+    if (elTotal) elTotal.innerText = Math.max(apps.length, members.length);
     if (elPending) elPending.innerText = pending;
     if (elApproved) elApproved.innerText = approved;
     if (elEvents) elEvents.innerText = eventsCount;
@@ -55,16 +56,20 @@ const PresidentPortal = {
     let apps = data.applications || [];
 
     if (filterStatus !== "all") {
-      apps = apps.filter(a => a.status === filterStatus);
+      if (filterStatus === "Təsdiqləndi") {
+        apps = apps.filter(a => a.status === "Təsdiqləndi" || a.status === "Qəbul Edildi");
+      } else {
+        apps = apps.filter(a => a.status === filterStatus);
+      }
     }
 
     if (searchQuery.trim() !== "") {
       const q = searchQuery.toLowerCase();
       apps = apps.filter(a => 
-        a.fullName.toLowerCase().includes(q) ||
-        a.email.toLowerCase().includes(q) ||
-        a.major.toLowerCase().includes(q) ||
-        a.faculty.toLowerCase().includes(q)
+        (a.fullName || "").toLowerCase().includes(q) ||
+        (a.email || "").toLowerCase().includes(q) ||
+        (a.major || "").toLowerCase().includes(q) ||
+        (a.faculty || "").toLowerCase().includes(q)
       );
     }
 
@@ -82,7 +87,7 @@ const PresidentPortal = {
 
     container.innerHTML = apps.map((app, idx) => {
       let badgeColor = "bg-amber-500/20 text-amber-300 border-amber-500/30";
-      if (app.status === "Təsdiqləndi") badgeColor = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+      if (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") badgeColor = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
       if (app.status === "Rədd edildi") badgeColor = "bg-rose-500/20 text-rose-300 border-rose-500/30";
 
       return `
@@ -278,9 +283,61 @@ const PresidentPortal = {
     if (!app) return;
 
     app.status = newStatus;
+
+    // Təsdiqləndikdə avtomatik aktiv üzv hesabı yarat və ya yenilə
+    if (newStatus === "Təsdiqləndi") {
+      data.members = data.members || [];
+      const memIdx = data.members.findIndex(m => 
+        (app.memberId && m.id === app.memberId) ||
+        (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+        (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+      );
+      if (memIdx === -1) {
+        const newMember = {
+          id: app.memberId || ("mem-" + Date.now()),
+          fullName: app.fullName,
+          username: app.username || (app.email ? app.email.split("@")[0] : "user"),
+          email: app.email,
+          phone: app.phone || "",
+          photo: app.photo || "",
+          password: app.password || ("wcu" + Math.floor(1000 + Math.random() * 9000)),
+          role: "Klub Üzvü",
+          faculty: app.faculty,
+          major: app.major,
+          course: app.course,
+          joinDate: new Date().toLocaleDateString('az-AZ'),
+          registeredAt: app.dateApplied || new Date().toISOString().slice(0, 10),
+          status: "Aktiv",
+          skills: app.tools || ["Python", "Bioinformatika"],
+          customTasks: [],
+          notes: []
+        };
+        data.members.unshift(newMember);
+        if (window.ClubDatabase) window.ClubDatabase.provisionMember(newMember);
+      } else {
+        data.members[memIdx].status = "Aktiv";
+        if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
+      }
+    }
+
     saveClubData(data);
     this.renderMetrics();
     this.renderApplicationsTable();
+    this.renderMembersAccountsTable();
+
+    // Bulud bazasına təsdiqlənmiş statusu göndər
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "SYNC_PUSH",
+          applications: [app],
+          members: data.members
+        })
+      }).catch(() => {});
+    }
+
     showToast(`${app.fullName} müraciəti "${newStatus}" olaraq yeniləndi.`, newStatus === 'Təsdiqləndi' ? 'success' : 'info');
   },
 
@@ -1309,38 +1366,287 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_DELETED", { memberId });
   },
 
+  // ==========================================
+  // BULUD SİNXRONİZASİYASI (CROSS-DEVICE CLOUD SYNC)
+  // ==========================================
+
+  async syncFromCloud(silent = false) {
+    const btn = document.getElementById("btnCloudSyncPresident");
+    const originalBtnHtml = btn ? btn.innerHTML : "";
+    if (btn) {
+      btn.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-cyan-400 text-sm"></i> Sinxronlaşdırılır...`;
+      btn.disabled = true;
+    }
+
+    try {
+      if (typeof fetch !== "function") return;
+      const res = await fetch("/api/sync?action=GET_ALL");
+      if (!res.ok) throw new Error("HTTP error " + res.status);
+      const result = await res.json();
+      if (!result || !result.success) throw new Error("Sync failed");
+
+      const data = getClubData();
+      let updatedCount = 0;
+
+      // 1. Buluddan gələn üzv hesablarını birləşdir
+      if (Array.isArray(result.members)) {
+        data.members = data.members || [];
+        result.members.forEach((serverMem) => {
+          if (!serverMem || !serverMem.username) return;
+          const idx = data.members.findIndex(
+            (m) =>
+              m.id === serverMem.id ||
+              (m.username && m.username.toLowerCase() === serverMem.username.toLowerCase()) ||
+              (m.email && serverMem.email && m.email.toLowerCase() === serverMem.email.toLowerCase())
+          );
+          if (idx === -1) {
+            data.members.unshift(serverMem);
+            updatedCount++;
+            if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverMem);
+          } else {
+            // Şifrə və ya məlumatlar yenilənibsə
+            if (serverMem.password && !data.members[idx].password) {
+              data.members[idx].password = serverMem.password;
+            }
+          }
+        });
+      }
+
+      // 2. Buluddan gələn müraciətləri birləşdir
+      if (Array.isArray(result.applications)) {
+        data.applications = data.applications || [];
+        result.applications.forEach((serverApp) => {
+          if (!serverApp || !serverApp.id) return;
+          const idx = data.applications.findIndex(
+            (a) =>
+              a.id === serverApp.id ||
+              (a.username && serverApp.username && a.username.toLowerCase() === serverApp.username.toLowerCase()) ||
+              (a.email && serverApp.email && a.email.toLowerCase() === serverApp.email.toLowerCase())
+          );
+          if (idx === -1) {
+            data.applications.unshift(serverApp);
+            updatedCount++;
+            if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
+          }
+        });
+      }
+
+      if (updatedCount > 0) {
+        saveClubData(data);
+        this.renderMetrics();
+        this.renderApplicationsTable();
+        this.renderMembersAccountsTable();
+        if (!silent) {
+          showToast(`Buluddan ${updatedCount} yeni qeydiyyat uğurla sinxronlaşdırıldı!`, "success");
+        }
+      } else {
+        this.renderMetrics();
+        this.renderApplicationsTable();
+        this.renderMembersAccountsTable();
+        if (!silent) {
+          showToast("Məlumatlar artıq bulud mərkəzi ilə tam sinxron vəziyyətdədir.", "info");
+        }
+      }
+    } catch (err) {
+      console.warn("[PresidentPortal] syncFromCloud bildirişi:", err);
+      if (!silent) {
+        showToast("Bulud serveri ilə əlaqə qurula bilmədi (Lokal bazadan istifadə edilir).", "warning");
+      }
+    } finally {
+      if (btn) {
+        btn.innerHTML = originalBtnHtml;
+        btn.disabled = false;
+      }
+    }
+  },
+
+  // ==========================================
+  // YENİ TƏLƏBƏ HESABI & MÜRACİƏT DAXİL EDİLMƏSİ (MODAL)
+  // ==========================================
+
+  openAddStudentModal() {
+    const modal = document.getElementById("addStudentModal");
+    if (!modal) return;
+    const form = document.getElementById("addStudentForm");
+    if (form) form.reset();
+    const passInput = document.getElementById("asPassword");
+    if (passInput) passInput.value = "wcu" + Math.floor(100000 + Math.random() * 900000);
+    const rawBox = document.getElementById("importEmailRawText");
+    if (rawBox) rawBox.value = "";
+    modal.classList.remove("hidden");
+  },
+
   openCreateMemberModal() {
-    const name = prompt("Üzvün Adı və Soyadı:");
-    if (!name || !name.trim()) return;
-    const email = prompt("E-poçt ünvanı:", "");
-    const username = prompt("İstifadəçi Adı (Login):", name.trim().toLowerCase().replace(/\s+/g, "_"));
-    if (!username || !username.trim()) return;
-    const password = prompt("Giriş Şifrəsi:", "wcu" + Math.floor(1000 + Math.random() * 9000));
-    if (!password) return;
+    this.openAddStudentModal();
+  },
+
+  parseAndFillFromEmailText() {
+    const rawBox = document.getElementById("importEmailRawText");
+    if (!rawBox || !rawBox.value.trim()) {
+      showToast("Zəhmət olmasa bildiriş e-poçtunun mətnini xanaya yapışdırın.", "warning");
+      return;
+    }
+
+    const text = rawBox.value;
+    const getVal = (regex) => {
+      const m = text.match(regex);
+      return m ? m[1].trim() : "";
+    };
+
+    const fullName = getVal(/(?:Ad,\s*Soyad\s*və\s*Ata\s*Adı|Ad\s*Soyad)[:=]\s*(.+)/i);
+    const email = getVal(/(?:Tələbə\s*E-poçtu|E-poçt|Email)[:=]\s*(.+)/i);
+    const phone = getVal(/(?:Əlaqə\s*Nömrəsi(?:\s*\(WhatsApp\))?|Telefon|Phone)[:=]\s*(.+)/i);
+    const username = getVal(/(?:Təyin\s*Edilmiş\s*Login(?:\s*\(@username\))?|Login|İstifadəçi\s*Adı)[:=]\s*@?([a-zA-Z0-9_\.\-]+)/i);
+    const password = getVal(/(?:Təyin\s*Edilmiş\s*Şifrə(?:\s*\(Klub\s*Sədrinə\s*Açıq\))?|Şifrə|Password)[:=]\s*(.+)/i);
+    const facAndMajor = getVal(/(?:Fakültə\s*və\s*İxtisas|Fakültə)[:=]\s*(.+)/i);
+    const progSkill = getVal(/(?:Proqramlaşdırma\s*Səviyyəsi)[:=]\s*(.+)/i);
+    const studyLang = getVal(/(?:Tədris\s*Dili(?:\s*və\s*ÜÖMG)?|Tədris\s*Dili)[:=]\s*(.+)/i);
+    const motivation = getVal(/(?:Motivasiya\s*və\s*Məqsəd|Motivasiya)[:=]\s*(.+)/i);
+
+    if (fullName && document.getElementById("asFullName")) document.getElementById("asFullName").value = fullName;
+    if (email && document.getElementById("asEmail")) document.getElementById("asEmail").value = email;
+    if (phone && document.getElementById("asPhone")) document.getElementById("asPhone").value = phone;
+    if (username && document.getElementById("asUsername")) document.getElementById("asUsername").value = username;
+    if (password && document.getElementById("asPassword")) document.getElementById("asPassword").value = password;
+    if (progSkill && document.getElementById("asProgSkill")) document.getElementById("asProgSkill").value = progSkill;
+    if (motivation && document.getElementById("asMotivation")) document.getElementById("asMotivation").value = motivation;
+
+    if (facAndMajor) {
+      if (facAndMajor.includes("-")) {
+        const parts = facAndMajor.split("-");
+        if (document.getElementById("asFaculty")) document.getElementById("asFaculty").value = parts[0].trim();
+        if (document.getElementById("asMajor")) document.getElementById("asMajor").value = parts.slice(1).join("-").trim();
+      } else {
+        if (document.getElementById("asFaculty")) document.getElementById("asFaculty").value = facAndMajor;
+      }
+    }
+
+    if (studyLang && document.getElementById("asStudyLang")) {
+      document.getElementById("asStudyLang").value = studyLang.split("|")[0].trim();
+    }
+
+    showToast("E-poçt məlumatları avtomatik təhlil edildi və form dolduruldu!", "success");
+  },
+
+  submitNewStudent() {
+    const fullName = (document.getElementById("asFullName")?.value || "").trim();
+    const email = (document.getElementById("asEmail")?.value || "").trim();
+    const phone = (document.getElementById("asPhone")?.value || "").trim();
+    let username = (document.getElementById("asUsername")?.value || "").trim().toLowerCase().replace(/^@/, "");
+    const password = (document.getElementById("asPassword")?.value || "").trim();
+    const status = document.getElementById("asStatus")?.value || "Təsdiqləndi";
+    const faculty = (document.getElementById("asFaculty")?.value || "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi").trim();
+    const major = (document.getElementById("asMajor")?.value || "Biologiya (Bakalavr)").trim();
+    const progSkill = (document.getElementById("asProgSkill")?.value || "Orta səviyyə (Python)").trim();
+    const studyLang = (document.getElementById("asStudyLang")?.value || "Azərbaycan bölməsi").trim();
+    const motivation = (document.getElementById("asMotivation")?.value || "Klub Sədri tərəfindən birbaşa daxil edilmiş rəsmi qeydiyyat.").trim();
+
+    if (!fullName || !email || !username || !password) {
+      showToast("Zəhmət olmasa tələbənin adını, e-poçtunu, login və şifrəsini doldurun.", "warning");
+      return;
+    }
 
     const data = getClubData();
     data.members = data.members || [];
+    data.applications = data.applications || [];
+
+    const memberId = "mem-" + Date.now();
+    const appId = "app-" + Date.now();
+
+    // 1. Yeni Üzv Hesabı (Official Account)
     const newMember = {
-      id: "mem-" + Date.now(),
-      fullName: name.trim(),
-      email: (email || "").trim(),
-      phone: "",
-      faculty: "Yüksək Texnologiyalar və Təbiət Elmləri",
-      major: "Biotexnologiya",
-      course: "Bakalavr",
-      username: username.trim(),
-      password: password.trim(),
+      id: memberId,
+      fullName,
+      email,
+      phone,
+      username,
+      password,
+      role: "Klub Üzvü",
+      faculty,
+      major,
+      course: major.includes("(") ? "" : "Tələbə",
+      joinDate: new Date().toLocaleDateString('az-AZ'),
       registeredAt: new Date().toISOString().slice(0, 10),
-      status: "Aktiv",
+      status: status === "Təsdiqləndi" ? "Aktiv" : "Gözləyir",
+      photo: "",
+      skills: ["Python", "Bioinformatika"],
       customTasks: [],
       notes: []
     };
-    data.members.unshift(newMember);
+
+    // 2. Yeni Müraciət Qeydi (Application Record)
+    const newApp = {
+      id: appId,
+      memberId,
+      fullName,
+      email,
+      phone,
+      username,
+      password,
+      faculty,
+      major,
+      course: "Tələbə",
+      studyLang,
+      programmingSkill: progSkill,
+      tools: ["Python", "Biopython"],
+      bioTools: ["NCBI", "UniProt"],
+      researchTracks: ["Genom Analizi"],
+      roleInterest: "Aktiv Klub Üzvü",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation,
+      dateApplied: new Date().toISOString().slice(0, 10),
+      status,
+      adminNotes: "Sədr tərəfindən daxil edildi."
+    };
+
+    // Mövcud təkrarı yoxla
+    const existingMemIdx = data.members.findIndex(m => m.username && m.username.toLowerCase() === username);
+    if (existingMemIdx !== -1) {
+      data.members[existingMemIdx] = { ...data.members[existingMemIdx], ...newMember };
+    } else {
+      data.members.unshift(newMember);
+    }
+
+    const existingAppIdx = data.applications.findIndex(a => a.username && a.username.toLowerCase() === username);
+    if (existingAppIdx !== -1) {
+      data.applications[existingAppIdx] = { ...data.applications[existingAppIdx], ...newApp };
+    } else {
+      data.applications.unshift(newApp);
+    }
+
     saveClubData(data);
-    this.renderMembersAccountsTable();
+
+    // Qalıcı IndexedDB bazasına yaz
+    if (window.ClubDatabase) {
+      window.ClubDatabase.provisionMember(newMember);
+      window.ClubDatabase.provisionMember(newApp);
+    }
+
+    // Bulud serverinə göndər
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "REGISTER_STUDENT",
+          memberId,
+          username,
+          member: newMember,
+          application: newApp
+        })
+      }).catch((err) => console.warn("Cloud sync error:", err));
+    }
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEMBER_REGISTERED", { memberId });
+    }
+
     this.renderMetrics();
-    showToast(`"${name}" üçün yeni üzv hesabı yaradıldı!`, "success");
-    if (window.SyncEngine) window.SyncEngine.broadcast("MEMBER_REGISTERED", { memberId: newMember.id });
+    this.renderApplicationsTable();
+    this.renderMembersAccountsTable();
+
+    document.getElementById("addStudentModal")?.classList.add("hidden");
+    showToast(`"${fullName}" üçün rəsmi hesab və müraciət uğurla yaradıldı!`, "success");
   },
 
   // ==========================================

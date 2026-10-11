@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.5.3
+// Versiya: 1.5.4
 
-const CACHE_VERSION = 'wcu-bioclub-v1.5.3';
+const CACHE_VERSION = 'wcu-bioclub-v1.5.4';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 

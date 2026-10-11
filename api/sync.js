@@ -1,8 +1,101 @@
-// WCU Bioinformatika Klubu - Vercel Serverless Kiber Təhlükəsizlik və DDoS Qorunma Şlüzü (Edge Security & Sync API)
+// WCU Bioinformatika Klubu - Vercel Serverless Kiber Təhlükəsizlik, Bulud Sinxronizasiyası və DDoS Qorunma Şlüzü
+const fs = require("fs");
+const path = require("path");
 
 const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 60000; // 1 dəqiqə
-const MAX_REQUESTS_PER_MINUTE = 40; // 1 IP üçün dəqiqədə maksimum sorğu
+const MAX_REQUESTS_PER_MINUTE = 60; // 1 IP üçün dəqiqədə maksimum sorğu
+
+const SYNC_FILE_PATH = path.join("/tmp", "wcu_club_sync.json");
+
+// İlkin rəsmi qeydiyyatdan keçmiş tələbələr bazası (Serverless soyuq işə düşmə zamanı zəmanət)
+const SEED_DATA = {
+  members: [
+    {
+      id: "mem_sefanya_01",
+      fullName: "Səfanya Hacızadə",
+      username: "sefanyahajizadeh",
+      email: "sefanyahajizadeh@gmail.com",
+      phone: "+994 99 350 69 07",
+      password: "Sefanya993506907",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      joinDate: "09.10.2026",
+      registeredAt: "2026-10-09",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sefanyahajizadeh",
+      photo: "",
+      skills: ["Python", "Genomika", "Bioinformatika", "DNT Analizi"],
+      customTasks: [],
+      notes: []
+    }
+  ],
+  applications: [
+    {
+      id: "app-sefanya-01",
+      memberId: "mem_sefanya_01",
+      fullName: "Səfanya Hacızadə",
+      email: "sefanyahajizadeh@gmail.com",
+      phone: "+994 99 350 69 07",
+      username: "sefanyahajizadeh",
+      password: "Sefanya993506907",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      studyLang: "İngilis bölməsi",
+      programmingSkill: "Orta səviyyə (Python)",
+      tools: ["Python", "Biopython", "Git/GitHub"],
+      bioTools: ["NCBI", "UniProt", "PDB"],
+      researchTracks: ["Struktur Bioinformatikası", "Genom Analizi"],
+      roleInterest: "Aktiv Tələbə / İştirakçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Bioinformatika və genomika sahəsində praktiki təcrübə qazanmaq və klubun laboratoriya layihələrində fəal iştirak etmək.",
+      dateApplied: "2026-10-09",
+      status: "Təsdiqləndi",
+      adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
+    }
+  ]
+};
+
+let inMemorySyncCache = null;
+
+function loadSyncStore() {
+  if (inMemorySyncCache) return inMemorySyncCache;
+
+  try {
+    if (fs.existsSync(SYNC_FILE_PATH)) {
+      const content = fs.readFileSync(SYNC_FILE_PATH, "utf8");
+      const parsed = JSON.parse(content);
+      if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.applications)) {
+        inMemorySyncCache = parsed;
+        return inMemorySyncCache;
+      }
+    }
+  } catch (err) {
+    console.warn("[Sync Gateway] Fayldan oxuma xətası:", err);
+  }
+
+  // İlkin verilənlərlə başlat
+  inMemorySyncCache = JSON.parse(JSON.stringify(SEED_DATA));
+  saveSyncStore(inMemorySyncCache);
+  return inMemorySyncCache;
+}
+
+function saveSyncStore(data) {
+  inMemorySyncCache = data;
+  try {
+    fs.writeFileSync(SYNC_FILE_PATH, JSON.stringify(data, null, 2), "utf8");
+  } catch (err) {
+    console.warn("[Sync Gateway] Fayla yazma xətası:", err);
+  }
+}
+
+function sanitizeText(val) {
+  if (typeof val !== "string") return val;
+  return val.replace(/[<>]/g, "");
+}
 
 module.exports = async function handler(req, res) {
   // 1. Təhlükəsizlik başlıqlarını təyin et
@@ -21,7 +114,7 @@ module.exports = async function handler(req, res) {
   }
 
   // 2. DDoS və Flood hücumlarına qarşı IP Rate-Limiting
-  const clientIp = (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "127.0.0.1")
+  const clientIp = ((req.headers && req.headers["x-forwarded-for"]) || (req.socket && req.socket.remoteAddress) || "127.0.0.1")
     .split(",")[0]
     .trim();
   const now = Date.now();
@@ -42,12 +135,21 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // 3. GET Sorğusu - Sistem vəziyyəti və sağlamlıq yoxlanışı (Health Check)
+  const syncStore = loadSyncStore();
+
+  // 3. GET Sorğusu - Bütün tələbə qeydiyyatlarını və statusu qaytar (Sədr Paneli üçün Canlı Sinxronizasiya)
   if (req.method === "GET") {
+    const action = req.query && req.query.action ? req.query.action : "GET_ALL";
+
     return res.status(200).json({
+      success: true,
       status: "operational",
-      service: "WCU Bioinformatics Club Security & Sync Gateway",
-      version: "1.5.0",
+      service: "WCU Bioinformatics Club Cloud Sync Gateway",
+      action: action,
+      members: syncStore.members || [],
+      applications: syncStore.applications || [],
+      totalMembers: (syncStore.members || []).length,
+      totalApplications: (syncStore.applications || []).length,
       security: {
         ddosProtection: "Active",
         indexedDBFallback: "Enabled",
@@ -58,7 +160,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // 4. POST Sorğusu - Üzv Verilənləri və Laboratoriya İşləri Sinxronizasiyası
+  // 4. POST Sorğusu - Tələbə Qeydiyyatı, Üzv Hesabı və Canlı Məlumat Sinxronizasiyası
   if (req.method === "POST") {
     try {
       const body = req.body || {};
@@ -72,7 +174,7 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      const { action, memberId, username, data } = body;
+      const { action, member, application, members, applications, memberId, username } = body;
 
       // XSS və zərərli kod daxiletmələrinə qarşı filtr
       if (typeof username === "string" && /[<>]/.test(username)) {
@@ -82,11 +184,91 @@ module.exports = async function handler(req, res) {
         });
       }
 
+      let updated = false;
+
+      // A) Yeni Tələbə Qeydiyyatı (Tələbə formundan gələn tam qeydiyyat)
+      if (action === "REGISTER_STUDENT" || action === "REGISTER_MEMBER") {
+        const studentMember = member || (body.data ? { ...body.data, id: memberId, username } : null);
+        const studentApp = application || null;
+
+        if (studentMember && studentMember.username) {
+          studentMember.username = sanitizeText(studentMember.username);
+          studentMember.fullName = sanitizeText(studentMember.fullName);
+          studentMember.email = sanitizeText(studentMember.email);
+
+          const idx = syncStore.members.findIndex(
+            m => m.id === studentMember.id || (m.username && m.username.toLowerCase() === studentMember.username.toLowerCase())
+          );
+          if (idx === -1) {
+            syncStore.members.unshift(studentMember);
+          } else {
+            syncStore.members[idx] = { ...syncStore.members[idx], ...studentMember };
+          }
+          updated = true;
+        }
+
+        if (studentApp && studentApp.fullName) {
+          studentApp.fullName = sanitizeText(studentApp.fullName);
+          studentApp.email = sanitizeText(studentApp.email);
+          studentApp.username = sanitizeText(studentApp.username);
+
+          const appIdx = syncStore.applications.findIndex(
+            a => a.id === studentApp.id || (a.username && a.username.toLowerCase() === (studentApp.username || "").toLowerCase())
+          );
+          if (appIdx === -1) {
+            syncStore.applications.unshift(studentApp);
+          } else {
+            syncStore.applications[appIdx] = { ...syncStore.applications[appIdx], ...studentApp };
+          }
+          updated = true;
+        }
+      }
+
+      // B) Toplu Sinxronizasiya (Sədr panelindən və ya digər müştərilərdən gələn yenilənmələr)
+      if (action === "SYNC_PUSH" || action === "SYNC_ALL") {
+        if (Array.isArray(members)) {
+          members.forEach(incomingMem => {
+            if (!incomingMem || !incomingMem.username) return;
+            const existingIdx = syncStore.members.findIndex(
+              m => m.id === incomingMem.id || (m.username && m.username.toLowerCase() === incomingMem.username.toLowerCase())
+            );
+            if (existingIdx === -1) {
+              syncStore.members.unshift(incomingMem);
+              updated = true;
+            } else {
+              syncStore.members[existingIdx] = { ...syncStore.members[existingIdx], ...incomingMem };
+              updated = true;
+            }
+          });
+        }
+
+        if (Array.isArray(applications)) {
+          applications.forEach(incomingApp => {
+            if (!incomingApp || !incomingApp.id) return;
+            const existingIdx = syncStore.applications.findIndex(
+              a => a.id === incomingApp.id || (a.username && incomingApp.username && a.username.toLowerCase() === incomingApp.username.toLowerCase())
+            );
+            if (existingIdx === -1) {
+              syncStore.applications.unshift(incomingApp);
+              updated = true;
+            } else {
+              syncStore.applications[existingIdx] = { ...syncStore.applications[existingIdx], ...incomingApp };
+              updated = true;
+            }
+          });
+        }
+      }
+
+      if (updated) {
+        saveSyncStore(syncStore);
+      }
+
       return res.status(200).json({
         success: true,
-        message: "Məlumat təhlükəsiz şəkildə qəbul edildi və təsdiqləndi.",
+        message: "Məlumat təhlükəsiz şəkildə qəbul edildi və buludda saxlanıldı.",
         action: action || "SYNC",
-        memberId: memberId || null,
+        totalMembers: syncStore.members.length,
+        totalApplications: syncStore.applications.length,
         timestamp: now,
         signature: "SECURE_WCU_" + Math.random().toString(36).substring(2, 10).toUpperCase()
       });
@@ -99,4 +281,4 @@ module.exports = async function handler(req, res) {
   }
 
   return res.status(405).json({ success: false, error: "Method not allowed" });
-}
+};

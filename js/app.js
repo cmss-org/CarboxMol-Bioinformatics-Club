@@ -455,6 +455,7 @@ function navigateTo(sectionId) {
     if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
     if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
     if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
+    if (PresidentPortal.syncFromCloud) PresidentPortal.syncFromCloud(true);
   }
   if (sectionId === "members-portal" && window.MembersPortal) {
     if (MembersPortal.renderMemberDashboard) {
@@ -1780,18 +1781,22 @@ function initApplicationForm() {
       window.ClubDatabase.provisionMember(newApp);
     }
 
-    // Edge API Sinxronizasiyası
+    // Edge Cloud API Sinxronizasiyası (Serverless Bulud Mərkəzinə Göndər)
     if (typeof fetch === "function") {
       fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "REGISTER_MEMBER",
+          action: "REGISTER_STUDENT",
           memberId: memberId,
           username: rawUsername,
+          member: newMember,
+          application: newApp,
           data: { fullName, email, faculty, major, course }
         })
-      }).catch(() => {});
+      }).catch((err) => {
+        console.warn("[Cloud Sync] Offline fallback aktivdir:", err);
+      });
     }
 
     // Tələbəni dərhal öz daxili panelinə daxil et
