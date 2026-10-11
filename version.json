@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "build": "20261011-1725",
-  "timestamp": 1791725100000,
-  "description": "WCU Bioinformatika Klubu v1.6.0 - Sədr və Üzv panelləri arasında ikiqat canlı sinxronizasiya (SSE & BroadcastChannel), fərdi və ümumi tapşırıq təyinatı, test tələbəsinin tam təmizlənməsi və bütün universitet/institutların əhatə olunması"
+  "version": "1.6.1",
+  "build": "20261012-0315",
+  "timestamp": 1791764100000,
+  "description": "WCU Bioinformatika Klubu v1.6.1 - Mələk Orucova və bütün rəsmi üzvlərin tam sinxronizasiyası, təkrarlanan test bildirişlərinin və mock datanın kökündən ləğvi, login/şifrə məxfiliyi və avtomatik e-poçt bildirişi"
 }

@@ -177,7 +177,13 @@ const MembersPortal = {
     if (!container) return;
 
     const data = getClubData();
-    const members = data.members || [];
+    const members = (data.members || []).filter(m => {
+      if (!m || !m.fullName) return false;
+      const n = m.fullName.toLowerCase();
+      const e = (m.email || "").toLowerCase();
+      const u = (m.username || "").toLowerCase();
+      return !n.includes("test") && !e.includes("test") && !u.includes("test");
+    });
     const active = typeof getActiveMember === "function" ? getActiveMember() : null;
 
     if (countBadge) {
@@ -803,6 +809,18 @@ const MembersPortal = {
             </a>
           </div>
           ` : ''}
+
+          <!-- Giriş Məlumatları (Yalnız bu üzvə və Sədrə açıqdır) -->
+          <div class="mt-2.5 pt-2 border-t border-slate-800 space-y-1.5 bg-slate-950/40 p-2.5 rounded-xl border border-slate-800/80">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Giriş Login (@username):</span>
+              <span class="font-mono font-bold text-cyan-300">@${escapeHtml(member.username || app.username || '')}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Şəxsi Şifrəniz:</span>
+              <span class="font-mono font-bold text-amber-300 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-800/60 select-all">${escapeHtml(member.password || app.password || 'Təyin edilməyib')}</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1226,7 +1244,7 @@ const MembersPortal = {
         body: JSON.stringify(syncPayload)
       }).catch(err => console.warn("API sync error:", err));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(syncPayload)

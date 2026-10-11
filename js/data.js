@@ -514,6 +514,106 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       skills: ["Python", "Genomika", "Bioinformatika", "DNT Analizi"],
       customTasks: [],
       notes: []
+    },
+    {
+      id: "mem-melek-01",
+      fullName: "Mələk Orucova",
+      username: "melekorucova",
+      email: "melek.orucova@wcu.edu.az",
+      phone: "+994 50 712 34 56",
+      password: "MelekBio2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (Biotexnologiya)",
+      course: "III Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=melekorucova",
+      photo: "",
+      skills: ["Python", "Bioinformatika", "DNT Analizi", "NCBI"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-zeynab-01",
+      fullName: "Zeynəb Qasımova",
+      username: "zeynabqasimova",
+      email: "zeynab.qasimova@wcu.edu.az",
+      phone: "+994 55 412 88 34",
+      password: "Zeynab2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (III Kurs)",
+      course: "III Kurs",
+      joinDate: "10.10.2026",
+      registeredAt: "2026-10-10",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=zeynabqasimova",
+      photo: "",
+      skills: ["Python", "Git/GitHub", "Genom Analizi"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-rahim-01",
+      fullName: "Rəhim Əliyev",
+      username: "rahimaliyev",
+      email: "rahim.aliyev@wcu.edu.az",
+      phone: "+994 50 678 19 02",
+      password: "RahimBio2026",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biotexnologiya (II Kurs)",
+      course: "II Kurs",
+      joinDate: "10.10.2026",
+      registeredAt: "2026-10-10",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=rahimaliyev",
+      photo: "",
+      skills: ["Python", "Biopython", "Linux Bash", "BLAST"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-sakina-01",
+      fullName: "Səkinə İsmayılova",
+      username: "sakinaway",
+      email: "sakina.ismayilova@wcu.edu.az",
+      phone: "+994 77 345 90 12",
+      password: "SakinaWCU2026",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sakinaway",
+      photo: "",
+      skills: ["PyMOL", "AlphaFold", "3D Zülal Modelləşdirməsi"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-farid-01",
+      fullName: "Fərid Həsənli",
+      username: "faridhasanli",
+      email: "farid.hasanli@wcu.edu.az",
+      phone: "+994 51 890 23 45",
+      password: "FaridH2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "Kompüter Mühəndisliyi (II Kurs)",
+      course: "II Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=faridhasanli",
+      photo: "",
+      skills: ["Python", "C++", "Docker", "Big Data"],
+      customTasks: [],
+      notes: []
     }
   ],
 
@@ -542,6 +642,32 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
     },
     {
+      id: "app-melek-01",
+      memberId: "mem-melek-01",
+      fullName: "Mələk Orucova",
+      email: "melek.orucova@wcu.edu.az",
+      phone: "+994 50 712 34 56",
+      username: "melekorucova",
+      password: "MelekBio2026!",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (Biotexnologiya)",
+      course: "III Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "89.5",
+      programmingSkill: "Orta səviyyə (Python)",
+      tools: ["Python", "Biopython", "Git/GitHub"],
+      bioTools: ["NCBI", "UniProt", "Ensembl"],
+      bioKnowledge: "Gen axtarışı, sekvens analizi və bioloji verilənlər bazaları",
+      osType: "Windows 11",
+      researchTracks: ["Genom Analizi", "Molekulyar Biotexnologiya"],
+      roleInterest: "Aktiv Tələbə / Tədqiqatçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Bioinformatika və biotexnologiya üzrə praktiki layihələrdə fəal iştirak etmək və laboratoriya tədqiqatlarında komanda ilə birgə işləmək istəyirəm.",
+      dateApplied: "2026-10-11",
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
+    },
+    {
       id: "app-zeynab-01",
       memberId: "mem-zeynab-01",
       fullName: "Zeynəb Qasımova",
@@ -564,8 +690,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       weeklyTime: "Həftədə 4–6 saat",
       motivation: "Genetik xəstəliklərin DNT sekvenslərində mutasiyalarını Python və bioinformatika alətləri ilə araşdırmaq, klubun laboratoriya layihələrində fəal iştirak etmək istəyirəm.",
       dateApplied: "2026-10-10",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-rahim-01",
@@ -590,8 +716,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       weeklyTime: "Həftədə 6–8 saat",
       motivation: "Biotexnologiya və hesablama biologiyası sahəsində alqoritmləri öyrənmək, Biopython skriptləri yazmaq və laboratoriya seminarlarında komanda ilə çalışmaq arzusundayam.",
       dateApplied: "2026-10-10",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-sakina-01",
@@ -616,8 +742,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       weeklyTime: "Həftədə 4–6 saat",
       motivation: "Zülalların 3D modelləşdirilməsi, PyMOL və AlphaFold proqnozları ilə xərçəng hüceyrələrində mutasiyaya uğramış zülalların tədqiqi üzərində işləmək istəyirəm.",
       dateApplied: "2026-10-11",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-farid-01",
@@ -642,15 +768,15 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       weeklyTime: "Həftədə 5–7 saat",
       motivation: "Bioinformatika alqoritmlərini biologiya tələbələri ilə birgə tətbiq etmək və klubun layihələrində data analitikasını qurmaq istəyirəm.",
       dateApplied: "2026-10-11",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     }
   ],
 
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.11.v13_clean_purge";
+const CURRENT_DATA_VERSION = "2026.10.12.v15_real_members_melek_sync";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -679,7 +805,7 @@ const SyncEngine = {
 };
 window.SyncEngine = SyncEngine;
 
-// Köhnə uydurma (mock) dataları təmizləyən süzgəc
+// Köhnə uydurma (mock) və ya test dataları təmizləyən süzgəc (Yalnız real üzvlər qalır)
 function purgeMockData(data) {
   if (!data) return;
 
@@ -688,33 +814,33 @@ function purgeMockData(data) {
     "rəşad əliyev", "rashad aliyev",
     "aytən quliyeva", "ayten quliyeva",
     "kamran nəsirov", "kamran nasirov",
-    "test tələbə", "test telebe", "test student"
+    "test tələbə", "test telebe", "test student", "test"
   ];
-  const mockEmails = ["test@wcu.edu.az", "test@test.com"];
+  const mockEmails = ["test@wcu.edu.az", "test@test.com", "test@gmail.com"];
   const mockAppIds = ["app-101", "app-102", "app-103", "app-104"];
+
+  const isMockOrTest = (item) => {
+    if (!item) return true;
+    if (mockAppIds.includes(item.id)) return true;
+    const lowerEmail = (item.email || "").toLowerCase();
+    if (mockEmails.includes(lowerEmail) || lowerEmail.startsWith("test@") || lowerEmail.includes("test")) return true;
+    const lowerName = (item.fullName || "").toLowerCase();
+    if (mockNames.some(m => lowerName === m || lowerName.includes(m))) return true;
+    const lowerUser = (item.username || "").toLowerCase();
+    if (lowerUser.startsWith("test") || lowerUser === "test") return true;
+    return false;
+  };
 
   // 1. Tətbiqləri təmizlə
   if (Array.isArray(data.applications)) {
-    data.applications = data.applications.filter(app => {
-      if (mockAppIds.includes(app.id)) return false;
-      const lowerEmail = (app.email || "").toLowerCase();
-      if (mockEmails.includes(lowerEmail)) return false;
-      const lowerName = (app.fullName || "").toLowerCase();
-      if (mockNames.some(m => lowerName.includes(m))) return false;
-      return true;
-    });
+    data.applications = data.applications.filter(app => !isMockOrTest(app));
   } else {
     data.applications = [];
   }
 
   // 2. Mock üzvləri təmizlə
   if (Array.isArray(data.members)) {
-    data.members = data.members.filter(mem => {
-      const lowerEmail = (mem.email || "").toLowerCase();
-      if (mockEmails.includes(lowerEmail)) return false;
-      const lowerName = (mem.fullName || "").toLowerCase();
-      return !mockNames.some(m => lowerName.includes(m));
-    });
+    data.members = data.members.filter(mem => !isMockOrTest(mem));
   } else {
     data.members = [];
   }
@@ -915,35 +1041,43 @@ function getClubData() {
       }
     });
 
-    // B) Təsdiqlənmiş hər bir müraciətin "Üzvlər və Giriş Hesabları" cədvəlində tam hesabı olsun
+    // B) Hər bir müraciətin (həm Təsdiqlənmiş, həm Gözləyən) "Üzvlər və Giriş Hesabları" cədvəlində tam hesabı olsun
     parsed.applications.forEach((app) => {
-      if (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") {
-        const memExists = parsed.members.some(
-          (m) =>
-            (m.id && m.id === app.memberId) ||
-            (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
-            (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
-        );
-        if (!memExists) {
-          parsed.members.unshift({
-            id: app.memberId || ("mem-" + Date.now()),
-            fullName: app.fullName,
-            username: app.username || (app.email ? app.email.split("@")[0] : "user"),
-            email: app.email,
-            phone: app.phone || "",
-            photo: app.photo || "",
-            password: app.password || ("wcu" + Math.floor(1000 + Math.random() * 9000)),
-            role: "Klub Üzvü",
-            faculty: app.faculty,
-            major: app.major,
-            course: app.course,
-            joinDate: app.dateApplied || "2026-10-09",
-            registeredAt: app.dateApplied || "2026-10-09",
-            status: "Aktiv",
-            skills: app.tools || ["Python", "Bioinformatika"],
-            customTasks: [],
-            notes: []
-          });
+      const memIdx = parsed.members.findIndex(
+        (m) =>
+          (m.id && m.id === app.memberId) ||
+          (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
+          (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
+      );
+      const targetStatus = (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") ? "Aktiv" : (app.status === "Rədd edildi" ? "Rədd edildi" : "Gözləyir");
+      if (memIdx === -1) {
+        parsed.members.unshift({
+          id: app.memberId || ("mem-" + Date.now()),
+          fullName: app.fullName,
+          username: app.username || (app.email ? app.email.split("@")[0] : "user"),
+          email: app.email,
+          phone: app.phone || "",
+          photo: app.photo || "",
+          password: app.password || ("wcu" + Math.floor(1000 + Math.random() * 9000)),
+          role: "Klub Üzvü",
+          faculty: app.faculty,
+          major: app.major,
+          course: app.course,
+          joinDate: app.dateApplied || "2026-10-09",
+          registeredAt: app.dateApplied || "2026-10-09",
+          status: targetStatus,
+          skills: app.tools || ["Python", "Bioinformatika"],
+          customTasks: [],
+          notes: []
+        });
+        hasStorageUpdates = true;
+      } else {
+        if (app.password && !parsed.members[memIdx].password) {
+          parsed.members[memIdx].password = app.password;
+          hasStorageUpdates = true;
+        }
+        if (app.photo && !parsed.members[memIdx].photo) {
+          parsed.members[memIdx].photo = app.photo;
           hasStorageUpdates = true;
         }
       }

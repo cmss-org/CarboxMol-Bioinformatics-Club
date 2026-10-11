@@ -402,13 +402,21 @@ document.addEventListener("DOMContentLoaded", () => {
   function initRealtimeCloudSSE() {
     if (typeof EventSource === "undefined") return;
     try {
-      const sse = new EventSource("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/sse");
+      const sse = new EventSource("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/sse");
       sse.onmessage = (event) => {
         try {
           const item = JSON.parse(event.data);
           if (item && item.message) {
             const payload = typeof item.message === "string" ? JSON.parse(item.message) : item.message;
             if (!payload || !payload.action) return;
+
+            const isMockOrTest = (record) => {
+              if (!record) return true;
+              const n = (record.fullName || "").toLowerCase();
+              const e = (record.email || "").toLowerCase();
+              const u = (record.username || "").toLowerCase();
+              return n.includes("test") || e.includes("test") || u.includes("test") || n.includes("leyla məmmədova");
+            };
 
             const data = getClubData();
             let changed = false;
@@ -452,6 +460,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
               }
             } else if (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER") {
+              if (isMockOrTest(payload.application) || isMockOrTest(payload.member)) return;
+
               if (payload.application && payload.application.id) {
                 data.applications = data.applications || [];
                 const exists = data.applications.some(a => a.id === payload.application.id || (a.username && payload.application.username && a.username.toLowerCase() === payload.application.username.toLowerCase()));
@@ -2071,7 +2081,7 @@ function initApplicationForm() {
       });
 
       // Canlı bulud şininə dərhal yönləndir ki, Sədr panelinə avtomatik sinxron düşsün
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(registrationPayload)

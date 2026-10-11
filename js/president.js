@@ -180,6 +180,18 @@ const PresidentPortal = {
           </span>
         </div>
 
+        <!-- Login & Password for President -->
+        <div class="p-3 bg-amber-950/40 rounded-xl border border-amber-800/60 flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-amber-300 font-bold"><i class="fa-solid fa-user-lock mr-1"></i> Təyin Edilmiş Login:</span>
+            <span class="font-mono text-cyan-300 font-bold bg-slate-950 px-2 py-0.5 rounded text-xs">@${escapeHtml(app.username || 'user')}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-amber-300 font-bold"><i class="fa-solid fa-key mr-1"></i> Sədrə Açıq Şifrə:</span>
+            <span class="font-mono text-amber-300 font-bold bg-slate-950 px-2.5 py-0.5 rounded text-xs select-all border border-amber-500/30">${escapeHtml(app.password || 'Təyin edilməyib')}</span>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 gap-3 bg-slate-900/60 p-3 rounded-lg border border-slate-800">
           <div>
             <span class="text-xs text-slate-400 block">Fakültə:</span>
@@ -368,7 +380,7 @@ const PresidentPortal = {
         })
       }).catch(() => {});
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(syncStatusPayload)
@@ -1893,9 +1905,23 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         console.warn("[PresidentPortal] /api/sync oxuma bildirişi:", errApi);
       }
 
-      // 2. Canlı ntfy Bulud Şinindən (Real-time Cloud Bus) birbaşa oxu
+      // 2. Canlı ntfy Bulud Şinindən (Real-time Cloud Bus) birbaşa oxu (Yalnız real müraciətlər)
       try {
-        const ntfyRes = await fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/json?poll=1");
+        window._alreadyNotifiedIncomingAppIds = window._alreadyNotifiedIncomingAppIds || new Set();
+        (data.applications || []).forEach(a => { if (a && a.id) window._alreadyNotifiedIncomingAppIds.add(a.id); });
+
+        const isMockOrTest = (item) => {
+          if (!item) return true;
+          const name = (item.fullName || "").toLowerCase();
+          const email = (item.email || "").toLowerCase();
+          const user = (item.username || "").toLowerCase();
+          const id = (item.id || "").toLowerCase();
+          if (name.includes("test") || email.includes("test") || user.includes("test") || id.includes("test")) return true;
+          if (name.includes("leyla məmmədova") || name.includes("rəşad əliyev") || name.includes("aytən quliyeva") || name.includes("kamran nəsirov")) return true;
+          return false;
+        };
+
+        const ntfyRes = await fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/json?poll=1");
         if (ntfyRes.ok) {
           const text = await ntfyRes.text();
           const lines = text.trim().split("\n").filter(Boolean);
@@ -1906,6 +1932,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               if (payload && (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER")) {
                 const incomingApp = payload.application;
                 const incomingMem = payload.member;
+                if (isMockOrTest(incomingApp) || isMockOrTest(incomingMem)) return;
+
                 if (incomingApp && incomingApp.id) {
                   const exists = data.applications.some(
                     (a) =>
@@ -1919,7 +1947,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                     }
                     data.applications.unshift(incomingApp);
                     updatedCount++;
-                    newIncomingNames.push(incomingApp.fullName);
+                    if (!window._alreadyNotifiedIncomingAppIds.has(incomingApp.id)) {
+                      newIncomingNames.push(incomingApp.fullName);
+                      window._alreadyNotifiedIncomingAppIds.add(incomingApp.id);
+                    }
                     if (window.ClubDatabase) window.ClubDatabase.provisionMember(incomingApp);
                   }
                 }
@@ -1947,7 +1978,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               } else if (payload && (payload.action === "UPDATE_MEMBER_DOSSIER" || payload.action === "MEMBER_PROFILE_UPDATED")) {
                 const updatedApp = payload.application;
                 const updatedMem = payload.member;
-                if (updatedApp && updatedApp.id) {
+                if (updatedApp && updatedApp.id && !isMockOrTest(updatedApp)) {
                   const aIdx = data.applications.findIndex(a => a.id === updatedApp.id || (a.username && updatedApp.username && a.username.toLowerCase() === updatedApp.username.toLowerCase()));
                   if (aIdx !== -1) {
                     data.applications[aIdx] = { ...data.applications[aIdx], ...updatedApp };
@@ -1958,7 +1989,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   }
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedApp);
                 }
-                if (updatedMem && updatedMem.username) {
+                if (updatedMem && updatedMem.username && !isMockOrTest(updatedMem)) {
                   const mIdx = data.members.findIndex(m => m.id === updatedMem.id || (m.username && updatedMem.username && m.username.toLowerCase() === updatedMem.username.toLowerCase()));
                   if (mIdx !== -1) {
                     data.members[mIdx] = { ...data.members[mIdx], ...updatedMem };
@@ -2010,6 +2041,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
         this.renderTasksList();
+        newIncomingNames = newIncomingNames.filter(n => !n.toLowerCase().includes("test"));
         if (newIncomingNames.length > 0) {
           showToast(`🔔 Yeni müraciət daxil oldu: ${newIncomingNames.join(", ")} (Status: Gözləyir)`, "success");
         } else if (!silent) {
@@ -2236,7 +2268,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         body: JSON.stringify(studentPayload)
       }).catch((err) => console.warn("Cloud sync error:", err));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_bus_v1/publish", {
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(studentPayload)

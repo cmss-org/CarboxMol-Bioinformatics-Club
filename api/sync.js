@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
-const NTFY_TOPIC_URL = "https://ntfy.sh/wcu_bioinfo_cloud_bus_v1";
+const NTFY_TOPIC_URL = "https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure";
 
 function fetchNtfyMessages() {
   return new Promise((resolve) => {
@@ -88,6 +88,106 @@ const SEED_DATA = {
       skills: ["Python", "Genomika", "Bioinformatika", "DNT Analizi"],
       customTasks: [],
       notes: []
+    },
+    {
+      id: "mem-melek-01",
+      fullName: "Mələk Orucova",
+      username: "melekorucova",
+      email: "melek.orucova@wcu.edu.az",
+      phone: "+994 50 712 34 56",
+      password: "MelekBio2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (Biotexnologiya)",
+      course: "III Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=melekorucova",
+      photo: "",
+      skills: ["Python", "Bioinformatika", "DNT Analizi", "NCBI"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-zeynab-01",
+      fullName: "Zeynəb Qasımova",
+      username: "zeynabqasimova",
+      email: "zeynab.qasimova@wcu.edu.az",
+      phone: "+994 55 412 88 34",
+      password: "Zeynab2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (III Kurs)",
+      course: "III Kurs",
+      joinDate: "10.10.2026",
+      registeredAt: "2026-10-10",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=zeynabqasimova",
+      photo: "",
+      skills: ["Python", "Git/GitHub", "Genom Analizi"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-rahim-01",
+      fullName: "Rəhim Əliyev",
+      username: "rahimaliyev",
+      email: "rahim.aliyev@wcu.edu.az",
+      phone: "+994 50 678 19 02",
+      password: "RahimBio2026",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biotexnologiya (II Kurs)",
+      course: "II Kurs",
+      joinDate: "10.10.2026",
+      registeredAt: "2026-10-10",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=rahimaliyev",
+      photo: "",
+      skills: ["Python", "Biopython", "Linux Bash", "BLAST"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-sakina-01",
+      fullName: "Səkinə İsmayılova",
+      username: "sakinaway",
+      email: "sakina.ismayilova@wcu.edu.az",
+      phone: "+994 77 345 90 12",
+      password: "SakinaWCU2026",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sakinaway",
+      photo: "",
+      skills: ["PyMOL", "AlphaFold", "3D Zülal Modelləşdirməsi"],
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-farid-01",
+      fullName: "Fərid Həsənli",
+      username: "faridhasanli",
+      email: "farid.hasanli@wcu.edu.az",
+      phone: "+994 51 890 23 45",
+      password: "FaridH2026!",
+      role: "Klub Üzvü",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "Kompüter Mühəndisliyi (II Kurs)",
+      course: "II Kurs",
+      joinDate: "11.10.2026",
+      registeredAt: "2026-10-11",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=faridhasanli",
+      photo: "",
+      skills: ["Python", "C++", "Docker", "Big Data"],
+      customTasks: [],
+      notes: []
     }
   ],
   applications: [
@@ -115,6 +215,32 @@ const SEED_DATA = {
       adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
     },
     {
+      id: "app-melek-01",
+      memberId: "mem-melek-01",
+      fullName: "Mələk Orucova",
+      email: "melek.orucova@wcu.edu.az",
+      phone: "+994 50 712 34 56",
+      username: "melekorucova",
+      password: "MelekBio2026!",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (Biotexnologiya)",
+      course: "III Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "89.5",
+      programmingSkill: "Orta səviyyə (Python)",
+      tools: ["Python", "Biopython", "Git/GitHub"],
+      bioTools: ["NCBI", "UniProt", "Ensembl"],
+      bioKnowledge: "Gen axtarışı, sekvens analizi və bioloji verilənlər bazaları",
+      osType: "Windows 11",
+      researchTracks: ["Genom Analizi", "Molekulyar Biotexnologiya"],
+      roleInterest: "Aktiv Tələbə / Tədqiqatçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Bioinformatika və biotexnologiya üzrə praktiki layihələrdə fəal iştirak etmək və laboratoriya tədqiqatlarında komanda ilə birgə işləmək istəyirəm.",
+      dateApplied: "2026-10-11",
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
+    },
+    {
       id: "app-zeynab-01",
       memberId: "mem-zeynab-01",
       fullName: "Zeynəb Qasımova",
@@ -137,8 +263,8 @@ const SEED_DATA = {
       weeklyTime: "Həftədə 4–6 saat",
       motivation: "Genetik xəstəliklərin DNT sekvenslərində mutasiyalarını Python və bioinformatika alətləri ilə araşdırmaq, klubun laboratoriya layihələrində fəal iştirak etmək istəyirəm.",
       dateApplied: "2026-10-10",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-rahim-01",
@@ -163,8 +289,8 @@ const SEED_DATA = {
       weeklyTime: "Həftədə 6–8 saat",
       motivation: "Biotexnologiya və hesablama biologiyası sahəsində alqoritmləri öyrənmək, Biopython skriptləri yazmaq və laboratoriya seminarlarında komanda ilə çalışmaq arzusundayam.",
       dateApplied: "2026-10-10",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-sakina-01",
@@ -189,8 +315,8 @@ const SEED_DATA = {
       weeklyTime: "Həftədə 4–6 saat",
       motivation: "Zülalların 3D modelləşdirilməsi, PyMOL və AlphaFold proqnozları ilə xərçəng hüceyrələrində mutasiyaya uğramış zülalların tədqiqi üzərində işləmək istəyirəm.",
       dateApplied: "2026-10-11",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     },
     {
       id: "app-farid-01",
@@ -215,14 +341,24 @@ const SEED_DATA = {
       weeklyTime: "Həftədə 5–7 saat",
       motivation: "Bioinformatika alqoritmlərini biologiya tələbələri ilə birgə tətbiq etmək və klubun layihələrində data analitikasını qurmaq istəyirəm.",
       dateApplied: "2026-10-11",
-      status: "Gözləyir",
-      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+      status: "Təsdiqləndi",
+      adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
     }
   ],
   tasks: []
 };
 
 let inMemorySyncCache = null;
+
+function isMockOrTestRecord(item) {
+  if (!item) return true;
+  const name = (item.fullName || "").toLowerCase();
+  const email = (item.email || "").toLowerCase();
+  const username = (item.username || "").toLowerCase();
+  if (name.includes("test") || email.includes("test") || username.includes("test")) return true;
+  if (name.includes("leyla məmmədova") || name.includes("rəşad əliyev") || name.includes("aytən quliyeva") || name.includes("kamran nəsirov")) return true;
+  return false;
+}
 
 function loadSyncStore() {
   if (inMemorySyncCache) return inMemorySyncCache;
@@ -252,16 +388,8 @@ function loadSyncStore() {
             changed = true;
           }
         });
-        parsed.applications = (parsed.applications || []).filter(a => !(
-          (a.email && a.email.toLowerCase() === "test@wcu.edu.az") ||
-          (a.fullName && a.fullName.toLowerCase().includes("test tələbə")) ||
-          (a.fullName && a.fullName.toLowerCase().includes("test telebe"))
-        ));
-        parsed.members = (parsed.members || []).filter(m => !(
-          (m.email && m.email.toLowerCase() === "test@wcu.edu.az") ||
-          (m.fullName && m.fullName.toLowerCase().includes("test tələbə")) ||
-          (m.fullName && m.fullName.toLowerCase().includes("test telebe"))
-        ));
+        parsed.applications = (parsed.applications || []).filter(a => !isMockOrTestRecord(a));
+        parsed.members = (parsed.members || []).filter(m => !isMockOrTestRecord(m));
 
         if (changed) saveSyncStore(parsed);
         inMemorySyncCache = parsed;
@@ -344,6 +472,7 @@ module.exports = async function handler(req, res) {
         if (msg.action === "REGISTER_STUDENT" || msg.action === "REGISTER_MEMBER") {
           const studentApp = msg.application;
           const studentMember = msg.member;
+          if (isMockOrTestRecord(studentApp) || isMockOrTestRecord(studentMember)) return;
           if (studentApp && studentApp.id) {
             const exists = syncStore.applications.some(
               (a) =>
@@ -523,6 +652,10 @@ module.exports = async function handler(req, res) {
       if (action === "REGISTER_STUDENT" || action === "REGISTER_MEMBER") {
         const studentMember = member || (body.data ? { ...body.data, id: memberId, username } : null);
         const studentApp = application || null;
+
+        if (isMockOrTestRecord(studentMember) || isMockOrTestRecord(studentApp)) {
+          return res.status(200).json({ success: true, ignored: true, reason: "Mock or test data excluded" });
+        }
 
         if (studentMember && studentMember.username) {
           studentMember.username = sanitizeText(studentMember.username);
