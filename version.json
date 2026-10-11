@@ -1,6 +1,6 @@
 {
-  "version": "1.5.8",
-  "build": "20261011-1640",
-  "timestamp": 1791722400000,
-  "description": "WCU Bioinformatika Klubu - Bütün platforma üçün tam adaptiv (responsive) interfeys, Üzv profil/ərizə dosyesi redaktəsi (gündə 1 dəfə limitli) və canlı Sədr sinxronizasiyası"
+  "version": "1.5.9",
+  "build": "20261011-1645",
+  "timestamp": 1791722700000,
+  "description": "WCU Bioinformatika Klubu - Geniş ekran və noutbuklar üçün tam adaptiv (responsive) naviqasiya zolağı (navbar), sola yönəldilmiş loqo və tam görünən Çıxış düyməsi"
 }

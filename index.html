@@ -74,12 +74,12 @@
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- TOP NAVIGATION BAR -->
-  <nav class="sticky top-0 z-40 glass-nav transition duration-300 w-full max-w-full overflow-hidden">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
-      <div class="flex items-center justify-between h-20 gap-2">
+  <!-- TOP NAVIGATION BAR (Full Width, Left-Aligned Brand, Completely Responsive) -->
+  <nav class="sticky top-0 z-40 glass-nav transition duration-300 w-full max-w-full">
+    <div class="w-full px-3 sm:px-5 lg:px-6 xl:px-8 2xl:px-10">
+      <div class="flex items-center justify-between h-20 gap-2 xl:gap-4">
         
-        <!-- Logo & University Badge -->
+        <!-- Logo & University Badge (Anchored to Left) -->
         <a href="#home" data-target="home" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-teal-600 via-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-teal-900/30 group-hover:scale-105 transition shrink-0">
             <img src="favicon.svg" alt="WCU Bioinformatika Klubu Loqosu" class="w-full h-full object-contain rounded-[14px]" />
@@ -98,24 +98,24 @@
         </a>
 
         <!-- Desktop Navigation Links (Responsive compact padding) -->
-        <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-medium">
-          <button data-target="home" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition text-teal-400 border-b-2 border-teal-400 whitespace-nowrap">
+        <div class="hidden lg:flex items-center gap-1 xl:gap-1.5 2xl:gap-3 text-xs xl:text-sm font-medium shrink min-w-0">
+          <button data-target="home" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition text-teal-400 border-b-2 border-teal-400 whitespace-nowrap">
             Ana Səhifə
           </button>
-          <button data-target="documents" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
-            <span class="xl:hidden">Sənədlər</span><span class="hidden xl:inline">Sənədlər & Sillabus</span>
+          <button data-target="documents" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+            <span class="2xl:inline hidden">Sənədlər & Sillabus</span><span class="2xl:hidden">Sənədlər</span>
           </button>
-          <button data-target="curriculum" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
-            <span class="xl:hidden">Tədris</span><span class="hidden xl:inline">Tədris Planı</span>
+          <button data-target="curriculum" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+            <span class="2xl:inline hidden">Tədris Planı</span><span class="2xl:hidden">Tədris</span>
           </button>
-          <button data-target="biotools" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+          <button data-target="biotools" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Bio-Alət
           </button>
-          <button data-target="events" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+          <button data-target="events" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Tədbirlər
           </button>
-          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-2 xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
-            <span class="xl:hidden">Üzvlər</span><span class="hidden xl:inline">Üzvlər Paneli</span>
+          <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
+            <span class="2xl:inline hidden">Üzvlər Paneli</span><span class="2xl:hidden">Üzvlər</span>
           </button>
         </div>
 
@@ -142,6 +142,9 @@
             <i id="navMemberBadgeIcon" class="fa-solid fa-circle-user text-teal-400"></i>
             <span id="navMemberBadgeText">@uzv</span>
           </button>
+          <button id="navMemberLogoutBtn" onclick="logoutMember()" class="hidden px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/50 hover:border-rose-400 text-xs font-bold items-center gap-1.5 transition shadow-sm whitespace-nowrap" title="Üzv Hesabından Çıxış">
+            <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıxış
+          </button>
 
           <!-- 3. Single Unified Login for Club President -->
           <button id="navPresidentLoginBtn" onclick="openPresidentLoginModal()" class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-slate-900 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap" title="Klub Sədri Girişi">
@@ -152,8 +155,8 @@
           <button id="navPresidentPortalBtn" data-target="president-portal" class="hidden px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
             <i class="fa-solid fa-crown text-amber-400"></i> <span class="hidden xl:inline">Sədr </span>Paneli
           </button>
-          <button id="navPresidentLogoutBtn" onclick="logoutPresident()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold items-center gap-1.5 transition whitespace-nowrap" title="Sistemdən Çıxış">
-            <i class="fa-solid fa-right-from-bracket"></i> Çıxış
+          <button id="navPresidentLogoutBtn" onclick="logoutPresident()" class="hidden px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/50 hover:border-rose-400 text-xs font-bold items-center gap-1.5 transition shadow-sm whitespace-nowrap" title="Sistemdən Çıxış">
+            <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıxış
           </button>
         </div>
 
@@ -1201,6 +1204,9 @@
             </a>
             <button onclick="PresidentPortal.exportToCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
               <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac
+            </button>
+            <button onclick="logoutPresident()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 text-xs font-bold flex items-center gap-1.5 transition" title="Sədr Paneli Sistemindən Çıxış">
+              <i class="fa-solid fa-right-from-bracket text-rose-400 text-sm"></i> Çıxış
             </button>
           </div>
         </div>

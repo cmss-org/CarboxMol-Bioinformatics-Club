@@ -323,10 +323,12 @@ function updateAuthUI() {
   const member = getActiveMember();
   const navMemberLoginBtn = document.getElementById("navMemberLoginBtn");
   const navMemberBadge = document.getElementById("navMemberBadge");
+  const navMemberLogoutBtn = document.getElementById("navMemberLogoutBtn");
   const mobileMemberLoginBtn = document.getElementById("mobileMemberLoginBtn");
   const mobileMemberBadge = document.getElementById("mobileMemberBadge");
 
   if (navMemberLoginBtn) navMemberLoginBtn.classList.toggle("hidden", !!member);
+  if (navMemberLogoutBtn) navMemberLogoutBtn.classList.toggle("hidden", !member);
   if (navMemberBadge) {
     navMemberBadge.classList.toggle("hidden", !member);
     if (member) {
