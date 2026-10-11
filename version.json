@@ -1,6 +1,6 @@
 {
-  "version": "1.5.2",
-  "build": "20261011-0945",
-  "timestamp": 1791678300000,
-  "description": "WCU Bioinformatika Klubu - Təşkilati struktur iyerarxiyasının vizual qrafik kartları ilə təkmilləşdirilməsi, sənədlər bölməsinin sırf Təşkilati Struktur və İllik Fəaliyyət Planı və Sillabus ilə məhdudlaşdırılması"
+  "version": "1.5.3",
+  "build": "20261011-1000",
+  "timestamp": 1791679200000,
+  "description": "WCU Bioinformatika Klubu - Bütün PDF və Word (DOCX) sənədlərindən xam kod bloklarının təmizlənərək rəsmi inzibati cədvəl formatında yenidən tərtib edilməsi"
 }

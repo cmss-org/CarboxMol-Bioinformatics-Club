@@ -103,20 +103,10 @@ Klub üzvlüyü Qərbi Kaspi Universitetinin bakalavr, magistr və doktorantura 
 
 Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə hədəflənmiş 2 pilləli modeldən ibarətdir:
 
-```
-┌────────────────────────────────────────────────────────┐
-│               KLUB SƏDRİ (PRESIDENT)                   │
-│             Süleyman Mehdi oğlu Hacızadə               │
-│(WCU Biologiya 2021–2026, V kurs / IMB Bioinformatika Mütəxəssisi)│
-└───────────────────────────┬────────────────────────────┘
-                            │
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                KLUB ÜZVLƏRİ (MEMBERS)                  │
-│       (Bütün fakültələrdən maraqlı tələbələr,          │
-│     Təlim iştirakçıları, Tədqiqat komandaları)         │
-└────────────────────────────────────────────────────────┘
-```
+| Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
+| :--- | :--- | :--- |
+| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
+| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
 
 **5.1. Təsisçi və Klub Sədri (Founder & President):**  
 - Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (İngilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.

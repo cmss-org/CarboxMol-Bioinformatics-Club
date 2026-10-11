@@ -40,8 +40,10 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ## 🏛️ Təşkilati Struktur Qrafiki
 
-* 👑 **Klub Sədri (President):** **Süleyman Mehdi oğlu Hacızadə**
-  └── 👥 **Klub Üzvləri (Members):** Biologiya, Biotexnologiya və İT Tələbələri
+| Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
+| :--- | :--- | :--- |
+| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
+| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
 
 ---
 

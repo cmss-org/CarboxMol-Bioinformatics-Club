@@ -3,9 +3,12 @@
 
 Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin etmək məqsədilə birbaşa **Klub Sədri** və **Klub Üzvləri** səviyyəsində formalaşdırılmışdır.
 
-### 🏛️ Təşkilati İyerarxiya:
-* 👑 **Klub Sədri (President):** **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)*
-  └── 👥 **Klub Üzvləri (Members):** *(Biologiya, Biotexnologiya və İT Tələbələri)*
+### Təşkilati İdarəetmə Sxemi
+
+| Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
+| :--- | :--- | :--- |
+| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
+| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
 
 ---
 
