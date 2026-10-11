@@ -2,7 +2,7 @@
 ## "WCU BIOINFORMATICS CLUB" (WCU BİOİNFORMATİKA KLUBU)
 ### RƏSMİ ÜZVLÜK VƏ QEYDİYYAT ANKETİ (TƏLƏBƏ QƏBULU VƏ İXTİSASLAŞMA FORMASI)
 
-*Bu anket Qərbi Kaspi Universitetinin Bioinformatika Klubuna üzv olmaq istəyən tələbələrin qeydiyyatı, onların ilkin bilik səviyyəsinin və maraq istiqamətlərinin müəyyənləşdirilərək komandalara düzgün bölüşdürülməsi üçün hazırlanmışdır.*
+*Bu anket Qərbi Kaspi Universitetinin Bioinformatika Klubuna üzv olmaq istəyən tələbələrin və gənc tədqiqatçıların qeydiyyatı, onların ilkin bilik səviyyəsinin və elmi maraq istiqamətlərinin müəyyənləşdirilərək komandalara düzgün bölüşdürülməsi üçün hazırlanmışdır.*
 
 ---
 
@@ -11,7 +11,7 @@
 1. **Tam Adınız, Soyadınız və Ata Adınız:**  
    `[__________________________________________________]`
 
-2. **Qərbi Kaspi Universiteti Korporativ E-poçtu (`@wcu.edu.az`):**  
+2. **Tələbə / Korporativ E-poçt Ünvanınız (`@wcu.edu.az` və ya digər təhsil müəssisəsi):**  
    `[__________________________________________________]`
 
 3. **Şəxsi Alternativ E-poçt Ünvanı (Gmail və s.):**  
@@ -28,11 +28,11 @@
 
 ### BÖLMƏ 2: AKADEMİK MƏLUMATLAR
 
-6. **Fakültə / Məktəb:**
-   - [ ] Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
-   - [ ] Mühəndislik Məktəbi
-   - [ ] Biznes və İqtisadiyyat Məktəbi
-   - [ ] Digər: `[_________________________]`
+6. **Təhsil Müəssisəsi və Fakültə / Məktəb:**
+   - [ ] Qərbi Kaspi Universiteti — Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi
+   - [ ] Qərbi Kaspi Universiteti — Mühəndislik Məktəbi
+   - [ ] Qərbi Kaspi Universiteti — Biznes və İqtisadiyyat Məktəbi
+   - [ ] Digər Universitet və ya Elmi-Tədqiqat İnstitutu: `[_________________________]`
 
 7. **İxtisasınız:**  
    *(Məsələn: Biologiya, Biotexnologiya, Kompüter Mühəndisliyi, İnformasiya Texnologiyaları, Kimya və s.)*  
@@ -113,7 +113,7 @@
 ### BÖLMƏ 5: KLUBDA İŞTİRAK STATUSU VƏ TÖHFƏ
 
 17. **Klubda hansı statusda fəaliyyət göstərmək istərdiniz?**
-    - [ ] **Aktiv Tələbə / İştirakçı:** Təlim və vörkşoplarda müntəzəm iştirak edərək bilik qazanmaq;
+    - [ ] **Aktiv Tələbə / İştirakçı:** Təlim və vorkşoplarda müntəzəm iştirak edərək bilik qazanmaq;
     - [ ] **Tədqiqatçı / Layihəçi:** Elmi araşdırma qruplarına qoşularaq beynəlxalq hakaton və müsabiqələrdə layihə hazırlamaq;
     - [ ] **Təşkilatçı Üzv:** Tədbirlərin təşkilində, auditoriyaların hazırlanmasında, dizayn/video montaj və ya sosial media (PR) idarəçiliyində dəstək göstərmək.
 

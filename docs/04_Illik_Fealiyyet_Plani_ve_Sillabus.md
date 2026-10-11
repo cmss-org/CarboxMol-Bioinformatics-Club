@@ -7,12 +7,12 @@
 ### I. KURS HAQQINDA ÜMUMİ MƏLUMAT VƏ TƏDRİS KONSEPSİYASI
 
 * **Təşkilatçı:** Qərbi Kaspi Universiteti Bioinformatika Klubu
-* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (Western Caspian University, Biologiya 2021–2026, V kurs / Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
+* **Elmi Rəhbər və Təlimçi:** Süleyman Mehdi oğlu Hacızadə (Western Caspian University, Biologiya 2021–2026, V kurs / Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi)
 * **Müddət:** 2 Semestr (28 Həftəlik Akademik Təqvim + 1 Həftəlik Qış İntensiv Məktəbi)
-* **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında canlı vörkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
+* **Tədris Formatı:** Hibrid (Universitet Kompüter Laboratoriyasında əyani vorkşoplar, interaktiv seminar dərsləri və GitHub/Google Colab üzərindən praktiki kodlaşdırma)
 * **İş Formatı və Metodologiya:** **Komanda İşi (Teamwork & Pair-Programming)** — Bütün fəaliyyət planı üzrə praktiki tapşırıqlar, alqoritmik kodlaşdırma və elmi layihələr tələbə komandaları şəklində birgə icra ediləcəkdir.
 * **Hədəf Auditoriyası:** Biologiya, Biotexnologiya, Kompüter Elmləri, İnformasiya Texnologiyaları və əlaqəli ixtisasların bakalavr və magistr tələbələri.
-* **İlkin Tələblər:** İlkin proqramlaşdırma tələb olunmur. Biologiya tələbələri üçün sıfırdan proqramlaşdırma, İT tələbələri üçün isə təməl molekulyar biologiya konseptləri paralel tədris olunur.
+* **İlkin Tələblər:** İlkin proqramlaşdırma təcrübəsi tələb olunmur. Biologiya tələbələri üçün sıfırdan proqramlaşdırma, İT tələbələri üçün isə təməl molekulyar biologiya konseptləri paralel tədris olunur.
 
 ---
 
@@ -22,7 +22,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 1. **Bioinformatik Alqoritmlər və Skriptləşdirmə:** Python və R proqramlaşdırma dillərində bioloji verilənlər dəstlərini müstəqil şəkildə təmizləmək, analiz etmək və avtomatlaşdırmaq;
 2. **Omics Məlumat Bazaları ilə Peşəkar İş:** NCBI, Ensembl, UniProt, PDB və TCGA platformalarından genetik və zülal məlumatlarını proqram təminatı vasitəsilə sorğulamaq;
 3. **Ardıcıllıq və Genom Analizi:** DNT/RNT sekvenslərinin qlobal və lokal hizalanması (Needleman-Wunsch, Smith-Waterman, BLAST), NGS ardıcıllıqlarının ilkin keyfiyyət analizi və mutasiya aşkarlanması;
-4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülal 3D modellərini proqnozlaşdırmaq, PyMOL ilə zülal-liqand qarşılıqlı təsirlərini vizuallaşdırmaq və AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
+4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülalların 3D modellərini proqnozlaşdırmaq, PyMOL ilə zülal-liqand qarşılıqlı təsirlərini vizuallaşdırmaq və AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
 5. **Transkriptomika və Diferensial Ekspressiya:** R/Bioconductor və DESeq2 vasitəsilə RNA-seq məlumatlarını analiz edərək Volcano plot, istilik xəritələri (Heatmaps) və PCA qrafikləri qurmaq;
 6. **Süni İntellekt və Biotibb:** Scikit-learn kitabxanası ilə xərçəng və genetik xəstəliklərin biomarkerlərini aşkar edən maşın öyrənməsi (ML) modellərini qurmaq;
 7. **Elmi Tədqiqat və Komanda Hakatonu:** Real kliniki/bioloji məlumatlar üzərində komanda şəklində layihə işləmək, beynəlxalq "Journal Club" məqalələrini təhlil etmək və elmi nəticələri poster şəklində müdafiə etmək.
@@ -34,19 +34,19 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 
 | Həftə | Mövzu və Modul | Nəzəri Məzmun | Praktiki Laboratoriya və Tapşırıq | İstifadə Olunan Alətlər |
 | :---: | :--- | :--- | :--- | :--- |
-| **01** | **Böyük Açılış və Info-Session** | Bioinformatika nədir? Müasir genomika, fərdiləşdirilmiş tibb və rəqəmsal biologiyanın gələcəyi. | Tələbə qeydiyyatlarının təsdiqi, fərdi inkişaf hədəflərinin müəyyənləşdirilməsi. | Google Colab, GitHub |
-| **02** | **Linux Terminal və Bash Scripting** | Əməliyyat sistemləri, fayl strukturları, axınların yönləndirilməsi (pipes) və avtomatlaşdırma məntiqi. | Böyük bioloji fayllarla iş: `grep`, `awk`, `sed`, `sort`, `uniq`, `cut` əmrləri ilə FASTA süzgəci. | Ubuntu/WSL, Bash terminal |
-| **03** | **Bioloji Verilənlər Bazaları və Formatlar** | GenBank, RefSeq, UniProt, PDB. Əsas fayl standartları: FASTA, FASTQ, SAM/BAM, GFF3, VCF. | NCBI Entrez axtarış motoru, UniProt-dan funksional annotasiyaların çıxarılması. | NCBI Nucleotide, UniProtKB |
+| **01** | **Böyük Açılış və Məlumat Sessiyası (Info-Session)** | Bioinformatika nədir? Müasir genomika, fərdiləşdirilmiş tibb və rəqəmsal biologiyanın gələcəyi. | Tələbə qeydiyyatlarının təsdiqi, fərdi inkişaf hədəflərinin müəyyənləşdirilməsi. | Google Colab, GitHub |
+| **02** | **Linux Terminalı və Bash Scripting** | Əməliyyat sistemləri, fayl strukturları, axınların yönləndirilməsi (pipes) və avtomatlaşdırma məntiqi. | Böyük bioloji fayllarla iş: `grep`, `awk`, `sed`, `sort`, `uniq`, `cut` əmrləri ilə FASTA süzgəci. | Ubuntu/WSL, Bash terminal |
+| **03** | **Bioloji Verilənlər Bazaları və Formatlar** | GenBank, RefSeq, UniProt, PDB. Əsas fayl standartları: FASTA, FASTQ, SAM/BAM, GFF3, VCF. | NCBI Entrez axtarış sistemi, UniProt-dan funksional annotasiyaların çıxarılması. | NCBI Nucleotide, UniProtKB |
 | **04** | **Python ilə Bioinformatikaya Giriş** | Python sintaksisi, dəyişənlər, şərtlər, dövrlər, funksiyalar və siyahılar (Lists, Dictionaries). | DNT ardıcıllığının uzunluğu, GC faizinin hesablanması və transkripsiya skriptinin yazılması. | Python 3, VS Code / Colab |
 | **05** | **Biopython Kitabxanası: Əsas Modullar** | `Bio.Seq`, `Bio.SeqRecord` obyektləri. Komplementar zəncir, kodon cədvəli və translyasiya. | Naməlum DNT fraqmentindən 6 oxuma çərçivəsində (Reading Frames) açıq oxu çərçivələrinin (ORF) tapılması. | Biopython (`Bio.Seq`) |
 | **06** | **Fayl Emalı və FASTA Parserləri** | `Bio.SeqIO` modulu ilə böyük genom fayllarının emalı. FASTQ keyfiyyət xalları (Phred score). | Çoxsaylı gen sekvenslərini ehtiva edən faylların süzülməsi və GC faizinə görə çeşidlənməsi. | Biopython (`Bio.SeqIO`) |
 | **07** | **Ardıcıllıqların Hizalanması (Alignment)** | Qlobal və lokal hizalama nəzəriyyəsi. Needleman-Wunsch və Smith-Waterman alqoritmləri. | Dinamik proqramlaşdırma matrislərinin qurulması, əvəzetmə matrisləri (BLOSUM62, PAM250). | Python, EMBOSS Needle/Water |
 | **08** | **BLAST Alqoritmi və Verilənlər Axtarışı** | Hevristik axtarış, E-value statistikası, Bit-score. `blastn`, `blastp`, `blastx`, `tblastn`. | `Bio.Blast.NCBIWWW` ilə avtomatlaşdırılmış mutasiyalı gen axtarışı və homoloqların tapılması. | NCBI BLAST+, Biopython |
 | **09** | **Journal Club #1: Elmi Müzakirə** | CRISPR-Cas9 gen redaktəsində kompüter alətlərinin rolu və off-target mutasiyaların proqnozu. | Beynəlxalq Nature/Science məqaləsinin tələbələr tərəfindən slaydlarla tənqidi təhlili. | Elmi Məqalə Təqdimatı |
-| **10** | **Struktur Bioinformatikası Əsasları** | Zülalların 1-ci, 2-ci və 3-cü dərəcəli quruluşu. Peptid bağları, Ramachandran sahəsi. | RCSB PDB bazasından koordinat fayllarının oxunması və `Bio.PDB` modulu ilə atom məsafələri. | RCSB PDB, `Bio.PDB` |
-| **11** | **3D Vizuallaşdırma və PyMOL Laboratoriyası** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər və aktiv mərkəz. | SARS-CoV-2 Spike zülalı və ya İnsan İnsulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi. | PyMOL, UCSF ChimeraX |
+| **10** | **Struktur Bioinformatikası Əsasları** | Zülalların 1-ci, 2-ci və 3-cü dərəcəli quruluşu. Peptid rabitələri, Ramachandran sahəsi. | RCSB PDB bazasından koordinat fayllarının oxunması və `Bio.PDB` modulu ilə atom məsafələri. | RCSB PDB, `Bio.PDB` |
+| **11** | **3D Vizuallaşdırma və PyMOL Laboratoriyası** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər və aktiv mərkəz. | SARS-CoV-2 Spike zülalı və ya insan insulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi. | PyMOL, UCSF ChimeraX |
 | **12** | **AlphaFold & AI Struktur İnqilabı** | Dərin neyron şəbəkələri ilə zülal bükülməsinin proqnozu. pLDDT etibarlılıq və PAE qrafikləri. | AlphaFold Protein Structure Database-dən modellərin endirilməsi və eksperimental PDB ilə tutuşdurulması. | AlphaFold DB, ColabFold |
-| **13** | **Filogenetik Analiz və Təkamül Ağacları** | Çoxsaylı hizalama (MSA), Clustal Omega, MUSCLE. UPGMA və Neighbor-Joining ağacqurma metodları. | Fərqli növlərin Hemoqlobin zülalları əsasında filogenetik təkamül ağacının qurulması. | Clustal Omega, MEGA, FigTree |
+| **13** | **Filogenetik Analiz və Təkamül Ağacları** | Çoxsaylı hizalama (MSA), Clustal Omega, MUSCLE. UPGMA və Neighbor-Joining ağacqurma metodları. | Fərqli növlərin hemoqlobin zülalları əsasında filogenetik təkamül ağacının qurulması. | Clustal Omega, MEGA, FigTree |
 | **14** | **Semestr Sonu Qiymətləndirməsi və Bio-Quiz** | I Semestrdə keçilmiş bütün modulların təkrarı, komanda layihələrinin ilkin hesabatı. | İnteraktiv "Bio-Quiz" bilik yarışması, ən fəal tələbələrin rəsmi sertifikatla mükafatlandırılması. | Kahoot / Bio-Quiz Platforması |
 
 ---
@@ -54,7 +54,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 ### IV. QIŞ FASİLƏSİ İNTENSİV MƏKTƏBİ (WINTER INTENSIVE CAMP)
 * **Tədbir:** "Genomics & Python Winter Coding Camp" (Yanvar ayının son həftəsi)
 * **Format:** 3 günlük laboratoriya marafonu (gündə 3 saat).
-* **Məzmun:** Rosalind.info bioinformatika alqoritmik məsələlərinin canlı həlli, GitHub reponun idarə olunması və komanda layihələrinin git budaqları üzərində kodlanması.
+* **Məzmun:** Rosalind.info bioinformatika alqoritmik məsələlərinin canlı həlli, GitHub anbarının idarə olunması və komanda layihələrinin git budaqları üzərində kodlanması.
 
 ---
 
@@ -74,7 +74,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 | **23** | **Journal Club #2: Dəqiq Onkologiya** | Xərçəng genomikası, mutasiya yüklənməsi (TMB) və immunoterapiya biomarkerləri. | "Cell" və ya "Lancet Oncology" jurnalından bioinformatik tədqiqat məqaləsinin müzakirəsi. | Elmi Müzakirə Paneli |
 | **24** | **Molekulyar Dokinq və Dərman Dizaynı** | Zülal-liqand qarşılıqlı təsirləri, rabitə enerjisi ($\Delta G$), aktiv mərkəz şəbəkəsi. | Məlum inhibitor liqandın hədəf xərçəng zülalına virtual dokinqi və bağlanma enerjisinin təhlili. | AutoDock Vina, PyMOL |
 | **25** | **Bioinformatikada Maşın Öyrənməsi (ML)** | Supervised / Unsupervised learning, təsnifat (Classification) və klasterləşmə alqoritmləri. | Xərçəng xəstələrinin gen ekspressiyası profilinə əsasən Random Forest və SVM ilə təsnifatı. | Python `scikit-learn` |
-| **26** | **WCU Bio-Data Hackathon: Start və Təlimat** | Hakatonun elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik datasetlərinin təqdimi. | Komandaların formalaşdırılması, iş bölgüsü, hipotezlərin qurulması və məlumatların təmizlənməsi. | Kaggle / GitHub Classroom |
+| **26** | **WCU Bio-Data Hackathon: Start və Təlimat** | Hakatonun elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik verilənlər dəstlərinin təqdimi. | Komandaların formalaşdırılması, iş bölgüsü, hipotezlərin qurulması və məlumatların təmizlənməsi. | Kaggle / GitHub Classroom |
 | **27** | **Hakaton: Mentorluq və Layihə İnkişafı** | Mentor saatları: Klub Sədri və dəvət olunmuş elmi tədqiqatçılar tərəfindən komandalara bələdçilik. | Tələbə komandalarının analiz skriptlərinin tamamlanması, elmi nəticələrin və posterlərin hazırlanması. | Kod Yoxlanışı və Mentorluq |
 | **28** | **İllik Elmi Sərgi, Təqdimatlar və Müdafiə** | Klubun İllik Yekun Konfransı. Universitet rəhbərliyi, dekanlıq və TGT qarşısında poster müdafiəsi. | Ən yaxşı 3 layihə komandasının mükafatlandırılması, bütün aktiv məzunlara rəsmi sertifikatların təqdimi. | Qərbi Kaspi Universiteti Konfrans Zalı |
 
@@ -91,13 +91,11 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
    - Rosalind (Bioinformatics Track) – https://rosalind.info
    - NCBI Educational Resources – https://www.ncbi.nlm.nih.gov/home/learn/
    - EMBL-EBI Training – https://www.ebi.ac.uk/training/
-   - Biostars (Bioinformatics Bioinformatics Community) – https://www.biostars.org
+   - Biostars (Bioinformatics Community) – https://www.biostars.org
 
 ---
 
 **Tərtib etdi və Təsdiq üçün təqdim etdi:**  
 Təsisçi və Klub Sədri: **Süleyman Mehdi oğlu Hacızadə**  
 İmza: _______________________  
-Əlaqə: +994 70 550 69 07 | +994 99 350 69 07  
-E-poçt: suleyman.hacizade.232bioing@wcu.edu.az  
-GitHub: https://github.com/SuleimanHajizadeh  
+Tarix: ____ / ____ / 2026-cı il

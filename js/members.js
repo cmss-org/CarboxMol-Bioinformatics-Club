@@ -218,7 +218,7 @@ const MembersPortal = {
         .toUpperCase();
 
       return `
-        <div class="bg-slate-950/80 p-5 rounded-3xl border ${isMe ? 'border-teal-400 ring-2 ring-teal-500/20 shadow-teal-950/40' : 'border-slate-800 hover:border-teal-500/40'} transition flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden group">
+        <div class="bg-slate-950/80 p-5 rounded-3xl border ${isMe ? 'border-teal-400 ring-2 ring-teal-500/20 shadow-teal-950/40' : 'border-slate-800 hover:border-teal-500/40'} transition flex flex-col justify-between space-y-3.5 shadow-xl relative overflow-hidden group">
           ${isMe ? `
             <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-500/20 text-teal-300 border border-teal-500/40">
               Siz (Cari Hesab)
@@ -229,7 +229,8 @@ const MembersPortal = {
             </div>
           `}
 
-          <div class="flex items-center gap-3.5">
+          <!-- Üzvün Şəkli və Adı -->
+          <div class="flex items-center gap-3.5 pt-1">
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-500 p-0.5 shadow-lg shrink-0 overflow-hidden relative">
               ${m.photo ? `
                 <img src="${m.photo}" alt="${escapeHtml(m.fullName)}" class="w-full h-full object-cover rounded-[14px]" />
@@ -245,21 +246,28 @@ const MembersPortal = {
                 ${escapeHtml(m.fullName)}
               </h5>
               <div class="text-[11px] font-mono font-bold text-cyan-400">@${escapeHtml(m.username || 'uzv')}</div>
-              <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(m.major || 'Biologiya / İT')}</p>
+              <p class="text-[10px] text-teal-300 font-medium truncate mt-0.5">
+                <i class="fa-solid fa-graduation-cap text-teal-400 text-[10px] mr-1"></i>${escapeHtml(m.major || 'Biologiya')} ${m.course ? `(${escapeHtml(m.course)})` : ''}
+              </p>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-slate-900 space-y-1.5 text-[11px] text-slate-300">
-            <div class="flex items-center gap-1.5 text-slate-400 truncate">
-              <i class="fa-solid fa-graduation-cap text-teal-400/80 text-[10px]"></i>
-              <span>${escapeHtml(m.faculty || 'WCU')} • ${escapeHtml(m.course || 'Tələbə')}</span>
+          <!-- Universiteti və Təhsil Müəssisəsi -->
+          <div class="pt-2 border-t border-slate-900 text-[11px] text-slate-300">
+            <div class="flex items-center gap-1.5 text-slate-300 truncate font-medium">
+              <i class="fa-solid fa-university text-teal-400 text-xs shrink-0"></i>
+              <span class="truncate" title="${escapeHtml(m.faculty || 'Qərbi Kaspi Universiteti')}">${escapeHtml(m.faculty || 'Qərbi Kaspi Universiteti')}</span>
             </div>
-            ${m.email ? `
-              <div class="flex items-center gap-1.5 text-slate-400 truncate font-mono text-[10px]">
-                <i class="fa-regular fa-envelope text-slate-500 text-[10px]"></i>
-                <span class="truncate">${escapeHtml(m.email)}</span>
-              </div>
-            ` : ''}
+          </div>
+
+          <!-- Şəxsi Məqsəd və Hədəf (Goal & Motivation) -->
+          <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-[11px] space-y-1">
+            <div class="text-[10px] font-bold text-teal-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-bullseye text-teal-400"></i> Şəxsi Məqsəd və Hədəf:
+            </div>
+            <p class="text-slate-300 italic line-clamp-3 leading-relaxed">
+              "${escapeHtml(m.yearGoal || m.motivation || (m.researchTracks && m.researchTracks.length ? m.researchTracks.join(', ') : 'Bioinformatika və genomika üzrə bilikləri dərinləşdirmək.'))}"
+            </p>
           </div>
         </div>
       `;

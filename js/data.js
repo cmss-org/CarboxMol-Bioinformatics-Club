@@ -512,6 +512,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sefanyahajizadeh",
       photo: "",
       skills: ["Python", "Genomika", "Bioinformatika", "DNT Analizi"],
+      motivation: "Bioinformatika və genomika sahəsində praktiki təcrübə qazanmaq və laboratoriya layihələrində fəal iştirak etmək.",
+      yearGoal: "Python və Biopython ilə genom ardıcıllıqlarının avtomatlaşdırılmış analizi və NCBI bazaları ilə iş bacarığı qazanmaq.",
       customTasks: [],
       notes: []
     },
@@ -532,6 +534,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=melekorucova",
       photo: "",
       skills: ["Python", "Bioinformatika", "DNT Analizi", "NCBI"],
+      motivation: "Biotexnologiya və molekulyar biologiya sahəsində nəzəri biliklərimi bioinformatika və DNT analizi ilə birləşdirmək.",
+      yearGoal: "Bioloji böyük verilənlər üzərində işləyərək mutasiyaların xəritələnməsi və zülal qarşılıqlı təsirlərini öyrənmək.",
       customTasks: [],
       notes: []
     },
@@ -552,6 +556,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=zeynabqasimova",
       photo: "",
       skills: ["Python", "Git/GitHub", "Genom Analizi"],
+      motivation: "Bioinformatika alətləri və Git/GitHub vasitəsilə komanda şəklində genom analizi layihələrində iştirak etmək.",
+      yearGoal: "DNT/RNT sekvenslərinin qlobal və lokal hizalanmasını dərindən öyrənmək və elmi məqalə təhlilində ixtisaslaşmaq.",
       customTasks: [],
       notes: []
     },
@@ -572,6 +578,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=rahimaliyev",
       photo: "",
       skills: ["Python", "Biopython", "Linux Bash", "BLAST"],
+      motivation: "Linux terminalı, Bash skriptləri və BLAST alətləri ilə böyük bioloji faylların süzülməsi bacarıqlarını inkişaf etdirmək.",
+      yearGoal: "Biotexnoloji tədqiqatlarda avtomatlaşdırılmış bioinformatik boru xətləri (pipelines) qurmaq.",
       customTasks: [],
       notes: []
     },
@@ -592,6 +600,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sakinaway",
       photo: "",
       skills: ["PyMOL", "AlphaFold", "3D Zülal Modelləşdirməsi"],
+      motivation: "AlphaFold və PyMOL vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
+      yearGoal: "Zülal-liqand qarşılıqlı təsirlərinin molekulyar dokinqini həyata keçirmək və inhibitor molekulları analiz etmək.",
       customTasks: [],
       notes: []
     },
@@ -612,6 +622,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=faridhasanli",
       photo: "",
       skills: ["Python", "C++", "Docker", "Big Data"],
+      motivation: "Kompüter mühəndisliyi alətlərini (Python, Docker, Big Data) bioinformatika və genomik analizlərə tətbiq etmək.",
+      yearGoal: "Böyük həcmli biotibbi verilənlər üçün yüksək performanslı hesablama alqoritmləri və maşın öyrənməsi modelləri hazırlamaq.",
       customTasks: [],
       notes: []
     }
@@ -776,7 +788,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.12.v15_real_members_melek_sync";
+const CURRENT_DATA_VERSION = "2026.10.12.v17_bulk_email_and_member_goals";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -987,6 +999,14 @@ function getClubData() {
             parsed.members[existingIdx].fullName = seedMem.fullName;
             hasStorageUpdates = true;
           }
+          if (seedMem.motivation && !parsed.members[existingIdx].motivation) {
+            parsed.members[existingIdx].motivation = seedMem.motivation;
+            hasStorageUpdates = true;
+          }
+          if (seedMem.yearGoal && !parsed.members[existingIdx].yearGoal) {
+            parsed.members[existingIdx].yearGoal = seedMem.yearGoal;
+            hasStorageUpdates = true;
+          }
         }
       });
     }
@@ -1029,10 +1049,11 @@ function getClubData() {
           programmingSkill: "Orta səviyyə",
           tools: mem.skills || ["Python"],
           bioTools: ["NCBI", "UniProt"],
-          researchTracks: ["Genom Analizi"],
+          researchTracks: mem.skills || ["Genom Analizi"],
           roleInterest: mem.role || "Klub Üzvü",
           weeklyTime: "Həftədə 4–6 saat",
-          motivation: "Rəsmi qeydiyyatdan keçmiş klub üzvü.",
+          motivation: mem.motivation || "Rəsmi qeydiyyatdan keçmiş klub üzvü.",
+          yearGoal: mem.yearGoal || "Bioinformatika sahəsində praktiki biliklər qazanmaq.",
           dateApplied: mem.registeredAt || "2026-10-09",
           status: "Təsdiqləndi",
           adminNotes: "Rəsmi üzv hesabı aktivdir."
@@ -1067,6 +1088,9 @@ function getClubData() {
           registeredAt: app.dateApplied || "2026-10-09",
           status: targetStatus,
           skills: app.tools || ["Python", "Bioinformatika"],
+          motivation: app.motivation || "",
+          yearGoal: app.yearGoal || "",
+          researchTracks: app.researchTracks || [],
           customTasks: [],
           notes: []
         });
@@ -1078,6 +1102,14 @@ function getClubData() {
         }
         if (app.photo && !parsed.members[memIdx].photo) {
           parsed.members[memIdx].photo = app.photo;
+          hasStorageUpdates = true;
+        }
+        if (app.motivation && !parsed.members[memIdx].motivation) {
+          parsed.members[memIdx].motivation = app.motivation;
+          hasStorageUpdates = true;
+        }
+        if (app.yearGoal && !parsed.members[memIdx].yearGoal) {
+          parsed.members[memIdx].yearGoal = app.yearGoal;
           hasStorageUpdates = true;
         }
       }

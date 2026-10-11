@@ -7,13 +7,13 @@
 ### I BÖLMƏ: Klub Haqqında (About the Club)
 
 **1.1. Təyinat və Mahiyyət:**  
-"WCU Bioinformatics Club" (bundan sonra – **Klub**) biologiya, biotexnologiya, genomika, kompüter elmləri, data analitikası və süni intellektin (AI) kəsişməsində yerləşən müasir konsept və hesablama metodlarının praktiki tətbiqinə fokuslanan elmi-tədqiqat yönümlü tələbə təşkilatıdır.
+"WCU Bioinformatics Club" (bundan sonra – **Klub**) biologiya, biotexnologiya, genomika, kompüter elmləri, data analitikası və süni intellektin (AI) kəsişməsində yerləşən müasir konsept və hesablama metodlarının praktiki tətbiqinə istiqamətlənən elmi-tədqiqat yönümlü tələbə təşkilatıdır.
 
 **1.2. Əsas Məqsəd və Fəlsəfə:**  
 Klubumuzun əsas məqsədi bioinformatika, hesablama biologiyası və əlaqəli elmlərə maraq göstərən bütün tələbələrə auditoriya divarlarından kənarda öz nəzəri biliklərini dərinləşdirmək, real bioloji böyük verilənlər (*Omics Big Data*) üzərində işləyərək innovativ ideyalarını həyata keçirmək və elmi öyrənmə təcrübəsindən zövq almaq imkanı yaratmaqdır.
 
 **1.3. Şəxsi və Peşəkar İnkişaf:**  
-Klub həmçinin tələbələrdə elmi liderlik, layihə idarəçiliyi (*project management*), tənqidi düşüncə, dostluq və komanda şəklində effektiv birgə iş (*teamwork & pair-programming*) bacarıqlarını inkişaf etdirməyi hədəfləyir.
+Klub həmçinin tələbələrdə elmi liderlik, layihə idarəçiliyi (*project management*), tənqidi təfəkkür, dostluq və komanda şəklində effektiv birgə iş (*teamwork & pair-programming*) bacarıqlarını inkişaf etdirməyi hədəfləyir.
 
 **1.4. Hüquqi Əsaslar:**  
 Klub öz fəaliyyətində Azərbaycan Respublikasının qanunvericiliyini, Qərbi Kaspi Universitetinin Nizamnaməsini, daxili nizam-intizam qaydalarını və bu Əsasnaməni rəhbər tutur. Klub qeyri-kommersiya xarakterli akademik-ictimai təşəbbüsdür.
@@ -30,14 +30,14 @@ Bioinformatika Klubunun missiyası aşağıdakı ali akademik və elmi prinsipl�
 2. **Tələbələr və Universitet arasında vəhdətin gücləndirilməsi (*To strengthen the sense of unity between students and our university*):**  
    Tələbələrlə Qərbi Kaspi Universiteti (WCU) arasında elmi, intellektual və korporativ vəhdət bağlarını, tədqiqat institutları ilə əlaqələri möhkəmləndirmək;
 
-3. **Universitetin elmi nüfuzunun təşviqi və dinamik akademik mühit (*To promote the university and create a more engaging academic and social environment*):**  
+3. **Universitetin elmi nüfuzunun təşviqi və dinamik akademik mühitin yaradılması (*To promote the university and create a more engaging academic and social environment*):**  
    Qərbi Kaspi Universitetinin yerli və beynəlxalq səviyyədə müasir biotexnologiya, bioinformatika və süni intellekt üzrə nüfuzunu artırmaq, universitetdə yaradıcı, cəlbedici və dinamik akademik-sosial tədqiqat mühiti formalaşdırmaq;
 
 4. **Analitik, sintetik və qiymətləndirici düşüncə tərzinin inkişafı (*To support the development of analytical, synthetic, and evaluative thinking skills among students*):**  
    Tələbələrdə alqoritmik düşüncə, böyük həcmli bioloji məlumatların (DNT/RNT sekvensləri, zülal strukturları, metabolik yollar) analizi, sintezi və elmi nəticələrin obyektiv qiymətləndirilməsi bacarıqlarını inkişaf etdirmək;
 
 5. **Sahəvi tədqiqat imkanı və təqdimat bacarıqlarının yüksəldilməsi (*To offer students the opportunity to work in their field of interest and improve their presentation skills*):**  
-   Tələbələrə bioinformatikanın öz maraq dairələrinə uyğun sahələrində (NGS sekvens analizi, struktur biologiyası, xərçəng genomikası, molekulyar dokinq, in silico dərman dizaynı və s.) müstəqil tədqiqat aparmaq və elmi konfranslarda, seminarlarda öz nəticələrini peşəkar səviyyədə təqdim etmək (*presentation skills*) imkanı təqdim etmək;
+   Tələbələrə bioinformatikanın öz maraq dairələrinə uyğun sahələrində (NGS sekvens analizi, struktur biologiyası, xərçəng genomikası, molekulyar dokinq, *in silico* dərman dizaynı və s.) müstəqil tədqiqat aparmaq və elmi konfranslarda, seminarlarda öz nəticələrini peşəkar səviyyədə təqdim etmək (*presentation skills*) imkanı təqdim etmək;
 
 6. **Davamlı öyrənmə və innovasiyanın təşviqi (*To encourage continuous learning and innovation*):**  
    Bioinformatikada sürətlə inkişaf edən açıq mənbəli alətlər, süni intellekt modelləri (AlphaFold, ESMFold və s.) və biotexnoloji innovasiyalar üzrə davamlı öyrənmə mədəniyyətini dəstəkləmək;
@@ -58,7 +58,7 @@ Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətl
    Tələbələr üçün hər il tətillər dövründə intensiv ixtisaslaşmış məktəblərin ("Genomics & Python Winter School", "Structural Biology Summer School") təşkili;
 
 3. **Elmi ekskursiyalar və laboratoriya ekspedisiyaları (*Arranging field trips and scientific expeditions*):**  
-   Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutuna (IMB), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə, genetik diaqnostika klinikalarına və biotexnologiya müəssisələrinə elmi ekskursiyaların və laboratoriya səfərlərinin təşkili;
+   Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutuna (MBBİ), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə, genetik diaqnostika klinikalarına və biotexnologiya müəssisələrinə elmi ekskursiyaların və laboratoriya səfərlərinin təşkili;
 
 4. **Yerli və beynəlxalq universitet klubları ilə əməkdaşlıq (*Collaborating with similar clubs from local and international universities*):**  
    Respublikanın və xarici universitetlərin bioinformatika, biologiya və data elmi klubları, həmçinin Beynəlxalq Hesablama Biologiyası Cəmiyyətinin (ISCB) tələbə qrupları ilə birgə elmi tədbirlər və tərəfdaşlıq layihələrinin keçirilməsi;
@@ -79,14 +79,14 @@ Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətl
 
 ### IV BÖLMƏ: Üzvlük və Qəbul Qaydaları (Membership)
 
-**4.1. Açıq Üzvlük Qaydası (*Membership is open to all students*):**  
-Klub üzvlüyü Qərbi Kaspi Universitetinin bakalavr, magistr və doktorantura səviyyələrində təhsil alan, bioinformatika, biologiya, biotexnologiya, səhiyyə, kompüter mühəndisliyi və ya informasiya texnologiyalarına maraq göstərən **bütün tələbələri üçün tam açıqdır**. Tələbənin əvvəlcədən dərin proqramlaşdırma və ya laboratoriya təcrübəsinin olması tələb olunmur; öyrənmək, araşdırmaq və inkişaf etmək istəyi əsas meyardır.
+**4.1. Açıq və Geniş Əhatəli Üzvlük Qaydası (*Membership is open to all students*):**  
+Klub üzvlüyü Qərbi Kaspi Universitetinin (WCU), habelə Azərbaycanın və beynəlxalq səviyyədə bütün digər ali təhsil müəssisələrinin və elmi-tədqiqat institutlarının bakalavr, magistratura və doktorantura pillələrində təhsil alan, bioinformatika, biologiya, biotexnologiya, səhiyyə, kompüter mühəndisliyi və ya informasiya texnologiyalarına maraq göstərən **bütün tələbə və gənc tədqiqatçıları üçün tam açıqdır**. Tələbənin əvvəlcədən dərin proqramlaşdırma və ya laboratoriya təcrübəsinin olması tələb olunmur; öyrənmək, araşdırmaq və inkişaf etmək istəyi əsas meyardır.
 
 **4.2. Qeydiyyat:**  
 Üzvlük klubun rəsmi onlayn platforması və ya qeydiyyat anketi vasitəsilə həyata keçirilir.
 
 **4.3. Üzvlərin Hüquqları:**
-- Klubun təşkil etdiyi bütün açıq dərslərdə, vörkşoplarda, təlimlərdə və "Journal Club" sessiyalarında ödənişsiz iştirak etmək;
+- Klubun təşkil etdiyi bütün açıq dərslərdə, vorkşoplarda, təlimlərdə və "Journal Club" sessiyalarında ödənişsiz iştirak etmək;
 - Klubun tədqiqat, layihə və hakaton komandalarında yer almaq;
 - Klubun rəqəmsal materiallarından, kod şablonlarından və tədris bazasından sərbəst yararlanmaq;
 - Klubun fəaliyyətinin inkişaf etdirilməsi üçün yeni elmi mövzular və təşəbbüslər irəli sürmək;
@@ -105,11 +105,11 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 
 | Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
 | :--- | :--- | :--- |
-| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
-| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
+| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & MBBİ Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
+| **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vorkşopları, seminar iştirakı və komanda layihələri |
 
 **5.1. Təsisçi və Klub Sədri (Founder & President):**  
-- Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (İngilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutunun (IMB) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
+- Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (ingilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (MBBİ) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan **Süleyman Mehdi oğlu Hacızadə**dir.
 - **Səlahiyyət və Öhdəlikləri:**
   - Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
   - Klubun illik və semestrlik fəaliyyət planını, dərslərin elmi məzmununu və dəvət olunacaq qonaq spikerləri müəyyənləşdirir;

@@ -1,6 +1,6 @@
 {
-  "version": "1.6.1",
-  "build": "20261012-0315",
-  "timestamp": 1791764100000,
-  "description": "WCU Bioinformatika Klubu v1.6.1 - Mələk Orucova və bütün rəsmi üzvlərin tam sinxronizasiyası, təkrarlanan test bildirişlərinin və mock datanın kökündən ləğvi, login/şifrə məxfiliyi və avtomatik e-poçt bildirişi"
+  "version": "1.6.2",
+  "build": "20261012-0345",
+  "timestamp": 1791765900000,
+  "description": "WCU Bioinformatika Klubu v1.6.2 - Sədr panelində E-poçtdan Toplu İdxal (Bulk Email Import), Üzvlər şəbəkəsində foto, universitet, ixtisas və şəxsi məqsədin göstərilməsi, tam məxfilik təhlükəsizliyi və bütün sənədlərin (PDF/MD/DOCX) Azərbaycan dili qaydalarına uyğun yenilənməsi"
 }
