@@ -187,6 +187,58 @@ async function handleMemberLogin(e) {
     }
   }
 
+  // Əgər aktiv üzv kimi tapılmadısa, müraciətlər siyahısından (applications) yoxla
+  if (!member) {
+    const app = (data.applications || []).find(a => 
+      (a.username && a.username.toLowerCase().replace(/^@/, "") === username) || 
+      (a.email && a.email.toLowerCase() === username) ||
+      (a.phone && a.phone.replace(/[\s\-\(\)\+]/g, "") === username.replace(/[\s\-\(\)\+]/g, ""))
+    );
+    if (app) {
+      if (app.password && app.password !== password) {
+        if (window.ClubSecurity) {
+          window.ClubSecurity.recordAttempt("member_login", false);
+          window.ClubSecurity.log("LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+        }
+        showToast("Giriş şifrəsi yanlışdır!", "error");
+        return;
+      }
+      if (app.status === "Gözləyir") {
+        showToast(`Hörmətli ${app.fullName}, qeydiyyat müraciətiniz qəbul edilib və hazırda Sədrin təsdiqini gözləyir. Sədr təsdiq etdikdən dərhal sonra şəxsi kabinetiniz aktivləşəcək.`, "warning");
+        return;
+      }
+      if (app.status === "Rədd edildi") {
+        showToast(`Hörmətli ${app.fullName}, müraciətiniz təsdiqlənməyib. Ətraflı məlumat üçün klub rəhbərliyi ilə əlaqə saxlayın.`, "error");
+        return;
+      }
+      if (app.status === "Təsdiqləndi") {
+        // Avtomatik aktiv üzv profilini təmin et və daxil ol
+        member = {
+          id: app.memberId || ("mem-" + Date.now()),
+          fullName: app.fullName,
+          username: app.username || (app.email ? app.email.split("@")[0] : "user"),
+          email: app.email,
+          phone: app.phone || "",
+          photo: app.photo || "",
+          password: app.password,
+          role: "Klub Üzvü",
+          faculty: app.faculty,
+          major: app.major,
+          course: app.course,
+          joinDate: new Date().toLocaleDateString('az-AZ'),
+          registeredAt: app.dateApplied || new Date().toISOString().slice(0, 10),
+          status: "Aktiv",
+          skills: app.tools || ["Python", "Bioinformatika"],
+          customTasks: [],
+          notes: []
+        };
+        data.members.unshift(member);
+        saveClubData(data);
+        if (window.ClubDatabase) window.ClubDatabase.provisionMember(member);
+      }
+    }
+  }
+
   if (!member) {
     if (window.ClubSecurity) {
       window.ClubSecurity.recordAttempt("member_login", false);
