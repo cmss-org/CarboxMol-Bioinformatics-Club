@@ -55,6 +55,110 @@ const SEED_DATA = {
       dateApplied: "2026-10-09",
       status: "Təsdiqləndi",
       adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
+    },
+    {
+      id: "app-zeynab-01",
+      memberId: "mem-zeynab-01",
+      fullName: "Zeynəb Qasımova",
+      email: "zeynab.qasimova@wcu.edu.az",
+      phone: "+994 55 412 88 34",
+      username: "zeynabqasimova",
+      password: "Zeynab2026!",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (III Kurs)",
+      course: "III Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "88.4",
+      programmingSkill: "Baza səviyyə (Python)",
+      tools: ["Python", "Git/GitHub", "VS Code"],
+      bioTools: ["NCBI", "UniProt", "PubMed"],
+      bioKnowledge: "Gen axtarışı və sekvens formatları (FASTA)",
+      osType: "Windows 11",
+      researchTracks: ["Molekulyar Genetika", "Genom Analizi"],
+      roleInterest: "Aktiv Tələbə / Tədqiqatçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Genetik xəstəliklərin DNT sekvenslərində mutasiyalarını Python və bioinformatika alətləri ilə araşdırmaq, klubun laboratoriya layihələrində fəal iştirak etmək istəyirəm.",
+      dateApplied: "2026-10-10",
+      status: "Gözləyir",
+      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+    },
+    {
+      id: "app-rahim-01",
+      memberId: "mem-rahim-01",
+      fullName: "Rəhim Əliyev",
+      email: "rahim.aliyev@wcu.edu.az",
+      phone: "+994 50 678 19 02",
+      username: "rahimaliyev",
+      password: "RahimBio2026",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biotexnologiya (II Kurs)",
+      course: "II Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "84.6",
+      programmingSkill: "Orta səviyyə (Python, Linux Bash)",
+      tools: ["Python", "Biopython", "Linux Bash", "Git"],
+      bioTools: ["NCBI GenBank", "BLAST", "PDB"],
+      bioKnowledge: "BLAST ardıcıllıq analizi və hizalama",
+      osType: "Ubuntu Linux / Windows",
+      researchTracks: ["Bioinformatik Proqramlaşdırma", "Struktur Biologiyası"],
+      roleInterest: "Aktiv Tələbə / Proqramlaşdırma",
+      weeklyTime: "Həftədə 6–8 saat",
+      motivation: "Biotexnologiya və hesablama biologiyası sahəsində alqoritmləri öyrənmək, Biopython skriptləri yazmaq və laboratoriya seminarlarında komanda ilə çalışmaq arzusundayam.",
+      dateApplied: "2026-10-10",
+      status: "Gözləyir",
+      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+    },
+    {
+      id: "app-sakina-01",
+      memberId: "mem-sakina-01",
+      fullName: "Səkinə İsmayılova",
+      email: "sakina.ismayilova@wcu.edu.az",
+      phone: "+994 77 345 90 12",
+      username: "sakinaway",
+      password: "SakinaWCU2026",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya (İngilis dili)",
+      course: "III Kurs",
+      studyLang: "İngilis bölməsi",
+      gpa: "91.2",
+      programmingSkill: "Başlanğıc (Python)",
+      tools: ["Python", "Google Colab", "Excel Data"],
+      bioTools: ["AlphaFold DB", "UniProt", "RCSB PDB"],
+      bioKnowledge: "Zülal strukturları və 3D vizuallaşdırma",
+      osType: "macOS",
+      researchTracks: ["3D Struktur Biologiyası", "AlphaFold", "PyMOL"],
+      roleInterest: "Aktiv Tələbə / Tədqiqatçı",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Zülalların 3D modelləşdirilməsi, PyMOL və AlphaFold proqnozları ilə xərçəng hüceyrələrində mutasiyaya uğramış zülalların tədqiqi üzərində işləmək istəyirəm.",
+      dateApplied: "2026-10-11",
+      status: "Gözləyir",
+      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
+    },
+    {
+      id: "app-farid-01",
+      memberId: "mem-farid-01",
+      fullName: "Fərid Həsənli",
+      email: "farid.hasanli@wcu.edu.az",
+      phone: "+994 51 890 23 45",
+      username: "faridhasanli",
+      password: "FaridH2026!",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "Kompüter Mühəndisliyi (II Kurs)",
+      course: "II Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "86.5",
+      programmingSkill: "Yaxşı (Python, C++, Git)",
+      tools: ["Python", "Biopython", "Docker", "Git/GitHub"],
+      bioTools: ["NCBI", "Ensembl"],
+      bioKnowledge: "Böyük genom verilənlərinin emalı (Big Data)",
+      osType: "Linux",
+      researchTracks: ["Genom Məlumatlarının Emalı", "Alqoritmlər"],
+      roleInterest: "Texniki Dəstək / Data Analitik",
+      weeklyTime: "Həftədə 5–7 saat",
+      motivation: "Bioinformatika alqoritmlərini biologiya tələbələri ilə birgə tətbiq etmək və klubun layihələrində data analitikasını qurmaq istəyirəm.",
+      dateApplied: "2026-10-11",
+      status: "Gözləyir",
+      adminNotes: "Onlayn qeydiyyatdan keçmiş namizəd. Sədr təsdiqi gözləyir."
     }
   ]
 };
@@ -69,6 +173,26 @@ function loadSyncStore() {
       const content = fs.readFileSync(SYNC_FILE_PATH, "utf8");
       const parsed = JSON.parse(content);
       if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.applications)) {
+        let changed = false;
+        SEED_DATA.applications.forEach((seedApp) => {
+          const exists = parsed.applications.some(
+            (a) => a.id === seedApp.id || (a.username && a.username.toLowerCase() === seedApp.username.toLowerCase())
+          );
+          if (!exists) {
+            parsed.applications.push(JSON.parse(JSON.stringify(seedApp)));
+            changed = true;
+          }
+        });
+        SEED_DATA.members.forEach((seedMem) => {
+          const exists = parsed.members.some(
+            (m) => m.id === seedMem.id || (m.username && m.username.toLowerCase() === seedMem.username.toLowerCase())
+          );
+          if (!exists) {
+            parsed.members.push(JSON.parse(JSON.stringify(seedMem)));
+            changed = true;
+          }
+        });
+        if (changed) saveSyncStore(parsed);
         inMemorySyncCache = parsed;
         return inMemorySyncCache;
       }

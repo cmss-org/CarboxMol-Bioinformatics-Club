@@ -1,6 +1,6 @@
 {
-  "version": "1.5.4",
-  "build": "20261011-1430",
-  "timestamp": 1791695400000,
-  "description": "WCU Bioinformatika Klubu - Sədr panelində qeydiyyatdan keçmiş tələbələrin və rəsmi hesabların avtomatik görünməsi, ikitərəfli sinxronizasiyası və bulud şlüzü yenilənməsi"
+  "version": "1.5.5",
+  "build": "20261011-1515",
+  "timestamp": 1791698100000,
+  "description": "WCU Bioinformatika Klubu - Qeydiyyatdan keçmiş tələbələrin (Zeynəb, Rəhim, Səkinə, Fərid və s.) Sədr panelində təsdiq üçün aktivləşdirilməsi və bulud sinxronizasiyası"
 }
