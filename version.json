@@ -1,6 +1,6 @@
 {
-  "version": "1.6.2",
-  "build": "20261012-0345",
-  "timestamp": 1791765900000,
-  "description": "WCU Bioinformatika Klubu v1.6.2 - Sədr panelində E-poçtdan Toplu İdxal (Bulk Email Import), Üzvlər şəbəkəsində foto, universitet, ixtisas və şəxsi məqsədin göstərilməsi, tam məxfilik təhlükəsizliyi və bütün sənədlərin (PDF/MD/DOCX) Azərbaycan dili qaydalarına uyğun yenilənməsi"
+  "version": "1.6.3",
+  "build": "20261012-0448",
+  "timestamp": 1791769700000,
+  "description": "WCU Bioinformatika Klubu v1.6.3 - Başlıq loqosunda arzuolunmaz alt xəttin (underline) ləğvi və naviqasiya aktiv tabının yalnız menyu düymələrinə tətbiq olunması"
 }

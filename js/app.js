@@ -699,6 +699,11 @@ function navigateTo(sectionId) {
   sections.forEach(s => s.classList.add("hidden"));
   navLinks.forEach(l => l.classList.remove("text-teal-400", "border-b-2", "border-teal-400"));
 
+  // Ensure logo brand or other non-nav items never keep border-b-2 border-teal-400
+  document.querySelectorAll(".border-b-2.border-teal-400:not(.nav-link)").forEach(el => {
+    el.classList.remove("border-b-2", "border-teal-400");
+  });
+
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.remove("hidden");
@@ -707,7 +712,7 @@ function navigateTo(sectionId) {
     document.body.scrollLeft = 0;
   }
 
-  const activeLink = document.querySelector(`[data-target="${sectionId}"]`);
+  const activeLink = document.querySelector(`.nav-link[data-target="${sectionId}"]`);
   if (activeLink) {
     activeLink.classList.add("text-teal-400", "border-b-2", "border-teal-400");
   }
