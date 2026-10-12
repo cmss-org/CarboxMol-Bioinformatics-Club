@@ -332,12 +332,6 @@ const INITIAL_DATA = {
     }
   ],
 
-  applications: [],
-  members: [],
-  discussions: [],
-  memberCustomTasks: [],
-  memberNotes: [],
-
   tasks: [
     {
       id: "task-101",
@@ -692,6 +686,98 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       yearGoal: "Şəxsi elmi məqaləmdə bioinformatikanın yeniliklərindən faydalanaraq daha düzgün rəqəmlərlə iş hazırlamaq.",
       customTasks: [],
       notes: []
+    },
+    {
+      id: "mem-leyla-01",
+      fullName: "Leyla Məmmədova",
+      username: "leylamammadova",
+      email: "l.mammadova@wcu.edu.az",
+      phone: "+994 50 234 56 78",
+      password: "WcuBio2026!",
+      role: "Klub Üzvü",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biotexnologiya",
+      course: "III Kurs",
+      joinDate: "28.09.2026",
+      registeredAt: "2026-09-28",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=leylamammadova",
+      photo: "",
+      skills: ["Python", "Biopython", "Biotexnologiya", "NCBI"],
+      motivation: "Biotexnologiya ixtisası üzrə laboratoriya biliklərimi kompüter analizləri və Biopython ilə birləşdirmək istəyirəm.",
+      yearGoal: "Biopython vasitəsilə gen ardıcıllıqlarının avtomatlaşdırılmış analizi və struktur modelləşdirmə vərdişləri.",
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-rashad-01",
+      fullName: "Rəşad Əliyev",
+      username: "rashadaliyev",
+      email: "r.aliyev@wcu.edu.az",
+      phone: "+994 55 876 54 32",
+      password: "WcuBio2026!",
+      role: "Klub Üzvü",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "Kompüter Mühəndisliyi",
+      course: "II Kurs",
+      joinDate: "01.10.2026",
+      registeredAt: "2026-10-01",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=rashadaliyev",
+      photo: "",
+      skills: ["Python", "Linux / Bash", "Git & GitHub", "C++"],
+      motivation: "Bioinformatika və bio-alqoritmlər sahəsində hesablama modelləri qurmaq istəyirəm.",
+      yearGoal: "DNT və zülal ardıcıllıqlarının hizalanması alqoritmlərini (Needleman-Wunsch) tətbiq edərək optimizasiya etmək.",
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-ayten-01",
+      fullName: "Aytən Quliyeva",
+      username: "aytenquliyeva",
+      email: "a.quliyeva@wcu.edu.az",
+      phone: "+994 70 345 67 89",
+      password: "WcuBio2026!",
+      role: "Klub Üzvü",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya",
+      course: "I Kurs",
+      joinDate: "30.09.2026",
+      registeredAt: "2026-09-30",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=aytenquliyeva",
+      photo: "",
+      skills: ["Biologiya", "Python Başlanğıc"],
+      motivation: "Bioinformatika sahəsinə böyük marağım var, sıfırdan proqramlaşdırma və data analizi öyrənmək arzusundayam.",
+      yearGoal: "Təməl bioinformatika proqramlarını və NCBI verilənlər bazalarını öyrənmək.",
+      customTasks: [],
+      notes: []
+    },
+    {
+      id: "mem-kamran-01",
+      fullName: "Kamran Nəsirov",
+      username: "kamrannasirov",
+      email: "k.nasirov@wcu.edu.az",
+      phone: "+994 51 654 32 10",
+      password: "WcuBio2026!",
+      role: "Klub Üzvü",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "İnformasiya Texnologiyaları",
+      course: "III Kurs",
+      joinDate: "02.10.2026",
+      registeredAt: "2026-10-02",
+      status: "Aktiv",
+      avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=kamrannasirov",
+      photo: "",
+      skills: ["Python", "R", "Git & GitHub", "Verilənlər Bazası"],
+      motivation: "Böyük genom verilənlərinin analizi və biotexnoloji məlumatların vizuallaşdırılması üzərində işləmək istəyirəm.",
+      yearGoal: "R və Python ilə gen ekspressiya verilənlərinin klasterizasiyası və vizuallaşdırılması layihəsini tamamlamaq.",
+      customTasks: [],
+      notes: []
     }
   ],
 
@@ -929,13 +1015,125 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       dateApplied: "2026-10-11",
       status: "Təsdiqləndi",
       adminNotes: "Rəsmi qeydiyyatdan keçmiş klub üzvü."
+    },
+    {
+      id: "app-leyla-01",
+      memberId: "mem-leyla-01",
+      fullName: "Leyla Məmmədova",
+      email: "l.mammadova@wcu.edu.az",
+      phone: "+994 50 234 56 78",
+      username: "leylamammadova",
+      password: "WcuBio2026!",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biotexnologiya",
+      course: "III Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "88.2",
+      programmingSkill: "Başlanğıc (Python təməl)",
+      tools: ["Python", "Biopython"],
+      bioTools: ["NCBI", "UniProt"],
+      bioKnowledge: "Yüksək biologiya və biotexnologiya bazası",
+      osType: "Windows 11",
+      researchTracks: ["Biotexnologiya", "Struktur Bioinformatikası"],
+      roleInterest: "Elmi tədqiqat və layihə komandası",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Biotexnologiya ixtisası üzrə laboratoriya biliklərimi kompüter analizləri və Biopython ilə birləşdirmək istəyirəm.",
+      yearGoal: "Biopython vasitəsilə gen ardıcıllıqlarının avtomatlaşdırılmış analizi və struktur modelləşdirmə vərdişləri.",
+      dateApplied: "2026-09-28",
+      status: "Təsdiqləndi",
+      adminNotes: "Təsdiqlənmiş ilkin klub üzvü."
+    },
+    {
+      id: "app-rashad-01",
+      memberId: "mem-rashad-01",
+      fullName: "Rəşad Əliyev",
+      email: "r.aliyev@wcu.edu.az",
+      phone: "+994 55 876 54 32",
+      username: "rashadaliyev",
+      password: "WcuBio2026!",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "Kompüter Mühəndisliyi",
+      course: "II Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "91.0",
+      programmingSkill: "İrəli (Python, C++, Linux)",
+      tools: ["Python", "Linux / Bash", "Git & GitHub"],
+      bioTools: ["BLAST", "NCBI"],
+      bioKnowledge: "Təməl bioinformatika alqoritmləri",
+      osType: "Linux / Ubuntu",
+      researchTracks: ["Bioinformatika Alqoritmləri", "Hesablama Modelləri"],
+      roleInterest: "Layihə Tərtibatçısı",
+      weeklyTime: "Həftədə 6–8 saat",
+      motivation: "Bioinformatika və bio-alqoritmlər sahəsində hesablama modelləri qurmaq istəyirəm.",
+      yearGoal: "DNT və zülal ardıcıllıqlarının hizalanması alqoritmlərini (Needleman-Wunsch) tətbiq edərək optimizasiya etmək.",
+      dateApplied: "2026-10-01",
+      status: "Təsdiqləndi",
+      adminNotes: "Təsdiqlənmiş klub üzvü."
+    },
+    {
+      id: "app-ayten-01",
+      memberId: "mem-ayten-01",
+      fullName: "Aytən Quliyeva",
+      email: "a.quliyeva@wcu.edu.az",
+      phone: "+994 70 345 67 89",
+      username: "aytenquliyeva",
+      password: "WcuBio2026!",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      major: "Biologiya",
+      course: "I Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "84.5",
+      programmingSkill: "Başlanğıc",
+      tools: ["Python"],
+      bioTools: ["NCBI"],
+      bioKnowledge: "Təməl biologiya bilikləri",
+      osType: "Windows 10",
+      researchTracks: ["Ümumi Bioinformatika"],
+      roleInterest: "Təlim və vörkşoplarda iştirakçı",
+      weeklyTime: "Həftədə 2–4 saat",
+      motivation: "Bioinformatika sahəsinə böyük marağım var, sıfırdan proqramlaşdırma və data analizi öyrənmək arzusundayam.",
+      yearGoal: "Təməl bioinformatika proqramlarını və NCBI verilənlər bazalarını öyrənmək.",
+      dateApplied: "2026-09-30",
+      status: "Təsdiqləndi",
+      adminNotes: "Təsdiqlənmiş klub üzvü."
+    },
+    {
+      id: "app-kamran-01",
+      memberId: "mem-kamran-01",
+      fullName: "Kamran Nəsirov",
+      email: "k.nasirov@wcu.edu.az",
+      phone: "+994 51 654 32 10",
+      username: "kamrannasirov",
+      password: "WcuBio2026!",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "(WCU) - Mühəndislik Məktəbi",
+      major: "İnformasiya Texnologiyaları",
+      course: "III Kurs",
+      studyLang: "Azərbaycan bölməsi",
+      gpa: "87.0",
+      programmingSkill: "Orta (Python, R, Git)",
+      tools: ["Python", "R", "Git & GitHub"],
+      bioTools: ["NCBI", "Ensembl"],
+      bioKnowledge: "Genomika və bio-verilənlər analizi",
+      osType: "Windows 11",
+      researchTracks: ["Böyük Verilənlər Analizi", "Genomika"],
+      roleInterest: "Tədqiqatçı / Analitik",
+      weeklyTime: "Həftədə 4–6 saat",
+      motivation: "Böyük genom verilənlərinin analizi və biotexnoloji məlumatların vizuallaşdırılması üzərində işləmək istəyirəm.",
+      yearGoal: "R və Python ilə gen ekspressiya verilənlərinin klasterizasiyası və vizuallaşdırılması layihəsini tamamlamaq.",
+      dateApplied: "2026-10-02",
+      status: "Təsdiqləndi",
+      adminNotes: "Təsdiqlənmiş klub üzvü."
     }
   ],
 
   memberNotes: []
 };
 
-const CURRENT_DATA_VERSION = "2026.10.12.v18_deep_sync_all_verified_members";
+const CURRENT_DATA_VERSION = "2026.10.12.v19_deep_sync_13_verified_members_all_active";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -969,24 +1167,20 @@ function purgeMockData(data) {
   if (!data) return;
 
   const mockNames = [
-    "leyla məmmədova", "leyla mammadova",
-    "rəşad əliyev", "rashad aliyev",
-    "aytən quliyeva", "ayten quliyeva",
-    "kamran nəsirov", "kamran nasirov",
-    "test tələbə", "test telebe", "test student", "test"
+    "test tələbə", "test telebe", "test student"
   ];
-  const mockEmails = ["test@wcu.edu.az", "test@test.com", "test@gmail.com"];
-  const mockAppIds = ["app-101", "app-102", "app-103", "app-104"];
+  const mockEmails = ["test@test.com", "dummy@test.com"];
+  const mockAppIds = [];
 
   const isMockOrTest = (item) => {
     if (!item) return true;
     if (mockAppIds.includes(item.id)) return true;
     const lowerEmail = (item.email || "").toLowerCase();
-    if (mockEmails.includes(lowerEmail) || lowerEmail.startsWith("test@") || lowerEmail.includes("test")) return true;
+    if (mockEmails.includes(lowerEmail) || lowerEmail === "test@test.com") return true;
     const lowerName = (item.fullName || "").toLowerCase();
-    if (mockNames.some(m => lowerName === m || lowerName.includes(m))) return true;
+    if (mockNames.some(m => lowerName === m)) return true;
     const lowerUser = (item.username || "").toLowerCase();
-    if (lowerUser.startsWith("test") || lowerUser === "test") return true;
+    if (lowerUser === "test") return true;
     return false;
   };
 

@@ -2031,6 +2031,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             } catch (e) {}
           });
         }
+      } catch (errNtfy) {
+        console.warn("[PresidentPortal] ntfy oxuma bildirişi:", errNtfy);
+      }
+
       // 3. İkitərəfli Zəmanətli Sinxronizasiya (Auto-Push to Cloud):
       // Lokal cihazdakı (məsələn Vebdəki) bütün cari üzvləri, müraciətləri və tapşırıqları serverə göndər ki, PWA və telefonlar da görsün!
       try {
@@ -2159,12 +2163,21 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       let phone = getVal(/(?:Əlaqə\s*Nömrəsi(?:\s*\(WhatsApp\))?|Telefon|Phone)[:=]\s*([^\n\r]+)/i);
       let username = getVal(/(?:Təyin\s*Edilmiş\s*Login(?:\s*\(@username\))?|Login|İstifadəçi\s*Adı)[:=]\s*@?([a-zA-Z0-9_\.\-]+)/i);
       let password = getVal(/(?:Təyin\s*Edilmiş\s*Şifrə(?:\s*\(Klub\s*Sədrinə\s*Açıq\))?|Şifrə|Password)[:=]\s*([^\n\r]+)/i);
+      let university = getVal(/(?:Universitet|Ali\s*Məktəb|Məktəb)[:=]\s*([^\n\r]+)/i);
       let facAndMajor = getVal(/(?:Fakültə\s*və\s*İxtisas|Fakültə)[:=]\s*([^\n\r]+)/i);
       let major = getVal(/(?:İxtisas|Major)[:=]\s*([^\n\r]+)/i);
       let progSkill = getVal(/(?:Proqramlaşdırma\s*Səviyyəsi)[:=]\s*([^\n\r]+)/i);
       let studyLang = getVal(/(?:Tədris\s*Dili(?:\s*və\s*ÜÖMG)?|Tədris\s*Dili)[:=]\s*([^\n\r]+)/i);
       let motivation = getVal(/(?:Motivasiya\s*Məktubu|Motivasiya\s*və\s*Məqsəd|Motivasiya)[:=]\s*([^\n\r]+)/i);
       let yearGoal = getVal(/(?:1\s*İllik\s*Şəxsi\s*Hədəf|1\s*İllik\s*Hədəf|Məqsəd)[:=]\s*([^\n\r]+)/i);
+
+      if (!university) {
+        if (block.includes("Bakı Dövlət Universiteti") || block.includes("BDU")) university = "Bakı Dövlət Universiteti (BDU)";
+        else if (block.includes("Xəzər Universiteti") || block.includes("Khazar")) university = "Xəzər Universiteti";
+        else if (block.includes("Azərbaycan Tibb Universiteti") || block.includes("ATU")) university = "Azərbaycan Tibb Universiteti (ATU)";
+        else if (block.includes("Qərbi Kaspi Universiteti") || block.includes("WCU")) university = "Qərbi Kaspi Universiteti (WCU)";
+        else university = "Qərbi Kaspi Universiteti (WCU)";
+      }
 
       if (!fullName && email) {
         const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
@@ -2212,6 +2225,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           phone: phone || "",
           username,
           password,
+          university,
           faculty,
           major,
           course,
@@ -2243,6 +2257,13 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     if (commitBtn) commitBtn.disabled = true;
     this._parsedBulkStudents = [];
     modal.classList.remove("hidden");
+
+    // Düyməyə basan kimi buluddan və serverdən ən son müraciətləri dərhal gətir
+    try {
+      this.syncFromCloud(false);
+    } catch (e) {
+      console.warn("openBulkEmailImportModal sync error:", e);
+    }
   },
 
   handleBulkEmailInputLive() {
@@ -2338,6 +2359,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         username: s.username,
         password: s.password,
         role: "Klub Üzvü",
+        university: s.university || "Qərbi Kaspi Universiteti (WCU)",
         faculty: s.faculty,
         major: s.major,
         course: s.course,
@@ -2361,6 +2383,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         phone: s.phone,
         username: s.username,
         password: s.password,
+        university: s.university || "Qərbi Kaspi Universiteti (WCU)",
         faculty: s.faculty,
         major: s.major,
         course: s.course,

@@ -1,6 +1,6 @@
 {
-  "version": "1.6.5",
-  "build": "20261012-1350",
-  "timestamp": 1791802200000,
-  "description": "WCU Bioinformatika Klubu v1.6.5 - Sədr panelinin sadələşdirilməsi: Üzvlər və giriş hesabları birbaşa ən üstdə, rahat və aydın baxış"
+  "version": "1.6.6",
+  "build": "20261012-1405",
+  "timestamp": 1791803100000,
+  "description": "WCU Bioinformatika Klubu v1.6.6 - Sədr panelinin bərpası, 13 təsdiqli üzvün tam inteqrasiyası və E-poçtdan avtomatik 1-kliklə canlı sinxronizasiya mühərriki"
 }
