@@ -1190,14 +1190,23 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button id="btnCloudSyncPresident" onclick="PresidentPortal.syncFromCloud()" class="px-4 py-2.5 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 text-xs font-bold flex items-center gap-2 transition shadow" title="Onlayn qeydiyyatdan keçən bütün tələbələri buluddan yüklə və sinxronlaşdır">
-              <i class="fa-solid fa-arrows-rotate text-cyan-400 text-sm"></i> Buluddan Sinxronlaşdır
+            <button id="btnCloudSyncPresident" onclick="PresidentPortal.syncFromCloud()" class="px-4 py-2.5 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 text-xs font-bold flex items-center gap-2 transition shadow" title="Onlayn qeydiyyatdan keçən bütün tələbələri buluddan yüklə və iki-tərəfli sinxronlaşdır">
+              <i class="fa-solid fa-arrows-rotate text-cyan-400 text-sm"></i> Bulud Sinxronizasiyası
             </button>
             <button onclick="PresidentPortal.openBulkEmailImportModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black flex items-center gap-2 transition shadow-lg shadow-amber-500/20" title="Elektron poçtunuza gələn tək və ya çoxsaylı müraciətləri birbaşa kopyalayıb sistemə idxal edin">
               <i class="fa-solid fa-envelope-open-text text-slate-950 text-sm"></i> E-poçtdan Toplu İdxal
             </button>
-            <button onclick="PresidentPortal.openAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-2 transition shadow" title="Tək tələbə hesabı daxil et və ya form doldur">
-              <i class="fa-solid fa-user-plus text-amber-400 text-sm"></i> Tək Tələbə Əlavə Et
+            <button onclick="PresidentPortal.forcePushAllToCloud()" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-600 text-xs font-bold flex items-center gap-1.5 transition shadow" title="Lokal bazadakı bütün üzvləri birbaşa bulud serverinə göndər ki, PWA və telefonlar da eyni sayda görsün">
+              <i class="fa-solid fa-cloud-arrow-up text-emerald-400 text-sm"></i> Buluda PUSH Et
+            </button>
+            <button onclick="PresidentPortal.openAddStudentModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition shadow" title="Tək tələbə hesabı daxil et və ya form doldur">
+              <i class="fa-solid fa-user-plus text-amber-400 text-sm"></i> Tək Tələbə
+            </button>
+            <button onclick="PresidentPortal.exportDatabaseJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="Bütün üzv və müraciətlərin tam JSON bazasını ehtiyat fayl olaraq endir">
+              <i class="fa-solid fa-file-code text-cyan-400 text-sm"></i> Baza JSON
+            </button>
+            <button onclick="PresidentPortal.importDatabaseJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="Əvvəl endirilmiş JSON bazasını seçib dərhal bu cihaza bərpa et">
+              <i class="fa-solid fa-file-import text-amber-400 text-sm"></i> Baza İdxal
             </button>
             <a href="https://formsubmit.co/inbox" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-700 text-xs font-bold flex items-center gap-1.5 transition" title="Bütün onlayn müraciətlərin bulud arxivi">
               <i class="fa-solid fa-cloud text-blue-400 text-sm"></i> FormSubmit Arxivi
@@ -1206,7 +1215,7 @@
               <i class="fa-solid fa-inbox text-teal-400 text-sm"></i> E-poçt
             </a>
             <button onclick="PresidentPortal.exportToCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac
+              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV
             </button>
             <button onclick="logoutPresident()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 text-xs font-bold flex items-center gap-1.5 transition" title="Sədr Paneli Sistemindən Çıxış">
               <i class="fa-solid fa-right-from-bracket text-rose-400 text-sm"></i> Çıxış

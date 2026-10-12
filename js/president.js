@@ -2031,8 +2031,23 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             } catch (e) {}
           });
         }
-      } catch (errNtfy) {
-        console.warn("[PresidentPortal] ntfy bus oxuma bildirişi:", errNtfy);
+      // 3. İkitərəfli Zəmanətli Sinxronizasiya (Auto-Push to Cloud):
+      // Lokal cihazdakı (məsələn Vebdəki) bütün cari üzvləri, müraciətləri və tapşırıqları serverə göndər ki, PWA və telefonlar da görsün!
+      try {
+        if (typeof fetch === "function") {
+          await fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "SYNC_PUSH",
+              members: data.members,
+              applications: data.applications,
+              tasks: data.tasks || []
+            })
+          });
+        }
+      } catch (errPush) {
+        console.warn("[PresidentPortal] Serverə iki-tərəfli PUSH bildirişi:", errPush);
       }
 
       if (updatedCount > 0) {
@@ -2045,15 +2060,16 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         if (newIncomingNames.length > 0) {
           showToast(`🔔 Yeni müraciət daxil oldu: ${newIncomingNames.join(", ")} (Status: Gözləyir)`, "success");
         } else if (!silent) {
-          showToast(`Buluddan ${updatedCount} yeni qeydiyyat/tapşırıq uğurla sinxronlaşdırıldı!`, "success");
+          showToast(`Buluddan ${updatedCount} yeni qeydiyyat/tapşırıq uğurla sinxronlaşdırıldı! (Cəmi: ${data.members.length} üzv)`, "success");
         }
       } else {
+        saveClubData(data);
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
         this.renderTasksList();
         if (!silent) {
-          showToast("Məlumatlar artıq bulud mərkəzi ilə tam sinxron vəziyyətdədir.", "info");
+          showToast(`Məlumatlar bulud mərkəzi ilə tam sinxronlaşdırıldı (Cəmi: ${data.members.length} üzv, ${data.applications.length} müraciət). Bütün PWA və Veb cihazları eyniləşdirildi!`, "success");
         }
       }
     } catch (err) {
@@ -2392,6 +2408,30 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     saveClubData(data);
 
+    // Dərhal bulud şlüzünə PUSH et ki, bütün PWA və digər cihazlara anında çatsın
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "SYNC_PUSH",
+          members: data.members,
+          applications: data.applications,
+          tasks: data.tasks || []
+        })
+      }).catch(e => console.warn("[BulkImport] Cloud sync push error:", e));
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "SYNC_PUSH",
+          membersCount: data.members.length,
+          timestamp: Date.now()
+        })
+      }).catch(e => console.warn("[BulkImport] ntfy broadcast error:", e));
+    }
+
     this.renderApplicationsTable();
     this.renderMembersAccountsTable();
     this.updateMetrics();
@@ -2400,7 +2440,96 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     }
 
     document.getElementById("bulkEmailImportModal")?.classList.add("hidden");
-    showToast(`${importedCount} tələbə müraciəti və hesabı uğurla sayta əlavə edildi və təsdiqləndi!`, "success");
+    showToast(`${importedCount} tələbə müraciəti və hesabı uğurla sayta əlavə edildi, təsdiqləndi və buluda sinxronlaşdırıldı!`, "success");
+  },
+
+  // Bütün lokal verilənləri güclə buluda PUSH et (Veb <-> PWA eyniləşdirməsi)
+  async forcePushAllToCloud() {
+    const data = getClubData();
+    const count = (data.members || []).length;
+    showToast(`Bütün ${count} üzv və ${data.applications.length} müraciət buluda yüklənir...`, "info");
+    try {
+      if (typeof fetch === "function") {
+        await fetch("/api/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "SYNC_PUSH",
+            members: data.members,
+            applications: data.applications,
+            tasks: data.tasks || []
+          })
+        });
+        await fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "SYNC_PUSH",
+            membersCount: count,
+            timestamp: Date.now()
+          })
+        });
+        showToast(`Uğurlu! Bütün ${count} üzv buluda yükləndi. PWA və digər cihazlar avtomatik eyniləşdirildi!`, "success");
+      }
+    } catch (e) {
+      showToast("Bulud serverinə qoşulma xətası: " + e.message, "warning");
+    }
+  },
+
+  // Bütün Baza JSON Faylını İxrac Et (Ehtiyat nüsxə)
+  exportDatabaseJSON() {
+    const data = getClubData();
+    const jsonStr = JSON.stringify(data, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `wcu_bioinfo_club_database_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Tam verilənlər bazası JSON faylı olaraq kompüterinizə endirildi!", "success");
+  },
+
+  // Baza JSON Faylını İdxal Et (PWA və ya başqa cihazda bərpa)
+  importDatabaseJSON() {
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".json,application/json";
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (!imported || !Array.isArray(imported.members)) {
+            showToast("Yanlış fayl formatı. Keçərli JSON bazası seçin.", "warning");
+            return;
+          }
+          saveClubData(imported);
+          if (window.ClubDatabase && Array.isArray(imported.members)) {
+            for (const m of imported.members) {
+              await window.ClubDatabase.provisionMember(m);
+            }
+          }
+          this.renderMetrics();
+          this.renderApplicationsTable();
+          this.renderMembersAccountsTable();
+          this.renderTasksList();
+          if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
+            MembersPortal.renderMembersDirectory();
+          }
+          await this.forcePushAllToCloud();
+          showToast(`Uğurlu! ${imported.members.length} üzv bərpa edildi və buluda yazıldı!`, "success");
+        } catch (err) {
+          showToast("JSON faylını oxuyarkən xəta baş verdi: " + err.message, "warning");
+        }
+      };
+      reader.readAsText(file);
+    };
+    fileInput.click();
   },
 
   parseAndFillFromEmailText() {

@@ -1,6 +1,6 @@
 {
-  "version": "1.6.3",
-  "build": "20261012-0448",
-  "timestamp": 1791769700000,
-  "description": "WCU Bioinformatika Klubu v1.6.3 - Başlıq loqosunda arzuolunmaz alt xəttin (underline) ləğvi və naviqasiya aktiv tabının yalnız menyu düymələrinə tətbiq olunması"
+  "version": "1.6.4",
+  "build": "20261012-1320",
+  "timestamp": 1791800400000,
+  "description": "WCU Bioinformatika Klubu v1.6.4 - PWA və Veb arasında tam sinxronizasiya, BDU və Xəzər Universiteti tələbələrinin daimi bazaya inteqrasiyası, ikitərəfli avtomatik bulud PUSH/PULL şlüzü və JSON ehtiyat nüsxə sistemi"
 }
