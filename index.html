@@ -1190,32 +1190,20 @@
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button id="btnCloudSyncPresident" onclick="PresidentPortal.syncFromCloud()" class="px-4 py-2.5 rounded-xl bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 text-xs font-bold flex items-center gap-2 transition shadow" title="Onlayn qeydiyyatdan keçən bütün tələbələri buluddan yüklə və iki-tərəfli sinxronlaşdır">
-              <i class="fa-solid fa-arrows-rotate text-cyan-400 text-sm"></i> Bulud Sinxronizasiyası
-            </button>
-            <button onclick="PresidentPortal.openBulkEmailImportModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black flex items-center gap-2 transition shadow-lg shadow-amber-500/20" title="Elektron poçtunuza gələn tək və ya çoxsaylı müraciətləri birbaşa kopyalayıb sistemə idxal edin">
+            <button onclick="PresidentPortal.openBulkEmailImportModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black flex items-center gap-2 transition shadow-lg shadow-amber-500/20" title="Elektron poçtunuza gələn müraciətləri birbaşa kopyalayıb sistemə əlavə edin">
               <i class="fa-solid fa-envelope-open-text text-slate-950 text-sm"></i> E-poçtdan Toplu İdxal
             </button>
-            <button onclick="PresidentPortal.forcePushAllToCloud()" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-600 text-xs font-bold flex items-center gap-1.5 transition shadow" title="Lokal bazadakı bütün üzvləri birbaşa bulud serverinə göndər ki, PWA və telefonlar da eyni sayda görsün">
-              <i class="fa-solid fa-cloud-arrow-up text-emerald-400 text-sm"></i> Buluda PUSH Et
+            <button onclick="PresidentPortal.openAddStudentModal()" class="px-3.5 py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 text-xs font-bold flex items-center gap-1.5 transition shadow" title="Yeni tələbə əlavə et">
+              <i class="fa-solid fa-user-plus text-teal-400 text-sm"></i> Yeni Tələbə
             </button>
-            <button onclick="PresidentPortal.openAddStudentModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition shadow" title="Tək tələbə hesabı daxil et və ya form doldur">
-              <i class="fa-solid fa-user-plus text-amber-400 text-sm"></i> Tək Tələbə
-            </button>
-            <button onclick="PresidentPortal.exportDatabaseJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="Bütün üzv və müraciətlərin tam JSON bazasını ehtiyat fayl olaraq endir">
-              <i class="fa-solid fa-file-code text-cyan-400 text-sm"></i> Baza JSON
-            </button>
-            <button onclick="PresidentPortal.importDatabaseJSON()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition" title="Əvvəl endirilmiş JSON bazasını seçib dərhal bu cihaza bərpa et">
-              <i class="fa-solid fa-file-import text-amber-400 text-sm"></i> Baza İdxal
+            <button onclick="PresidentPortal.syncFromCloud()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium flex items-center gap-1.5 transition" title="Yenilə">
+              <i class="fa-solid fa-arrows-rotate text-teal-400 text-sm"></i> Yenilə
             </button>
             <a href="https://formsubmit.co/inbox" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-700 text-xs font-bold flex items-center gap-1.5 transition" title="Bütün onlayn müraciətlərin bulud arxivi">
               <i class="fa-solid fa-cloud text-blue-400 text-sm"></i> FormSubmit Arxivi
             </a>
-            <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-teal-950/80 hover:bg-teal-900 text-teal-300 border border-teal-700 text-xs font-bold flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-inbox text-teal-400 text-sm"></i> E-poçt
-            </a>
             <button onclick="PresidentPortal.exportToCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV
+              <i class="fa-solid fa-file-csv text-emerald-400 text-sm"></i> CSV İxrac
             </button>
             <button onclick="logoutPresident()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 text-xs font-bold flex items-center gap-1.5 transition" title="Sədr Paneli Sistemindən Çıxış">
               <i class="fa-solid fa-right-from-bracket text-rose-400 text-sm"></i> Çıxış
@@ -1252,45 +1240,45 @@
         </div>
       </div>
 
-      <!-- Online Tasks Management & Student Tracking Section (For President) -->
-      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
+      <!-- Registered Members & Accounts Oversight (With Logins & Passwords for President) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div>
             <span class="text-xs font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-              <i class="fa-solid fa-graduation-cap text-amber-400"></i> Akademik & Praktiki Tapşırıq Sistemi
+              <i class="fa-solid fa-users-gear text-amber-400"></i> Klub Heyəti və Giriş Məlumatları
             </span>
-            <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Onlayn Tapşırıqlar və Tələbə İzləməsi</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-              Üzvlərə onlayn tapşırıqlar təyin edin, video və şəkillərlə elmi izahlar verin, tələbələrin göndərdiyi həlləri yoxlayıb rəy və qiymətləndirmə qeyd edin.
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-1">Üzvlər və Giriş Hesabları (Login & Şifrələr)</h3>
+            <p class="text-xs text-slate-300">
+              Qeydiyyatdan keçmiş bütün tələbələrin siyahısı, fərdi panellərinin login və şifrələri burada Sədr üçün açıq və rahat şəkildə göstərilir.
             </p>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="PresidentPortal.openCreateTaskModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
-              <i class="fa-solid fa-plus"></i> Yeni Onlayn Tapşırıq Ver
+            <input type="text" id="presidentMembersSearchInput" oninput="PresidentPortal.renderMembersAccountsTable(this.value)" placeholder="Üzv axtar (Ad, login, e-poçt)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 w-48 sm:w-64" />
+            <button onclick="PresidentPortal.openCreateMemberModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-user-plus"></i> Yeni Üzv Əlavə Et
             </button>
           </div>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="flex items-center gap-2 flex-wrap pb-2 border-b border-slate-800/60">
-          <button onclick="PresidentPortal.renderTasksList('all')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
-            Bütün Tapşırıqlar
-          </button>
-          <button onclick="PresidentPortal.renderTasksList('Biopython')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
-            Biopython
-          </button>
-          <button onclick="PresidentPortal.renderTasksList('Struktur')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
-            Struktur Biologiyası
-          </button>
-          <button onclick="PresidentPortal.renderTasksList('Genomika')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
-            Genomika & BLAST
-          </button>
-        </div>
-
-        <!-- Task Cards Grid -->
-        <div id="presidentTasksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Rendered by president.js -->
+        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-amber-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <table class="responsive-table min-w-[760px] w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Ad, Soyad</th>
+                <th class="py-3 px-4">E-poçt / Əlaqə</th>
+                <th class="py-3 px-4">Login (@istifadəçi)</th>
+                <th class="py-3 px-4 text-amber-300 font-bold">Giriş Şifrəsi (Sədrə Açıq)</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Əməliyyatlar</th>
+              </tr>
+            </thead>
+            <tbody id="presidentMembersAccountsTableBody">
+              <!-- Rendered by president.js -->
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -1335,45 +1323,45 @@
         </div>
       </div>
 
-      <!-- Registered Members & Accounts Oversight (With Logins & Passwords for President) -->
-      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+      <!-- Online Tasks Management & Student Tracking Section (For President) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/30 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
             <span class="text-xs font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-              <i class="fa-solid fa-users-gear text-amber-400"></i> Klub Heyəti və Giriş Məlumatları
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i> Akademik & Praktiki Tapşırıq Sistemi
             </span>
-            <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-1">Üzvlər və Giriş Hesabları (Login & Şifrələr)</h3>
-            <p class="text-xs text-slate-300">
-              Qeydiyyatdan keçmiş hər bir tələbənin fərdi paneli üçün təyin etdiyi login və şifrələr burada yalnız Sədrə açıq şəkildə göstərilir.
+            <h3 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Onlayn Tapşırıqlar və Tələbə İzləməsi</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              Üzvlərə onlayn tapşırıqlar təyin edin, video və şəkillərlə elmi izahlar verin, tələbələrin göndərdiyi həlləri yoxlayıb rəy və qiymətləndirmə qeyd edin.
             </p>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <input type="text" id="presidentMembersSearchInput" oninput="PresidentPortal.renderMembersAccountsTable(this.value)" placeholder="Üzv axtar (Ad, login, e-poçt)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 w-48 sm:w-64" />
-            <button onclick="PresidentPortal.openCreateMemberModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition shadow">
-              <i class="fa-solid fa-user-plus"></i> Yeni Üzv Əlavə Et
+            <button onclick="PresidentPortal.openCreateTaskModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-plus"></i> Yeni Onlayn Tapşırıq Ver
             </button>
           </div>
         </div>
 
-        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-amber-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
-        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
-          <table class="responsive-table min-w-[760px] w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
-                <th class="py-3 px-4">#</th>
-                <th class="py-3 px-4">Ad, Soyad</th>
-                <th class="py-3 px-4">E-poçt / Əlaqə</th>
-                <th class="py-3 px-4">Login (@istifadəçi)</th>
-                <th class="py-3 px-4 text-amber-300 font-bold">Giriş Şifrəsi (Sədrə Açıq)</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4 text-right">Əməliyyatlar</th>
-              </tr>
-            </thead>
-            <tbody id="presidentMembersAccountsTableBody">
-              <!-- Rendered by president.js -->
-            </tbody>
-          </table>
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 flex-wrap pb-2 border-b border-slate-800/60">
+          <button onclick="PresidentPortal.renderTasksList('all')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
+            Bütün Tapşırıqlar
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Biopython')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Biopython
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Struktur')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Struktur Biologiyası
+          </button>
+          <button onclick="PresidentPortal.renderTasksList('Genomika')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium transition">
+            Genomika & BLAST
+          </button>
+        </div>
+
+        <!-- Task Cards Grid -->
+        <div id="presidentTasksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by president.js -->
         </div>
       </div>
 

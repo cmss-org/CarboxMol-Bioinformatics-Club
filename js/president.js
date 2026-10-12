@@ -1341,7 +1341,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                 <span class="truncate">${escapeHtml(m.fullName)}</span>
                 ${m.photo ? `<span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Profil şəkli aktivdir"></span>` : ''}
               </div>
-              <div class="text-[11px] text-teal-400 truncate">${escapeHtml(m.faculty || '')} • ${escapeHtml(m.major || '')} (${escapeHtml(m.course || '')})</div>
+              <div class="text-[11px] text-teal-400 truncate">${escapeHtml(m.university ? (m.university + (m.major ? ` • ${m.major}` : '')) : (m.faculty ? (m.faculty + (m.major ? ` • ${m.major}` : '')) : (m.major || '')))} ${m.course ? `(${escapeHtml(m.course)})` : ''}</div>
             </div>
           </div>
         </td>

@@ -1,6 +1,6 @@
 {
-  "version": "1.6.4",
-  "build": "20261012-1320",
-  "timestamp": 1791800400000,
-  "description": "WCU Bioinformatika Klubu v1.6.4 - PWA və Veb arasında tam sinxronizasiya, BDU və Xəzər Universiteti tələbələrinin daimi bazaya inteqrasiyası, ikitərəfli avtomatik bulud PUSH/PULL şlüzü və JSON ehtiyat nüsxə sistemi"
+  "version": "1.6.5",
+  "build": "20261012-1350",
+  "timestamp": 1791802200000,
+  "description": "WCU Bioinformatika Klubu v1.6.5 - Sədr panelinin sadələşdirilməsi: Üzvlər və giriş hesabları birbaşa ən üstdə, rahat və aydın baxış"
 }
