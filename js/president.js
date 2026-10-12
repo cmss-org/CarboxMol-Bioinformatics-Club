@@ -1917,8 +1917,17 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           const user = (item.username || "").toLowerCase();
           const id = (item.id || "").toLowerCase();
           if (name.includes("test") || email.includes("test") || user.includes("test") || id.includes("test")) return true;
-          if (name.includes("leyla məmmədova") || name.includes("rəşad əliyev") || name.includes("aytən quliyeva") || name.includes("kamran nəsirov")) return true;
-          return false;
+          const mockKeywords = [
+            "leyla məmmədova", "leylamammadova",
+            "rəşad əliyev", "rashadaliyev",
+            "aytən quliyeva", "aytenquliyeva",
+            "kamran nəsirov", "kamrannasirov",
+            "rəhim əliyev", "rahimaliyev",
+            "fərid həsənli", "faridhasanli",
+            "zeynəb qasımova", "zeynabqasimova",
+            "səkinə ismayılova", "sakinaway"
+          ];
+          return mockKeywords.some(k => name.includes(k) || user.includes(k) || email.includes(k) || id.includes(k));
         };
 
         const ntfyRes = await fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/json?poll=1");
@@ -2100,7 +2109,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       if (!document.hidden && navigator.onLine && isVisible) {
         this.syncFromCloud(true);
       }
-    }, 8000);
+    }, 4000);
   },
 
   stopAutoSync() {

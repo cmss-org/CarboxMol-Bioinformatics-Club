@@ -168,9 +168,11 @@ async function handleMemberLogin(e) {
   const data = getClubData();
   data.members = data.members || [];
 
-  // Axtarış: username (@ ilə və ya olmadan), email və ya telefon nömrəsi üzrə
+  // Axtarış: username (@ ilə və ya olmadan, boşluq/altxətt toleransı ilə), email və ya telefon nömrəsi üzrə
+  const cleanInputUser = username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "");
   let member = data.members.find(m => 
     (m.username && m.username.toLowerCase().replace(/^@/, "") === username) || 
+    (m.username && m.username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "") === cleanInputUser) ||
     (m.email && m.email.toLowerCase() === username) ||
     (m.phone && m.phone.replace(/[\s\-\(\)\+]/g, "") === username.replace(/[\s\-\(\)\+]/g, ""))
   );
@@ -191,6 +193,7 @@ async function handleMemberLogin(e) {
   if (!member) {
     const app = (data.applications || []).find(a => 
       (a.username && a.username.toLowerCase().replace(/^@/, "") === username) || 
+      (a.username && a.username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "") === cleanInputUser) ||
       (a.email && a.email.toLowerCase() === username) ||
       (a.phone && a.phone.replace(/[\s\-\(\)\+]/g, "") === username.replace(/[\s\-\(\)\+]/g, ""))
     );
@@ -415,7 +418,19 @@ document.addEventListener("DOMContentLoaded", () => {
               const n = (record.fullName || "").toLowerCase();
               const e = (record.email || "").toLowerCase();
               const u = (record.username || "").toLowerCase();
-              return n.includes("test") || e.includes("test") || u.includes("test") || n.includes("leyla məmmədova");
+              const id = (record.id || "").toLowerCase();
+              if (n.includes("test") || e.includes("test") || u.includes("test") || id.includes("test")) return true;
+              const mockKeywords = [
+                "leyla məmmədova", "leylamammadova",
+                "rəşad əliyev", "rashadaliyev",
+                "aytən quliyeva", "aytenquliyeva",
+                "kamran nəsirov", "kamrannasirov",
+                "rəhim əliyev", "rahimaliyev",
+                "fərid həsənli", "faridhasanli",
+                "zeynəb qasımova", "zeynabqasimova",
+                "səkinə ismayılova", "sakinaway"
+              ];
+              return mockKeywords.some(k => n.includes(k) || u.includes(k) || e.includes(k) || id.includes(k));
             };
 
             const data = getClubData();
