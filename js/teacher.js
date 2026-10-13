@@ -32,36 +32,36 @@ const TeacherPortal = {
   renderTeacherDashboard() {
     const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
     const teacher = this.getActiveTeacher();
+    const loginGateway = document.getElementById("teacherLoginGateway");
+    const activeDashboard = document.getElementById("teacherActiveDashboard");
 
-    // Əgər nə müəllim daxil olub, nə də Sədr, geri yönləndir
     if (!teacher && !isPres) {
-      if (typeof showToast === "function") {
-        showToast("Müəllim Panelinə daxil olmaq üçün zəhmət olmasa hesabınıza giriş edin.", "warning");
-      }
-      if (typeof navigateTo === "function") navigateTo("home");
-      if (typeof openTeacherLoginModal === "function") openTeacherLoginModal();
-      return;
+      if (loginGateway) loginGateway.classList.remove("hidden");
+      if (activeDashboard) activeDashboard.classList.add("hidden");
+    } else {
+      if (loginGateway) loginGateway.classList.add("hidden");
+      if (activeDashboard) activeDashboard.classList.remove("hidden");
+
+      // Əgər Sədr kimi baxılırsa və müəllim seçilməyibsə, Sədr nəzarət profilini göstər
+      const currentTeacher = teacher || {
+        id: "pres-teacher-preview",
+        fullName: "Süleyman Hacızadə (Sədr Nəzarəti)",
+        title: "Klub Sədri & Elmi Koordinator",
+        academicDegree: "Təsisçi & Rəhbər",
+        university: "Western Caspian University",
+        department: "Təbiət Elmləri və Bioinformatika",
+        email: "suleyman.hacizade.232bioing@wcu.edu.az",
+        phone: "+994 70 550 69 07",
+        username: "suleimanhajizadeh",
+        status: "Aktiv",
+        officeLocation: "Kompüter və Bio-laboratoriya mərkəzi",
+        consultationHours: "Həftəiçi: 10:00 - 18:00",
+        bio: "Klub Sədrinin akademik tədris və mentorluq nəzarət rejimi.",
+        specialties: ["Bioinformatika", "Struktur Biologiyası", "Genom Analizi"]
+      };
+
+      this.renderHeader(currentTeacher);
     }
-
-    // Əgər Sədr kimi baxılırsa və müəllim seçilməyibsə, ilk aktiv müəllimin profilini və ya ümumi idarəetmə rejimini göstər
-    const currentTeacher = teacher || {
-      id: "pres-teacher-preview",
-      fullName: "Süleyman Hacızadə (Sədr Nəzarəti)",
-      title: "Klub Sədri & Elmi Koordinator",
-      academicDegree: "Təsisçi & Rəhbər",
-      university: "Western Caspian University",
-      department: "Təbiət Elmləri və Bioinformatika",
-      email: "suleyman.hacizade.232bioing@wcu.edu.az",
-      phone: "+994 70 550 69 07",
-      username: "suleimanhajizadeh",
-      status: "Aktiv",
-      officeLocation: "Kompüter və Bio-laboratoriya mərkəzi",
-      consultationHours: "Həftəiçi: 10:00 - 18:00",
-      bio: "Klub Sədrinin akademik tədris və mentorluq nəzarət rejimi.",
-      specialties: ["Bioinformatika", "Struktur Biologiyası", "Genom Analizi"]
-    };
-
-    this.renderHeader(currentTeacher);
     this.renderMetrics();
     this.renderSubmissions(this.currentFilter);
     this.renderAnnouncements();
@@ -266,6 +266,16 @@ const TeacherPortal = {
   },
 
   openGradeModal(taskId, submissionId) {
+    const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
+    const teacher = this.getActiveTeacher();
+    if (!teacher && !isPres) {
+      if (typeof showToast === "function") {
+        showToast("Tələbə həllini qiymətləndirmək üçün zəhmət olmasa müəllim hesabınıza daxil olun.", "warning");
+      }
+      if (typeof openTeacherLoginModal === "function") openTeacherLoginModal();
+      return;
+    }
+
     const data = typeof getClubData === "function" ? getClubData() : {};
     const task = (data.tasks || []).find(t => t.id === taskId);
     if (!task) return;
@@ -412,6 +422,16 @@ const TeacherPortal = {
   },
 
   openCreateAnnouncementModal() {
+    const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
+    const teacher = this.getActiveTeacher();
+    if (!teacher && !isPres) {
+      if (typeof showToast === "function") {
+        showToast("Müəllim elanı paylaşmaq üçün zəhmət olmasa hesabınıza daxil olun.", "warning");
+      }
+      if (typeof openTeacherLoginModal === "function") openTeacherLoginModal();
+      return;
+    }
+
     const modal = document.getElementById("teacherAnnouncementModal");
     if (modal) {
       const f = document.getElementById("teacherAnnouncementForm");
@@ -563,8 +583,17 @@ const TeacherPortal = {
   },
 
   openEditProfileModal() {
+    const isPres = typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn();
     const teacher = this.getActiveTeacher();
-    if (!teacher) return;
+    if (!teacher && !isPres) {
+      if (typeof showToast === "function") {
+        showToast("Müəllim profilini redaktə etmək üçün zəhmət olmasa hesabınıza daxil olun.", "warning");
+      }
+      if (typeof openTeacherLoginModal === "function") openTeacherLoginModal();
+      return;
+    }
+    const currentTeacher = teacher || (typeof getClubData === "function" && getClubData().teachers?.[0]) || null;
+    if (!currentTeacher) return;
 
     const modal = document.getElementById("editTeacherProfileModal");
     if (!modal) return;
