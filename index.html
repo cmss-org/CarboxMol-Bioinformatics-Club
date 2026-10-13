@@ -117,6 +117,9 @@
           <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             <span class="2xl:inline hidden">Üzvlər Paneli</span><span class="2xl:hidden">Üzvlər</span>
           </button>
+          <button data-target="teacher-portal" id="navTeacherPortalLink" class="nav-link px-2 xl:px-2.5 2xl:px-3 py-1.5 text-slate-300 hover:text-indigo-300 transition whitespace-nowrap">
+            <span class="2xl:inline hidden">Müəllim Paneli</span><span class="2xl:hidden">Müəllim</span>
+          </button>
         </div>
 
         <!-- Right Side: Separate Student Register & Member Login & Single President Login -->
@@ -143,6 +146,17 @@
             <span id="navMemberBadgeText">@uzv</span>
           </button>
           <button id="navMemberLogoutBtn" onclick="logoutMember()" class="hidden px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/50 hover:border-rose-400 text-xs font-bold items-center gap-1.5 transition shadow-sm whitespace-nowrap" title="Üzv Hesabından Çıxış">
+            <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıxış
+          </button>
+
+          <!-- 2.1 Dedicated Teacher / Mentor Portal Login Button -->
+          <button id="navTeacherLoginBtn" onclick="openTeacherLoginModal()" class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-slate-900 border border-indigo-500/50 hover:border-indigo-400 text-indigo-300 font-bold text-xs flex items-center gap-1.5 transition hover:bg-slate-800 shadow-md whitespace-nowrap" title="Müəllim və Mentor Girişi">
+            <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> <span class="hidden 2xl:inline">Müəllim </span>Giriş
+          </button>
+          <button id="navTeacherPortalBtn" data-target="teacher-portal" class="hidden px-2 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-bold items-center gap-1.5 transition whitespace-nowrap">
+            <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> <span class="hidden xl:inline">Müəllim </span>Paneli
+          </button>
+          <button id="navTeacherLogoutBtn" onclick="logoutTeacher()" class="hidden px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/50 hover:border-rose-400 text-xs font-bold items-center gap-1.5 transition shadow-sm whitespace-nowrap" title="Müəllim Hesabından Çıxış">
             <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıxış
           </button>
 
@@ -183,6 +197,9 @@
       <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">
         Üzvlər Paneli
       </button>
+      <button data-target="teacher-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-indigo-300 hover:bg-slate-900 font-semibold">
+        Müəllim Paneli
+      </button>
 
       <!-- Separate Registration & President Login for Mobile -->
       <div class="pt-2 border-t border-slate-800 space-y-2">
@@ -199,6 +216,16 @@
         </button>
         <button id="mobileMemberBadge" data-target="members-portal" class="hidden w-full text-center py-2.5 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-300 font-bold text-xs flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-circle-user text-teal-400"></i> Şəxsi Üzv Paneli
+        </button>
+
+        <button id="mobileTeacherLoginBtn" onclick="openTeacherLoginModal()" class="w-full text-center py-2.5 rounded-xl bg-slate-900 border border-indigo-500/60 text-indigo-300 font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Müəllim / Mentor Girişi
+        </button>
+        <button id="mobileTeacherPortalBtn" data-target="teacher-portal" class="hidden w-full text-center py-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-bold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Müəllim Paneli
+        </button>
+        <button id="mobileTeacherLogoutBtn" onclick="logoutTeacher()" class="hidden w-full text-center py-2 rounded-xl bg-slate-900 hover:bg-rose-950 text-slate-300 hover:text-rose-300 border border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i> Müəllim Çıxışı
         </button>
 
         <button id="mobilePresidentLoginBtn" onclick="openPresidentLoginModal()" class="w-full text-center py-2.5 rounded-xl bg-slate-900 border border-amber-500/60 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
@@ -1170,6 +1197,201 @@
       </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- 6.1 SECTION: TEACHER & MENTOR PORTAL (MÜƏLLİM VƏ MENTOR PANÈLİ) -->
+    <!-- ========================================== -->
+    <section id="teacher-portal" class="app-section hidden space-y-8">
+      
+      <!-- Academic Mentor Hero & Profile Header -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-6 bg-gradient-to-br from-slate-950/95 via-slate-900/90 to-indigo-950/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-0.5 shadow-2xl shrink-0 overflow-hidden group">
+              <img id="teacherActiveAvatar" src="https://api.dicebear.com/7.x/identicon/svg?seed=teacher" alt="Müəllim Avatarı" class="w-full h-full object-cover rounded-[14px] bg-slate-900" />
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <i class="fa-solid fa-camera text-white text-xs"></i>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">
+                  <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Akademik Mentor Paneli
+                </span>
+                <span id="teacherActiveStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">
+                  Aktiv Mentor
+                </span>
+              </div>
+              <h2 id="teacherActiveName" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Dos. Dr. Rəşad İsmayılov
+              </h2>
+              <p id="teacherActiveTitle" class="text-xs sm:text-sm font-semibold text-indigo-300">
+                Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru
+              </p>
+              <p id="teacherActiveMeta" class="text-xs text-slate-400">
+                Western Caspian University • Təbiət Elmləri Kafedrası • @rashad_ismayilov
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="TeacherPortal.openEditProfileModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-indigo-600/20">
+              <i class="fa-solid fa-user-pen"></i> Profili Redaktə Et
+            </button>
+            <button onclick="TeacherPortal.openCreateAnnouncementModal()" class="px-3.5 py-2.5 rounded-xl bg-purple-600/80 hover:bg-purple-600 text-white text-xs font-bold flex items-center gap-2 transition shadow-lg shadow-purple-600/20">
+              <i class="fa-solid fa-bullhorn"></i> Elan Paylaş
+            </button>
+            <button onclick="TeacherPortal.renderTeacherDashboard(); showToast('Müəllim paneli yeniləndi', 'info');" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium flex items-center gap-1.5 transition" title="Yenilə">
+              <i class="fa-solid fa-arrows-rotate text-indigo-400"></i>
+            </button>
+            <button onclick="logoutTeacher()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 text-xs font-bold flex items-center gap-1.5 transition" title="Müəllim Hesabından Çıxış">
+              <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıxış
+            </button>
+          </div>
+        </div>
+
+        <!-- Academic Info Summary (Bio & Office) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 text-xs">
+          <div class="md:col-span-2 space-y-1">
+            <span class="text-slate-400 font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-book-open text-indigo-400"></i> Elmi Bioqrafiya və Mentorluq Sahəsi:
+            </span>
+            <p id="teacherActiveBio" class="text-slate-300 leading-relaxed text-[11px] sm:text-xs">
+              Bioinformatika və molekulyar biologiya sahəsində elmi-pedaqoji təcrübə. Genom sekvenslənməsi və filogenetik təhlillər üzrə klubun akademik elmi məsləhətçisi və mentoru.
+            </p>
+            <div id="teacherSpecialtiesContainer" class="flex flex-wrap gap-1.5 pt-2">
+              <!-- Rendered by teacher.js -->
+            </div>
+          </div>
+
+          <div class="space-y-2 bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800">
+            <div>
+              <span class="text-slate-400 block text-[11px] font-semibold">Otaq / Laboratoriya:</span>
+              <span id="teacherActiveOffice" class="text-slate-200 font-medium">Əhməd Rəcəbli korpusu, Otaq 312</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[11px] font-semibold">Məsləhət Saatları:</span>
+              <span id="teacherActiveHours" class="text-slate-200 font-medium">Çərşənbə axşamı və Cümə: 14:00 - 16:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-slate-800/80">
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block mb-1">Rəsmi Tələbələr</span>
+            <span id="teacherMetricStudents" class="text-xl sm:text-2xl font-black text-white">15</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-amber-900/40">
+            <span class="text-[11px] text-amber-300/80 block mb-1">Yoxlama Gözləyən</span>
+            <span id="teacherMetricPending" class="text-xl sm:text-2xl font-black text-amber-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-emerald-900/40">
+            <span class="text-[11px] text-emerald-300/80 block mb-1">Qiymətləndirilmiş</span>
+            <span id="teacherMetricGraded" class="text-xl sm:text-2xl font-black text-emerald-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-indigo-900/40">
+            <span class="text-[11px] text-indigo-300/80 block mb-1">Klub Tapşırıqları</span>
+            <span id="teacherMetricTasks" class="text-xl sm:text-2xl font-black text-indigo-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-purple-900/40 col-span-2 sm:col-span-1">
+            <span class="text-[11px] text-purple-300/80 block mb-1">Müəllim Elanları</span>
+            <span id="teacherMetricAnnouncements" class="text-xl sm:text-2xl font-black text-purple-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Submissions Review & Grading Panel -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-clipboard-check text-indigo-400"></i> Akademik Yoxlama və Qiymətləndirmə
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Tələbə Həllərinin Yoxlanılması və Rəylər</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Klub tələbələrinin tədqiqat və kodlaşdırma tapşırıqlarına təqdim etdikləri cavabları yoxlayın, 0-100 şkalası ilə qiymətləndirin və elmi rəy yazın.
+            </p>
+          </div>
+
+          <!-- Filters -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 shrink-0">
+            <button onclick="TeacherPortal.renderSubmissions('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+              Hamısı
+            </button>
+            <button onclick="TeacherPortal.renderSubmissions('pending')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 transition">
+              Gözləyənlər
+            </button>
+            <button onclick="TeacherPortal.renderSubmissions('graded')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition">
+              Qiymətlilər
+            </button>
+          </div>
+        </div>
+
+        <!-- Submissions Cards Grid -->
+        <div id="teacherSubmissionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically by teacher.js -->
+        </div>
+      </div>
+
+      <!-- Section 2: Teacher Announcements & Syllabus Resources -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-purple-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-bullhorn text-purple-400"></i> Müəllim Məsləhəti və Resurslar
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Müəllim Elanları və Elmi Tövsiyələr</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Klub tələbələrinə laboratoriya məsləhət saatları, elmi mənbələr, sillabus izahları və seminar anonsları paylaşın.
+            </p>
+          </div>
+
+          <button onclick="TeacherPortal.openCreateAnnouncementModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-purple-600/20 transition">
+            <i class="fa-solid fa-plus"></i> Yeni Elan Paylaş
+          </button>
+        </div>
+
+        <div id="teacherAnnouncementsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically by teacher.js -->
+        </div>
+      </div>
+
+      <!-- Section 3: 15 Club Students Roster (Academic Oversight) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-teal-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-users text-teal-400"></i> Klub Tələbə Heyəti
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">15 Rəsmi Klub Tələbəsi (Elmi & Tədris İzləməsi)</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Klubun 15 rəsmi üzvünün elmi ixtisasları, tədqiqat maraqları və əlaqə məlumatları.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-indigo-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <table class="responsive-table min-w-[760px] w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Tələbə</th>
+                <th class="py-3 px-4">Fakültə & İxtisas</th>
+                <th class="py-3 px-4">Əsas Bacarıqlar</th>
+                <th class="py-3 px-4">E-poçt / Əlaqə</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentsRosterTableBody">
+              <!-- Rendered by teacher.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
     <!-- 7. SECTION: PRESIDENT PORTAL (KLUB RƏHBƏRİ / SƏDR) -->
     <section id="president-portal" class="app-section hidden space-y-8">
       
@@ -1212,7 +1434,7 @@
         </div>
 
         <!-- Metrics Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 pt-2">
           <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800">
             <span class="text-[11px] text-slate-400 block mb-1">Ümumi Müraciət</span>
             <span id="metricTotalApps" class="text-xl sm:text-2xl font-black text-white">0</span>
@@ -1224,6 +1446,14 @@
           <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-emerald-900/40">
             <span class="text-[11px] text-emerald-300/80 block mb-1">Təsdiqli Üzvlər</span>
             <span id="metricApprovedMembers" class="text-xl sm:text-2xl font-black text-emerald-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-indigo-900/40">
+            <span class="text-[11px] text-indigo-300/80 block mb-1">Müəllim & Mentorlar</span>
+            <span id="metricTotalTeachers" class="text-xl sm:text-2xl font-black text-indigo-400">0</span>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-amber-900/40">
+            <span class="text-[11px] text-amber-300/80 block mb-1">Gözləyən Müəllimlər</span>
+            <span id="metricPendingTeachers" class="text-xl sm:text-2xl font-black text-amber-400">0</span>
           </div>
           <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-teal-900/40">
             <span class="text-[11px] text-teal-300/80 block mb-1">Aktiv Tapşırıq</span>
@@ -1276,6 +1506,54 @@
               </tr>
             </thead>
             <tbody id="presidentMembersAccountsTableBody">
+              <!-- Rendered by president.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Teacher / Academic Mentor Oversight (Registration Approvals & Accounts for President) -->
+      <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/40 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest flex items-center gap-1.5">
+              <i class="fa-solid fa-chalkboard-user text-indigo-400"></i> Müəllim & Mentor Heyəti İdarəetməsi
+            </span>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-1">Müəllimlər və Giriş Hesabları (Təsdiqləmə, Login & Şifrələr)</h3>
+            <p class="text-xs text-slate-300">
+              Saytdan müraciət edən və ya Sədr tərəfindən təyin edilən bütün akademik müəllimlər, laboratoriya mentorları və onların panel giriş şifrələri. Müraciətlər burada Sədr tərəfindən təsdiq edildikdən sonra aktivləşir.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="text" id="presidentTeachersSearchInput" oninput="PresidentPortal.renderTeachersAccountsTable(document.getElementById('teacherFilterStatus').value, this.value)" placeholder="Müəllim axtar (Ad, login, kafedra)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400 w-44 sm:w-60" />
+            <select id="teacherFilterStatus" onchange="PresidentPortal.renderTeachersAccountsTable(this.value, document.getElementById('presidentTeachersSearchInput').value)" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400">
+              <option value="all">Bütün Statuslar</option>
+              <option value="Gözləyir">Gözləyir (Təsdiq Gözlənilir)</option>
+              <option value="Aktiv">Aktiv (Təsdiqlənib)</option>
+              <option value="Rədd edildi">Rədd edildi</option>
+            </select>
+            <button onclick="PresidentPortal.openAddTeacherModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-xs flex items-center gap-1.5 transition shadow shadow-indigo-500/20">
+              <i class="fa-solid fa-user-plus"></i> Yeni Müəllim Əlavə Et
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right text-indigo-400"></i> Cədvəli tam görmək üçün sağa və sola sürüşdürün</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <table class="responsive-table min-w-[820px] w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-800">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Müəllim / Mentor</th>
+                <th class="py-3 px-4">E-poçt & Əlaqə</th>
+                <th class="py-3 px-4">Login (@istifadəçi)</th>
+                <th class="py-3 px-4 text-amber-300 font-bold">Giriş Şifrəsi (Sədrə Açıq)</th>
+                <th class="py-3 px-4">Status & Tarix</th>
+                <th class="py-3 px-4 text-right">Əməliyyatlar (Təsdiq / İmtina)</th>
+              </tr>
+            </thead>
+            <tbody id="presidentTeachersAccountsTableBody">
               <!-- Rendered by president.js -->
             </tbody>
           </table>
@@ -2437,6 +2715,471 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TEACHER & MENTOR PORTAL MODALS -->
+  <!-- ========================================== -->
+
+  <!-- 4.15 Teacher & Academic Mentor Login Modal -->
+  <div id="teacherLoginModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-lg">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Müəllim & Mentor Girişi</h3>
+            <p class="text-xs text-indigo-300/80">Akademik Tədris & Rəy Paneli</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherLoginModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Anti-bot honeypot -->
+        <input type="text" id="teacherLoginHoneypot" style="display:none !important;" tabindex="-1" autocomplete="off" />
+
+        <div class="bg-indigo-950/30 border border-indigo-700/40 rounded-xl p-3 text-indigo-200 leading-relaxed">
+          <i class="fa-solid fa-shield-halved text-indigo-400 mr-1.5"></i>
+          Bu portal yalnız rəsmi akademik müəllimlər və laboratoriya mentorları üçündür. Tələbə qeydiyyatı üçün bu bölmədən istifadə etməyin.
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">İstifadəçi Adı (Login və ya E-poçt):</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-solid fa-at"></i>
+            </span>
+            <input type="text" id="teacherLoginUsername" required placeholder="rashad_ismayilov" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Şifrəniz:</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input type="password" id="teacherLoginPassword" required placeholder="Şifrənizi daxil edin" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-10 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs font-mono" />
+            <button type="button" onclick="const p = document.getElementById('teacherLoginPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="button" onclick="closeTeacherLoginModal()" class="w-1/3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Bağla
+          </button>
+          <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold transition shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Daxil Ol
+          </button>
+        </div>
+
+        <div class="text-center pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+          Müəllim hesabınız yoxdur?
+          <button type="button" onclick="closeTeacherLoginModal(); openTeacherRegisterModal();" class="text-indigo-400 hover:underline font-semibold ml-1">
+            Müəllim / Mentor kimi Qeydiyyatdan Keçin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.16 Teacher Registration Application Modal -->
+  <div id="teacherRegisterModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-lg">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Müəllim & Mentor Qeydiyyatı (Müraciət)</h3>
+            <p class="text-xs text-indigo-300/80">WCU Bioinformatika Klubu • Akademik Rəhbərlik</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherRegisterModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="teacherRegisterForm" onsubmit="handleTeacherRegistration(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Anti-bot honeypot -->
+        <input type="text" id="tRegHoneypot" style="display:none !important;" tabindex="-1" autocomplete="off" />
+
+        <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-600/40 text-amber-200 leading-relaxed text-[11px] flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-exclamation text-amber-400 mt-0.5 shrink-0"></i>
+          <div>
+            <strong>Təhlükəsizlik Qaydası:</strong> Müəllim paneli qeydiyyatınız sistemə daxil edildikdən sonra <strong>Klub Sədri Süleyman Hacızadə</strong> tərəfindən Sədr panelindən rəsmi olaraq yoxlanılıb təsdiqlənəcək. Yalnız təsdiq edildikdən sonra paneliniz aktivləşəcəkdir.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Ad, Soyad və Elmi Dərəcə *</label>
+            <input type="text" id="tRegFullName" required placeholder="məs: Dos. Dr. Rəşad İsmayılov" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Vəzifə / Elmi Titul *</label>
+            <input type="text" id="tRegTitle" required placeholder="məs: Dosent, PhD, Baş müəllim, Laboratoriya rəhbəri" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Universitet / Təşkilat *</label>
+            <input type="text" id="tRegUniversity" value="Qərbi Kaspi Universiteti (WCU)" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Fakültə və ya Kafedra *</label>
+            <input type="text" id="tRegDepartment" required placeholder="məs: Təbiət Elmləri Kafedrası" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Rəsmi E-poçt Ünvanı *</label>
+            <input type="email" id="tRegEmail" required placeholder="ad.soyad@wcu.edu.az" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Əlaqə Telefonu (WhatsApp)</label>
+            <input type="text" id="tRegPhone" placeholder="+994 50 123 45 67" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">İxtisas və Tədqiqat Sahələri (Vergüllə ayırın)</label>
+            <input type="text" id="tRegSpecialties" placeholder="Molekulyar Genetika, Genom Analizi, Biostatistika" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">ORCID ID və ya Elmi Link (istəyə bağlı)</label>
+            <input type="text" id="tRegOrcid" placeholder="0000-0002-1825-0097" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Kabinet / Otaq</label>
+            <input type="text" id="tRegOffice" placeholder="Əhməd Rəcəbli korpusu, Otaq 312" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Məsləhət Saatları</label>
+            <input type="text" id="tRegHours" placeholder="Çərşənbə axşamı və Cümə: 14:00 - 16:00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Qısa Elmi Bioqrafiya və Klub Tələbələrinə Dəstək Planı</label>
+          <textarea id="tRegBio" rows="2" placeholder="Bioinformatika sahəsində elmi-pedaqoji təcrübəniz və tələbələrə istiqamət verəcəyiniz mövzular barədə qısa məlumat..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-400 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Credentials section -->
+        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+          <span class="text-xs font-bold text-indigo-400 block uppercase tracking-wider">
+            <i class="fa-solid fa-key text-indigo-400 mr-1"></i> Müəllim Paneli üçün Giriş Məlumatları
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">İstifadəçi Adı (Login / username) *</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 font-mono">@</span>
+                <input type="text" id="tRegUsername" required placeholder="muellim_ad" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-2 text-cyan-300 font-mono font-bold focus:outline-none focus:border-indigo-400" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Giriş Şifrəsi *</label>
+              <input type="text" id="tRegPassword" required minlength="4" placeholder="Şifrəniz (min 4 simvol)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-mono font-bold focus:outline-none focus:border-indigo-400" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeTeacherRegisterModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold transition shadow-lg shadow-indigo-500/20 flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Müraciəti Sədrə Göndər
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.17 Grade Submission Modal (for Teachers) -->
+  <div id="gradeSubmissionModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Tələbə Həllinin Qiymətləndirilməsi</h3>
+            <p class="text-xs text-indigo-300/80">Akademik Rəy və Bal Təyini</p>
+          </div>
+        </div>
+        <button onclick="TeacherPortal.closeGradeModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="gradeSubmissionForm" onsubmit="TeacherPortal.submitGrade(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <input type="hidden" id="gradeModalTaskId" />
+        <input type="hidden" id="gradeModalSubmissionId" />
+
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+          <span class="text-[10px] uppercase font-bold text-indigo-400 block tracking-wider">Tapşırıq:</span>
+          <div id="gradeModalTaskTitle" class="font-bold text-white text-sm"></div>
+          <div class="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-user-graduate text-slate-400"></i>
+            <span id="gradeModalStudent" class="text-slate-300 font-semibold"></span>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-slate-300 font-semibold">Tələbənin Göndərdiyi Kod / Həll:</label>
+          <div id="gradeModalCode" class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 max-h-40 overflow-y-auto whitespace-pre-wrap select-text leading-relaxed"></div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Qiymət (0 - 100 Bal): *</label>
+          <div class="relative">
+            <input type="number" id="gradeModalInputScore" required min="0" max="100" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-emerald-400 font-black text-sm focus:outline-none focus:border-indigo-400" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">/ 100 bal</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Müəllim / Mentor Rəyi və Tövsiyələri: *</label>
+          <textarea id="gradeModalInputFeedback" rows="3" required placeholder="Həllin düzgünlüyü, alqoritm yanaşması və inkişaf üçün tövsiyələrinizi qeyd edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-400 leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="TeacherPortal.closeGradeModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black transition shadow-lg flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i> Qiyməti Təsdiq Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.18 Teacher Announcement Modal -->
+  <div id="teacherAnnouncementModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-purple-500/40 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-purple-950/50 to-slate-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Yeni Müəllim Elanı Paylaş</h3>
+            <p class="text-xs text-purple-300/80">Klub Tələbələrinə Təlimat & Məsləhət</p>
+          </div>
+        </div>
+        <button onclick="TeacherPortal.closeCreateAnnouncementModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="teacherAnnouncementForm" onsubmit="TeacherPortal.submitAnnouncement(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Elanın Başlığı: *</label>
+          <input type="text" id="teachAnnTitle" required placeholder="Məs: NCBI BLAST və E-value analizi üzrə açıq laboratoriya saatı" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-purple-400" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Kateqoriya:</label>
+          <select id="teachAnnCategory" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-purple-400">
+            <option value="Akademik Məsləhət">Akademik Məsləhət</option>
+            <option value="Sillabus Resursu">Sillabus Resursu</option>
+            <option value="Laboratoriya Təlimatı">Laboratoriya Təlimatı</option>
+            <option value="Elmi Seminar & Mənbə">Elmi Seminar & Mənbə</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Elanın Məzmunu: *</label>
+          <textarea id="teachAnnContent" rows="4" required placeholder="Tələbələr üçün elmi tövsiyələrinizi, vaxtı və məkanı ətraflı qeyd edin..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-purple-400 leading-relaxed"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Faydalı Resurs Linki (istəyə bağlı):</label>
+            <input type="url" id="teachAnnLink" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-purple-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Resurs Başlığı:</label>
+            <input type="text" id="teachAnnLabel" placeholder="Məs: NCBI Rəsmi Sənədləri" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-purple-400" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="TeacherPortal.closeCreateAnnouncementModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold transition shadow-lg shadow-purple-600/20 flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i> Elanı Dərc Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.19 Edit Teacher Profile Modal -->
+  <div id="editTeacherProfileModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Müəllim Profil Məlumatlarını Yenilə</h3>
+            <p class="text-xs text-indigo-300/80">Kabinet, Məsləhət Saatları və Bioqrafiya</p>
+          </div>
+        </div>
+        <button onclick="TeacherPortal.closeEditProfileModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="editTeacherProfileForm" onsubmit="TeacherPortal.saveTeacherProfile(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Vəzifə / Elmi Titul:</label>
+          <input type="text" id="editTeacherTitle" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Kabinet / Otaq:</label>
+            <input type="text" id="editTeacherOffice" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Məsləhət Saatları:</label>
+            <input type="text" id="editTeacherHours" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">ORCID ID və ya Elmi Link:</label>
+          <input type="text" id="editTeacherOrcid" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-400" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Qısa Elmi Bioqrafiya:</label>
+          <textarea id="editTeacherBio" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-400 leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="TeacherPortal.closeEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg shadow-indigo-600/20 flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i> Yadda Saxla
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.20 President Add Teacher Modal -->
+  <div id="presidentAddTeacherModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Yeni Müəllim / Mentor Əlavə Et (Sədr)</h3>
+            <p class="text-xs text-indigo-300/80">Sədr tərəfindən birbaşa aktiv müəllim hesabı yaradılması</p>
+          </div>
+        </div>
+        <button onclick="PresidentPortal.closeAddTeacherModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="presidentAddTeacherForm" onsubmit="PresidentPortal.submitNewTeacherDirectly(event)" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Ad, Soyad *</label>
+            <input type="text" id="newTeachFullName" required placeholder="Dos. Dr. Əli Əliyev" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Vəzifə / Titul *</label>
+            <input type="text" id="newTeachTitle" required placeholder="Dosent, PhD" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">E-poçt *</label>
+            <input type="email" id="newTeachEmail" required placeholder="muellim@wcu.edu.az" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Əlaqə Nömrəsi</label>
+            <input type="text" id="newTeachPhone" placeholder="+994 50 123 45 67" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Kafedra / Departament</label>
+            <input type="text" id="newTeachDept" placeholder="Təbiət Elmləri Kafedrası" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">İstifadəçi Adı (Login) *</label>
+            <input type="text" id="newTeachUsername" required placeholder="alialiyev" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-cyan-300 font-mono font-bold focus:outline-none focus:border-indigo-400" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-slate-300 font-semibold mb-1">Giriş Şifrəsi *</label>
+            <div class="relative">
+              <input type="text" id="newTeachPassword" required placeholder="wcuTeacher2026" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-mono font-bold focus:outline-none focus:border-indigo-400" />
+              <button type="button" onclick="document.getElementById('newTeachPassword').value = 'wcuTeacher' + Math.floor(100 + Math.random() * 900)" class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-slate-800 hover:bg-slate-700 px-2 py-1 rounded text-slate-300">Şifrə Təyin Et</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Qısa Bioqrafiya və Qeyd:</label>
+          <textarea id="newTeachBio" rows="2" placeholder="Akademik mentorun təcrübəsi və istiqaməti..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-400"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="PresidentPortal.closeAddTeacherModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold transition shadow-lg flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Hesabı Yarat və Aktivləşdir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4.21 Teacher Dossier Modal (for President) -->
+  <div id="teacherDossierModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-indigo-950/50 to-slate-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Müəllim / Mentor Dossyesi</h3>
+            <p class="text-xs text-indigo-300/80">Sədr İdarəetmə Nəzarəti</p>
+          </div>
+        </div>
+        <button onclick="PresidentPortal.closeTeacherDossierModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="teacherDossierModalContent" class="p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <!-- Rendered by president.js -->
+      </div>
     </div>
   </div>
 
@@ -3723,6 +4466,7 @@
   <script src="js/canvas.js"></script>
   <script src="js/president.js"></script>
   <script src="js/members.js"></script>
+  <script src="js/teacher.js"></script>
   <script src="js/pwa.js"></script>
   <script src="js/app.js"></script>
 </body>

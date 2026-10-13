@@ -1445,10 +1445,87 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
     }
   ],
 
-  memberNotes: []
+  memberNotes: [],
+
+  teachers: [
+    {
+      "id": "teacher-1",
+      "fullName": "Dos. Dr. Rəşad İsmayılov",
+      "title": "Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru",
+      "academicDegree": "PhD / Dosent",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "department": "Təbiət Elmləri Kafedrası",
+      "email": "rashad.ismayilov@wcu.edu.az",
+      "phone": "+994 50 123 45 67",
+      "username": "rashad_ismayilov",
+      "password": "wcuTeacher2026",
+      "photo": "",
+      "specialties": [
+        "Molekulyar Genetika",
+        "Genom Analizi",
+        "Biostatistika"
+      ],
+      "orcid": "0000-0002-1825-0097",
+      "googleScholar": "https://scholar.google.com",
+      "officeLocation": "Əhməd Rəcəbli korpusu, Otaq 312",
+      "consultationHours": "Çərşənbə axşamı və Cümə: 14:00 - 16:00",
+      "bio": "Bioinformatika və molekulyar biologiya sahəsində 12 illik elmi-pedaqoji təcrübə. Genom sekvenslənməsi və filogenetik təhlillər üzrə klubun akademik elmi məsləhətçisi və mentoru.",
+      "status": "Aktiv",
+      "registeredAt": "2026-10-10",
+      "approvedAt": "2026-10-10",
+      "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
+    }
+  ],
+
+  teacherApplications: [
+    {
+      "id": "teach-app-1",
+      "teacherId": "teacher-1",
+      "fullName": "Dos. Dr. Rəşad İsmayılov",
+      "title": "Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru",
+      "academicDegree": "PhD / Dosent",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "department": "Təbiət Elmləri Kafedrası",
+      "email": "rashad.ismayilov@wcu.edu.az",
+      "phone": "+994 50 123 45 67",
+      "username": "rashad_ismayilov",
+      "password": "wcuTeacher2026",
+      "specialties": [
+        "Molekulyar Genetika",
+        "Genom Analizi",
+        "Biostatistika"
+      ],
+      "orcid": "0000-0002-1825-0097",
+      "officeLocation": "Əhməd Rəcəbli korpusu, Otaq 312",
+      "consultationHours": "Çərşənbə axşamı və Cümə: 14:00 - 16:00",
+      "bio": "Bioinformatika və molekulyar biologiya sahəsində 12 illik elmi-pedaqoji təcrübə. Genom sekvenslənməsi və filogenetik təhlillər üzrə klubun akademik elmi məsləhətçisi və mentoru.",
+      "status": "Təsdiqləndi",
+      "dateApplied": "2026-10-10",
+      "adminNotes": "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir."
+    }
+  ],
+
+  teacherAnnouncements: [
+    {
+      "id": "teach-ann-1",
+      "teacherId": "teacher-1",
+      "teacherName": "Dos. Dr. Rəşad İsmayılov",
+      "teacherTitle": "Dosent / Elmi Məsləhətçi",
+      "title": "NCBI BLAST və DNT Düzülüşü üzrə Praktiki Məsləhət Saatı",
+      "category": "Məsləhət və Elmi Dəstək",
+      "content": "Hörmətli klub üzvləri, NCBI BLAST alətində E-value statistikası və FASTA formatlarının düzgün parser edilməsi ilə bağlı sualları olan tələbələr üçün bu Cümə saat 15:00-da laboratoriyada və Zoom platformasında canlı açıq məsləhət saatı təşkil olunur.",
+      "resourceLink": "https://blast.ncbi.nlm.nih.gov/Blast.cgi",
+      "resourceLabel": "NCBI BLAST Rəsmi Portalı",
+      "meetingInfo": "Otaq #304 & Zoom Linki",
+      "createdAt": "2026-10-12",
+      "badge": "Mühüm"
+    }
+  ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.12.v21_exact_15_real_members_mock_purged";
+const CURRENT_DATA_VERSION = "2026.10.14.v22_teacher_portal_president_approval";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -1788,6 +1865,131 @@ function getClubData() {
           parsed.members[memIdx].yearGoal = app.yearGoal;
           hasStorageUpdates = true;
         }
+      }
+    });
+
+    // 4. Müəllim və Mentor Hesablarının və Müraciətlərinin Zəmanətli Sinxronizasiyası
+    parsed.teachers = parsed.teachers || [];
+    parsed.teacherApplications = parsed.teacherApplications || [];
+    parsed.teacherAnnouncements = parsed.teacherAnnouncements || [];
+
+    // İlkin seed müəllimlərinin qorunması
+    if (Array.isArray(INITIAL_DATA.teachers)) {
+      INITIAL_DATA.teachers.forEach((seedTeacher) => {
+        const existingIdx = parsed.teachers.findIndex(
+          (t) =>
+            (t.username && t.username.toLowerCase() === seedTeacher.username.toLowerCase()) ||
+            t.id === seedTeacher.id
+        );
+        if (existingIdx === -1) {
+          parsed.teachers.push(JSON.parse(JSON.stringify(seedTeacher)));
+          hasStorageUpdates = true;
+        }
+      });
+    }
+
+    if (Array.isArray(INITIAL_DATA.teacherApplications)) {
+      INITIAL_DATA.teacherApplications.forEach((seedApp) => {
+        const exists = parsed.teacherApplications.some(
+          (a) => a.id === seedApp.id || (a.username && a.username.toLowerCase() === seedApp.username.toLowerCase())
+        );
+        if (!exists) {
+          parsed.teacherApplications.push(JSON.parse(JSON.stringify(seedApp)));
+          hasStorageUpdates = true;
+        }
+      });
+    }
+
+    if (Array.isArray(INITIAL_DATA.teacherAnnouncements)) {
+      INITIAL_DATA.teacherAnnouncements.forEach((seedAnn) => {
+        const exists = parsed.teacherAnnouncements.some((a) => a.id === seedAnn.id);
+        if (!exists) {
+          parsed.teacherAnnouncements.push(JSON.parse(JSON.stringify(seedAnn)));
+          hasStorageUpdates = true;
+        }
+      });
+    }
+
+    // Müəllimlər və Müəllim Müraciətləri arasında ikitərəfli sinxronizasiya:
+    parsed.teacherApplications.forEach((app) => {
+      const teachIdx = parsed.teachers.findIndex(
+        (t) =>
+          (t.id && t.id === app.teacherId) ||
+          (t.username && app.username && t.username.toLowerCase() === app.username.toLowerCase()) ||
+          (t.email && app.email && t.email.toLowerCase() === app.email.toLowerCase())
+      );
+      const targetStatus = (app.status === "Təsdiqləndi" || app.status === "Aktiv") ? "Aktiv" : (app.status === "Rədd edildi" ? "Rədd edildi" : "Gözləyir");
+      if (teachIdx === -1) {
+        parsed.teachers.unshift({
+          id: app.teacherId || ("teacher-" + Date.now()),
+          fullName: app.fullName,
+          title: app.title || "Müəllim / Mentor",
+          academicDegree: app.academicDegree || "Müəllim",
+          university: app.university || "Qərbi Kaspi Universiteti (WCU)",
+          faculty: app.faculty || "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+          department: app.department || "Təbiət Elmləri Kafedrası",
+          email: app.email,
+          phone: app.phone || "",
+          username: app.username,
+          password: app.password,
+          photo: app.photo || "",
+          specialties: app.specialties || ["Bioinformatika", "Genom Analizi"],
+          orcid: app.orcid || "",
+          googleScholar: app.googleScholar || "",
+          officeLocation: app.officeLocation || "",
+          consultationHours: app.consultationHours || "",
+          bio: app.bio || "",
+          status: targetStatus,
+          registeredAt: app.dateApplied || "2026-10-10",
+          approvedAt: targetStatus === "Aktiv" ? (app.approvedAt || "2026-10-10") : null,
+          approvedBy: targetStatus === "Aktiv" ? (app.approvedBy || "Süleyman Hacızadə (Klub Sədri)") : null
+        });
+        hasStorageUpdates = true;
+      } else {
+        if (parsed.teachers[teachIdx].status !== targetStatus) {
+          parsed.teachers[teachIdx].status = targetStatus;
+          hasStorageUpdates = true;
+        }
+        if (app.password && !parsed.teachers[teachIdx].password) {
+          parsed.teachers[teachIdx].password = app.password;
+          hasStorageUpdates = true;
+        }
+      }
+    });
+
+    parsed.teachers.forEach((t) => {
+      const appExists = parsed.teacherApplications.some(
+        (a) =>
+          (a.teacherId && a.teacherId === t.id) ||
+          (a.username && t.username && a.username.toLowerCase() === t.username.toLowerCase()) ||
+          (a.email && t.email && a.email.toLowerCase() === t.email.toLowerCase())
+      );
+      if (!appExists) {
+        parsed.teacherApplications.unshift({
+          id: "teach-app-" + (t.id || Date.now()),
+          teacherId: t.id,
+          fullName: t.fullName,
+          title: t.title || "Müəllim / Mentor",
+          academicDegree: t.academicDegree || "Müəllim",
+          university: t.university || "Qərbi Kaspi Universiteti (WCU)",
+          faculty: t.faculty || "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+          department: t.department || "Təbiət Elmləri Kafedrası",
+          email: t.email,
+          phone: t.phone || "",
+          username: t.username,
+          password: t.password,
+          photo: t.photo || "",
+          specialties: t.specialties || ["Bioinformatika"],
+          orcid: t.orcid || "",
+          googleScholar: t.googleScholar || "",
+          officeLocation: t.officeLocation || "",
+          consultationHours: t.consultationHours || "",
+          bio: t.bio || "",
+          status: t.status === "Aktiv" ? "Təsdiqləndi" : t.status,
+          dateApplied: t.registeredAt || "2026-10-10",
+          adminNotes: "Sədr panelində qeydiyyat təsdiqi."
+        });
+        hasStorageUpdates = true;
       }
     });
 

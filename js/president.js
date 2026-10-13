@@ -38,6 +38,14 @@ const PresidentPortal = {
     const elTotalSubs = document.getElementById("metricTotalSubmissions");
     const elPendingSubs = document.getElementById("metricPendingTaskReviews");
 
+    const teachers = data.teachers || [];
+    const teacherApps = data.teacherApplications || [];
+    const pendingTeachers = teacherApps.filter(a => a.status === "Gözləyir").length;
+    const approvedTeachers = teachers.filter(t => t.status === "Aktiv" || t.status === "Təsdiqləndi").length;
+
+    const elTotalTeachers = document.getElementById("metricTotalTeachers");
+    const elPendingTeachers = document.getElementById("metricPendingTeachers");
+
     if (elTotal) elTotal.innerText = Math.max(apps.length, members.length);
     if (elPending) elPending.innerText = pending;
     if (elApproved) elApproved.innerText = approved;
@@ -46,6 +54,9 @@ const PresidentPortal = {
     if (elTotalTasks) elTotalTasks.innerText = tasks.length;
     if (elTotalSubs) elTotalSubs.innerText = totalSubmissions;
     if (elPendingSubs) elPendingSubs.innerText = pendingTaskReviews;
+
+    if (elTotalTeachers) elTotalTeachers.innerText = Math.max(teachers.length, approvedTeachers);
+    if (elPendingTeachers) elPendingTeachers.innerText = pendingTeachers;
   },
 
   renderApplicationsTable(filterStatus = "all", searchQuery = "") {
@@ -1384,6 +1395,481 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         </td>
       </tr>
     `).join("");
+  },
+
+  renderTeachersAccountsTable(filterStatus = "all", searchQuery = "") {
+    const container = document.getElementById("presidentTeachersAccountsTableBody");
+    if (!container) return;
+
+    const data = getClubData();
+    let teachers = data.teachers || [];
+    let teacherApps = data.teacherApplications || [];
+
+    // Hər bir müəllimi müraciət anketi ilə birləşdir
+    let list = teachers.map(t => {
+      const app = teacherApps.find(a => a.teacherId === t.id || a.id === t.id || (a.username && t.username && a.username.toLowerCase() === t.username.toLowerCase())) || {};
+      return {
+        ...t,
+        appId: app.id || ("teach-app-" + t.id),
+        dateApplied: app.dateApplied || t.registeredAt || "2026-10-10",
+        adminNotes: app.adminNotes || t.adminNotes || "",
+        specialties: t.specialties || app.specialties || ["Bioinformatika"]
+      };
+    });
+
+    // Əgər hələ teacher array-ə düşməmiş müraciət varsa onu da əlavə et
+    teacherApps.forEach(a => {
+      const exists = list.some(item => item.id === a.teacherId || item.id === a.id || (item.username && a.username && item.username.toLowerCase() === a.username.toLowerCase()));
+      if (!exists) {
+        list.push({
+          id: a.teacherId || a.id,
+          appId: a.id,
+          fullName: a.fullName,
+          title: a.title || "Müəllim / Mentor",
+          academicDegree: a.academicDegree || "Müəllim",
+          university: a.university || "Qərbi Kaspi Universiteti (WCU)",
+          faculty: a.faculty || "",
+          department: a.department || "",
+          email: a.email,
+          phone: a.phone || "",
+          username: a.username || "teacher",
+          password: a.password || "wcuTeacher2026",
+          status: a.status === "Təsdiqləndi" ? "Aktiv" : (a.status || "Gözləyir"),
+          dateApplied: a.dateApplied || "2026-10-10",
+          adminNotes: a.adminNotes || "",
+          specialties: a.specialties || ["Bioinformatika"]
+        });
+      }
+    });
+
+    if (filterStatus !== "all") {
+      if (filterStatus === "Aktiv") {
+        list = list.filter(item => item.status === "Aktiv" || item.status === "Təsdiqləndi");
+      } else {
+        list = list.filter(item => item.status === filterStatus);
+      }
+    }
+
+    if (searchQuery.trim() !== "") {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(t =>
+        (t.fullName || "").toLowerCase().includes(q) ||
+        (t.username || "").toLowerCase().includes(q) ||
+        (t.email || "").toLowerCase().includes(q) ||
+        (t.department || "").toLowerCase().includes(q) ||
+        (t.title || "").toLowerCase().includes(q)
+      );
+    }
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <tr>
+          <td colspan="7" class="text-center py-8 text-slate-400">
+            <i class="fa-solid fa-chalkboard-user text-3xl mb-2 text-slate-600 block"></i>
+            Heç bir müəllim və ya mentor qeydi tapılmadı. Saytdan müraciət edən müəllimlər burada 'Gözləyir' statusunda görünəcək və Sədr tərəfindən təsdiq ediləcəkdir.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    container.innerHTML = list.map((t, idx) => {
+      const isApproved = t.status === "Aktiv" || t.status === "Təsdiqləndi";
+      const isPending = t.status === "Gözləyir";
+      const isRejected = t.status === "Rədd edildi";
+
+      let statusBadge = `<span class="px-2 py-0.5 rounded-full font-bold text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1 w-max"><i class="fa-solid fa-clock"></i> Gözləyir (Təsdiq Gözlənilir)</span>`;
+      if (isApproved) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full font-bold text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 w-max"><i class="fa-solid fa-check"></i> Aktiv (Təsdiqlənib)</span>`;
+      } else if (isRejected) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full font-bold text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1 w-max"><i class="fa-solid fa-xmark"></i> Rədd Edildi</span>`;
+      }
+
+      return `
+        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs">
+          <td class="py-3 px-4 text-slate-400 font-mono">#${idx + 1}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-slate-900 border border-indigo-500/30 shrink-0 shadow-md">
+                ${t.photo
+                  ? `<img src="${t.photo}" alt="${escapeHtml(t.fullName)}" class="w-full h-full object-cover">`
+                  : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-900/60 to-purple-900/60 text-indigo-300 font-bold text-xs"><i class="fa-solid fa-chalkboard-user"></i></div>`
+                }
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-white flex items-center gap-1.5">
+                  <span class="truncate">${escapeHtml(t.fullName)}</span>
+                </div>
+                <div class="text-[11px] text-indigo-300 truncate font-semibold">${escapeHtml(t.title || 'Müəllim')}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(t.university || 'WCU')} • ${escapeHtml(t.department || '')}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-slate-300 font-mono text-[11px]">${escapeHtml(t.email)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(t.phone || 'Qeyd edilməyib')}</div>
+          </td>
+          <td class="py-3 px-4 font-mono font-bold text-indigo-300 bg-slate-950/60 rounded px-2">
+            @${escapeHtml(t.username || 'teacher')}
+          </td>
+          <td class="py-3 px-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-800/60 font-mono text-amber-300 font-bold select-all" title="Klub Sədrinə Açıq Şifrə">
+              <i class="fa-solid fa-key text-[10px] text-amber-400"></i>
+              <span>${escapeHtml(t.password || 'Təyin edilməyib')}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="space-y-1">
+              ${statusBadge}
+              <div class="text-[10px] text-slate-500 font-mono">Tarix: ${escapeHtml(t.dateApplied)}</div>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <div class="inline-flex gap-1.5 flex-wrap justify-end">
+              ${isPending ? `
+                <button onclick="PresidentPortal.approveTeacher('${t.id}', '${t.appId}')" title="Müəllimi Təsdiq Et və Girişini Aktivləşdir" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow flex items-center gap-1">
+                  <i class="fa-solid fa-check"></i> Təsdiq
+                </button>
+                <button onclick="PresidentPortal.rejectTeacher('${t.id}', '${t.appId}')" title="İmtina Et" class="px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-700 font-bold text-xs transition">
+                  <i class="fa-solid fa-xmark"></i> İmtina
+                </button>
+              ` : (isApproved ? `
+                <button onclick="PresidentPortal.holdTeacher('${t.id}', '${t.appId}')" title="Statusu Gözləməyə Qaytar" class="px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700 text-xs transition">
+                  <i class="fa-solid fa-pause"></i> Gözlət
+                </button>
+              ` : `
+                <button onclick="PresidentPortal.approveTeacher('${t.id}', '${t.appId}')" title="Yenidən Təsdiq Et" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                  <i class="fa-solid fa-rotate-left"></i> Bərpa
+                </button>
+              `)}
+              <button onclick="PresidentPortal.viewTeacherDossier('${t.id}')" title="Tam Dossye və CV-yə Bax" class="p-1.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-700 transition">
+                <i class="fa-solid fa-id-card"></i>
+              </button>
+              <button onclick="PresidentPortal.deleteTeacher('${t.id}', '${t.appId}')" title="Müəllim Hesabını Tam Sil" class="p-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-400 border border-rose-800/60 transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  },
+
+  approveTeacher(teacherId, appId) {
+    const data = getClubData();
+    data.teachers = data.teachers || [];
+    data.teacherApplications = data.teacherApplications || [];
+
+    const t = data.teachers.find(item => item.id === teacherId);
+    if (t) {
+      t.status = "Aktiv";
+      t.approvedAt = new Date().toISOString();
+      t.approvedBy = "Süleyman Hacızadə (Klub Sədri)";
+    }
+
+    const a = data.teacherApplications.find(item => item.id === appId || item.teacherId === teacherId);
+    if (a) {
+      a.status = "Təsdiqləndi";
+      a.adminNotes = "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir.";
+    }
+
+    saveClubData(data);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "UPDATE_TEACHER_STATUS",
+          teacherId,
+          applicationId: appId,
+          status: "Aktiv"
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.renderMetrics();
+    this.renderTeachersAccountsTable();
+
+    if (typeof showToast === "function") {
+      showToast(`Müəllim ${t ? t.fullName : ''} uğurla TƏSDİQ edildi! Giriş kabineti dərhal aktivləşdirildi.`, "success");
+    }
+  },
+
+  rejectTeacher(teacherId, appId) {
+    const data = getClubData();
+    data.teachers = data.teachers || [];
+    data.teacherApplications = data.teacherApplications || [];
+
+    const t = data.teachers.find(item => item.id === teacherId);
+    if (t) t.status = "Rədd edildi";
+
+    const a = data.teacherApplications.find(item => item.id === appId || item.teacherId === teacherId);
+    if (a) {
+      a.status = "Rədd edildi";
+      a.adminNotes = "Sədr tərəfindən imtina edilmişdir.";
+    }
+
+    saveClubData(data);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "UPDATE_TEACHER_STATUS",
+          teacherId,
+          applicationId: appId,
+          status: "Rədd edildi"
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.renderMetrics();
+    this.renderTeachersAccountsTable();
+
+    if (typeof showToast === "function") {
+      showToast("Müəllim müraciəti rədd edildi.", "info");
+    }
+  },
+
+  holdTeacher(teacherId, appId) {
+    const data = getClubData();
+    data.teachers = data.teachers || [];
+    data.teacherApplications = data.teacherApplications || [];
+
+    const t = data.teachers.find(item => item.id === teacherId);
+    if (t) t.status = "Gözləyir";
+
+    const a = data.teacherApplications.find(item => item.id === appId || item.teacherId === teacherId);
+    if (a) a.status = "Gözləyir";
+
+    saveClubData(data);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "UPDATE_TEACHER_STATUS",
+          teacherId,
+          applicationId: appId,
+          status: "Gözləyir"
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.renderMetrics();
+    this.renderTeachersAccountsTable();
+
+    if (typeof showToast === "function") {
+      showToast("Müəllim hesabı gözləmə statusuna keçirildi.", "info");
+    }
+  },
+
+  deleteTeacher(teacherId, appId) {
+    if (!confirm("Diqqət! Bu müəllim hesabını və müraciətini tamamilə silmək istədiyinizdən əminsiniz?")) return;
+
+    const data = getClubData();
+    data.teachers = (data.teachers || []).filter(item => item.id !== teacherId);
+    data.teacherApplications = (data.teacherApplications || []).filter(item => item.id !== appId && item.teacherId !== teacherId);
+
+    saveClubData(data);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "DELETE_TEACHER",
+          teacherId,
+          applicationId: appId
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.renderMetrics();
+    this.renderTeachersAccountsTable();
+
+    if (typeof showToast === "function") {
+      showToast("Müəllim hesabı sistemdən tamamilə silindi.", "info");
+    }
+  },
+
+  viewTeacherDossier(teacherId) {
+    const data = getClubData();
+    const t = (data.teachers || []).find(item => item.id === teacherId) || {};
+    const app = (data.teacherApplications || []).find(item => item.teacherId === teacherId || item.id === teacherId) || {};
+
+    const modal = document.getElementById("teacherDossierModal");
+    if (!modal) return;
+
+    const elContent = document.getElementById("teacherDossierModalContent");
+    if (elContent) {
+      elContent.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 border border-indigo-500/30">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-950 border border-indigo-500/40 flex items-center justify-center shrink-0">
+              ${t.photo ? `<img src="${t.photo}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-chalkboard-user text-3xl text-indigo-400"></i>`}
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">${escapeHtml(t.fullName || app.fullName)}</h3>
+              <p class="text-xs text-indigo-300 font-semibold">${escapeHtml(t.title || app.title || 'Müəllim')}</p>
+              <p class="text-[11px] text-slate-400">${escapeHtml(t.university || app.university || 'WCU')} • ${escapeHtml(t.department || app.department || '')}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">İstifadəçi Adı (Login):</span>
+              <span class="font-mono text-cyan-300 font-bold">@${escapeHtml(t.username || app.username)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">Giriş Şifrəsi:</span>
+              <span class="font-mono text-amber-300 font-bold select-all">${escapeHtml(t.password || app.password)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">E-poçt Ünvanı:</span>
+              <span class="font-mono text-slate-200">${escapeHtml(t.email || app.email)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">Əlaqə Telefonu:</span>
+              <span class="text-slate-200">${escapeHtml(t.phone || app.phone || 'Qeyd edilməyib')}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">Kabinet / Otaq:</span>
+              <span class="text-slate-200">${escapeHtml(t.officeLocation || app.officeLocation || 'Qeyd edilməyib')}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="text-slate-400 block font-semibold">Məsləhət Saatları:</span>
+              <span class="text-slate-200">${escapeHtml(t.consultationHours || app.consultationHours || 'Qeyd edilməyib')}</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1 text-xs">
+            <span class="text-slate-400 block font-semibold">Elmi Bioqrafiya və Mesaj:</span>
+            <p class="text-slate-200 leading-relaxed">${escapeHtml(t.bio || app.bio || 'Məlumat daxil edilməyib.')}</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs flex items-center justify-between">
+            <span class="text-slate-400">Hazırkı Status:</span>
+            <span class="font-bold ${(t.status === 'Aktiv' || t.status === 'Təsdiqləndi') ? 'text-emerald-400' : 'text-amber-400'}">${escapeHtml(t.status || app.status || 'Gözləyir')}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    modal.classList.remove("hidden");
+  },
+
+  closeTeacherDossierModal() {
+    const modal = document.getElementById("teacherDossierModal");
+    if (modal) modal.classList.add("hidden");
+  },
+
+  openAddTeacherModal() {
+    const modal = document.getElementById("presidentAddTeacherModal");
+    if (modal) {
+      const f = document.getElementById("presidentAddTeacherForm");
+      if (f) f.reset();
+      modal.classList.remove("hidden");
+    }
+  },
+
+  closeAddTeacherModal() {
+    const modal = document.getElementById("presidentAddTeacherModal");
+    if (modal) modal.classList.add("hidden");
+  },
+
+  submitNewTeacherDirectly(e) {
+    if (e) e.preventDefault();
+
+    const fullName = (document.getElementById("newTeachFullName")?.value || "").trim();
+    const title = (document.getElementById("newTeachTitle")?.value || "").trim();
+    const email = (document.getElementById("newTeachEmail")?.value || "").trim();
+    const phone = (document.getElementById("newTeachPhone")?.value || "").trim();
+    const department = (document.getElementById("newTeachDept")?.value || "").trim();
+    const username = (document.getElementById("newTeachUsername")?.value || "").trim();
+    const password = (document.getElementById("newTeachPassword")?.value || "").trim();
+    const bio = (document.getElementById("newTeachBio")?.value || "").trim();
+
+    if (!fullName || !email || !username || !password) {
+      if (typeof showToast === "function") showToast("Zəhmət olmasa bütün vacib xanaları doldurun.", "error");
+      return;
+    }
+
+    const cleanUsername = typeof ClubSecurity !== "undefined"
+      ? ClubSecurity.sanitizeUsername(username)
+      : username.toLowerCase().replace(/[^a-z0-9_.-]/g, "");
+
+    const data = getClubData();
+    data.teachers = data.teachers || [];
+    data.teacherApplications = data.teacherApplications || [];
+
+    const teacherId = "teacher-" + Date.now();
+    const newTeacher = {
+      id: teacherId,
+      fullName: typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(fullName) : fullName,
+      title: title || "Akademik Mentor",
+      academicDegree: "Müəllim / Mentor",
+      university: "Qərbi Kaspi Universiteti (WCU)",
+      faculty: "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      department: department || "Təbiət Elmləri Kafedrası",
+      email: email,
+      phone: phone,
+      username: cleanUsername,
+      password: password,
+      photo: "",
+      specialties: ["Bioinformatika", "Genom Analizi"],
+      officeLocation: "Əhməd Rəcəbli korpusu",
+      consultationHours: "Razılaşma ilə",
+      bio: bio || "WCU Bioinformatika Klubu akademik mentoru.",
+      status: "Aktiv",
+      registeredAt: new Date().toISOString().split("T")[0],
+      approvedAt: new Date().toISOString(),
+      approvedBy: "Süleyman Hacızadə (Klub Sədri)"
+    };
+
+    data.teachers.unshift(newTeacher);
+    data.teacherApplications.unshift({
+      id: "teach-app-" + Date.now(),
+      teacherId: teacherId,
+      fullName: newTeacher.fullName,
+      title: newTeacher.title,
+      academicDegree: newTeacher.academicDegree,
+      university: newTeacher.university,
+      faculty: newTeacher.faculty,
+      department: newTeacher.department,
+      email: newTeacher.email,
+      phone: newTeacher.phone,
+      username: newTeacher.username,
+      password: newTeacher.password,
+      status: "Təsdiqləndi",
+      dateApplied: newTeacher.registeredAt,
+      adminNotes: "Sədr tərəfindən birbaşa əlavə edilmişdir."
+    });
+
+    saveClubData(data);
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "REGISTER_TEACHER",
+          teacher: newTeacher,
+          teacherApplication: data.teacherApplications[0]
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.closeAddTeacherModal();
+    this.renderMetrics();
+    this.renderTeachersAccountsTable();
+
+    if (typeof showToast === "function") {
+      showToast(`Yeni müəllim (${newTeacher.fullName}) uğurla əlavə edildi və girişi aktivləşdirildi!`, "success");
+    }
   },
 
   openEditMemberPhotoModal(memberId) {

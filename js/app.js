@@ -301,6 +301,348 @@ function logoutMember() {
 window.logoutMember = logoutMember;
 
 // ==========================================
+// 2B. MÜƏLLİM / MENTOR GİRİŞ SİSTEMİ
+// ==========================================
+
+function getActiveTeacher() {
+  const id = localStorage.getItem("wcu_active_teacher_id");
+  if (!id) return null;
+  const data = typeof getClubData === "function" ? getClubData() : null;
+  if (!data || !Array.isArray(data.teachers)) return null;
+  return data.teachers.find(t => t.id === id || t.username === id) || null;
+}
+window.getActiveTeacher = getActiveTeacher;
+
+function isTeacherLoggedIn() {
+  const t = getActiveTeacher();
+  return !!(t && (t.status === "Aktiv" || t.status === "Təsdiqləndi"));
+}
+window.isTeacherLoggedIn = isTeacherLoggedIn;
+
+function openTeacherLoginModal() {
+  const modal = document.getElementById("teacherLoginModal");
+  if (modal) {
+    const u = document.getElementById("teacherLoginUsername");
+    const p = document.getElementById("teacherLoginPassword");
+    if (u) u.value = "";
+    if (p) p.value = "";
+    modal.classList.remove("hidden");
+    if (window.ClubSecurity) {
+      window.ClubSecurity.registerFormRender("teacher_login_form");
+    }
+  }
+}
+window.openTeacherLoginModal = openTeacherLoginModal;
+
+function closeTeacherLoginModal() {
+  const modal = document.getElementById("teacherLoginModal");
+  if (modal) modal.classList.add("hidden");
+}
+window.closeTeacherLoginModal = closeTeacherLoginModal;
+
+function handleTeacherLogin(e) {
+  if (e) e.preventDefault();
+
+  const rawUser = (document.getElementById("teacherLoginUsername")?.value || "").trim();
+  const rawPass = (document.getElementById("teacherLoginPassword")?.value || "").trim();
+  const username = rawUser.toLowerCase().replace(/^@/, "");
+  const password = rawPass;
+
+  if (!username || !password) {
+    showToast("İstifadəçi adı və şifrənizi daxil edin.", "warning");
+    return;
+  }
+
+  // Anti-Bot: Honeypot və Dwell-Time yoxlanışı
+  if (window.ClubSecurity) {
+    const honeypot = document.getElementById("teacherLoginHoneypot")?.value || "";
+    const botCheck = window.ClubSecurity.verifyFormSubmission("teacher_login_form", honeypot);
+    if (!botCheck.isHuman) {
+      showToast(botCheck.reason, "error");
+      return;
+    }
+  }
+
+  // Anti-Brute-Force Rate Limiting
+  if (window.ClubSecurity) {
+    const rateCheck = window.ClubSecurity.checkRateLimit("teacher_login", {
+      maxAttempts: 5,
+      windowMs: 60000,
+      lockoutMs: 120000
+    });
+    if (!rateCheck.allowed) {
+      showToast(rateCheck.reason, "error");
+      return;
+    }
+  }
+
+  const data = getClubData();
+  data.teachers = data.teachers || [];
+  data.teacherApplications = data.teacherApplications || [];
+
+  const cleanInputUser = username.replace(/[\s_]/g, "");
+  let teacher = data.teachers.find(t =>
+    (t.username && t.username.toLowerCase().replace(/^@/, "") === username) ||
+    (t.username && t.username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "") === cleanInputUser) ||
+    (t.email && t.email.toLowerCase() === username)
+  );
+
+  // Əgər teachers-dən tapılmadısa, teacherApplications-dən yoxla
+  if (!teacher) {
+    const app = data.teacherApplications.find(a =>
+      (a.username && a.username.toLowerCase().replace(/^@/, "") === username) ||
+      (a.email && a.email.toLowerCase() === username)
+    );
+    if (app) {
+      if (app.password && app.password !== password) {
+        if (window.ClubSecurity) {
+          window.ClubSecurity.recordAttempt("teacher_login", false);
+          window.ClubSecurity.log("TEACHER_LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+        }
+        showToast("Giriş şifrəsi yanlışdır!", "error");
+        return;
+      }
+      if (app.status === "Gözləyir") {
+        showToast(`Hörmətli ${app.fullName}, müəllim qeydiyyat müraciətiniz qəbul edilib və hazırda Klub Sədrinin təsdiqini gözləyir. Sədr təsdiq etdikdən sonra paneliniz aktivləşəcək.`, "warning");
+        return;
+      }
+      if (app.status === "Rədd edildi") {
+        showToast(`Hörmətli ${app.fullName}, müraciətiniz klub rəhbərliyi tərəfindən təsdiqlənməyib.`, "error");
+        return;
+      }
+      // Find the matching teacher object
+      teacher = data.teachers.find(t => t.id === app.teacherId || (t.username && app.username && t.username.toLowerCase() === app.username.toLowerCase()));
+    }
+  }
+
+  if (!teacher) {
+    if (window.ClubSecurity) {
+      window.ClubSecurity.recordAttempt("teacher_login", false);
+      window.ClubSecurity.log("TEACHER_LOGIN_FAIL_NOT_FOUND", { username }, "WARNING");
+    }
+    showToast("Bu istifadəçi adı ilə qeydiyyatdan keçmiş müəllim/mentor tapılmadı.", "error");
+    return;
+  }
+
+  if (teacher.password && teacher.password !== password) {
+    if (window.ClubSecurity) {
+      window.ClubSecurity.recordAttempt("teacher_login", false);
+      window.ClubSecurity.log("TEACHER_LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+    }
+    showToast("Giriş şifrəsi yanlışdır!", "error");
+    return;
+  }
+
+  if (teacher.status === "Gözləyir") {
+    showToast(`Hörmətli ${teacher.fullName}, hesabınız hələ Sədr tərəfindən təsdiqlənməyib. Təsdiq gözlənilir.`, "warning");
+    return;
+  }
+
+  if (teacher.status === "Rədd edildi") {
+    showToast(`Hörmətli ${teacher.fullName}, hesabınız klub rəhbərliyi tərəfindən deaktiv edilmişdir.`, "error");
+    return;
+  }
+
+  // Uğurlu giriş
+  if (window.ClubSecurity) {
+    window.ClubSecurity.recordAttempt("teacher_login", true);
+    window.ClubSecurity.log("TEACHER_LOGIN_SUCCESS", { username, teacherId: teacher.id }, "INFO");
+  }
+
+  localStorage.setItem("wcu_active_teacher_id", teacher.id);
+  closeTeacherLoginModal();
+  updateAuthUI();
+  showToast(`Xoş gəldiniz, ${teacher.fullName}! Müəllim Paneliniz aktivləşdirildi.`, "success");
+  navigateTo("teacher-portal");
+}
+window.handleTeacherLogin = handleTeacherLogin;
+
+function logoutTeacher() {
+  localStorage.removeItem("wcu_active_teacher_id");
+  updateAuthUI();
+  showToast("Müəllim hesabından çıxış edildi.", "info");
+  navigateTo("home");
+}
+window.logoutTeacher = logoutTeacher;
+
+function openTeacherRegisterModal() {
+  const modal = document.getElementById("teacherRegisterModal");
+  if (modal) {
+    const f = document.getElementById("teacherRegisterForm");
+    if (f) f.reset();
+    modal.classList.remove("hidden");
+    if (window.ClubSecurity) {
+      window.ClubSecurity.registerFormRender("teacher_reg_form");
+    }
+  }
+}
+window.openTeacherRegisterModal = openTeacherRegisterModal;
+
+function closeTeacherRegisterModal() {
+  const modal = document.getElementById("teacherRegisterModal");
+  if (modal) modal.classList.add("hidden");
+}
+window.closeTeacherRegisterModal = closeTeacherRegisterModal;
+
+function handleTeacherRegistration(e) {
+  if (e) e.preventDefault();
+
+  const fullName = (document.getElementById("tRegFullName")?.value || "").trim();
+  const title = (document.getElementById("tRegTitle")?.value || "").trim();
+  const university = (document.getElementById("tRegUniversity")?.value || "").trim() || "Qərbi Kaspi Universiteti (WCU)";
+  const department = (document.getElementById("tRegDepartment")?.value || "").trim();
+  const email = (document.getElementById("tRegEmail")?.value || "").trim().toLowerCase();
+  const phone = (document.getElementById("tRegPhone")?.value || "").trim();
+  const specialties = (document.getElementById("tRegSpecialties")?.value || "").trim();
+  const officeLocation = (document.getElementById("tRegOffice")?.value || "").trim();
+  const consultationHours = (document.getElementById("tRegHours")?.value || "").trim();
+  const orcid = (document.getElementById("tRegOrcid")?.value || "").trim();
+  const bio = (document.getElementById("tRegBio")?.value || "").trim();
+  const rawUsername = (document.getElementById("tRegUsername")?.value || "").trim().toLowerCase();
+  const password = (document.getElementById("tRegPassword")?.value || "").trim();
+
+  if (!fullName || !email || !department || !rawUsername || !password) {
+    showToast("Zəhmət olmasa tələb olunan bütün əsas xanaları doldurun.", "warning");
+    return;
+  }
+
+  // Anti-Bot: Honeypot & Dwell-Time yoxlanışı
+  if (window.ClubSecurity) {
+    const honeypot = document.getElementById("tRegHoneypot")?.value || "";
+    const botCheck = window.ClubSecurity.verifyFormSubmission("teacher_reg_form", honeypot);
+    if (!botCheck.isHuman) {
+      showToast(botCheck.reason, "error");
+      return;
+    }
+  }
+
+  // Anti-Brute-Force Rate Limiting
+  if (window.ClubSecurity) {
+    const rateCheck = window.ClubSecurity.checkRateLimit("teacher_reg", {
+      maxAttempts: 3,
+      windowMs: 60000,
+      lockoutMs: 180000
+    });
+    if (!rateCheck.allowed) {
+      showToast(rateCheck.reason, "error");
+      return;
+    }
+  }
+
+  const cleanUsername = window.ClubSecurity && window.ClubSecurity.sanitizeUsername
+    ? window.ClubSecurity.sanitizeUsername(rawUsername)
+    : rawUsername.replace(/^@/, "").replace(/[^a-z0-9_.-]/g, "");
+
+  if (cleanUsername.length < 3) {
+    showToast("İstifadəçi adı ən azı 3 simvol olmalıdır.", "warning");
+    return;
+  }
+  if (password.length < 4) {
+    showToast("Şifrə ən azı 4 simvol olmalıdır.", "warning");
+    return;
+  }
+
+  const data = getClubData();
+  data.teachers = data.teachers || [];
+  data.teacherApplications = data.teacherApplications || [];
+
+  const isUserTaken = data.teachers.some(t => (t.username || "").toLowerCase() === cleanUsername) ||
+    data.teacherApplications.some(a => (a.username || "").toLowerCase() === cleanUsername);
+  if (isUserTaken) {
+    showToast(`"@${cleanUsername}" istifadəçi adı artıq qeydiyyatdadır. Zəhmət olmasa başqa login seçin.`, "warning");
+    return;
+  }
+
+  const isEmailTaken = data.teachers.some(t => (t.email || "").toLowerCase() === email) ||
+    data.teacherApplications.some(a => (a.email || "").toLowerCase() === email);
+  if (isEmailTaken) {
+    showToast(`Bu e-poçt ünvanı ilə artıq müəllim qeydiyyatı mövcuddur.`, "warning");
+    return;
+  }
+
+  const sanitizedFullName = window.ClubSecurity ? window.ClubSecurity.sanitizeText(fullName) : fullName;
+  const sanitizedTitle = window.ClubSecurity ? window.ClubSecurity.sanitizeText(title) : title;
+  const sanitizedBio = window.ClubSecurity ? window.ClubSecurity.sanitizeText(bio) : bio;
+
+  const specArray = specialties
+    ? specialties.split(",").map(s => s.trim()).filter(Boolean)
+    : ["Bioinformatika", "Genom Analizi"];
+
+  const teacherId = "teacher-" + Date.now();
+  const appId = "teach-app-" + Date.now();
+  const todayStr = new Date().toISOString().split("T")[0];
+
+  const newTeacher = {
+    id: teacherId,
+    fullName: sanitizedFullName,
+    title: sanitizedTitle || "Akademik Mentor",
+    academicDegree: sanitizedTitle || "Müəllim",
+    university: university,
+    department: department,
+    email: email,
+    phone: phone,
+    username: cleanUsername,
+    password: password,
+    photo: "",
+    specialties: specArray,
+    orcid: orcid,
+    officeLocation: officeLocation || "Qeyd edilməyib",
+    consultationHours: consultationHours || "Razılaşma ilə",
+    bio: sanitizedBio || "WCU Bioinformatika Klubu akademik mentoru.",
+    status: "Gözləyir", // TƏHLÜKƏSİZLİK: Yalnız Sədr təsdiq etdikdən sonra 'Aktiv' olur
+    registeredAt: todayStr
+  };
+
+  const newApp = {
+    id: appId,
+    teacherId: teacherId,
+    fullName: sanitizedFullName,
+    title: sanitizedTitle || "Akademik Mentor",
+    academicDegree: sanitizedTitle || "Müəllim",
+    university: university,
+    department: department,
+    email: email,
+    phone: phone,
+    username: cleanUsername,
+    password: password,
+    specialties: specArray,
+    orcid: orcid,
+    officeLocation: newTeacher.officeLocation,
+    consultationHours: newTeacher.consultationHours,
+    bio: newTeacher.bio,
+    status: "Gözləyir",
+    dateApplied: todayStr,
+    adminNotes: "Sayt üzərindən onlayn müəllim müraciəti edilmişdir."
+  };
+
+  data.teachers.unshift(newTeacher);
+  data.teacherApplications.unshift(newApp);
+  saveClubData(data);
+
+  if (window.ClubSecurity) {
+    window.ClubSecurity.log("TEACHER_REGISTER_REQUEST", { username: cleanUsername, fullName: sanitizedFullName }, "INFO");
+  }
+
+  // Cloud Sync
+  try {
+    fetch("/api/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "REGISTER_TEACHER",
+        teacher: newTeacher,
+        teacherApplication: newApp
+      })
+    }).catch(() => {});
+  } catch (err) {}
+
+  closeTeacherRegisterModal();
+
+  showToast(`Hörmətli ${sanitizedFullName}, müəllim/mentor qeydiyyat müraciətiniz qəbul edildi! Təhlükəsizlik qaydalarına əsasən hesabınız Klub Sədri Süleyman Hacızadə tərəfindən təsdiqləndikdən sonra aktivləşəcəkdir.`, "success", 7000);
+}
+window.handleTeacherRegistration = handleTeacherRegistration;
+
+// ==========================================
 // 3. UI VƏ İDARƏETMƏ STATUSU
 // ==========================================
 
@@ -353,6 +695,22 @@ function updateAuthUI() {
       }
     }
   }
+
+  // Teacher state
+  const teacherLogged = isTeacherLoggedIn();
+  const navTeachLoginBtn = document.getElementById("navTeacherLoginBtn");
+  const navTeachPortalBtn = document.getElementById("navTeacherPortalBtn");
+  const navTeachLogoutBtn = document.getElementById("navTeacherLogoutBtn");
+  const mobileTeachLoginBtn = document.getElementById("mobileTeacherLoginBtn");
+  const mobileTeachPortalBtn = document.getElementById("mobileTeacherPortalBtn");
+  const mobileTeachLogoutBtn = document.getElementById("mobileTeacherLogoutBtn");
+
+  if (navTeachLoginBtn) navTeachLoginBtn.classList.toggle("hidden", teacherLogged);
+  if (navTeachPortalBtn) navTeachPortalBtn.classList.toggle("hidden", !teacherLogged);
+  if (navTeachLogoutBtn) navTeachLogoutBtn.classList.toggle("hidden", !teacherLogged);
+  if (mobileTeachLoginBtn) mobileTeachLoginBtn.classList.toggle("hidden", teacherLogged);
+  if (mobileTeachPortalBtn) mobileTeachPortalBtn.classList.toggle("hidden", !teacherLogged);
+  if (mobileTeachLogoutBtn) mobileTeachLogoutBtn.classList.toggle("hidden", !teacherLogged);
 }
 window.updateAuthUI = updateAuthUI;
 
@@ -387,6 +745,7 @@ document.addEventListener("DOMContentLoaded", () => {
         PresidentPortal.renderApplicationsTable();
         if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
         if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+        if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
         if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
         if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
       }
@@ -394,6 +753,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
         if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
         if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
+      }
+      if (window.TeacherPortal) {
+        if (typeof TeacherPortal.renderTeacherDashboard === "function") TeacherPortal.renderTeacherDashboard();
       }
       if (typeof updateAuthUI === "function") {
         updateAuthUI();
@@ -528,6 +890,58 @@ document.addEventListener("DOMContentLoaded", () => {
                 data.applications = (data.applications || []).filter(a => a.id !== payload.appId);
                 changed = true;
               }
+            } else if (payload.action === "REGISTER_TEACHER") {
+              if (payload.teacher && payload.teacher.id) {
+                data.teachers = data.teachers || [];
+                const exists = data.teachers.some(t => t.id === payload.teacher.id || (t.username && payload.teacher.username && t.username.toLowerCase() === payload.teacher.username.toLowerCase()));
+                if (!exists) {
+                  data.teachers.unshift(payload.teacher);
+                  changed = true;
+                }
+              }
+              if (payload.teacherApplication && payload.teacherApplication.id) {
+                data.teacherApplications = data.teacherApplications || [];
+                const exists = data.teacherApplications.some(a => a.id === payload.teacherApplication.id);
+                if (!exists) {
+                  data.teacherApplications.unshift(payload.teacherApplication);
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "UPDATE_TEACHER_STATUS") {
+              if (payload.teacherId && payload.status) {
+                data.teachers = data.teachers || [];
+                const t = data.teachers.find(item => item.id === payload.teacherId);
+                if (t) {
+                  t.status = payload.status;
+                  changed = true;
+                }
+                data.teacherApplications = data.teacherApplications || [];
+                const a = data.teacherApplications.find(item => item.teacherId === payload.teacherId || item.id === payload.applicationId);
+                if (a) {
+                  a.status = (payload.status === "Aktiv") ? "Təsdiqləndi" : payload.status;
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "DELETE_TEACHER") {
+              if (payload.teacherId) {
+                data.teachers = (data.teachers || []).filter(item => item.id !== payload.teacherId);
+                data.teacherApplications = (data.teacherApplications || []).filter(item => item.teacherId !== payload.teacherId && item.id !== payload.applicationId);
+                changed = true;
+              }
+            } else if (payload.action === "ADD_TEACHER_ANNOUNCEMENT") {
+              if (payload.announcement && payload.announcement.id) {
+                data.teacherAnnouncements = data.teacherAnnouncements || [];
+                const exists = data.teacherAnnouncements.some(a => a.id === payload.announcement.id);
+                if (!exists) {
+                  data.teacherAnnouncements.unshift(payload.announcement);
+                  changed = true;
+                }
+              }
+            } else if (payload.action === "DELETE_TEACHER_ANNOUNCEMENT") {
+              if (payload.announcementId) {
+                data.teacherAnnouncements = (data.teacherAnnouncements || []).filter(a => a.id !== payload.announcementId);
+                changed = true;
+              }
             }
 
             if (changed) {
@@ -537,11 +951,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 PresidentPortal.renderApplicationsTable();
                 if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
                 if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+                if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
               }
               if (window.MembersPortal) {
                 if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
                 if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
                 if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
+              }
+              if (window.TeacherPortal) {
+                if (typeof TeacherPortal.renderTeacherDashboard === "function") TeacherPortal.renderTeacherDashboard();
               }
               if (typeof updateAuthUI === "function") updateAuthUI();
             }
@@ -604,6 +1022,48 @@ document.addEventListener("DOMContentLoaded", () => {
             });
           }
 
+          if (Array.isArray(res.teachers)) {
+            data.teachers = data.teachers || [];
+            res.teachers.forEach(st => {
+              if (!st || !st.id) return;
+              const idx = data.teachers.findIndex(t => t.id === st.id || (t.username && st.username && t.username.toLowerCase() === st.username.toLowerCase()));
+              if (idx === -1) {
+                data.teachers.unshift(st);
+                changed = true;
+              } else if (JSON.stringify(data.teachers[idx]) !== JSON.stringify(st)) {
+                data.teachers[idx] = { ...data.teachers[idx], ...st };
+                changed = true;
+              }
+            });
+          }
+
+          if (Array.isArray(res.teacherApplications)) {
+            data.teacherApplications = data.teacherApplications || [];
+            res.teacherApplications.forEach(sa => {
+              if (!sa || !sa.id) return;
+              const idx = data.teacherApplications.findIndex(a => a.id === sa.id);
+              if (idx === -1) {
+                data.teacherApplications.unshift(sa);
+                changed = true;
+              } else if (JSON.stringify(data.teacherApplications[idx]) !== JSON.stringify(sa)) {
+                data.teacherApplications[idx] = { ...data.teacherApplications[idx], ...sa };
+                changed = true;
+              }
+            });
+          }
+
+          if (Array.isArray(res.teacherAnnouncements)) {
+            data.teacherAnnouncements = data.teacherAnnouncements || [];
+            res.teacherAnnouncements.forEach(san => {
+              if (!san || !san.id) return;
+              const idx = data.teacherAnnouncements.findIndex(an => an.id === san.id);
+              if (idx === -1) {
+                data.teacherAnnouncements.unshift(san);
+                changed = true;
+              }
+            });
+          }
+
           if (changed) {
             saveClubData(data);
             if (window.PresidentPortal) {
@@ -611,11 +1071,15 @@ document.addEventListener("DOMContentLoaded", () => {
               PresidentPortal.renderApplicationsTable();
               if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
               if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+              if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
             }
             if (window.MembersPortal) {
               if (typeof MembersPortal.renderMemberDashboard === "function") MembersPortal.renderMemberDashboard();
               if (typeof MembersPortal.renderMembersDirectory === "function") MembersPortal.renderMembersDirectory();
               if (typeof MembersPortal.renderTasks === "function") MembersPortal.renderTasks();
+            }
+            if (window.TeacherPortal) {
+              if (typeof TeacherPortal.renderTeacherDashboard === "function") TeacherPortal.renderTeacherDashboard();
             }
             if (typeof updateAuthUI === "function") updateAuthUI();
           }
@@ -708,6 +1172,14 @@ function navigateTo(sectionId) {
     return;
   }
 
+  // Guard for teacher portal - only logged-in teachers or president can access
+  if (sectionId === "teacher-portal" && !isTeacherLoggedIn() && !isPresidentLoggedIn()) {
+    showToast("Müəllim Paneli yalnız təsdiqlənmiş akademik mentorlar üçün nəzərdə tutulub. Zəhmət olmasa hesabınıza daxil olun.", "warning");
+    window.location.hash = "home";
+    openTeacherLoginModal();
+    return;
+  }
+
   const sections = document.querySelectorAll(".app-section");
   const navLinks = document.querySelectorAll(".nav-link");
 
@@ -749,6 +1221,7 @@ function navigateTo(sectionId) {
     PresidentPortal.renderApplicationsTable();
     if (PresidentPortal.renderTasksList) PresidentPortal.renderTasksList();
     if (PresidentPortal.renderMembersAccountsTable) PresidentPortal.renderMembersAccountsTable();
+    if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
     if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
     if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
     if (PresidentPortal.startAutoSync) PresidentPortal.startAutoSync();
@@ -767,6 +1240,9 @@ function navigateTo(sectionId) {
     if (typeof MembersPortal.renderMembersDirectory === "function") {
       MembersPortal.renderMembersDirectory();
     }
+  }
+  if (sectionId === "teacher-portal" && window.TeacherPortal) {
+    TeacherPortal.renderTeacherDashboard();
   }
 }
 window.navigateTo = navigateTo;

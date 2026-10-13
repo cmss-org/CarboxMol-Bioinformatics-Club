@@ -1023,7 +1023,66 @@ const SEED_DATA = {
       "adminNotes": "Rəsmi təsdiqlənmiş klub üzvü."
     }
   ],
-  tasks: []
+  tasks: [],
+  teachers: [
+    {
+      "id": "teacher-1",
+      "fullName": "Dos. Dr. Rəşad İsmayılov",
+      "title": "Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru",
+      "academicDegree": "PhD / Dosent",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "department": "Təbiət Elmləri Kafedrası",
+      "email": "rashad.ismayilov@wcu.edu.az",
+      "phone": "+994 50 123 45 67",
+      "username": "rashad_ismayilov",
+      "password": "wcuTeacher2026",
+      "photo": "",
+      "specialties": [
+        "Molekulyar Genetika",
+        "Genom Analizi",
+        "Biostatistika"
+      ],
+      "orcid": "0000-0002-1825-0097",
+      "googleScholar": "https://scholar.google.com",
+      "officeLocation": "Əhməd Rəcəbli korpusu, Otaq 312",
+      "consultationHours": "Çərşənbə axşamı və Cümə: 14:00 - 16:00",
+      "bio": "Bioinformatika və molekulyar biologiya sahəsində 12 illik elmi-pedaqoji təcrübə. Genom sekvenslənməsi və filogenetik təhlillər üzrə klubun akademik elmi məsləhətçisi və mentoru.",
+      "status": "Aktiv",
+      "registeredAt": "2026-10-10",
+      "approvedAt": "2026-10-10",
+      "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
+    }
+  ],
+  teacherApplications: [
+    {
+      "id": "teach-app-1",
+      "teacherId": "teacher-1",
+      "fullName": "Dos. Dr. Rəşad İsmayılov",
+      "title": "Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru",
+      "academicDegree": "PhD / Dosent",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "department": "Təbiət Elmləri Kafedrası",
+      "email": "rashad.ismayilov@wcu.edu.az",
+      "phone": "+994 50 123 45 67",
+      "username": "rashad_ismayilov",
+      "password": "wcuTeacher2026",
+      "specialties": [
+        "Molekulyar Genetika",
+        "Genom Analizi",
+        "Biostatistika"
+      ],
+      "orcid": "0000-0002-1825-0097",
+      "officeLocation": "Əhməd Rəcəbli korpusu, Otaq 312",
+      "consultationHours": "Çərşənbə axşamı və Cümə: 14:00 - 16:00",
+      "bio": "Bioinformatika və molekulyar biologiya sahəsində 12 illik elmi-pedaqoji təcrübə. Genom sekvenslənməsi və filogenetik təhlillər üzrə klubun akademik elmi məsləhətçisi və mentoru.",
+      "status": "Təsdiqləndi",
+      "dateApplied": "2026-10-10",
+      "adminNotes": "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir."
+    }
+  ],
+  teacherAnnouncements: []
 };
 
 let inMemorySyncCache = null;
@@ -1057,6 +1116,9 @@ function loadSyncStore() {
       const parsed = JSON.parse(content);
       if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.applications)) {
         parsed.tasks = parsed.tasks || [];
+        parsed.teachers = parsed.teachers || [];
+        parsed.teacherApplications = parsed.teacherApplications || [];
+        parsed.teacherAnnouncements = parsed.teacherAnnouncements || [];
         let changed = false;
         SEED_DATA.applications.forEach((seedApp) => {
           const exists = parsed.applications.some(
@@ -1073,6 +1135,24 @@ function loadSyncStore() {
           );
           if (!exists) {
             parsed.members.push(JSON.parse(JSON.stringify(seedMem)));
+            changed = true;
+          }
+        });
+        SEED_DATA.teachers.forEach((seedTeach) => {
+          const exists = parsed.teachers.some(
+            (t) => t.id === seedTeach.id || (t.username && t.username.toLowerCase() === seedTeach.username.toLowerCase())
+          );
+          if (!exists) {
+            parsed.teachers.push(JSON.parse(JSON.stringify(seedTeach)));
+            changed = true;
+          }
+        });
+        SEED_DATA.teacherApplications.forEach((seedTApp) => {
+          const exists = parsed.teacherApplications.some(
+            (a) => a.id === seedTApp.id || (a.username && a.username.toLowerCase() === seedTApp.username.toLowerCase())
+          );
+          if (!exists) {
+            parsed.teacherApplications.push(JSON.parse(JSON.stringify(seedTApp)));
             changed = true;
           }
         });
@@ -1279,6 +1359,40 @@ module.exports = async function handler(req, res) {
               hasRemoteUpdates = true;
             }
           }
+        } else if (msg.action === "REGISTER_TEACHER") {
+          if (msg.teacher || msg.teacherApplication) {
+            syncStore.teachers = syncStore.teachers || [];
+            syncStore.teacherApplications = syncStore.teacherApplications || [];
+            const t = msg.teacher;
+            const a = msg.teacherApplication;
+            if (t) {
+              const idx = syncStore.teachers.findIndex(item => item.id === t.id || item.username === t.username);
+              if (idx === -1) syncStore.teachers.unshift(t);
+              else syncStore.teachers[idx] = { ...syncStore.teachers[idx], ...t };
+            }
+            if (a) {
+              const aIdx = syncStore.teacherApplications.findIndex(item => item.id === a.id);
+              if (aIdx === -1) syncStore.teacherApplications.unshift(a);
+              else syncStore.teacherApplications[aIdx] = { ...syncStore.teacherApplications[aIdx], ...a };
+            }
+            hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "UPDATE_TEACHER_STATUS") {
+          if (msg.teacherId && msg.status) {
+            syncStore.teachers = syncStore.teachers || [];
+            syncStore.teacherApplications = syncStore.teacherApplications || [];
+            const t = syncStore.teachers.find(item => item.id === msg.teacherId);
+            if (t) t.status = msg.status;
+            const a = syncStore.teacherApplications.find(item => item.teacherId === msg.teacherId || item.id === msg.applicationId);
+            if (a) a.status = msg.status === "Aktiv" ? "Təsdiqləndi" : msg.status;
+            hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "DELETE_TEACHER") {
+          if (msg.teacherId) {
+            syncStore.teachers = (syncStore.teachers || []).filter(item => item.id !== msg.teacherId);
+            syncStore.teacherApplications = (syncStore.teacherApplications || []).filter(item => item.teacherId !== msg.teacherId && item.id !== msg.applicationId);
+            hasRemoteUpdates = true;
+          }
         }
       });
 
@@ -1297,9 +1411,13 @@ module.exports = async function handler(req, res) {
       members: syncStore.members || [],
       applications: syncStore.applications || [],
       tasks: syncStore.tasks || [],
+      teachers: syncStore.teachers || [],
+      teacherApplications: syncStore.teacherApplications || [],
+      teacherAnnouncements: syncStore.teacherAnnouncements || [],
       totalMembers: (syncStore.members || []).length,
       totalApplications: (syncStore.applications || []).length,
       totalTasks: (syncStore.tasks || []).length,
+      totalTeachers: (syncStore.teachers || []).length,
       security: {
         ddosProtection: "Active",
         indexedDBFallback: "Enabled",
@@ -1524,6 +1642,155 @@ module.exports = async function handler(req, res) {
             updated = true;
           }
         });
+      }
+
+      // G) Yeni Müəllim və Mentor Qeydiyyatı (Təhlükəsizlik: Sədr təsdiqi tələb olunur - default status 'Gözləyir')
+      if (action === "REGISTER_TEACHER") {
+        const teacherData = body.teacher || body.data;
+        const teacherApp = body.teacherApplication || body.application;
+
+        if (teacherData && teacherData.username) {
+          teacherData.username = sanitizeText(teacherData.username);
+          teacherData.fullName = sanitizeText(teacherData.fullName);
+          teacherData.email = sanitizeText(teacherData.email);
+          teacherData.title = sanitizeText(teacherData.title || "");
+          teacherData.university = sanitizeText(teacherData.university || "");
+          teacherData.department = sanitizeText(teacherData.department || "");
+          if (teacherData.status !== "Aktiv" && teacherData.status !== "Rədd edildi") {
+            teacherData.status = "Gözləyir";
+          }
+
+          syncStore.teachers = syncStore.teachers || [];
+          const tIdx = syncStore.teachers.findIndex(
+            t => t.id === teacherData.id || (t.username && t.username.toLowerCase() === teacherData.username.toLowerCase())
+          );
+          if (tIdx === -1) {
+            syncStore.teachers.unshift(teacherData);
+          } else {
+            syncStore.teachers[tIdx] = { ...syncStore.teachers[tIdx], ...teacherData };
+          }
+          updated = true;
+        }
+
+        if (teacherApp && teacherApp.fullName) {
+          teacherApp.fullName = sanitizeText(teacherApp.fullName);
+          teacherApp.email = sanitizeText(teacherApp.email);
+          teacherApp.username = sanitizeText(teacherApp.username);
+          if (teacherApp.status !== "Təsdiqləndi" && teacherApp.status !== "Rədd edildi") {
+            teacherApp.status = "Gözləyir";
+          }
+
+          syncStore.teacherApplications = syncStore.teacherApplications || [];
+          const aIdx = syncStore.teacherApplications.findIndex(
+            a => a.id === teacherApp.id || (a.username && a.username.toLowerCase() === (teacherApp.username || "").toLowerCase())
+          );
+          if (aIdx === -1) {
+            syncStore.teacherApplications.unshift(teacherApp);
+          } else {
+            syncStore.teacherApplications[aIdx] = { ...syncStore.teacherApplications[aIdx], ...teacherApp };
+          }
+          updated = true;
+        }
+      }
+
+      // H) Sədr Tərəfindən Müəllim Statusunun Yenilənməsi (Təsdiq / İmtina)
+      if (action === "UPDATE_TEACHER_STATUS") {
+        const { teacherId, applicationId, status } = body;
+        syncStore.teachers = syncStore.teachers || [];
+        syncStore.teacherApplications = syncStore.teacherApplications || [];
+
+        const t = syncStore.teachers.find(item => item.id === teacherId);
+        if (t) {
+          t.status = status;
+          if (status === "Aktiv") {
+            t.approvedAt = new Date().toISOString();
+            t.approvedBy = "Süleyman Hacızadə (Klub Sədri)";
+          }
+          updated = true;
+        }
+
+        const a = syncStore.teacherApplications.find(item => item.teacherId === teacherId || item.id === applicationId);
+        if (a) {
+          a.status = (status === "Aktiv") ? "Təsdiqləndi" : status;
+          if (status === "Aktiv") {
+            a.adminNotes = "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir.";
+          } else if (status === "Rədd edildi") {
+            a.adminNotes = body.notes || "Sədr tərəfindən imtina edilmişdir.";
+          }
+          updated = true;
+        }
+      }
+
+      // I) Müəllimin Silinməsi (Sədr hüququ)
+      if (action === "DELETE_TEACHER") {
+        const { teacherId, applicationId } = body;
+        if (teacherId) {
+          syncStore.teachers = (syncStore.teachers || []).filter(item => item.id !== teacherId);
+          syncStore.teacherApplications = (syncStore.teacherApplications || []).filter(item => item.teacherId !== teacherId && item.id !== applicationId);
+          updated = true;
+        }
+      }
+
+      // J) Müəllim Elanlarının İdarə Edilməsi
+      if (action === "ADD_TEACHER_ANNOUNCEMENT") {
+        if (body.announcement && body.announcement.id) {
+          syncStore.teacherAnnouncements = syncStore.teacherAnnouncements || [];
+          syncStore.teacherAnnouncements.unshift(body.announcement);
+          updated = true;
+        }
+      }
+
+      if (action === "DELETE_TEACHER_ANNOUNCEMENT") {
+        if (body.announcementId) {
+          syncStore.teacherAnnouncements = (syncStore.teacherAnnouncements || []).filter(item => item.id !== body.announcementId);
+          updated = true;
+        }
+      }
+
+      // K) Toplu Sinxronizasiyada Müəllimlərin Qarşılanması
+      if (action === "SYNC_PUSH" || action === "SYNC_ALL") {
+        if (Array.isArray(body.teachers)) {
+          syncStore.teachers = syncStore.teachers || [];
+          body.teachers.forEach(inTeach => {
+            if (!inTeach || !inTeach.id) return;
+            const idx = syncStore.teachers.findIndex(t => t.id === inTeach.id || (t.username && t.username.toLowerCase() === inTeach.username.toLowerCase()));
+            if (idx === -1) {
+              syncStore.teachers.unshift(inTeach);
+              updated = true;
+            } else {
+              syncStore.teachers[idx] = { ...syncStore.teachers[idx], ...inTeach };
+              updated = true;
+            }
+          });
+        }
+        if (Array.isArray(body.teacherApplications)) {
+          syncStore.teacherApplications = syncStore.teacherApplications || [];
+          body.teacherApplications.forEach(inApp => {
+            if (!inApp || !inApp.id) return;
+            const idx = syncStore.teacherApplications.findIndex(a => a.id === inApp.id);
+            if (idx === -1) {
+              syncStore.teacherApplications.unshift(inApp);
+              updated = true;
+            } else {
+              syncStore.teacherApplications[idx] = { ...syncStore.teacherApplications[idx], ...inApp };
+              updated = true;
+            }
+          });
+        }
+        if (Array.isArray(body.teacherAnnouncements)) {
+          syncStore.teacherAnnouncements = syncStore.teacherAnnouncements || [];
+          body.teacherAnnouncements.forEach(inAnn => {
+            if (!inAnn || !inAnn.id) return;
+            const idx = syncStore.teacherAnnouncements.findIndex(a => a.id === inAnn.id);
+            if (idx === -1) {
+              syncStore.teacherAnnouncements.unshift(inAnn);
+              updated = true;
+            } else {
+              syncStore.teacherAnnouncements[idx] = { ...syncStore.teacherAnnouncements[idx], ...inAnn };
+              updated = true;
+            }
+          });
+        }
       }
 
       if (updated) {
