@@ -1,6 +1,6 @@
 {
-  "version": "1.6.7",
-  "build": "20261012-1510",
-  "timestamp": 1791806000000,
-  "description": "WCU Bioinformatika Klubu v1.6.7 - 15 real üzvün tam inteqrasiyası, mock tələbələrin təmizlənməsi və yeni qeydiyyatların dərhal sayta canlı 'Gözləyir' statusu ilə inteqrasiyası"
+  "version": "1.6.8",
+  "build": "20261019-1115",
+  "timestamp": 1792401300000,
+  "description": "WCU Bioinformatika Klubu v1.6.8 - Müəllim və Mentor Paneli, Sədr təsdiqi sistemi, kiber təhlükəsizlik RBAC nəzarəti və PWA tətbiq adının bütün cihazlarda 'Bioinformatics Club' olaraq yenilənməsi"
 }

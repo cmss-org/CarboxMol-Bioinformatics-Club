@@ -1,7 +1,7 @@
 {
   "id": "wcu-bioinformatics-club-portal",
-  "name": "WCU Bioinformatika Klubu",
-  "short_name": "BioClub WCU",
+  "name": "Bioinformatics Club",
+  "short_name": "Bioinformatics Club",
   "description": "Qərbi Kaspi Universiteti Bioinformatika Klubu — Rəsmi Portal, Tədris və İdarəetmə Sistemi",
   "start_url": "./index.html",
   "scope": "./",
