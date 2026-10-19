@@ -1,0 +1,84 @@
+# 🔬 Xüsusi Elmi Seminar: Bayes statistikası — Struktur biologiyaya tətbiqi
+## 🏛️ Qərbi Kaspi Universiteti & Bioinformatika Klubu
+
+![Prof. Qərib Mürşüdov Seminar Afişası](./seminar_garib_murshudov_afisa.jpg)
+
+### 📌 Əsas Məlumatlar:
+* **Mövzu:** Bayes statistikası: Struktur biologiyaya tətbiqi *(Bayesian Statistics: Application to Structural Biology)*
+* **Məruzəçi:** **Prof. Qərib Mürşüdov (Garib Murshudov)**
+  * **İş yeri:** MRC Laboratory of Molecular Biology (LMB), Cambridge, UK
+  * **Vəzifə:** Programme Leader (Group Leader), Kembric Universitetinin Professoru
+* **Tarix:** 20 Oktyabr 2026
+* **Saat:** 10:00 – 13:00
+* **Məkan:** Qərbi Kaspi Universiteti, **Təbiət Korpusu, Akt Zalı**
+* **İştirak:** Açıq və sərbəstdir (bütün maraqlanan tələbələr, magistrlər, doktorantlar və elmi tədqiqatçılar dəvətlidir).
+* **Rəsmi Platforma:** https://wcu-bioinformatics-club.vercel.app/
+
+---
+
+## 📝 Sosial Şəbəkələr üçün Hazır Paylaşım Mətnləri
+
+### 1. LinkedIn və Rəsmi Akademik Elan (Peşəkar format)
+
+```text
+🔬 Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu fəxrlə elan edir:
+
+Kembric Universitetinin professoru, dünya şöhrətli alim və Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC Laboratory of Molecular Biology, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdov Qərbi Kaspi Universitetinin qonağı olacaq!
+
+Prof. Qərib Mürşüdov tərəfindən "Bayes statistikası: Struktur biologiyaya tətbiqi" (Bayesian Statistics: Application to Structural Biology) mövzusunda xüsusi elmi seminar və ustad dərsi keçiriləcəkdir.
+
+Seminar çərçivəsində:
+🔹 Hesablama struktur biologiyası və makromolekulyar modelləşdirmə
+🔹 Bayes statistikası və maksimum oxşarlıq (maximum likelihood) metodlarının struktur təyinində tətbiqi
+🔹 Kembric MRC LMB-də aparılan qabaqcıl elmi tədqiqatlar və müasir biologiyanın gələcəyi
+
+📅 Tarix: 20 Oktyabr 2026
+⏰ Saat: 10:00 – 13:00
+📍 Məkan: Qərbi Kaspi Universiteti, Təbiət Korpusu, Akt Zalı
+👤 Məruzəçi: Prof. Qərib Mürşüdov (MRC LMB Cambridge, Programme Leader)
+
+Giriş bütün tələbələr, gənc alimlər, biologiya, biotexnologiya və informasiya texnologiyaları sahəsində çalışan tədqiqatçılar üçün sərbəstdir!
+
+🔗 Ətraflı məlumat və klub platforması: https://wcu-bioinformatics-club.vercel.app/
+📩 Əlaqə: suleyman.hacizade.232bioing@wcu.edu.az | +994 70 550 69 07
+
+#WCU #Bioinformatika #Cambridge #MRCLMB #StrukturBiologiyası #BayesStatistikası #Elm #Seminar #QərbiKaspi
+```
+
+---
+
+### 2. Instagram və Facebook Paylaşımı
+
+```text
+🧬 Kembric Universitetinin professoru Qərib Mürşüdov Qərbi Kaspi Universitetində!
+
+WCU Bioinformatika Klubu olaraq hər kəsi dünya şöhrətli azərbaycanlı alim, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge) Proqram Rəhbəri Prof. Qərib Mürşüdovun ustad dərsinə dəvət edirik.
+
+📌 Mövzu: "Bayes statistikası: Struktur biologiyaya tətbiqi"
+🗓 Tarix: 20 Oktyabr 2026
+🕙 Saat: 10:00 – 13:00
+📍 Məkan: WCU Təbiət Korpusu, Akt Zalı
+
+Müasir biologiya, riyazi statistika və zülal strukturlarının öyrənilməsinə marağı olan hər kəsi gözləyirik. İştirak sərbəstdir!
+
+🌐 Klub platforması: https://wcu-bioinformatics-club.vercel.app/
+Əlaqə: +994 70 550 69 07
+```
+
+---
+
+### 3. Telegram və WhatsApp Qrupları üçün Qısa Bildiriş
+
+```text
+📢 DİQQƏT: XÜSUSİ ELMİ SEMİNAR!
+
+Qonaq: Prof. Qərib Mürşüdov (Cambridge University professor, MRC LMB Programme Leader)
+Mövzu: Bayes statistikası: Struktur biologiyaya tətbiqi
+Tarix: 20 Oktyabr 2026
+Saat: 10:00 – 13:00
+Məkan: WCU Təbiət Korpusu, Akt Zalı
+
+Biologiya, bioinformatika, İT və tibb sahəsində oxuyan bütün tələbələrimiz dəvətlidir. Giriş sərbəstdir!
+
+Ətraflı: https://wcu-bioinformatics-club.vercel.app/
+```

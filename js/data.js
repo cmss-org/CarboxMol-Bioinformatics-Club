@@ -54,14 +54,14 @@ const INITIAL_DATA = {
   events: [
     {
       id: "ev-1",
-      title: "Klubun Böyük Açılış Tədbiri və Info-Session",
-      category: "Açıq Tədbir",
+      title: "Xüsusi Elmi Seminar: Bayes statistikası — Struktur biologiyaya tətbiqi",
+      category: "Xüsusi Elmi Seminar",
       date: "20 Oktyabr 2026",
       time: "10:00 - 13:00",
-      location: "WCU Əsas Korpus, Konfrans Zalı",
-      badge: "Tezliklə",
-      description: "Klubun təqdimatı, 1 illik fəaliyyət planının elanı, tələbə qeydiyyatı və 'Bioinformatika: Gələcəyin Peşəsi' mövzusunda çıxış.",
-      speaker: "Klub Sədri (Süleyman Hacızadə) & Qonaq Professor",
+      location: "WCU Təbiət Korpusu, Akt Zalı",
+      badge: "Kembric • MRC LMB",
+      description: "Kembric Universitetinin professoru və MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun məruzəsi və ustad dərsi.",
+      speaker: "Prof. Qərib Mürşüdov (MRC LMB Cambridge, Programme Leader)",
       status: "upcoming"
     },
     {
@@ -2135,7 +2135,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.14.v22_teacher_portal_president_approval";
+const CURRENT_DATA_VERSION = "2026.10.20.v23_garib_murshudov_seminar";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
