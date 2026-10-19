@@ -1606,19 +1606,65 @@
 
       <!-- Applications Management Table -->
       <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-address-book text-teal-400"></i> Tələbə Üzvlük Müraciətləri
-          </h3>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-address-book text-teal-400"></i> Tələbə Üzvlük Müraciətləri
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Klub üzvlüyü üçün müraciət edən tələbələrin siyahısı və Sədr təsdiqi</p>
+          </div>
+
+          <!-- Quick Action Buttons for President -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="PresidentPortal.openBulkEmailImportModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition">
+              <i class="fa-solid fa-envelope-open-text"></i> <span>E-poçtdan İdxal Et</span>
+            </button>
+            <button onclick="PresidentPortal.fetchFromFormSubmitApi()" title="FormSubmit bulud arxivindən bütün müraciətləri birbaşa çək" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-teal-500/20 transition">
+              <i class="fa-solid fa-cloud-arrow-down"></i> <span>FormSubmit Buludundan Çək</span>
+            </button>
+            <button onclick="PresidentPortal.openAddStudentModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition">
+              <i class="fa-solid fa-user-plus text-teal-400"></i> <span>Əl ilə Əlavə Et</span>
+            </button>
+            <button onclick="PresidentPortal.exportFullClubBackup()" title="Bütün klub məlumatlarının JSON ehtiyat nüsxəsini yüklə" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs flex items-center gap-1 border border-slate-700 transition">
+              <i class="fa-solid fa-download"></i>
+            </button>
+            <button onclick="PresidentPortal.syncFromCloud(false)" title="Server və Şinlə yenilə" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center gap-1 border border-slate-700 transition">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Tabs & Search Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="PresidentPortal.setFilterTab('all')" id="pillFilterAll" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-800 text-white border border-slate-700 shadow-sm flex items-center gap-1.5">
+              <span>Hamısı</span>
+              <span id="tabAppCountAll" class="px-1.5 py-0.2 rounded-full bg-slate-900 text-slate-300 text-[10px] font-mono">0</span>
+            </button>
+            <button type="button" onclick="PresidentPortal.setFilterTab('Gözləyir')" id="pillFilterPending" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-950/30 text-amber-400/80 border border-amber-900/40 hover:bg-amber-950/50 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>Gözləyir</span>
+              <span id="tabAppCountPending" class="px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 text-[10px] font-mono">0</span>
+            </button>
+            <button type="button" onclick="PresidentPortal.setFilterTab('Təsdiqləndi')" id="pillFilterApproved" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-900 text-slate-400 border border-slate-800 hover:text-emerald-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Təsdiqləndi</span>
+              <span id="tabAppCountApproved" class="px-1.5 py-0.2 rounded-full bg-emerald-950 text-emerald-300 text-[10px] font-mono">0</span>
+            </button>
+            <button type="button" onclick="PresidentPortal.setFilterTab('Rədd edildi')" id="pillFilterRejected" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-900 text-slate-400 border border-slate-800 hover:text-rose-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span>İmtina</span>
+              <span id="tabAppCountRejected" class="px-1.5 py-0.2 rounded-full bg-rose-950 text-rose-300 text-[10px] font-mono">0</span>
+            </button>
+          </div>
 
           <div class="flex items-center gap-2">
-            <input type="text" id="appSearchInput" oninput="PresidentPortal.renderApplicationsTable(document.getElementById('appFilterStatus').value, this.value)" placeholder="Axtarış (Ad, ixtisas, e-poçt)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500 w-48 sm:w-64" />
-            
-            <select id="appFilterStatus" onchange="PresidentPortal.renderApplicationsTable(this.value, document.getElementById('appSearchInput').value)" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500">
+            <input type="text" id="appSearchInput" oninput="PresidentPortal.renderApplicationsTable(PresidentPortal.currentAppFilterTab || 'all', this.value)" placeholder="Axtarış (Ad, ixtisas, e-poçt)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-1.5 text-white focus:outline-none focus:border-teal-500 w-full sm:w-60" />
+            <select id="appFilterStatus" onchange="PresidentPortal.setFilterTab(this.value)" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-2.5 py-1.5 text-white focus:outline-none focus:border-teal-500 hidden sm:block">
               <option value="all">Bütün Statuslar</option>
               <option value="Gözləyir">Gözləyir</option>
               <option value="Təsdiqləndi">Təsdiqləndi</option>
-              <option value="Rədd edildi">Rədd edildi</option>
+              <option value="Rədd edildi">İmtina</option>
             </select>
           </div>
         </div>
@@ -2507,18 +2553,18 @@
     </div>
   </div>
 
-  <!-- 2b. Bulk Email Import Modal (Sədr Paneli üçün Toplu E-poçt İdxalı) -->
+  <!-- 2b. Bulk Email Import Modal (Sədr Paneli üçün Universal İdxal və Arxiv Sistemi) -->
   <div id="bulkEmailImportModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
     <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
       <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl shadow">
-            <i class="fa-solid fa-envelope-open-text"></i>
+            <i class="fa-solid fa-cloud-arrow-down"></i>
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white">E-poçtdan Tək və ya Toplu Üzv İdxalı</h3>
-            <p class="text-xs text-amber-300/80">Elektron poçtunuza gələn müraciətləri bura yapışdırın və bir kliklə sayta əlavə edin</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Müraciətləri Sayta Gətirmə və İdxal Mərkəzi</h3>
+            <p class="text-xs text-amber-300/80">E-poçt mətni, FormSubmit bulud arxivi və ya JSON nüsxəsi ilə bütün müraciətləri panelinizə daxil edin</p>
           </div>
         </div>
         <button onclick="document.getElementById('bulkEmailImportModal').classList.add('hidden')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
@@ -2526,41 +2572,116 @@
         </button>
       </div>
 
+      <!-- Navigation Tabs inside Modal -->
+      <div class="flex items-center gap-1 p-2 bg-slate-950/90 border-b border-slate-800 text-xs px-6">
+        <button type="button" onclick="document.getElementById('tabContentEmail').classList.remove('hidden'); document.getElementById('tabContentFormSubmit').classList.add('hidden'); document.getElementById('tabContentBackup').classList.add('hidden'); this.className='px-3.5 py-1.5 rounded-xl font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition'; document.getElementById('btnModalTabFS').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition'; document.getElementById('btnModalTabBackup').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition';" id="btnModalTabEmail" class="px-3.5 py-1.5 rounded-xl font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
+          <i class="fa-solid fa-envelope-open-text mr-1"></i> E-poçtdan İdxal
+        </button>
+        <button type="button" onclick="document.getElementById('tabContentEmail').classList.add('hidden'); document.getElementById('tabContentFormSubmit').classList.remove('hidden'); document.getElementById('tabContentBackup').classList.add('hidden'); this.className='px-3.5 py-1.5 rounded-xl font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 transition'; document.getElementById('btnModalTabEmail').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition'; document.getElementById('btnModalTabBackup').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition';" id="btnModalTabFS" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-bolt mr-1"></i> FormSubmit Bulud Arxivindən Çək
+        </button>
+        <button type="button" onclick="document.getElementById('tabContentEmail').classList.add('hidden'); document.getElementById('tabContentFormSubmit').classList.add('hidden'); document.getElementById('tabContentBackup').classList.remove('hidden'); this.className='px-3.5 py-1.5 rounded-xl font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition'; document.getElementById('btnModalTabEmail').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition'; document.getElementById('btnModalTabFS').className='px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition';" id="btnModalTabBackup" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-database mr-1"></i> JSON Ehtiyat & Bərpa
+        </button>
+      </div>
+
       <!-- Modal Body -->
       <div class="p-6 overflow-y-auto flex-1 space-y-5 text-xs text-slate-300">
-        <!-- Quick Auto-Sync from Cloud & Email Bus -->
-        <div class="p-3.5 bg-gradient-to-r from-teal-950/60 via-slate-900 to-cyan-950/60 rounded-2xl border border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-sm shrink-0">
-              <i class="fa-solid fa-cloud-arrow-down animate-pulse"></i>
+        
+        <!-- TAB 1: E-POÇT VƏ MƏTN İDXALI -->
+        <div id="tabContentEmail" class="space-y-4">
+          <!-- Quick Paste from Clipboard Toolbar -->
+          <div class="p-3 bg-gradient-to-r from-teal-950/60 via-slate-900 to-cyan-950/60 rounded-2xl border border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-clipboard text-teal-400"></i>
+              </div>
+              <div>
+                <div class="font-bold text-white text-xs">Mübadilə Buferi ilə 1 Kliklə Yapışdırın</div>
+                <div class="text-[11px] text-slate-300">Gmail və ya Outlook-dan kopyaladığınız mətni avtomatik bura yerləşdirin</div>
+              </div>
             </div>
-            <div>
-              <div class="font-bold text-white text-xs">Canlı Bulud və Şin Əlaqəsi</div>
-              <div class="text-[11px] text-slate-300">Serverdəki və FormSubmit qutusundakı ən son qeydiyyatları birbaşa cədvələ yükləyin</div>
+            <button type="button" onclick="PresidentPortal.pasteFromClipboard()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow transition shrink-0">
+              <i class="fa-solid fa-paste"></i> Buferdən Yapışdır və Təhlil Et
+            </button>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="font-bold text-amber-300 flex items-center gap-1.5 text-xs">
+                <i class="fa-solid fa-file-lines text-amber-400"></i> E-poçt Mətni və ya Cədvəl Məlumatları:
+              </label>
+              <span class="text-[10px] text-slate-400">Gmail • Outlook • FormSubmit • JSON</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Klub sədrinə gələn tələbə müraciət e-poçtunu (tək və ya birdən çox müraciəti) bu xanaya yapışdırın:
+            </p>
+            <textarea id="bulkEmailRawInput" rows="5" oninput="PresidentPortal.handleBulkEmailInputLive()" placeholder="Ad, Soyad və Ata Adı: Mələk Orucova&#10;Tələbə E-poçtu: melek.orucova@wcu.edu.az&#10;Əlaqə Nömrəsi: +994 50 712 34 56&#10;Fakültə və İxtisas: Yüksək Texnologiyalar və Təbiət Elmləri - Biologiya (III Kurs)&#10;Motivasiya: Bioinformatika layihələrində iştirak etmək..." class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 text-white font-mono text-xs focus:outline-none focus:border-amber-400 leading-relaxed"></textarea>
+            
+            <div class="flex items-center justify-between pt-1">
+              <span id="bulkParsedCountBadge" class="text-[11px] font-bold text-slate-400">Hələlik heç bir müraciət aşkar edilməyib</span>
+              <button type="button" onclick="PresidentPortal.previewBulkEmailImport()" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-magnifying-glass"></i> Məlumatları Təhlil Et
+              </button>
             </div>
           </div>
-          <button type="button" onclick="PresidentPortal.syncFromCloud(false)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow transition shrink-0">
-            <i class="fa-solid fa-arrows-rotate"></i> İndi Yoxla və Bütün Üzvləri Gətir
-          </button>
         </div>
 
-        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="font-bold text-amber-300 flex items-center gap-1.5 text-xs">
-              <i class="fa-solid fa-paste text-amber-400"></i> E-poçt Mətnini (və ya Toplu Mətnləri) Yapışdırın:
-            </label>
-            <span class="text-[10px] text-slate-400">Gmail / Outlook / FormSubmit</span>
+        <!-- TAB 2: FORMSUBMIT BULUD ARXİVİ -->
+        <div id="tabContentFormSubmit" class="hidden space-y-4">
+          <div class="p-4 bg-teal-950/30 rounded-2xl border border-teal-500/30 space-y-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-teal-400 text-base"></i>
+              <h4 class="font-bold text-white text-xs">FormSubmit Birbaşa Arxiv Çəkmə Sistemi</h4>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Saytımızdakı qeydiyyat forması müraciətləri FormSubmit servisinə göndərir. FormSubmit hər bir tələbənin daxil etdiyi məlumatları bulud arxivində saxlayır. Aşağıdakı xanaya API Açarınızı daxil edərək bütün müraciətləri bir kliklə Sədr panelinə gətirə bilərsiniz.
+            </p>
+
+            <div class="space-y-1.5 pt-1">
+              <label class="font-bold text-teal-300 text-[11px] block">FormSubmit API Açarı və ya Token:</label>
+              <div class="flex items-center gap-2">
+                <input type="text" id="formSubmitApiKeyInput" placeholder="Məsələn: 8f3a9e... və ya poçtunuza gələn API açarı" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white font-mono text-xs focus:outline-none focus:border-teal-400" />
+                <button type="button" onclick="PresidentPortal.fetchFromFormSubmitApi()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow transition shrink-0">
+                  <i class="fa-solid fa-cloud-arrow-down"></i> Bütün Müraciətləri Çək
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-teal-900/40">
+              <span class="text-[10px] text-slate-400">Açarınız yoxdur? E-poçtunuza pulsuz rəsmi açar tələb edin:</span>
+              <button type="button" onclick="PresidentPortal.requestFormSubmitApiKey()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 font-semibold text-xs border border-teal-700/50 transition flex items-center gap-1">
+                <i class="fa-solid fa-paper-plane text-[10px]"></i> Açarı E-poçtuma Göndər
+              </button>
+            </div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            Klub sədrinə gələn müraciət e-poçtunu (və ya bir neçə müraciət e-poçtunu ard-arda) kopyalayıb bu xanaya yapışdırın:
-          </p>
-          <textarea id="bulkEmailRawInput" rows="6" oninput="PresidentPortal.handleBulkEmailInputLive()" placeholder="Ad, Soyad və Ata Adı: Mələk Orucova&#10;Tələbə E-poçtu: melek.orucova@wcu.edu.az&#10;Əlaqə Nömrəsi: +994 50 712 34 56&#10;Təyin Edilmiş Login: @melekorucova&#10;Təyin Edilmiş Şifrə: MelekBio2026!&#10;Fakültə və İxtisas: (WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi - Biologiya (III Kurs)&#10;Motivasiya Məktubu: ...&#10;1 İllik Şəxsi Hədəf: ..." class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 text-white font-mono text-xs focus:outline-none focus:border-amber-400 leading-relaxed"></textarea>
-          
-          <div class="flex items-center justify-between pt-1">
-            <span id="bulkParsedCountBadge" class="text-[11px] font-bold text-teal-400">Hələlik heç bir müraciət aşkar edilməyib</span>
-            <button type="button" onclick="PresidentPortal.previewBulkEmailImport()" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-magnifying-glass"></i> Məlumatları Təhlil Et
-            </button>
+        </div>
+
+        <!-- TAB 3: JSON EHTİYAT & BƏRPA -->
+        <div id="tabContentBackup" class="hidden space-y-4">
+          <div class="p-4 bg-slate-950/80 rounded-2xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white text-xs flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk text-cyan-400"></i> Klub Verilənlərinin Tam Ehtiyat Nüsxəsi
+            </h4>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Müraciətlər, təsdiqlənmiş 15 klub üzvü və tapşırıqlar daxil olmaqla bütün sistemi bir fayl halında kompyuterinizə endirə və istənilən vaxt bərpa edə bilərsiniz. Bu, heç bir məlumatın heç vaxt itməməsinə 100% zəmanət verir.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
+                <span class="font-bold text-white text-xs block">Ehtiyat Nüsxəsi Yüklə</span>
+                <p class="text-[10px] text-slate-400">Bütün qeydləri .json formatında kompyuterinizə endirin</p>
+                <button type="button" onclick="PresidentPortal.exportFullClubBackup()" class="w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
+                  <i class="fa-solid fa-download"></i> Nüsxəni Kompyuterə Endir
+                </button>
+              </div>
+
+              <div class="p-3.5 bg-slate-900 rounded-xl border border-slate-800 space-y-2">
+                <span class="font-bold text-white text-xs block">Ehtiyat Nüsxəsindən Bərpa Et</span>
+                <p class="text-[10px] text-slate-400">Əvvəl endirilmiş .json faylını seçərək bərpa edin</p>
+                <input type="file" id="clubBackupFileInput" accept=".json" onchange="PresidentPortal.importFullClubBackup(this)" class="w-full text-[10px] text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-slate-800 file:text-teal-300 hover:file:bg-slate-700" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2572,27 +2693,32 @@
             </h4>
             <div class="flex items-center gap-2">
               <span class="text-[10px] text-slate-400">İdxal Statusu:</span>
-              <select id="bulkImportTargetStatus" class="bg-slate-950 border border-slate-700 text-xs rounded-lg px-2 py-1 text-emerald-400 font-bold focus:outline-none">
-                <option value="Təsdiqləndi" selected>Təsdiqləndi (Dərhal Aktiv Üzv)</option>
-                <option value="Gözləyir">Gözləyir (Sonradan Sədr Təsdiqi)</option>
+              <select id="bulkImportTargetStatus" class="bg-slate-950 border border-slate-700 text-xs rounded-lg px-2.5 py-1 text-amber-300 font-bold focus:outline-none">
+                <option value="Gözləyir" selected>🟡 Gözləyir (Tövsiyə olunur - Sədr Təsdiqi Üçün)</option>
+                <option value="Təsdiqləndi">🟢 Təsdiqləndi (Dərhal Aktiv Üzv Et)</option>
               </select>
             </div>
           </div>
 
-          <div id="bulkPreviewList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+          <div id="bulkPreviewList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
             <!-- Rendered by president.js -->
           </div>
         </div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="p-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-end gap-3">
-        <button type="button" onclick="document.getElementById('bulkEmailImportModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
-          Bağla
-        </button>
-        <button type="button" id="btnCommitBulkImport" onclick="PresidentPortal.commitBulkEmailImport()" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-extrabold transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
-          <i class="fa-solid fa-user-check"></i> Bütün Tələbələri İdxal Et və Təsdiqlə
-        </button>
+      <div class="p-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between gap-3">
+        <div class="text-[11px] text-slate-400">
+          <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> İdxal edilən müraciətlər Sədr paneli və buludla tam sinxronlaşır.
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="document.getElementById('bulkEmailImportModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            Bağla
+          </button>
+          <button type="button" id="btnCommitBulkImport" onclick="PresidentPortal.commitBulkEmailImport()" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-extrabold transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
+            <i class="fa-solid fa-user-check"></i> Müraciətləri Cədvələ Daxil Et
+          </button>
+        </div>
       </div>
     </div>
   </div>

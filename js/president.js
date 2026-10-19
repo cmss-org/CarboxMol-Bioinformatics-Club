@@ -59,18 +59,70 @@ const PresidentPortal = {
     if (elPendingTeachers) elPendingTeachers.innerText = pendingTeachers;
   },
 
-  renderApplicationsTable(filterStatus = "all", searchQuery = "") {
+  currentAppFilterTab: "all",
+
+  setFilterTab(status) {
+    this.currentAppFilterTab = status;
+    const allPill = document.getElementById("pillFilterAll");
+    const pendPill = document.getElementById("pillFilterPending");
+    const appPill = document.getElementById("pillFilterApproved");
+    const rejPill = document.getElementById("pillFilterRejected");
+    const select = document.getElementById("appFilterStatus");
+    if (select) select.value = status;
+
+    const baseClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition";
+    if (allPill) allPill.className = status === "all" ? `${baseClass} bg-slate-800 text-white border border-slate-700 shadow-sm` : `${baseClass} bg-slate-900 text-slate-400 border border-slate-800 hover:text-white`;
+    if (pendPill) pendPill.className = status === "Gözləyir" ? `${baseClass} bg-amber-500/30 text-amber-300 border border-amber-500/60 shadow-sm` : `${baseClass} bg-amber-950/30 text-amber-400/80 border border-amber-900/40 hover:bg-amber-950/50`;
+    if (appPill) appPill.className = status === "Təsdiqləndi" ? `${baseClass} bg-emerald-500/30 text-emerald-300 border border-emerald-500/60 shadow-sm` : `${baseClass} bg-slate-900 text-slate-400 border border-slate-800 hover:text-emerald-300`;
+    if (rejPill) rejPill.className = status === "Rədd edildi" ? `${baseClass} bg-rose-500/30 text-rose-300 border border-rose-500/60 shadow-sm` : `${baseClass} bg-slate-900 text-slate-400 border border-slate-800 hover:text-rose-300`;
+
+    const q = document.getElementById("appSearchInput")?.value || "";
+    this.renderApplicationsTable(status, q);
+  },
+
+  renderApplicationsTable(filterStatus = null, searchQuery = "") {
     const container = document.getElementById("presidentAppsTableBody");
     if (!container) return;
 
-    const data = getClubData();
-    let apps = data.applications || [];
+    if (filterStatus !== null) {
+      this.currentAppFilterTab = filterStatus;
+    }
+    const currentFilter = this.currentAppFilterTab || "all";
 
-    if (filterStatus !== "all") {
-      if (filterStatus === "Təsdiqləndi") {
+    const data = getClubData();
+    const allApps = data.applications || [];
+
+    // Tab counts
+    const pendingCount = allApps.filter(a => a.status === "Gözləyir").length;
+    const approvedCount = allApps.filter(a => a.status === "Təsdiqləndi" || a.status === "Qəbul Edildi").length;
+    const rejectedCount = allApps.filter(a => a.status === "Rədd edildi").length;
+
+    const tabAll = document.getElementById("tabAppCountAll");
+    const tabPending = document.getElementById("tabAppCountPending");
+    const tabApproved = document.getElementById("tabAppCountApproved");
+    const tabRejected = document.getElementById("tabAppCountRejected");
+
+    if (tabAll) tabAll.innerText = allApps.length;
+    if (tabPending) tabPending.innerText = pendingCount;
+    if (tabApproved) tabApproved.innerText = approvedCount;
+    if (tabRejected) tabRejected.innerText = rejectedCount;
+
+    const pendingPill = document.getElementById("pillFilterPending");
+    if (pendingPill) {
+      if (pendingCount > 0) {
+        pendingPill.classList.add("ring-2", "ring-amber-400", "shadow-amber-500/30");
+      } else {
+        pendingPill.classList.remove("ring-2", "ring-amber-400", "shadow-amber-500/30");
+      }
+    }
+
+    let apps = [...allApps];
+
+    if (currentFilter !== "all") {
+      if (currentFilter === "Təsdiqləndi") {
         apps = apps.filter(a => a.status === "Təsdiqləndi" || a.status === "Qəbul Edildi");
       } else {
-        apps = apps.filter(a => a.status === filterStatus);
+        apps = apps.filter(a => a.status === currentFilter);
       }
     }
 
@@ -84,12 +136,20 @@ const PresidentPortal = {
       );
     }
 
+    // Sort so "Gözləyir" applications appear FIRST at the very top!
+    apps.sort((a, b) => {
+      if (a.status === "Gözləyir" && b.status !== "Gözləyir") return -1;
+      if (a.status !== "Gözləyir" && b.status === "Gözləyir") return 1;
+      return 0;
+    });
+
     if (apps.length === 0) {
       container.innerHTML = `
         <tr>
-          <td colspan="7" class="text-center py-8 text-slate-400">
-            <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
-            Heç bir müraciət tapılmadı.
+          <td colspan="7" class="text-center py-10 text-slate-400">
+            <i class="fa-solid fa-folder-open text-3xl mb-2.5 block text-slate-600"></i>
+            <div class="font-bold text-slate-300 text-sm">Heç bir müraciət tapılmadı</div>
+            <p class="text-xs text-slate-500 mt-1">E-poçtunuza gələn müraciətləri "E-poçtdan İdxal Et" düyməsi ilə cədvələ əlavə edə bilərsiniz.</p>
           </td>
         </tr>
       `;
@@ -97,24 +157,34 @@ const PresidentPortal = {
     }
 
     container.innerHTML = apps.map((app, idx) => {
-      let badgeColor = "bg-amber-500/20 text-amber-300 border-amber-500/30";
-      if (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") badgeColor = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
-      if (app.status === "Rədd edildi") badgeColor = "bg-rose-500/20 text-rose-300 border-rose-500/30";
+      const isPending = app.status === "Gözləyir";
+      let badgeColor = "bg-amber-500/20 text-amber-300 border-amber-500/40";
+      if (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") badgeColor = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+      if (app.status === "Rədd edildi") badgeColor = "bg-rose-500/20 text-rose-300 border-rose-500/40";
+
+      const rowClass = isPending 
+        ? "bg-amber-950/25 border-b border-amber-500/30 border-l-4 border-l-amber-400 hover:bg-amber-950/40" 
+        : "border-b border-slate-800/60 hover:bg-slate-800/30";
 
       return `
-        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-sm">
-          <td class="py-3 px-4 text-slate-400 font-mono">#${idx + 1}</td>
+        <tr class="${rowClass} transition text-sm">
+          <td class="py-3 px-4 text-slate-400 font-mono">
+            ${isPending ? '<span class="text-amber-400 font-bold mr-1" title="Sədr Təsdiqi Gözləyir">●</span>' : ''}#${idx + 1}
+          </td>
           <td class="py-3 px-4">
             <div class="flex items-center gap-2.5">
               ${app.photo ? `
                 <img src="${app.photo}" alt="${app.fullName}" class="w-8 h-8 rounded-lg object-cover border border-teal-500/30 shrink-0" />
               ` : `
-                <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 text-xs shrink-0">
+                <div class="w-8 h-8 rounded-lg ${isPending ? 'bg-amber-950 border border-amber-600 text-amber-300' : 'bg-slate-900 border border-slate-800 text-slate-500'} flex items-center justify-center text-xs shrink-0">
                   <i class="fa-solid fa-user"></i>
                 </div>
               `}
               <div class="min-w-0">
-                <div class="font-semibold text-white truncate">${app.fullName}</div>
+                <div class="font-semibold text-white truncate flex items-center gap-1.5">
+                  ${app.fullName}
+                  ${isPending ? '<span class="text-[9px] bg-amber-500/30 text-amber-300 px-1.5 py-0.5 rounded font-black tracking-wider uppercase border border-amber-500/40 animate-pulse">Gözləyir</span>' : ''}
+                </div>
                 <div class="text-xs text-slate-400 truncate">${app.email}</div>
               </div>
             </div>
@@ -130,7 +200,7 @@ const PresidentPortal = {
           </td>
           <td class="py-3 px-4 text-xs text-slate-400">${app.dateApplied || '2026-10-01'}</td>
           <td class="py-3 px-4">
-            <span class="px-2.5 py-1 text-xs rounded-full border font-medium ${badgeColor}">
+            <span class="px-2.5 py-1 text-xs rounded-full border font-bold ${badgeColor}">
               ${app.status}
             </span>
           </td>
@@ -142,7 +212,7 @@ const PresidentPortal = {
               <button onclick="PresidentPortal.openEditDossierModal('${app.id}', 'application')" title="Müraciət Dossyesini Limitsiz Redaktə Et" class="p-1.5 px-2 rounded-lg bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-700 transition text-xs flex items-center gap-1 font-semibold">
                 <i class="fa-solid fa-user-pen"></i> <span class="hidden xl:inline">Redaktə</span>
               </button>
-              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi')" title="Təsdiq Et (Qəbul)" class="p-1.5 px-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/60 transition text-xs flex items-center gap-1 font-semibold">
+              <button onclick="PresidentPortal.updateStatus('${app.id}', 'Təsdiqləndi')" title="Təsdiq Et (Qəbul)" class="p-1.5 px-2.5 rounded-lg ${isPending ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/20' : 'bg-emerald-950/80 hover:bg-emerald-900 text-emerald-400 border border-emerald-800/60 font-semibold'} transition text-xs flex items-center gap-1">
                 <i class="fa-solid fa-check"></i> <span class="hidden xl:inline">Təsdiq</span>
               </button>
               <button onclick="PresidentPortal.updateStatus('${app.id}', 'Gözləyir')" title="Gözləmədə Saxla" class="p-1.5 px-2 rounded-lg bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-800/60 transition text-xs flex items-center gap-1 font-semibold">
@@ -2423,7 +2493,17 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           lines.forEach((line) => {
             try {
               const parsed = JSON.parse(line);
-              const payload = parsed.message ? JSON.parse(parsed.message) : parsed;
+              let payload = null;
+              if (parsed.message) {
+                if (typeof parsed.message === "object") payload = parsed.message;
+                else if (typeof parsed.message === "string" && parsed.message.trim().startsWith("{")) {
+                  try { payload = JSON.parse(parsed.message); } catch (e) {}
+                }
+              } else if (parsed && typeof parsed === "object") {
+                payload = parsed;
+              }
+              if (!payload) return;
+
               if (payload && (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER")) {
                 const incomingApp = payload.application;
                 const incomingMem = payload.member;
@@ -2530,25 +2610,6 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         console.warn("[PresidentPortal] ntfy oxuma bildirişi:", errNtfy);
       }
 
-      // 3. İkitərəfli Zəmanətli Sinxronizasiya (Auto-Push to Cloud):
-      // Lokal cihazdakı (məsələn Vebdəki) bütün cari üzvləri, müraciətləri və tapşırıqları serverə göndər ki, PWA və telefonlar da görsün!
-      try {
-        if (typeof fetch === "function") {
-          await fetch("/api/sync", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "SYNC_PUSH",
-              members: data.members,
-              applications: data.applications,
-              tasks: data.tasks || []
-            })
-          });
-        }
-      } catch (errPush) {
-        console.warn("[PresidentPortal] Serverə iki-tərəfli PUSH bildirişi:", errPush);
-      }
-
       if (updatedCount > 0) {
         saveClubData(data);
         this.renderMetrics();
@@ -2595,7 +2656,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       if (!document.hidden && navigator.onLine && isVisible) {
         this.syncFromCloud(true);
       }
-    }, 4000);
+    }, 15000);
   },
 
   stopAutoSync() {
@@ -2626,114 +2687,227 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
   },
 
   // ==========================================
-  // E-POÇTDAN TƏK VƏ TOPLU İDXAL SİSTEMİ (BULK EMAIL IMPORT ENGINE)
+  // E-POÇTDAN TƏK VƏ TOPLU İDXAL SİSTEMİ (UNIVERSAL RESILIENT BULK EMAIL PARSER)
   // ==========================================
 
   parseEmailTextToStudents(rawText) {
     if (!rawText || !rawText.trim()) return [];
+    const text = rawText.replace(/\r\n/g, "\n").trim();
 
-    const text = rawText.replace(/\r\n/g, "\n");
-    const blocks = [];
+    // 1. JSON format yoxlanışı (FormSubmit API və ya birbaşa eksport)
+    if ((text.startsWith("[") && text.endsWith("]")) || (text.startsWith("{") && text.endsWith("}"))) {
+      try {
+        const parsed = JSON.parse(text);
+        let items = [];
+        if (Array.isArray(parsed)) items = parsed;
+        else if (Array.isArray(parsed.data)) items = parsed.data;
+        else if (Array.isArray(parsed.submissions)) items = parsed.submissions;
+        else if (typeof parsed === "object") items = [parsed];
 
-    // Split text into distinct student submission blocks
-    const delimiterRegex = /(?:[-=]{3,}|(?=🧬\s*Yeni\s*WCU\s*Bioinformatika)|(?=(?:^|\n)\s*(?:Ad,\s*Soyad\s*və\s*Ata\s*Adı|Ad\s*Soyad|Adı,\s*Soyadı)\s*[:=]))/gi;
-    const rawChunks = text.split(delimiterRegex).map(c => c.trim()).filter(c => c.length > 15);
-
-    if (rawChunks.length > 1) {
-      blocks.push(...rawChunks);
-    } else {
-      blocks.push(text.trim());
+        if (items.length > 0) {
+          const res = items.map(item => this._normalizeStudentObject(item)).filter(s => s && (s.fullName || s.email));
+          if (res.length > 0) return res;
+        }
+      } catch (e) {
+        // Normal mətn kimi davam et
+      }
     }
 
+    // 2. Çoxlu tələbə müraciət bloklarını bölmək (Delimiters)
+    const delimiterRegex = /(?:[-=]{3,}|_{3,}|\*{3,}|(?=🧬\s*Yeni\s*WCU\s*Bioinformatika)|(?=(?:^|\n)\s*(?:Ad,\s*Soyad\s*və\s*Ata\s*Adı|Ad\s*Soyad|Adı,\s*Soyadı)\s*[:=\t]))/gi;
+    let rawChunks = text.split(delimiterRegex).map(c => c.trim()).filter(c => c.length > 15);
+    if (rawChunks.length === 0) rawChunks = [text];
+
     const students = [];
+    rawChunks.forEach(chunk => {
+      const s = this._parseSingleChunk(chunk);
+      if (s && (s.fullName || s.email)) students.push(s);
+    });
 
-    blocks.forEach((block) => {
-      const getVal = (regex) => {
-        const m = block.match(regex);
-        return m ? m[1].trim() : "";
-      };
+    return students;
+  },
 
-      let fullName = getVal(/(?:Ad,\s*Soyad\s*və\s*Ata\s*Adı|Ad\s*Soyad|Adı,\s*Soyadı)[:=]\s*([^\n\r]+)/i);
-      let email = getVal(/(?:Tələbə\s*E-poçtu|E-poçt|Email)[:=]\s*([^\n\r]+)/i);
-      let phone = getVal(/(?:Əlaqə\s*Nömrəsi(?:\s*\(WhatsApp\))?|Telefon|Phone)[:=]\s*([^\n\r]+)/i);
-      let username = getVal(/(?:Təyin\s*Edilmiş\s*Login(?:\s*\(@username\))?|Login|İstifadəçi\s*Adı)[:=]\s*@?([a-zA-Z0-9_\.\-]+)/i);
-      let password = getVal(/(?:Təyin\s*Edilmiş\s*Şifrə(?:\s*\(Klub\s*Sədrinə\s*Açıq\))?|Şifrə|Password)[:=]\s*([^\n\r]+)/i);
-      let university = getVal(/(?:Universitet|Ali\s*Məktəb|Məktəb)[:=]\s*([^\n\r]+)/i);
-      let facAndMajor = getVal(/(?:Fakültə\s*və\s*İxtisas|Fakültə)[:=]\s*([^\n\r]+)/i);
-      let major = getVal(/(?:İxtisas|Major)[:=]\s*([^\n\r]+)/i);
-      let progSkill = getVal(/(?:Proqramlaşdırma\s*Səviyyəsi)[:=]\s*([^\n\r]+)/i);
-      let studyLang = getVal(/(?:Tədris\s*Dili(?:\s*və\s*ÜÖMG)?|Tədris\s*Dili)[:=]\s*([^\n\r]+)/i);
-      let motivation = getVal(/(?:Motivasiya\s*Məktubu|Motivasiya\s*və\s*Məqsəd|Motivasiya)[:=]\s*([^\n\r]+)/i);
-      let yearGoal = getVal(/(?:1\s*İllik\s*Şəxsi\s*Hədəf|1\s*İllik\s*Hədəf|Məqsəd)[:=]\s*([^\n\r]+)/i);
+  _normalizeStudentObject(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    const findVal = (patterns) => {
+      for (const p of patterns) {
+        for (const k of Object.keys(obj)) {
+          if (p.test(k) && obj[k] !== undefined && String(obj[k]).trim() !== "") {
+            return String(obj[k]).trim();
+          }
+        }
+      }
+      return "";
+    };
 
-      if (!university) {
-        if (block.includes("Bakı Dövlət Universiteti") || block.includes("BDU")) university = "Bakı Dövlət Universiteti (BDU)";
-        else if (block.includes("Xəzər Universiteti") || block.includes("Khazar")) university = "Xəzər Universiteti";
-        else if (block.includes("Azərbaycan Tibb Universiteti") || block.includes("ATU")) university = "Azərbaycan Tibb Universiteti (ATU)";
-        else if (block.includes("Qərbi Kaspi Universiteti") || block.includes("WCU")) university = "Qərbi Kaspi Universiteti (WCU)";
-        else university = "Qərbi Kaspi Universiteti (WCU)";
+    let fullName = findVal([/ad[,\s]*soyad/i, /tam\s*ad/i, /^name$/i, /^fullname$/i, /ad[ıi]/i]);
+    let email = findVal([/e-?po[cç]t/i, /^email$/i, /^mail$/i]);
+    let phone = findVal([/telefon/i, /n[oö]mr[eə]/i, /^phone$/i, /whatsapp/i]);
+    let username = findVal([/login/i, /istifad[eə][cç]i/i, /^username$/i, /^user$/i]);
+    let password = findVal([/[sş]ifr[eə]/i, /^password$/i, /^pass$/i]);
+    let university = findVal([/universitet/i, /ali\s*m[eə]kt[eə]b/i, /^university$/i, /^school$/i]);
+    let facAndMajor = findVal([/fak[uü]lt[eə]\s*v[eə]\s*ixtisas/i, /fak[uü]lt[eə]/i, /^faculty$/i]);
+    let major = findVal([/ixtisas/i, /^major$/i]);
+    let progSkill = findVal([/proqramla[sş]d[ıi]rma/i, /^programming/i, /^skill/i]);
+    let studyLang = findVal([/t[eə]dris\s*dili/i, /dil/i, /^language$/i, /^lang$/i]);
+    let motivation = findVal([/motivasiya/i, /m[eə]qs[eə]d/i, /^motivation$/i, /^message$/i]);
+    let yearGoal = findVal([/1\s*illik/i, /h[eə]d[eə]f/i, /^goal$/i]);
+
+    return this._buildStudentResult({
+      fullName, email, phone, username, password, university, facAndMajor, major, progSkill, studyLang, motivation, yearGoal
+    });
+  },
+
+  _parseSingleChunk(chunk) {
+    const lines = chunk.split("\n").map(l => l.trim()).filter(Boolean);
+    const dict = {};
+
+    const labelMatchers = [
+      { key: "fullName", regex: /^(?:Ad,\s*Soyad\s*və\s*Ata\s*Adı|Ad\s*Soyad|Adı,\s*Soyadı|Tam\s*Ad|Ad\s*və\s*Soyad|Name|Full\s*Name)$/i },
+      { key: "email", regex: /^(?:Tələbə\s*E-poçtu|E-poçt|Email|E-mail|Mail)$/i },
+      { key: "phone", regex: /^(?:Əlaqə\s*Nömrəsi(?:\s*\(WhatsApp\))?|Telefon(?:\s*Nömrəsi)?|Phone|WhatsApp)$/i },
+      { key: "username", regex: /^(?:Təyin\s*Edilmiş\s*Login(?:\s*\(@username\))?|Login|İstifadəçi\s*Adı|Username)$/i },
+      { key: "password", regex: /^(?:Təyin\s*Edilmiş\s*Şifrə(?:\s*\(Klub\s*Sədrinə\s*Açıq\))?|Şifrə|Password)$/i },
+      { key: "university", regex: /^(?:Universitet|Ali\s*Məktəb|Təhsil\s*Müəssisəsi|University)$/i },
+      { key: "facAndMajor", regex: /^(?:Fakültə\s*və\s*İxtisas|Fakültə|Faculty)$/i },
+      { key: "major", regex: /^(?:İxtisas|Major|İxtisas\s*Adı)$/i },
+      { key: "progSkill", regex: /^(?:Proqramlaşdırma\s*Səviyyəsi|Proqramlaşdırma\s*Biliyi|Programming\s*Skill)$/i },
+      { key: "studyLang", regex: /^(?:Tədris\s*Dili(?:\s*və\s*ÜÖMG)?|Tədris\s*Dili|Bölmə|Language)$/i },
+      { key: "motivation", regex: /^(?:Motivasiya\s*Məktubu|Motivasiya\s*və\s*Məqsəd|Motivasiya|Niyə\s*Qoşulmaq\s*İstəyirsiniz\??|Motivation)$/i },
+      { key: "yearGoal", regex: /^(?:1\s*İllik\s*Şəxsi\s*Hədəf|1\s*İllik\s*Hədəf|Klubdan\s*Gözlənti|Hədəf|Goal)$/i }
+    ];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+
+      // A) Tab-separated (Gmail/Outlook cədvəli kopyalananda \t ilə yapışır)
+      if (line.includes("\t")) {
+        const parts = line.split("\t").map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          const kStr = parts[0];
+          const vStr = parts.slice(1).join(" ");
+          const match = labelMatchers.find(m => m.regex.test(kStr.replace(/[:=]+$/, "").trim()));
+          if (match) {
+            dict[match.key] = vStr;
+            continue;
+          }
+        }
       }
 
-      if (!fullName && email) {
-        const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
-        for (const line of lines) {
-          if (!line.includes("@") && !line.includes(":") && !line.includes("http") && line.split(" ").length >= 2 && line.length < 50) {
-            fullName = line;
+      // B) İki nöqtə və ya bərabərdir (Key: Value və ya Key = Value)
+      const colonIdx = line.search(/[:=]/);
+      if (colonIdx > 0) {
+        const kStr = line.slice(0, colonIdx).trim();
+        const vStr = line.slice(colonIdx + 1).trim();
+        const match = labelMatchers.find(m => m.regex.test(kStr));
+        if (match && vStr) {
+          dict[match.key] = vStr;
+          continue;
+        }
+      }
+
+      // C) Növbəli sətirlər (Line 1: Field name, Line 2: Value)
+      const labelMatch = labelMatchers.find(m => m.regex.test(line.replace(/[:=]+$/, "").trim()));
+      if (labelMatch && i + 1 < lines.length) {
+        const nextLine = lines[i + 1];
+        const nextIsLabel = labelMatchers.some(m => m.regex.test(nextLine.replace(/[:=]+$/, "").trim()));
+        if (!nextIsLabel && !nextLine.includes("\t")) {
+          dict[labelMatch.key] = nextLine;
+          i++; // növbəti sətri ötür
+          continue;
+        }
+      }
+    }
+
+    // Əgər e-poçt və ya telefon hələ də tapılmayıbsa, bütün mətni regex ilə süz
+    if (!dict.email) {
+      const emailM = chunk.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      if (emailM) dict.email = emailM[0];
+    }
+    if (!dict.phone) {
+      const phoneM = chunk.match(/(?:\+?994|0)\s*(?:[1-9][0-9])\s*[\d\s-]{5,9}/);
+      if (phoneM) dict.phone = phoneM[0];
+    }
+    if (!dict.fullName) {
+      for (const line of lines) {
+        if (!line.includes("@") && !line.includes(":") && !line.includes("=") && !line.includes("\t") && !line.includes("http") && line.split(" ").length >= 2 && line.length < 50) {
+          const isLabel = labelMatchers.some(m => m.regex.test(line));
+          if (!isLabel) {
+            dict.fullName = line;
             break;
           }
         }
       }
+    }
 
-      if (fullName && (email || phone || username)) {
-        let faculty = "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi";
-        let course = "III Kurs";
+    return this._buildStudentResult(dict);
+  },
 
-        if (facAndMajor) {
-          if (facAndMajor.includes("-")) {
-            const parts = facAndMajor.split("-");
-            faculty = parts[0].trim();
-            major = parts.slice(1).join("-").trim();
-          } else {
-            faculty = facAndMajor;
-          }
-        }
+  _buildStudentResult(d) {
+    let fullName = d.fullName ? d.fullName.trim() : "";
+    let email = d.email ? d.email.trim() : "";
+    let phone = d.phone ? d.phone.trim() : "";
+    let username = d.username ? d.username.replace(/^@/, "").trim() : "";
+    let password = d.password ? d.password.trim() : "";
+    let university = d.university ? d.university.trim() : "Qərbi Kaspi Universiteti (WCU)";
+    let facAndMajor = d.facAndMajor ? d.facAndMajor.trim() : "";
+    let major = d.major ? d.major.trim() : "";
+    let progSkill = d.progSkill ? d.progSkill.trim() : "Orta səviyyə (Python)";
+    let studyLang = d.studyLang ? d.studyLang.trim() : "Azərbaycan bölməsi";
+    let motivation = d.motivation ? d.motivation.trim() : "Bioinformatika klubunda laboratoriya layihələrində fəal iştirak etmək.";
+    let yearGoal = d.yearGoal ? d.yearGoal.trim() : motivation;
 
-        if (!major) major = "Biologiya";
-        if (major.includes("(") && major.includes(")")) {
-          const cMatch = major.match(/\(([^)]+)\)/);
-          if (cMatch) course = cMatch[1];
-        }
+    if (!fullName && email) {
+      const parts = email.split("@")[0].split(/[._]/);
+      fullName = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+    }
 
-        if (!username) {
-          username = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") + Math.floor(10 + Math.random() * 89);
-        } else {
-          username = username.toLowerCase().replace(/^@/, "");
-        }
+    if (!fullName && !email) return null;
+    if (!fullName) fullName = "Bioinformatika Tələbəsi";
 
-        if (!password) {
-          password = "wcu" + Math.floor(100000 + Math.random() * 900000);
-        }
+    let faculty = "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi";
+    let course = "III Kurs";
 
-        students.push({
-          fullName,
-          email: email || `${username}@wcu.edu.az`,
-          phone: phone || "",
-          username,
-          password,
-          university,
-          faculty,
-          major,
-          course,
-          progSkill: progSkill || "Orta səviyyə (Python)",
-          studyLang: studyLang ? studyLang.split("|")[0].trim() : "Azərbaycan bölməsi",
-          motivation: motivation || "Bioinformatika klubunda laboratoriya layihələrində fəal iştirak etmək.",
-          yearGoal: yearGoal || motivation || "Bioinformatika sahəsində praktiki bilik və alqoritmik vərdişlər qazanmaq.",
-          status: "Təsdiqləndi"
-        });
+    if (facAndMajor) {
+      if (facAndMajor.includes("-")) {
+        const parts = facAndMajor.split("-");
+        faculty = parts[0].trim();
+        major = parts.slice(1).join("-").trim();
+      } else {
+        faculty = facAndMajor;
       }
-    });
+    }
 
-    return students;
+    if (!major) major = "Biologiya";
+    if (major.includes("(") && major.includes(")")) {
+      const cMatch = major.match(/\(([^)]+)\)/);
+      if (cMatch) course = cMatch[1];
+    }
+
+    if (!username) {
+      username = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") + Math.floor(10 + Math.random() * 89);
+    }
+
+    if (!password) {
+      password = "wcu" + Math.floor(100000 + Math.random() * 900000);
+    }
+
+    return {
+      fullName,
+      email: email || `${username}@wcu.edu.az`,
+      phone: phone || "",
+      username,
+      password,
+      university,
+      faculty,
+      major,
+      course,
+      progSkill,
+      studyLang,
+      motivation,
+      yearGoal,
+      status: "Gözləyir"
+    };
   },
 
   openBulkEmailImportModal() {
@@ -2744,12 +2918,19 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     const badge = document.getElementById("bulkParsedCountBadge");
     if (badge) {
       badge.innerText = "Hələlik heç bir müraciət aşkar edilməyib";
-      badge.className = "text-[11px] font-bold text-teal-400";
+      badge.className = "text-[11px] font-bold text-slate-400";
     }
     const previewContainer = document.getElementById("bulkParsedPreviewContainer");
     if (previewContainer) previewContainer.classList.add("hidden");
     const commitBtn = document.getElementById("btnCommitBulkImport");
     if (commitBtn) commitBtn.disabled = true;
+
+    // Yadda saxlanılmış FormSubmit API açarını doldur
+    const apiKeyInput = document.getElementById("formSubmitApiKeyInput");
+    if (apiKeyInput) {
+      apiKeyInput.value = localStorage.getItem("wcu_formsubmit_api_key") || "";
+    }
+
     this._parsedBulkStudents = [];
     modal.classList.remove("hidden");
 
@@ -2758,6 +2939,23 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       this.syncFromCloud(false);
     } catch (e) {
       console.warn("openBulkEmailImportModal sync error:", e);
+    }
+  },
+
+  async pasteFromClipboard() {
+    try {
+      const text = await navigator.clipboard.readText();
+      const input = document.getElementById("bulkEmailRawInput");
+      if (input && text) {
+        input.value = text;
+        this.handleBulkEmailInputLive();
+        this.previewBulkEmailImport();
+        showToast("Mətn mübadilə buferindən (Clipboard) uğurla yapışdırıldı!", "success");
+      } else {
+        showToast("Mübadilə buferi boşdur.", "info");
+      }
+    } catch (err) {
+      showToast("Buferdən oxuma icazəsi verilmədi. Zəhmət olmasa xanaya Ctrl+V / Cmd+V edin.", "warning");
     }
   },
 
@@ -2806,20 +3004,23 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     if (list) {
       list.innerHTML = students.map((s, idx) => `
-        <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center justify-between gap-3 text-xs">
+        <div class="p-3 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-between gap-3 text-xs hover:border-teal-500/40 transition">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-8 h-8 rounded-lg bg-teal-950 border border-teal-800 flex items-center justify-center font-bold text-teal-300 shrink-0 text-xs">
               #${idx + 1}
             </div>
             <div class="min-w-0">
-              <div class="font-extrabold text-white truncate">${escapeHtml(s.fullName)}</div>
+              <div class="font-extrabold text-white truncate flex items-center gap-2">
+                <span>${escapeHtml(s.fullName)}</span>
+                <span class="text-[9px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-bold border border-amber-500/30">🟡 Gözləyir</span>
+              </div>
               <div class="text-[11px] text-teal-400 truncate">${escapeHtml(s.email)} • @${escapeHtml(s.username)}</div>
-              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(s.faculty)} - ${escapeHtml(s.major)}</div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(s.faculty)} - ${escapeHtml(s.major)} (${escapeHtml(s.course)})</div>
             </div>
           </div>
           <div class="text-right shrink-0">
             <span class="font-mono text-[11px] text-amber-300 bg-slate-900 px-2 py-0.5 rounded border border-amber-500/30 font-bold block">${escapeHtml(s.password)}</span>
-            <span class="text-[10px] text-emerald-400 mt-1 block">Təsdiqə Hazır</span>
+            <span class="text-[10px] text-amber-400 font-semibold mt-1 block">Sədr Təsdiqi Gözləyəcək</span>
           </div>
         </div>
       `).join("");
@@ -2835,7 +3036,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       return;
     }
 
-    const targetStatus = document.getElementById("bulkImportTargetStatus")?.value || "Təsdiqləndi";
+    const targetStatus = document.getElementById("bulkImportTargetStatus")?.value || "Gözləyir";
     const data = getClubData();
     data.members = data.members || [];
     data.applications = data.applications || [];
@@ -2893,19 +3094,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         yearGoal: s.yearGoal,
         dateApplied: new Date().toISOString().slice(0, 10),
         status: targetStatus,
-        adminNotes: "E-poçtdan Sədr tərəfindən toplu şəkildə idxal edildi."
+        adminNotes: "E-poçt / FormSubmit sistemindən Sədr tərəfindən idxal edildi."
       };
 
-      const existingMemIdx = data.members.findIndex(m => 
-        (m.username && m.username.toLowerCase() === s.username.toLowerCase()) ||
-        (m.email && m.email.toLowerCase() === s.email.toLowerCase())
-      );
-      if (existingMemIdx !== -1) {
-        data.members[existingMemIdx] = { ...data.members[existingMemIdx], ...newMember };
-      } else {
-        data.members.unshift(newMember);
-      }
-
+      // Müraciət qeydini yenilə və ya əlavə et
       const existingAppIdx = data.applications.findIndex(a => 
         (a.username && a.username.toLowerCase() === s.username.toLowerCase()) ||
         (a.email && a.email.toLowerCase() === s.email.toLowerCase())
@@ -2914,6 +3106,17 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         data.applications[existingAppIdx] = { ...data.applications[existingAppIdx], ...newApp };
       } else {
         data.applications.unshift(newApp);
+      }
+
+      // Əgər təsdiqlənibsə üzv hesabını da aktiv et, əks halda gözləmədə saxla
+      const existingMemIdx = data.members.findIndex(m => 
+        (m.username && m.username.toLowerCase() === s.username.toLowerCase()) ||
+        (m.email && m.email.toLowerCase() === s.email.toLowerCase())
+      );
+      if (existingMemIdx !== -1) {
+        data.members[existingMemIdx] = { ...data.members[existingMemIdx], ...newMember };
+      } else {
+        data.members.unshift(newMember);
       }
 
       if (window.ClubDatabase) {
@@ -2926,7 +3129,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     saveClubData(data);
 
-    // Dərhal bulud şlüzünə PUSH et ki, bütün PWA və digər cihazlara anında çatsın
+    // Dərhal bulud şlüzünə PUSH et
     if (typeof fetch === "function") {
       fetch("/api/sync", {
         method: "POST",
@@ -2945,6 +3148,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         body: JSON.stringify({
           action: "SYNC_PUSH",
           membersCount: data.members.length,
+          applicationsCount: data.applications.length,
           timestamp: Date.now()
         })
       }).catch(e => console.warn("[BulkImport] ntfy broadcast error:", e));
@@ -2952,13 +3156,175 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     this.renderApplicationsTable();
     this.renderMembersAccountsTable();
-    this.updateMetrics();
+    this.renderMetrics();
     if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
       MembersPortal.renderMembersDirectory();
     }
 
     document.getElementById("bulkEmailImportModal")?.classList.add("hidden");
-    showToast(`${importedCount} tələbə müraciəti və hesabı uğurla sayta əlavə edildi, təsdiqləndi və buluda sinxronlaşdırıldı!`, "success");
+    const statusNote = targetStatus === "Gözləyir" 
+      ? "«Gözləyir» statusu ilə Müraciətlər cədvəlinə əlavə edildi. İstədiyiniz tələbənin qarşısındakı «Təsdiq» düyməsinə basaraq qəbul edə bilərsiniz!" 
+      : "təsdiqləndi və saytda aktivləşdirildi!";
+    showToast(`${importedCount} tələbə müraciəti uğurla sayta daxil edildi və ${statusNote}`, "success");
+  },
+
+  // ==========================================
+  // FORMSUBMIT BULUDU İLƏ BİRBAŞA İNTEQRASİYA (DIRECT SUBMISSIONS API)
+  // ==========================================
+
+  async requestFormSubmitApiKey() {
+    const email = "suleyman.hacizade.232bioing@wcu.edu.az";
+    showToast("FormSubmit-dən API açarı tələb olunur...", "info");
+    try {
+      const res = await fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "FORMSUBMIT_REQUEST_KEY", email })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast("✓ API açarı FormSubmit tərəfindən " + email + " poçtunuza göndərildi! Gələn məktubdakı açarı daxil edin.", "success");
+      } else {
+        showToast(data.error || "Açar tələb edilərkən xəta baş verdi.", "error");
+      }
+    } catch (e) {
+      showToast("Server xətası: " + e.message, "error");
+    }
+  },
+
+  async fetchFromFormSubmitApi(manualKey) {
+    const keyInput = document.getElementById("formSubmitApiKeyInput");
+    const apiKey = (manualKey || (keyInput ? keyInput.value : "") || localStorage.getItem("wcu_formsubmit_api_key") || "").trim();
+
+    if (!apiKey) {
+      showToast("Zəhmət olmasa FormSubmit API Açarınızı (və ya tokeninizi) daxil edin.", "warning");
+      if (keyInput) keyInput.focus();
+      return;
+    }
+
+    localStorage.setItem("wcu_formsubmit_api_key", apiKey);
+    showToast("FormSubmit bulud arxivindən müraciətlər çəkilir...", "info");
+
+    try {
+      const res = await fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "FORMSUBMIT_SUBMISSIONS", apiKey })
+      });
+      const result = await res.json();
+
+      if (!result.success) {
+        showToast(result.error || "FormSubmit-dən məlumat alına bilmədi. Açarı yoxlayın.", "error");
+        return;
+      }
+
+      const submissions = result.submissions || [];
+      if (submissions.length === 0) {
+        showToast("FormSubmit arxivində heç bir müraciət tapılmadı.", "info");
+        return;
+      }
+
+      // Gələn arxiv obyektlərini tələbə müraciətinə çevir
+      const parsedStudents = submissions.map(sub => this._normalizeStudentObject(sub)).filter(s => s && (s.fullName || s.email));
+
+      if (parsedStudents.length === 0) {
+        showToast("Arxivdəki qeydlər təhlil edilə bilmədi.", "warning");
+        return;
+      }
+
+      // Xam mətn xanasına da JSON formatında doldur
+      const rawInput = document.getElementById("bulkEmailRawInput");
+      if (rawInput) rawInput.value = JSON.stringify(submissions, null, 2);
+
+      this._parsedBulkStudents = parsedStudents;
+      this.previewBulkEmailImport();
+      showToast(`✓ FormSubmit buludundan ${parsedStudents.length} tələbə müraciəti uğurla çəkildi!`, "success");
+    } catch (e) {
+      showToast("FormSubmit sinxronizasiya xətası: " + e.message, "error");
+    }
+  },
+
+  // ==========================================
+  // TAM EHTİYAT NÜXSƏSİ (JSON BACKUP & RESTORE)
+  // ==========================================
+
+  exportFullClubBackup() {
+    const data = getClubData();
+    const backupObj = {
+      app: "WCU Bioinformatics Club",
+      version: "1.6.9",
+      exportedAt: new Date().toISOString(),
+      membersCount: (data.members || []).length,
+      applicationsCount: (data.applications || []).length,
+      members: data.members || [],
+      applications: data.applications || [],
+      tasks: data.tasks || []
+    };
+
+    const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `wcu_bioinfo_club_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Klubun tam ehtiyat nüsxəsi (.json) kompyuterinizə endirildi!", "success");
+  },
+
+  importFullClubBackup(fileInputEl) {
+    const file = fileInputEl?.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const backupObj = JSON.parse(e.target.result);
+        if (!backupObj.members && !backupObj.applications) {
+          showToast("Yanlış fayl formatı! Klub ehtiyat nüsxəsi tapılmadı.", "error");
+          return;
+        }
+
+        const data = getClubData();
+        const incomingMembers = backupObj.members || [];
+        const incomingApps = backupObj.applications || [];
+
+        // Birləşdirmə (Merge): Mövcud üzvləri qorumaqla yeniləri əlavə et
+        incomingMembers.forEach(im => {
+          const idx = (data.members || []).findIndex(m => m.id === im.id || (m.username && m.username === im.username));
+          if (idx !== -1) {
+            data.members[idx] = { ...data.members[idx], ...im };
+          } else {
+            data.members.push(im);
+          }
+        });
+
+        incomingApps.forEach(ia => {
+          const idx = (data.applications || []).findIndex(a => a.id === ia.id || (a.email && a.email === ia.email));
+          if (idx !== -1) {
+            data.applications[idx] = { ...data.applications[idx], ...ia };
+          } else {
+            data.applications.push(ia);
+          }
+        });
+
+        if (backupObj.tasks && Array.isArray(backupObj.tasks)) {
+          data.tasks = backupObj.tasks;
+        }
+
+        saveClubData(data);
+        this.renderApplicationsTable();
+        this.renderMembersAccountsTable();
+        this.renderMetrics();
+        this.forcePushAllToCloud();
+
+        showToast(`✓ Ehtiyat nüsxəsi uğurla bərpa edildi: ${incomingMembers.length} üzv, ${incomingApps.length} müraciət!`, "success");
+      } catch (err) {
+        showToast("JSON faylı oxunarkən xəta: " + err.message, "error");
+      }
+    };
+    reader.readAsText(file);
   },
 
   // Bütün lokal verilənləri güclə buluda PUSH et (Veb <-> PWA eyniləşdirməsi)

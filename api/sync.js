@@ -17,7 +17,10 @@ function fetchNtfyMessages() {
             .map((line) => {
               try {
                 const item = JSON.parse(line);
-                return item.message ? JSON.parse(item.message) : null;
+                if (item.message && typeof item.message === "string" && item.message.trim().startsWith("{")) {
+                  return JSON.parse(item.message);
+                }
+                return null;
               } catch (e) {
                 return null;
               }
@@ -1231,6 +1234,55 @@ module.exports = async function handler(req, res) {
   // 3. GET Sorğusu - Bütün tələbə qeydiyyatlarını və statusu qaytar (Sədr Paneli üçün Canlı Sinxronizasiya)
   if (req.method === "GET") {
     const action = req.query && req.query.action ? req.query.action : "GET_ALL";
+
+    if (action === "FORMSUBMIT_REQUEST_KEY") {
+      const email = req.query.email || "suleyman.hacizade.232bioing@wcu.edu.az";
+      return new Promise((resolve) => {
+        https.get(`https://formsubmit.co/api/get-apikey/${encodeURIComponent(email)}`, (fsRes) => {
+          let data = "";
+          fsRes.on("data", c => data += c);
+          fsRes.on("end", () => {
+            try {
+              const parsed = JSON.parse(data);
+              res.status(200).json(parsed);
+              resolve();
+            } catch (e) {
+              res.status(500).json({ success: false, message: "Açar sorğusu göndərilə bilmədi." });
+              resolve();
+            }
+          });
+        }).on("error", (e) => {
+          res.status(500).json({ success: false, message: e.message });
+          resolve();
+        });
+      });
+    }
+
+    if (action === "FORMSUBMIT_SUBMISSIONS") {
+      const apiKey = req.query.key;
+      if (!apiKey) {
+        return res.status(400).json({ success: false, message: "FormSubmit API açarı tələb olunur." });
+      }
+      return new Promise((resolve) => {
+        https.get(`https://formsubmit.co/api/get-submissions/${encodeURIComponent(apiKey)}`, (fsRes) => {
+          let data = "";
+          fsRes.on("data", c => data += c);
+          fsRes.on("end", () => {
+            try {
+              const parsed = JSON.parse(data);
+              res.status(200).json(parsed);
+              resolve();
+            } catch (e) {
+              res.status(500).json({ success: false, message: "FormSubmit cavabı oxuna bilmədi." });
+              resolve();
+            }
+          });
+        }).on("error", (e) => {
+          res.status(500).json({ success: false, message: e.message });
+          resolve();
+        });
+      });
+    }
 
     try {
       const remoteMsgs = await fetchNtfyMessages();

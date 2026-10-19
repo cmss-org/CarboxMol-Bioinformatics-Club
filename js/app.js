@@ -2576,11 +2576,21 @@ function initApplicationForm() {
         console.warn("[Cloud Sync] Offline fallback aktivdir:", err);
       });
 
-      // Canlı bulud şininə dərhal yönləndir ki, Sədr panelinə avtomatik sinxron düşsün
+      // Canlı bulud şininə dərhal yönləndir ki, Sədr panelinə avtomatik sinxron düşsün (Yüngül JSON formatında)
+      const ntfyPayload = {
+        action: "REGISTER_STUDENT",
+        memberId: memberId,
+        username: rawUsername,
+        member: { ...newMember, photo: "" },
+        application: { ...newApp, photo: "" },
+        data: { fullName, email, faculty, major, course },
+        timestamp: Date.now()
+      };
+
       fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(registrationPayload)
+        body: JSON.stringify(ntfyPayload)
       }).catch((err) => {
         console.warn("[ntfy Bus] Göndərilmə gecikməsi:", err);
       });

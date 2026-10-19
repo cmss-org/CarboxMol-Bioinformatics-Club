@@ -1,6 +1,6 @@
 {
-  "version": "1.6.8",
-  "build": "20261019-1115",
-  "timestamp": 1792401300000,
-  "description": "WCU Bioinformatika Klubu v1.6.8 - Müəllim və Mentor Paneli, Sədr təsdiqi sistemi, kiber təhlükəsizlik RBAC nəzarəti və PWA tətbiq adının bütün cihazlarda 'Bioinformatics Club' olaraq yenilənməsi"
+  "version": "1.6.9",
+  "build": "20261019-1140",
+  "timestamp": 1792402800000,
+  "description": "WCU Bioinformatika Klubu v1.6.9 - Universal E-poçt İdxal Mühərriki, FormSubmit Bulud Arxiv API çəkmə sistemi, Gözləyir statusu filtr pill-ləri, təsdiq/imtina idarəetməsi və JSON ehtiyat nüsxəsi"
 }
