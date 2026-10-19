@@ -112,10 +112,19 @@ const MembersPortal = {
           mem.photo = compressedDataUrl;
         }
         active.photo = compressedDataUrl;
+
+        // Müraciətlər cədvəlində də fotonu dərhal yenilə ki, Sədr panelində də görünsün
+        data.applications = data.applications || [];
+        const app = data.applications.find(a => (active.id && a.memberId === active.id) || (active.username && a.username && a.username.toLowerCase() === active.username.toLowerCase()));
+        if (app) {
+          app.photo = compressedDataUrl;
+        }
+
         saveClubData(data);
         localStorage.setItem("wcu_active_member", JSON.stringify(active));
         if (window.ClubDatabase) {
           window.ClubDatabase.provisionMember(active);
+          if (app) window.ClubDatabase.provisionMember(app);
         }
 
         MembersPortal.renderMemberDashboard();
@@ -128,6 +137,21 @@ const MembersPortal = {
             username: active.username,
             photo: compressedDataUrl
           });
+        }
+
+        // Bulud bazasına da dərhal göndər
+        if (typeof fetch === "function") {
+          fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "MEMBER_PHOTO_UPDATED",
+              memberId: active.id,
+              username: active.username,
+              photo: compressedDataUrl,
+              timestamp: Date.now()
+            })
+          }).catch(err => console.warn("[PhotoSync] Cloud error:", err));
         }
       };
       img.src = rawData;
@@ -148,10 +172,18 @@ const MembersPortal = {
       delete mem.photo;
     }
     delete active.photo;
+
+    data.applications = data.applications || [];
+    const app = data.applications.find(a => (active.id && a.memberId === active.id) || (active.username && a.username && a.username.toLowerCase() === active.username.toLowerCase()));
+    if (app) {
+      delete app.photo;
+    }
+
     saveClubData(data);
     localStorage.setItem("wcu_active_member", JSON.stringify(active));
     if (window.ClubDatabase) {
       window.ClubDatabase.provisionMember(active);
+      if (app) window.ClubDatabase.provisionMember(app);
     }
 
     this.renderMemberDashboard();
@@ -162,8 +194,22 @@ const MembersPortal = {
       window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
         memberId: active.id,
         username: active.username,
-        photo: null
+        photo: ""
       });
+    }
+
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "MEMBER_PHOTO_UPDATED",
+          memberId: active.id,
+          username: active.username,
+          photo: "",
+          timestamp: Date.now()
+        })
+      }).catch(err => console.warn("[PhotoSync] Cloud error:", err));
     }
   },
 

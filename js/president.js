@@ -1986,6 +1986,14 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           const compressed = canvas.toDataURL("image/jpeg", 0.82);
 
           member.photo = compressed;
+
+          // Müraciətlər cədvəlində də fotonu dərhal yenilə
+          data.applications = data.applications || [];
+          const app = data.applications.find(a => (member.id && a.memberId === member.id) || (member.username && a.username && a.username.toLowerCase() === member.username.toLowerCase()));
+          if (app) {
+            app.photo = compressed;
+          }
+
           saveClubData(data);
 
           // If current logged-in member is this user, update localStorage too
@@ -1995,7 +2003,13 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             localStorage.setItem("wcu_active_member", JSON.stringify(active));
           }
 
+          if (window.ClubDatabase) {
+            window.ClubDatabase.provisionMember(member);
+            if (app) window.ClubDatabase.provisionMember(app);
+          }
+
           PresidentPortal.renderMembersAccountsTable();
+          PresidentPortal.renderApplicationsTable();
           if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
             MembersPortal.renderMembersDirectory();
           }
@@ -2008,6 +2022,20 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
               photo: compressed
             });
           }
+
+          if (typeof fetch === "function") {
+            fetch("/api/sync", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "MEMBER_PHOTO_UPDATED",
+                memberId: member.id,
+                username: member.username,
+                photo: compressed,
+                timestamp: Date.now()
+              })
+            }).catch(e => console.warn("[PresidentPortal] Photo sync error:", e));
+          }
         };
         img.src = loadEvt.target.result;
       };
@@ -2019,13 +2047,27 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       const confirmRemove = confirm(`"${member.fullName}" üçün mövcud şəkli silmək istəyirsiniz?\n(Ləğv etsəniz, yeni şəkil seçmək üçün pəncərə açılacaq)`);
       if (confirmRemove) {
         delete member.photo;
+
+        data.applications = data.applications || [];
+        const app = data.applications.find(a => (member.id && a.memberId === member.id) || (member.username && a.username && a.username.toLowerCase() === member.username.toLowerCase()));
+        if (app) {
+          delete app.photo;
+        }
+
         saveClubData(data);
         const active = typeof getActiveMember === "function" ? getActiveMember() : null;
         if (active && (active.id === member.id || active.username === member.username)) {
           delete active.photo;
           localStorage.setItem("wcu_active_member", JSON.stringify(active));
         }
+
+        if (window.ClubDatabase) {
+          window.ClubDatabase.provisionMember(member);
+          if (app) window.ClubDatabase.provisionMember(app);
+        }
+
         PresidentPortal.renderMembersAccountsTable();
+        PresidentPortal.renderApplicationsTable();
         if (window.MembersPortal && typeof MembersPortal.renderMembersDirectory === "function") {
           MembersPortal.renderMembersDirectory();
         }
@@ -2034,8 +2076,21 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
             memberId: member.id,
             username: member.username,
-            photo: null
+            photo: ""
           });
+        }
+        if (typeof fetch === "function") {
+          fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "MEMBER_PHOTO_UPDATED",
+              memberId: member.id,
+              username: member.username,
+              photo: "",
+              timestamp: Date.now()
+            })
+          }).catch(e => console.warn("[PresidentPortal] Photo sync error:", e));
         }
         document.body.removeChild(input);
         return;
@@ -2413,8 +2468,14 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   data.members.unshift(serverMem);
                   updatedCount++;
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverMem);
-                } else if (serverMem.password && !data.members[idx].password) {
-                  data.members[idx].password = serverMem.password;
+                } else {
+                  if (serverMem.password && !data.members[idx].password) {
+                    data.members[idx].password = serverMem.password;
+                  }
+                  if (serverMem.photo && !data.members[idx].photo) {
+                    data.members[idx].photo = serverMem.photo;
+                    updatedCount++;
+                  }
                 }
               });
             }
@@ -2437,6 +2498,11 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   updatedCount++;
                   newIncomingNames.push(serverApp.fullName);
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
+                } else {
+                  if (serverApp.photo && !data.applications[idx].photo) {
+                    data.applications[idx].photo = serverApp.photo;
+                    updatedCount++;
+                  }
                 }
               });
             }
@@ -2550,30 +2616,40 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   targetApp.status = payload.status;
                   updatedCount++;
                 }
+              } else if (payload && payload.action === "MEMBER_PHOTO_UPDATED") {
+                const { memberId, username, photo } = payload;
+                if (memberId || username) {
+                  const m = data.members.find(m => (memberId && m.id === memberId) || (username && m.username && m.username.toLowerCase() === username.toLowerCase()));
+                  if (m) { m.photo = photo || ""; updatedCount++; }
+                  const a = data.applications.find(a => (memberId && a.memberId === memberId) || (username && a.username && a.username.toLowerCase() === username.toLowerCase()));
+                  if (a) { a.photo = photo || ""; updatedCount++; }
+                }
               } else if (payload && (payload.action === "UPDATE_MEMBER_DOSSIER" || payload.action === "MEMBER_PROFILE_UPDATED")) {
                 const updatedApp = payload.application;
                 const updatedMem = payload.member;
                 if (updatedApp && updatedApp.id && !isMockOrTest(updatedApp)) {
                   const aIdx = data.applications.findIndex(a => a.id === updatedApp.id || (a.username && updatedApp.username && a.username.toLowerCase() === updatedApp.username.toLowerCase()));
+                  const preservedAppPhoto = updatedApp.photo || (aIdx !== -1 ? data.applications[aIdx].photo : "") || "";
                   if (aIdx !== -1) {
-                    data.applications[aIdx] = { ...data.applications[aIdx], ...updatedApp };
+                    data.applications[aIdx] = { ...data.applications[aIdx], ...updatedApp, photo: preservedAppPhoto };
                     updatedCount++;
                   } else {
-                    data.applications.unshift(updatedApp);
+                    data.applications.unshift({ ...updatedApp, photo: preservedAppPhoto });
                     updatedCount++;
                   }
-                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedApp);
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.applications[aIdx !== -1 ? aIdx : 0]);
                 }
                 if (updatedMem && updatedMem.username && !isMockOrTest(updatedMem)) {
                   const mIdx = data.members.findIndex(m => m.id === updatedMem.id || (m.username && updatedMem.username && m.username.toLowerCase() === updatedMem.username.toLowerCase()));
+                  const preservedMemPhoto = updatedMem.photo || (mIdx !== -1 ? data.members[mIdx].photo : "") || "";
                   if (mIdx !== -1) {
-                    data.members[mIdx] = { ...data.members[mIdx], ...updatedMem };
+                    data.members[mIdx] = { ...data.members[mIdx], ...updatedMem, photo: preservedMemPhoto };
                     updatedCount++;
                   } else {
-                    data.members.unshift(updatedMem);
+                    data.members.unshift({ ...updatedMem, photo: preservedMemPhoto });
                     updatedCount++;
                   }
-                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(updatedMem);
+                  if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[mIdx !== -1 ? mIdx : 0]);
                 }
               } else if (payload && (payload.action === "TASK_CREATED" || payload.action === "TASK_UPDATED")) {
                 if (payload.task && payload.task.id) {
@@ -3047,54 +3123,66 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       const memberId = "mem-" + (Date.now() + idx);
       const appId = "app-" + (Date.now() + idx);
 
+      // Şəkillərin heç vaxt silinməməsi üçün mövcud şəkli qoru
+      const existingMem = data.members.find(m => 
+        (m.username && m.username.toLowerCase() === s.username.toLowerCase()) ||
+        (m.email && m.email.toLowerCase() === s.email.toLowerCase())
+      );
+      const existingApp = data.applications.find(a => 
+        (a.username && a.username.toLowerCase() === s.username.toLowerCase()) ||
+        (a.email && a.email.toLowerCase() === s.email.toLowerCase())
+      );
+      const preservedPhoto = (existingMem && existingMem.photo) || (existingApp && existingApp.photo) || s.photo || "";
+
       const newMember = {
-        id: memberId,
+        id: (existingMem && existingMem.id) || memberId,
         fullName: s.fullName,
         email: s.email,
         phone: s.phone,
         username: s.username,
         password: s.password,
-        role: "Klub Üzvü",
-        university: s.university || "Qərbi Kaspi Universiteti (WCU)",
-        faculty: s.faculty,
-        major: s.major,
-        course: s.course,
-        joinDate: new Date().toLocaleDateString('az-AZ'),
-        registeredAt: new Date().toISOString().slice(0, 10),
-        status: targetStatus === "Təsdiqləndi" ? "Aktiv" : "Gözləyir",
-        photo: "",
-        skills: ["Python", "Bioinformatika"],
-        motivation: s.motivation,
-        yearGoal: s.yearGoal,
-        researchTracks: ["Genom Analizi"],
-        customTasks: [],
-        notes: []
+        role: (existingMem && existingMem.role) || "Klub Üzvü",
+        university: s.university || (existingMem && existingMem.university) || "Qərbi Kaspi Universiteti (WCU)",
+        faculty: s.faculty || (existingMem && existingMem.faculty),
+        major: s.major || (existingMem && existingMem.major),
+        course: s.course || (existingMem && existingMem.course),
+        joinDate: (existingMem && existingMem.joinDate) || new Date().toLocaleDateString('az-AZ'),
+        registeredAt: (existingMem && existingMem.registeredAt) || new Date().toISOString().slice(0, 10),
+        status: targetStatus === "Təsdiqləndi" ? "Aktiv" : ((existingMem && existingMem.status) || "Gözləyir"),
+        photo: preservedPhoto,
+        skills: (existingMem && existingMem.skills && existingMem.skills.length > 0) ? existingMem.skills : ["Python", "Bioinformatika"],
+        motivation: s.motivation || (existingMem && existingMem.motivation),
+        yearGoal: s.yearGoal || (existingMem && existingMem.yearGoal),
+        researchTracks: (existingMem && existingMem.researchTracks && existingMem.researchTracks.length > 0) ? existingMem.researchTracks : ["Genom Analizi"],
+        customTasks: (existingMem && existingMem.customTasks) || [],
+        notes: (existingMem && existingMem.notes) || []
       };
 
       const newApp = {
-        id: appId,
-        memberId,
+        id: (existingApp && existingApp.id) || appId,
+        memberId: (existingMem && existingMem.id) || memberId,
         fullName: s.fullName,
         email: s.email,
         phone: s.phone,
         username: s.username,
         password: s.password,
-        university: s.university || "Qərbi Kaspi Universiteti (WCU)",
-        faculty: s.faculty,
-        major: s.major,
-        course: s.course,
-        studyLang: s.studyLang,
-        programmingSkill: s.progSkill,
-        tools: ["Python", "Biopython"],
-        bioTools: ["NCBI", "UniProt"],
-        researchTracks: ["Genom Analizi"],
-        roleInterest: "Aktiv Klub Üzvü",
-        weeklyTime: "Həftədə 4–6 saat",
-        motivation: s.motivation,
-        yearGoal: s.yearGoal,
-        dateApplied: new Date().toISOString().slice(0, 10),
+        university: s.university || (existingApp && existingApp.university) || "Qərbi Kaspi Universiteti (WCU)",
+        faculty: s.faculty || (existingApp && existingApp.faculty),
+        major: s.major || (existingApp && existingApp.major),
+        course: s.course || (existingApp && existingApp.course),
+        studyLang: s.studyLang || (existingApp && existingApp.studyLang),
+        programmingSkill: s.progSkill || (existingApp && existingApp.programmingSkill),
+        tools: (existingApp && existingApp.tools) || ["Python", "Biopython"],
+        bioTools: (existingApp && existingApp.bioTools) || ["NCBI", "UniProt"],
+        researchTracks: (existingApp && existingApp.researchTracks) || ["Genom Analizi"],
+        roleInterest: (existingApp && existingApp.roleInterest) || "Aktiv Klub Üzvü",
+        weeklyTime: (existingApp && existingApp.weeklyTime) || "Həftədə 4–6 saat",
+        motivation: s.motivation || (existingApp && existingApp.motivation),
+        yearGoal: s.yearGoal || (existingApp && existingApp.yearGoal),
+        dateApplied: (existingApp && existingApp.dateApplied) || new Date().toISOString().slice(0, 10),
         status: targetStatus,
-        adminNotes: "E-poçt / FormSubmit sistemindən Sədr tərəfindən idxal edildi."
+        adminNotes: (existingApp && existingApp.adminNotes) || "E-poçt / FormSubmit sistemindən Sədr tərəfindən idxal edildi.",
+        photo: preservedPhoto
       };
 
       // Müraciət qeydini yenilə və ya əlavə et
@@ -3103,7 +3191,12 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         (a.email && a.email.toLowerCase() === s.email.toLowerCase())
       );
       if (existingAppIdx !== -1) {
-        data.applications[existingAppIdx] = { ...data.applications[existingAppIdx], ...newApp };
+        const prevApp = data.applications[existingAppIdx];
+        data.applications[existingAppIdx] = { 
+          ...prevApp, 
+          ...newApp, 
+          photo: newApp.photo || prevApp.photo || "" 
+        };
       } else {
         data.applications.unshift(newApp);
       }
@@ -3114,14 +3207,19 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         (m.email && m.email.toLowerCase() === s.email.toLowerCase())
       );
       if (existingMemIdx !== -1) {
-        data.members[existingMemIdx] = { ...data.members[existingMemIdx], ...newMember };
+        const prevMem = data.members[existingMemIdx];
+        data.members[existingMemIdx] = { 
+          ...prevMem, 
+          ...newMember, 
+          photo: newMember.photo || prevMem.photo || "" 
+        };
       } else {
         data.members.unshift(newMember);
       }
 
       if (window.ClubDatabase) {
-        window.ClubDatabase.provisionMember(newMember);
-        window.ClubDatabase.provisionMember(newApp);
+        window.ClubDatabase.provisionMember(data.members[existingMemIdx !== -1 ? existingMemIdx : 0]);
+        window.ClubDatabase.provisionMember(data.applications[existingAppIdx !== -1 ? existingAppIdx : 0]);
       }
 
       importedCount++;

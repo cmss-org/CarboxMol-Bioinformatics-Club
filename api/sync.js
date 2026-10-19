@@ -1338,24 +1338,34 @@ module.exports = async function handler(req, res) {
               hasRemoteUpdates = true;
             }
           }
+        } else if (msg.action === "MEMBER_PHOTO_UPDATED") {
+          const { memberId, username, photo } = msg;
+          if (memberId || username) {
+            const m = syncStore.members.find(m => (memberId && m.id === memberId) || (username && m.username && m.username.toLowerCase() === username.toLowerCase()));
+            if (m) { m.photo = photo || ""; hasRemoteUpdates = true; }
+            const a = syncStore.applications.find(a => (memberId && a.memberId === memberId) || (username && a.username && a.username.toLowerCase() === username.toLowerCase()));
+            if (a) { a.photo = photo || ""; hasRemoteUpdates = true; }
+          }
         } else if (msg.action === "UPDATE_MEMBER_DOSSIER" || msg.action === "MEMBER_PROFILE_UPDATED") {
           if (msg.application && msg.application.id) {
             const aIdx = syncStore.applications.findIndex(a => a.id === msg.application.id || (a.username && msg.application.username && a.username.toLowerCase() === msg.application.username.toLowerCase()));
+            const preservedPhoto = msg.application.photo || (aIdx !== -1 ? syncStore.applications[aIdx].photo : "") || "";
             if (aIdx !== -1) {
-              syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...msg.application };
+              syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...msg.application, photo: preservedPhoto };
               hasRemoteUpdates = true;
             } else {
-              syncStore.applications.unshift(msg.application);
+              syncStore.applications.unshift({ ...msg.application, photo: preservedPhoto });
               hasRemoteUpdates = true;
             }
           }
           if (msg.member && msg.member.username) {
             const mIdx = syncStore.members.findIndex(m => m.id === msg.member.id || (m.username && msg.member.username && m.username.toLowerCase() === msg.member.username.toLowerCase()));
+            const preservedPhoto = msg.member.photo || (mIdx !== -1 ? syncStore.members[mIdx].photo : "") || "";
             if (mIdx !== -1) {
-              syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...msg.member };
+              syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...msg.member, photo: preservedPhoto };
               hasRemoteUpdates = true;
             } else {
-              syncStore.members.unshift(msg.member);
+              syncStore.members.unshift({ ...msg.member, photo: preservedPhoto });
               hasRemoteUpdates = true;
             }
           }
@@ -1526,10 +1536,12 @@ module.exports = async function handler(req, res) {
           const idx = syncStore.members.findIndex(
             m => m.id === studentMember.id || (m.username && m.username.toLowerCase() === studentMember.username.toLowerCase())
           );
+          const existingMem = idx !== -1 ? syncStore.members[idx] : null;
+          const preservedPhoto = studentMember.photo || (existingMem ? existingMem.photo : "") || "";
           if (idx === -1) {
-            syncStore.members.unshift(studentMember);
+            syncStore.members.unshift({ ...studentMember, photo: preservedPhoto });
           } else {
-            syncStore.members[idx] = { ...syncStore.members[idx], ...studentMember };
+            syncStore.members[idx] = { ...syncStore.members[idx], ...studentMember, photo: preservedPhoto };
           }
           updated = true;
         }
@@ -1545,10 +1557,12 @@ module.exports = async function handler(req, res) {
           const appIdx = syncStore.applications.findIndex(
             a => a.id === studentApp.id || (a.username && a.username.toLowerCase() === (studentApp.username || "").toLowerCase())
           );
+          const existingApp = appIdx !== -1 ? syncStore.applications[appIdx] : null;
+          const preservedAppPhoto = studentApp.photo || (existingApp ? existingApp.photo : "") || "";
           if (appIdx === -1) {
-            syncStore.applications.unshift(studentApp);
+            syncStore.applications.unshift({ ...studentApp, photo: preservedAppPhoto });
           } else {
-            syncStore.applications[appIdx] = { ...syncStore.applications[appIdx], ...studentApp };
+            syncStore.applications[appIdx] = { ...syncStore.applications[appIdx], ...studentApp, photo: preservedAppPhoto };
           }
           updated = true;
         }
@@ -1562,11 +1576,13 @@ module.exports = async function handler(req, res) {
             const existingIdx = syncStore.members.findIndex(
               m => m.id === incomingMem.id || (m.username && m.username.toLowerCase() === incomingMem.username.toLowerCase())
             );
+            const existingMem = existingIdx !== -1 ? syncStore.members[existingIdx] : null;
+            const preservedPhoto = incomingMem.photo || (existingMem ? existingMem.photo : "") || "";
             if (existingIdx === -1) {
-              syncStore.members.unshift(incomingMem);
+              syncStore.members.unshift({ ...incomingMem, photo: preservedPhoto });
               updated = true;
             } else {
-              syncStore.members[existingIdx] = { ...syncStore.members[existingIdx], ...incomingMem };
+              syncStore.members[existingIdx] = { ...syncStore.members[existingIdx], ...incomingMem, photo: preservedPhoto };
               updated = true;
             }
           });
@@ -1578,11 +1594,13 @@ module.exports = async function handler(req, res) {
             const existingIdx = syncStore.applications.findIndex(
               a => a.id === incomingApp.id || (a.username && incomingApp.username && a.username.toLowerCase() === incomingApp.username.toLowerCase())
             );
+            const existingApp = existingIdx !== -1 ? syncStore.applications[existingIdx] : null;
+            const preservedAppPhoto = incomingApp.photo || (existingApp ? existingApp.photo : "") || "";
             if (existingIdx === -1) {
-              syncStore.applications.unshift(incomingApp);
+              syncStore.applications.unshift({ ...incomingApp, photo: preservedAppPhoto });
               updated = true;
             } else {
-              syncStore.applications[existingIdx] = { ...syncStore.applications[existingIdx], ...incomingApp };
+              syncStore.applications[existingIdx] = { ...syncStore.applications[existingIdx], ...incomingApp, photo: preservedAppPhoto };
               updated = true;
             }
           });
@@ -1595,11 +1613,13 @@ module.exports = async function handler(req, res) {
           const mIdx = syncStore.members.findIndex(
             m => m.id === member.id || (m.username && m.username.toLowerCase() === member.username.toLowerCase())
           );
+          const existingMem = mIdx !== -1 ? syncStore.members[mIdx] : null;
+          const preservedPhoto = member.photo || (existingMem ? existingMem.photo : "") || "";
           if (mIdx !== -1) {
-            syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...member };
+            syncStore.members[mIdx] = { ...syncStore.members[mIdx], ...member, photo: preservedPhoto };
             updated = true;
           } else {
-            syncStore.members.unshift(member);
+            syncStore.members.unshift({ ...member, photo: preservedPhoto });
             updated = true;
           }
         }
@@ -1607,13 +1627,28 @@ module.exports = async function handler(req, res) {
           const aIdx = syncStore.applications.findIndex(
             a => a.id === application.id || (a.username && application.username && a.username.toLowerCase() === application.username.toLowerCase())
           );
+          const existingApp = aIdx !== -1 ? syncStore.applications[aIdx] : null;
+          const preservedAppPhoto = application.photo || (existingApp ? existingApp.photo : "") || "";
           if (aIdx !== -1) {
-            syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...application };
+            syncStore.applications[aIdx] = { ...syncStore.applications[aIdx], ...application, photo: preservedAppPhoto };
             updated = true;
           } else {
-            syncStore.applications.unshift(application);
+            syncStore.applications.unshift({ ...application, photo: preservedAppPhoto });
             updated = true;
           }
+        }
+      }
+
+      // C.1) Fərdi Profil Şəklinin Yenilənməsi
+      if (action === "MEMBER_PHOTO_UPDATED") {
+        const { memberId, username, photo } = body;
+        if (memberId || username) {
+          syncStore.members = syncStore.members || [];
+          syncStore.applications = syncStore.applications || [];
+          const m = syncStore.members.find(m => (memberId && m.id === memberId) || (username && m.username && m.username.toLowerCase() === username.toLowerCase()));
+          if (m) { m.photo = photo || ""; updated = true; }
+          const a = syncStore.applications.find(a => (memberId && a.memberId === memberId) || (username && a.username && a.username.toLowerCase() === username.toLowerCase()));
+          if (a) { a.photo = photo || ""; updated = true; }
         }
       }
 

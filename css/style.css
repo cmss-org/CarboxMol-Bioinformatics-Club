@@ -319,6 +319,15 @@ main, section, header, nav, footer {
   max-width: 100% !important;
 }
 
+/* Compact PWA Install Button */
+#pwaInstallBtn {
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-height: 32px;
+}
+
 /* PWA Standalone Mode on iOS / Android */
 @media (display-mode: standalone) {
   nav.glass-nav {

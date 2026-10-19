@@ -1856,6 +1856,9 @@ function getClubData() {
         if (app.photo && !parsed.members[memIdx].photo) {
           parsed.members[memIdx].photo = app.photo;
           hasStorageUpdates = true;
+        } else if (parsed.members[memIdx].photo && !app.photo) {
+          app.photo = parsed.members[memIdx].photo;
+          hasStorageUpdates = true;
         }
         if (app.motivation && !parsed.members[memIdx].motivation) {
           parsed.members[memIdx].motivation = app.motivation;

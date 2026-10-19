@@ -1,6 +1,6 @@
 {
-  "version": "1.6.9",
-  "build": "20261019-1140",
-  "timestamp": 1792402800000,
-  "description": "WCU Bioinformatika Klubu v1.6.9 - Universal E-poçt İdxal Mühərriki, FormSubmit Bulud Arxiv API çəkmə sistemi, Gözləyir statusu filtr pill-ləri, təsdiq/imtina idarəetməsi və JSON ehtiyat nüsxəsi"
+  "version": "1.7.0",
+  "build": "20261019-1200",
+  "timestamp": 1792404000000,
+  "description": "WCU Bioinformatika Klubu v1.7.0 - Kompakt və responsiv PWA Yüklə düyməsi, toqquşmayan naviqasiya zolağı, profil şəkillərinin avtomatik qorunması və sinxronizasiyası"
 }

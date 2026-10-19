@@ -138,19 +138,44 @@ class ClubDatabaseEngine {
         let updated = false;
 
         dbMembers.forEach((dbMem) => {
-          const exists = (localData.members || []).some(
+          const localMem = (localData.members || []).find(
             (m) => m.id === dbMem.id || (m.username && m.username.toLowerCase() === (dbMem.username || "").toLowerCase())
           );
-          if (!exists) {
+          if (!localMem) {
             localData.members.unshift(dbMem);
             updated = true;
+          } else {
+            if (dbMem.photo && !localMem.photo) {
+              localMem.photo = dbMem.photo;
+              updated = true;
+            }
           }
         });
 
-        if (updated && typeof saveClubData === "function") {
-          saveClubData(localData);
-          console.log("[ClubDatabase] İtmiş üzvlər IndexedDB bazasından uğurla bərpa edildi.");
-        }
+        // Həmçinin müraciətlər cədvəlini də yoxla və fotoları bərpa et
+        const getAllAppsRequest = appStore.getAll();
+        getAllAppsRequest.onsuccess = () => {
+          const dbApps = getAllAppsRequest.result || [];
+          dbApps.forEach((dbApp) => {
+            const localApp = (localData.applications || []).find(
+              (a) => a.id === dbApp.id || (a.username && a.username.toLowerCase() === (dbApp.username || "").toLowerCase())
+            );
+            if (!localApp) {
+              localData.applications.unshift(dbApp);
+              updated = true;
+            } else {
+              if (dbApp.photo && !localApp.photo) {
+                localApp.photo = dbApp.photo;
+                updated = true;
+              }
+            }
+          });
+
+          if (updated && typeof saveClubData === "function") {
+            saveClubData(localData);
+            console.log("[ClubDatabase] İtmiş üzvlər və profil şəkilləri IndexedDB bazasından uğurla bərpa edildi.");
+          }
+        };
       };
     } catch (err) {
       console.warn("[ClubDatabase] Sinxronizasiya bildirişi:", err);
@@ -161,12 +186,17 @@ class ClubDatabaseEngine {
   async provisionMember(member) {
     if (!member || !member.id) return;
 
-    // 1. IndexedDB-də saxla
+    // 1. IndexedDB-də saxla (şəkilin silinməməsini zəmanətə al)
     if (this.db) {
       try {
         const tx = this.db.transaction(["members"], "readwrite");
         const store = tx.objectStore("members");
-        store.put(member);
+        const getReq = store.get(member.id);
+        getReq.onsuccess = () => {
+          const existing = getReq.result;
+          const photoToSave = member.photo || (existing ? existing.photo : "") || "";
+          store.put({ ...member, photo: photoToSave });
+        };
       } catch (e) {
         console.warn("[ClubDatabase] provisionMember IndexedDB xətası:", e);
       }
