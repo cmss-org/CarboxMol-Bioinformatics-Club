@@ -2805,11 +2805,18 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
   _normalizeStudentObject(obj) {
     if (!obj || typeof obj !== "object") return null;
+
+    // FormSubmit submission obyektləri "form_data" daxilində olur
+    const rawData = (obj.form_data && typeof obj.form_data === "object") ? { ...obj, ...obj.form_data } : obj;
+    const submittedDate = (obj.submitted_at && obj.submitted_at.date) 
+      ? obj.submitted_at.date.slice(0, 10) 
+      : (obj.date || new Date().toISOString().slice(0, 10));
+
     const findVal = (patterns) => {
       for (const p of patterns) {
-        for (const k of Object.keys(obj)) {
-          if (p.test(k) && obj[k] !== undefined && String(obj[k]).trim() !== "") {
-            return String(obj[k]).trim();
+        for (const k of Object.keys(rawData)) {
+          if (p.test(k) && rawData[k] !== undefined && String(rawData[k]).trim() !== "") {
+            return String(rawData[k]).trim();
           }
         }
       }
@@ -2828,9 +2835,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     let studyLang = findVal([/t[eə]dris\s*dili/i, /dil/i, /^language$/i, /^lang$/i]);
     let motivation = findVal([/motivasiya/i, /m[eə]qs[eə]d/i, /^motivation$/i, /^message$/i]);
     let yearGoal = findVal([/1\s*illik/i, /h[eə]d[eə]f/i, /^goal$/i]);
+    let photo = findVal([/photo/i, /avatar/i, /[sş][eə]kil/i]);
 
     return this._buildStudentResult({
-      fullName, email, phone, username, password, university, facAndMajor, major, progSkill, studyLang, motivation, yearGoal
+      fullName, email, phone, username, password, university, facAndMajor, major, progSkill, studyLang, motivation, yearGoal, photo, submittedDate
     });
   },
 
@@ -2982,6 +2990,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       studyLang,
       motivation,
       yearGoal,
+      dateApplied: d.submittedDate || new Date().toISOString().slice(0, 10),
+      photo: d.photo || "",
       status: "Gözləyir"
     };
   },
@@ -3292,27 +3302,46 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
   async fetchFromFormSubmitApi(manualKey) {
     const keyInput = document.getElementById("formSubmitApiKeyInput");
-    const apiKey = (manualKey || (keyInput ? keyInput.value : "") || localStorage.getItem("wcu_formsubmit_api_key") || "").trim();
+    const defaultKey = "fbef3c3e5ab53c64b0e0f64b6c56185c97a4d5954882c2383df82583d572bc65";
+    const apiKey = (manualKey || (keyInput ? keyInput.value : "") || localStorage.getItem("wcu_formsubmit_api_key") || defaultKey).trim();
 
-    if (!apiKey) {
-      showToast("Zəhmət olmasa FormSubmit API Açarınızı (və ya tokeninizi) daxil edin.", "warning");
-      if (keyInput) keyInput.focus();
-      return;
+    if (keyInput && !keyInput.value) {
+      keyInput.value = apiKey;
     }
-
     localStorage.setItem("wcu_formsubmit_api_key", apiKey);
     showToast("FormSubmit bulud arxivindən müraciətlər çəkilir...", "info");
 
     try {
-      const res = await fetch("/api/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "FORMSUBMIT_SUBMISSIONS", apiKey })
-      });
-      const result = await res.json();
+      let result = null;
 
-      if (!result.success) {
-        showToast(result.error || "FormSubmit-dən məlumat alına bilmədi. Açarı yoxlayın.", "error");
+      // 1. Edge Serverless Gateway (/api/sync) vasitəsilə sorğu
+      try {
+        const res = await fetch("/api/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "FORMSUBMIT_SUBMISSIONS", apiKey })
+        });
+        if (res.ok) {
+          result = await res.json();
+        }
+      } catch (errGateway) {
+        console.warn("Gateway error, trying direct fetch:", errGateway);
+      }
+
+      // 2. Birbaşa FormSubmit API sorğusu (Əgər şlüzdən cavab gəlməzsə fallback)
+      if (!result || !result.success || !Array.isArray(result.submissions)) {
+        try {
+          const directRes = await fetch(`https://formsubmit.co/api/get-submissions/${encodeURIComponent(apiKey)}`);
+          if (directRes.ok) {
+            result = await directRes.json();
+          }
+        } catch (errDirect) {
+          console.warn("Direct FormSubmit fetch notice:", errDirect);
+        }
+      }
+
+      if (!result || !result.success) {
+        showToast(result?.error || result?.message || "FormSubmit-dən məlumat alına bilmədi. Açarı yoxlayın.", "error");
         return;
       }
 

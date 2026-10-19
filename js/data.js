@@ -57,11 +57,11 @@ const INITIAL_DATA = {
       title: "Klubun Böyük Açılış Tədbiri və Info-Session",
       category: "Açıq Tədbir",
       date: "20 Oktyabr 2026",
-      time: "15:00 - 16:30",
+      time: "10:00 - 13:00",
       location: "WCU Əsas Korpus, Konfrans Zalı",
       badge: "Tezliklə",
       description: "Klubun təqdimatı, 1 illik fəaliyyət planının elanı, tələbə qeydiyyatı və 'Bioinformatika: Gələcəyin Peşəsi' mövzusunda çıxış.",
-      speaker: "Klub Sədri & Qonaq Professor",
+      speaker: "Klub Sədri (Süleyman Hacızadə) & Qonaq Professor",
       status: "upcoming"
     },
     {
@@ -1443,6 +1443,616 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "status": "Təsdiqləndi",
       "adminNotes": "Rəsmi təsdiqlənmiş klub üzvü."
     }
+,
+    {
+      "id": "app-banugurbanzade",
+      "memberId": "mem-banugurbanzade",
+      "fullName": "Banu Qurbanzadə (Emin)",
+      "email": "banugurbanzade@gmail.com",
+      "phone": "+994503381571",
+      "username": "banugurbanzade",
+      "password": "623510100Bb!",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "IT )",
+      "course": "Bakalavr (I kurs",
+      "studyLang": "Rus bölməsi | GPA: 100",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Mənim üçün maraqlı və faydalı olacağını düşünürəm",
+      "yearGoal": "Proqramlarla işləmək bacarığı",
+      "dateApplied": "2026-10-19",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-fatimirzz",
+      "memberId": "mem-fatimirzz",
+      "fullName": "Mirzəyeva (Fatimə)",
+      "email": "fatima.mirzayeva.david@bsu.edu.az",
+      "phone": "+994709809089",
+      "username": "fatimirzz",
+      "password": "Mirzeyeva.999",
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
+      "major": "Molekulyar biologiya",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi | GPA: 96",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/fatimə-mirzeyeva-b09268363?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "motivation": "Bioinformatikaya sahəsinə giriş etmək istəyirəm. İnanıram ki bu platforma mənə bu prosesdə kömək edəcək.",
+      "yearGoal": "Qeyd edilməyib",
+      "dateApplied": "2026-10-16",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-fidan",
+      "memberId": "mem-fidan",
+      "fullName": "Fidan Verdiyeva (Malik)",
+      "email": "fidanverdiyeva808@gmail.com",
+      "phone": "0708870494",
+      "username": "fidan",
+      "password": "Rasengan25",
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
+      "major": "Biologiya",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi | GPA: 87.34",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Yalnız universitet laboratoriyası",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/fidan-verdiyeva-753bb92ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "motivation": "Molekulyar biologiya və fitopatologiya sahəsində çalışdığım üçün bioinformatika biliklərimi inkişaf etdirmək istəyirəm. Xüsusilə DNT ardıcıllıqlarının analizi və Python-un bioloji tədqiqatlarda tətbiqi məni cəlb edir. Klubun praktiki fəaliyyətlərində iştirak edərək biliklərimi artırmağı və onları peşəkar fəaliyyətimdə tətbiq etməyi hədəfləyirəm.",
+      "yearGoal": "Bir il ərzində Python və Biopython vasitəsilə bitki patogenlərinin DNT ardıcıllıqlarını analiz etmək bacarığı qazanmaq istəyirəm. Məqsədim müxtəlif patogenlərin ardıcıllıqlarını müqayisə edən və nəticələri təqdim edən kiçik bioinformatik layihə hazırlamaqdır.",
+      "dateApplied": "2026-10-14",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-nazrinahmadli",
+      "memberId": "mem-nazrinahmadli",
+      "fullName": "Nəzrin Əhmədli (Yaşar)",
+      "email": "nazrinahmedli04@gmail.com",
+      "phone": "+994555724718",
+      "username": "nazrinahmadli",
+      "password": "Nazrin2004",
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
+      "major": "Molekulyar biologiya",
+      "course": "Magistratura",
+      "studyLang": "İngilis bölməsi | GPA: Qeyd edilməyib",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "NCBI / BLAST"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML",
+        "Filogenetika və Təkamül Ağacları"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/nazrin-ahmadli-ab94563a8?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "motivation": "Bioinformatika sahəsində biliklərimi artırıb, bu sahədə inkişaf etmək istəyirəm.",
+      "yearGoal": "Elmi məqalə hazırlaya bilmək, bioloji datalardan istifadə etmək və analiz etmək, həmçinin onların bazalara yüklənməsini bilmək, Python və R proqramlaşdırma dillərini bilmək.",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-ayt-kin",
+      "memberId": "mem-ayt-kin",
+      "fullName": "Aytəkin Namazova (Eldəniz)",
+      "email": "namazovaaytekin474@gmail.com",
+      "phone": "0514034124",
+      "username": "aytəkin",
+      "password": "Aytekin22",
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
+      "major": "Molekulyar biologiya",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi | GPA: Bakalavr 86,5  magistratura ilk ilimdir.",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "NCBI / BLAST"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "macOS",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML",
+        "Filogenetika və Təkamül Ağacları"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 6 saatdan çox",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Bu sahə bildiyimiz kimi ölkədə inkişaf etməyib, demək olar ki, bu bioinformatika sahəsində atılan ilk addımlardandır. Belə bir təşkilatın iştirakçısı olmaq mənim üçün əvəzedilməzdir. Bu sahədə yeni biliklər öyrənməyə açığam. Gələcək karyeram bu yöndə ola bilər.",
+      "yearGoal": "Əldə edəcəyim biliklərə uyğun ən yaxşı layihələr hazırlamaq, öz məqaləmi yazmaq.",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-narmin-mmdva",
+      "memberId": "mem-narmin-mmdva",
+      "fullName": "Nərmin Məmmədova (Ceyhun)",
+      "email": "narmin.mammadova2025@khazar.org",
+      "phone": "+994514368667",
+      "username": "narmin.mmdva",
+      "password": "Nermin2007",
+      "university": "Xəzər Universiteti",
+      "faculty": "Xəzər Universiteti - Təbiət Elmləri və Mühəndislik",
+      "major": "Biotexnologiya )",
+      "course": "Bakalavr (II kurs",
+      "studyLang": "İngilis bölməsi | GPA: 90.50/100",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/narmin-mammadova-784b2a3a8?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "motivation": "Bu layihəni ilk dəfə gördüyüm üçün diqqətimi çəkdi və bioinformatika sahəsinə olan marağımı daha da artırdı. Hazırda bu sahədə biliklərim əsas səviyyədədir, lakin özümü inkişaf etdirmək, mövzunu daha dərindən öyrənmək və praktiki təcrübə qazanmaq istəyirəm. Düşünürəm ki, klub mənə həm yeni biliklər əldə etmək, həm də bu sahəyə marağı olan insanlarla ünsiyyət qurmaq üçün gözəl fürsət yaradacaq.",
+      "yearGoal": "Bir il ərzində klubun fəaliyyətində davamlı iştirak etmək, hakatonlarda iştirak edib uğur qazanmaq və bioinformatika sahəsində biliklərimi daha da inkişaf etdirmək istəyirəm. Əsas hədəfim qazandığım bilikləri praktikada tətbiq edərək öz layihə ideyalarımı müstəqil şəkildə hazırlaya biləcək səviyyəyə çatmaqdır. Eyni zamanda, komanda ilə işləməyi və real problemlərə elmi və texnoloji həllər tapmağı öyrənmək istəyirəm.",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-lea-4ever",
+      "memberId": "mem-lea-4ever",
+      "fullName": "Əsma Mütəllimli (Ramil)",
+      "email": "asmamutallimli@gmail.com",
+      "phone": "+994 99 788 01 48",
+      "username": "lea_4ever",
+      "password": "welling10n",
+      "university": "ADA Universiteti",
+      "faculty": "ADA Universiteti",
+      "major": "Qida Texnologiyaları )",
+      "course": "Bakalavr (II kurs",
+      "studyLang": "İngilis bölməsi | GPA: 75 /  100",
+      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Mənim ixtisasım qida texnologiyalarıdır  görə, mən əsasən profilimlə bağlı, yəni qida mühəndisliklə bağlı, çoxlu sayda hackathon larda, tədqiqat və layihələrdə böyük həvəslə iştirak etmək istəyirəm. Tapdığım hackathonlar sırf qida mühəndisliyə aid azdır və qida texnologiyaları biotexnologiya elmə də aiddir deyə, bu klubun layihələrində iştirak etmək arzulayıram.",
+      "yearGoal": "Qida mühəndisliklə bağlı şəxsi 3D model proyektləri hazırlamaq planlaşdırıram",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-gulchin-m",
+      "memberId": "mem-gulchin-m",
+      "fullName": "Gülçin Məmmədli (Elçin)",
+      "email": "gulchin.memmedli.234bioaz@wcu.edu.az",
+      "phone": "+994503181924",
+      "username": "gulchin_m",
+      "password": "gulcin207",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Biologiya )",
+      "course": "Bakalavr (III kurs",
+      "studyLang": "Azərbaycan bölməsi | GPA: Qeyd edilməyib",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/gülçin-məmmədli-8735a3438?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "motivation": "Yeni şeylər öyrənmək istəyirəm, həmçinin bioinformatika barəsində məlumat almaq istəyirəm.",
+      "yearGoal": "Qeyd edilməyib",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-rasim",
+      "memberId": "mem-rasim",
+      "fullName": "Rasim Abiyev (Oktay)",
+      "email": "abiyev.rasim@gmail.com",
+      "phone": "+994 51  554 92 59",
+      "username": "rasim",
+      "password": "Q1w2e3",
+      "university": "Azərbaycan Dillər Universiteti (ADU)",
+      "faculty": "Azərbaycan Dillər Universiteti (ADU)",
+      "major": "Regionşünaslıq və Beynəlxalq Münasibətlər",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi | GPA: 65",
+      "programmingSkill": "İrəli (OOP, data analizi, alqoritmlər)",
+      "tools": [
+        "Python",
+        "Linux / Bash",
+        "Git & GitHub",
+        "SQL"
+      ],
+      "bioTools": [
+        "AlphaFold DB",
+        "Ensembl"
+      ],
+      "bioKnowledge": "İT / Mühəndislik yönümlüyəm (Bioloji konseptləri sıfırdan öyrənmək istəyirəm)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı"
+      ],
+      "roleInterest": "Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn və Texniki dəstək)",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/rasimabiyev/",
+      "motivation": "WCU Bioinformatika Klubuna qoşulmaqda əsas məqsədim süni intellekt, maşın öyrənməsi və bioinformatikanın kəsişməsində biliklərimi genişləndirmək, bu sahədə aparılan tədqiqatlarla tanış olmaqdır. Xüsusilə, AI metodlarının bioloji məlumatların təhlilində, DNT ardıcıllıqlarının təsnifatında və mürəkkəb elmi problemlərin həllində tətbiqi məni maraqlandırır. Artıq süni intellekt və kvant maşın öyrənməsi istiqamətlərində öyrənmə və tədqiqat fəaliyyətim olduğuna görə, bioinformatika sahəsində də praktiki təcrübə qazanmaq, digər tələbələrlə bilik mübadiləsi aparmaq və gələcək elmi layihələrdə iştirak etmək istəyirəm. İnanıram ki, klub bu maraqları real layihələrə çevirmək və multidissiplinar tədqiqat bacarıqlarımı inkişaf etdirmək üçün uyğun mühitdir.",
+      "yearGoal": "Bir il ərzində süni intellekt və bioinformatikanı birləşdirən, bioloji məlumatların təhlilinə yönəlmiş işlək bir layihə hazırlamaq istəyirəm. Konkret ideyam maşın öyrənməsi metodlarından istifadə etməklə DNT ardıcıllıqlarının təsnifatı və potensial risklərin müəyyənləşdirilməsi üçün eksperimental model qurmaqdır. Layihə çərçivəsində açıq bioloji məlumat dəstləri ilə işləməyi, modellərin nəticələrini müqayisə etməyi və onların dəqiqliyini elmi əsaslarla qiymətləndirməyi hədəfləyirəm. İlin sonunda nəticələri GitHub-da sənədləşdirilmiş, təkrarlana bilən kiçik bir tədqiqat layihəsi təqdim etmək və bioinformatika sahəsində gələcək araşdırmalar üçün möhkəm təməl formalaşdırmaq istəyirəm.",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-leyla-25",
+      "memberId": "mem-leyla-25",
+      "fullName": "Budagova (Leyla)",
+      "email": "leylabudaqova073@gmail.com",
+      "phone": "+994505761087",
+      "username": "leyla_25",
+      "password": "250921",
+      "university": "ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu",
+      "faculty": "ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ)",
+      "major": "Molekulyar Biologiya",
+      "course": "Doktorantura",
+      "studyLang": "Azərbaycan bölməsi | GPA: 93",
+      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+      "tools": [
+        "Linux / Bash"
+      ],
+      "bioTools": [
+        "NCBI / BLAST",
+        "UniProt",
+        "RCSB PDB",
+        "PyMOL / ChimeraX",
+        "AlphaFold DB",
+        "Ensembl"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "I wanna improve Computational biology",
+      "yearGoal": "Drug design with endemic plants in Azerbaijan",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-gunay",
+      "memberId": "mem-gunay",
+      "fullName": "Gunay Rustemova (Zakir)",
+      "email": "g27837103@gmail.com",
+      "phone": "0518578783",
+      "username": "gunay",
+      "password": "gunay1019",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Biologiya )",
+      "course": "Bakalavr (III kurs",
+      "studyLang": "Azərbaycan bölməsi | GPA: 72",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML",
+        "Filogenetika və Təkamül Ağacları"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Mən həm WCU da oxuyuram həm də ixtisasım Biologiyadır. Gələcəkdə Bioinformatika ixtisasına yönəlmək istəyirəm. Bu səbəblə iştirak edib öncədən praktiki biliklərə yiyələnmək mənim üçün yaxşı olar deyə düşünürəm. Klubun fəaliyyətinində aktiv iştirak etmək və gələcək əməkdaşlarla tanış olma nailiyyətinə yiyələnmək istəyirəm.",
+      "yearGoal": "Məqalə hazırlamaq, hakatonlarda iştirak etmək",
+      "dateApplied": "2026-10-13",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-ayselhummetovva",
+      "memberId": "mem-ayselhummetovva",
+      "fullName": "Aysel Hümmətova (Hümmət)",
+      "email": "aysel.hummetova.234bioaz@wcu.edu.az",
+      "phone": "0707037032",
+      "username": "ayselhummetovva",
+      "password": "4716ays?",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Biologiya )",
+      "course": "Bakalavr (III kurs",
+      "studyLang": "Azərbaycan bölməsi | GPA: Qeyd edilməyib",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [
+        "NCBI / BLAST"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Yalnız universitet laboratoriyası",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML",
+        "Filogenetika və Təkamül Ağacları"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Bioi formatika haqqında heç olmaya əsas baza biliklərə yiyələnmək və gələcək karyeram üçün baza toplamaq. Məni cəlb edən məqam o durki mən həmişə proqramlaşdırmaya it sahəsonə maraqlı biriso olmuşam amma çətinliyinə görə heç vaxt öyrənmək üçün ilk addımı atmağa cəsarətim olmayıb amma artıq bu marağımın və həvəsimin arxasınca getmək istəyirəm.",
+      "yearGoal": "Bioinformatika üzrə məlumatlarımı bacarıqlarımı artırmaq gələcəkdə bioinformatika üzrə yönəlmək üçün bilməli olduğum bazanı toplamaq. Və ən önəmlisi bir biolog olaraq ixtisasımın bioinformatika bölməsi haqqında da biliklənmək və biliklərimdən gələcək karyeramda da aktiv istifadə etmək",
+      "dateApplied": "2026-10-12",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-mr-scientist",
+      "memberId": "mem-mr-scientist",
+      "fullName": "Anar Vəliyev (Farid)",
+      "email": "veliyevanar750@gmail.com",
+      "phone": "0557504342",
+      "username": "mr.scientist",
+      "password": "Believe in yourself",
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
+      "major": "Biologiya  (Bakalavr (III kurs))",
+      "course": "tədris ingiliscə",
+      "studyLang": "İngilis bölməsi | GPA: 84",
+      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "NCBI / BLAST",
+        "UniProt",
+        "RCSB PDB",
+        "Ensembl"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 4–6 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Düşünürəm ki ,  bu klubda bioinformatika biliklərimi inkişaf  etdirəcəyəm  və  bu yolda birlikdə inkişaf üçün biliklərimi sizinlə bölüşəcəm . Bu sahəyə marağım var idi  və  uzun zaman idi ki bu sahəyə marağı olan tələbələrlə görüşmək və onlarla elmi mübadilə aparmaq istəyirdim , buna görə də bu işdə əməyi olan hər kəsə təşəkkür edirəm.",
+      "yearGoal": "1 illik fəaliyyətdən sonra çoxlu layihələr üzərində çalışmaq , yeni layihələrdə iştirak etmək və araşdırmalar nəticəsində sizinlə birlikdə  məqalələr yazmaq istərdim",
+      "dateApplied": "2026-10-12",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-nuhov",
+      "memberId": "mem-nuhov",
+      "fullName": "Nicat Nuhov (Pərviz)",
+      "email": "nicatnuhov389@gmail.com",
+      "phone": "505035670",
+      "username": "nuhov",
+      "password": "1453",
+      "university": "Sumqayıt Dövlət Universiteti (SDU)",
+      "faculty": "Sumqayıt Dövlət Universiteti (SDU)",
+      "major": "Kimya və biologiya müəllimliyi )",
+      "course": "Bakalavr (III kurs",
+      "studyLang": "Azərbaycan bölməsi | GPA: Qeyd edilməyib",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "Qeyd edilməyib",
+      "motivation": "Biotexnologiya mənim üçün çox maraqlıdır",
+      "yearGoal": "Şəxsi elmi məqalə hazırlamaq",
+      "dateApplied": "2026-10-12",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-malikova-reyhan",
+      "memberId": "mem-malikova-reyhan",
+      "fullName": "Reyhan Malikova (Nadim)",
+      "email": "r.malikova24@abdn.ac.uk",
+      "phone": "+994509988838",
+      "username": "malikova_reyhan",
+      "password": "Reychik03",
+      "university": "Digər Təhsil / Elmi Müəssisə",
+      "faculty": "Digər Elmi Mərkəz və ya Universitet",
+      "major": "Tədqiqat İnstitutu və ya Mərkəzi - Biotexnologiya ve Bioinformatika",
+      "course": "Magistratura",
+      "studyLang": "İngilis bölməsi | GPA: Qeyd edilməyib",
+      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [
+        "NCBI / BLAST",
+        "UniProt"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 6 saatdan çox",
+      "profileUrl": "https://www.linkedin.com/in/reyhan-malikova-337360329?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "motivation": "Biotexnologiya sahəsində təhsil aldığım üçün molekulyar biologiya, genetika və bioinformatikaya xüsusi marağım var. Mənim üçün ən maraqlı məqamlardan biri bioloji məlumatların kompüter texnologiyaları vasitəsilə necə təhlil edildiyini öyrənməkdir. WCU Bioinformatika Klubuna qoşulmaq istəyirəm, çünki burada nəzəri biliklərimi praktik bacarıqlarla inkişaf etdirmək, xüsusilə Python, Biopython və genomik məlumatların analizi üzrə təcrübə qazanmaq imkanım olacaq. Eyni zamanda, elmi layihələrdə iştirak etmək, yeni insanlarla tanış olmaq və komanda şəklində işləmək mənim üçün çox dəyərlidir.",
+      "yearGoal": "Bir il ərzində əsas məqsədim bioinformatika sahəsində praktik biliklərimi inkişaf etdirmək və müstəqil şəkildə bioloji məlumatların analizini həyata keçirə bilməkdir. Xüsusilə Python və Biopython vasitəsilə DNT ardıcıllıqlarının müqayisəsi, genetik variasiyaların araşdırılması və əldə olunan nəticələrin vizuallaşdırılması üzərində işləmək istərdim. Gələcəkdə bu biliklərdən istifadə edərək genetika və molekulyar biologiya ilə bağlı kiçik bir tədqiqat layihəsi hazırlamaq və nəticələrimi elmi təqdimat şəklində paylaşmaq istəyirəm.",
+      "dateApplied": "2026-10-12",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    },
+    {
+      "id": "app-minarataghiyeva",
+      "memberId": "mem-minarataghiyeva",
+      "fullName": "Minara Taghiyeva (Elkhan)",
+      "email": "minara.taghiyeva@yuksekihtisas.edu.tr",
+      "phone": "+994554895953",
+      "username": "minarataghiyeva",
+      "password": "Minara2020",
+      "university": "Digər Təhsil / Elmi Müəssisə",
+      "faculty": "Digər Elmi Mərkəz və ya Universitet",
+      "major": "Tibbi Genetik",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi | GPA: 3.5/4",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Heç biri"
+      ],
+      "bioTools": [
+        "Heç biri"
+      ],
+      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+      "osType": "macOS",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "profileUrl": "https://www.linkedin.com/in/minara-taghiyeva-25b118322?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+      "motivation": "Biologiya üzrə bakalavr təhsilimi bitirmişəm və hazırda tibbi genetika üzrə magistr təhsili alıram. Genetika sahəsinə xüsusi marağım var və bu sahədə biliklərimi daha da artırmaq, yeni şeylər öyrənmək istəyirəm. Bioinformatikanın biologiya, genetika və texnologiyanı birləşdirməsi mənə çox maraqlı gəlir. Düşünürəm ki, bu klub mənə həm nəzəri biliklərimi praktikada tətbiq etmək, həm də yeni bacarıqlar qazanmaq üçün yaxşı imkan yaradacaq. Eyni zamanda, mənimlə oxşar maraqları olan insanlarla birlikdə işləmək, fərqli tədqiqat istiqamətləri ilə tanış olmaq və gələcəkdə elmi araşdırmalarda iştirak etmək istəyirəm.",
+      "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək və əldə etdiyim bilikləri tibbi genetika sahəsində tətbiq etmək istəyirəm. Xüsusilə genetik məlumatların analizi, xəstəliklərlə əlaqəli genetik dəyişikliklərin araşdırılması və DNT ardıcıllıqlarının öyrənilməsi mənə maraqlıdır. Əsas hədəfim bu istiqamətdə kiçik bir tədqiqat layihəsində iştirak etmək və gələcəkdə elmi məqalə hazırlamaq üçün təcrübə qazanmaqdır.",
+      "dateApplied": "2026-10-12",
+      "status": "Gözləyir",
+      "photo": "",
+      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
+    }
   ],
 
   memberNotes: [],
@@ -1995,6 +2605,16 @@ function getClubData() {
         hasStorageUpdates = true;
       }
     });
+
+    // Sabahkı Açılış Tədbirinin vaxtının və məlumatlarının zəmanətli yenilənməsi
+    if (Array.isArray(parsed.events)) {
+      const ev1 = parsed.events.find(e => e.id === "ev-1");
+      if (ev1 && (ev1.time !== "10:00 - 13:00" || !ev1.speaker.includes("Süleyman Hacızadə"))) {
+        ev1.time = "10:00 - 13:00";
+        ev1.speaker = "Klub Sədri (Süleyman Hacızadə) & Qonaq Professor";
+        hasStorageUpdates = true;
+      }
+    }
 
     if (hasStorageUpdates) {
       parsed._dataVersion = CURRENT_DATA_VERSION;
