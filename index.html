@@ -114,12 +114,10 @@
           <button data-target="events" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Tədbirlər
           </button>
-          <button data-target="collaborators" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-indigo-300 transition whitespace-nowrap flex items-center gap-1.5" title="Beynəlxalq və Yerli Alimlər Şəbəkəsi">
-            <i class="fa-solid fa-user-graduate text-[11px] text-indigo-400"></i>
+          <button data-target="collaborators" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-indigo-300 transition whitespace-nowrap" title="Beynəlxalq və Yerli Alimlər Şəbəkəsi">
             <span class="2xl:inline hidden">Alimlər & Əməkdaşlar</span><span class="2xl:hidden">Alimlər</span>
           </button>
           <button data-target="biomeet" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap flex items-center gap-1.5" title="WCU BioMeet Canlı Dərs Zalı və Studiya">
-            <span id="navBioMeetPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>BioMeet</span>
             <span id="navBioMeetLiveBadge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-black uppercase tracking-wider animate-pulse">CANLI</span>
           </button>
@@ -203,13 +201,11 @@
       <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
       <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
       <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
-      <button data-target="collaborators" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-indigo-300 hover:bg-slate-900 flex items-center gap-2">
-        <i class="fa-solid fa-user-graduate text-indigo-400"></i> Alimlər & Əməkdaşlar Şəbəkəsi
+      <button data-target="collaborators" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-indigo-300 hover:bg-slate-900">
+        Alimlər & Əməkdaşlar Şəbəkəsi
       </button>
       <button data-target="biomeet" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 flex items-center justify-between">
-        <span class="flex items-center gap-2">
-          <span id="mobileBioMeetPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> BioMeet Studiya & Canlı Dərs
-        </span>
+        <span>BioMeet Studiya & Canlı Dərs</span>
         <span id="mobileBioMeetLiveBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">CANLI</span>
       </button>
       <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">
@@ -976,10 +972,10 @@ Seçilmiş pipeline: DESeq2
           <!-- Category filter buttons -->
           <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
             <span class="text-xs text-slate-400 mr-1">Filtr:</span>
-            <button onclick="BioconductorEngine.renderPublishedProjects('all')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold">Hamısı</button>
-            <button onclick="BioconductorEngine.renderPublishedProjects('Genomika & NGS')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Genomika & NGS</button>
-            <button onclick="BioconductorEngine.renderPublishedProjects('Struktur Biologiyası')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Struktur Biologiyası</button>
-            <button onclick="BioconductorEngine.renderPublishedProjects('Süni İntellekt & ML')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Süni İntellekt & ML</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('all')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold">Hamısı (3 Əsas Alət)</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Genomika & NGS')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Bioconductor Hub</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Struktur Biologiyası')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">3D Struktur Alətləri</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Ardıcıllıq Analizi')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">SeqAnalyzer</button>
           </div>
         </div>
 
@@ -1648,6 +1644,9 @@ Seçilmiş pipeline: DESeq2
                 </h4>
               </div>
               <div class="flex items-center gap-2">
+                <button onclick="BioMeetEngine.openInNewTab()" class="px-3.5 py-1.5 rounded-xl bg-teal-600/90 hover:bg-teal-500 text-white font-bold text-xs flex items-center gap-1.5 shadow transition" title="Kamera və mikrofonu birbaşa tam pəncərədə aç">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> <span>Yeni Tabda Aç</span>
+                </button>
                 <button onclick="BioMeetEngine.endCurrentLiveMeeting()" class="px-3.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow transition" title="Canlı dərsi rəsmi olaraq yekunlaşdır">
                   <i class="fa-solid fa-phone-slash text-xs"></i> <span>Dərsi Yekunlaşdır</span>
                 </button>
@@ -1657,7 +1656,7 @@ Seçilmiş pipeline: DESeq2
               </div>
             </div>
 
-            <iframe id="jitsiMeetingIframe" allow="camera; microphone; display-capture; autoplay; clipboard-write" class="w-full h-[480px] sm:h-[560px] rounded-2xl border border-slate-800 bg-black shadow-inner"></iframe>
+            <iframe id="jitsiMeetingIframe" allow="camera *; microphone *; display-capture *; autoplay *; clipboard-write *; fullscreen *" class="w-full h-[480px] sm:h-[560px] rounded-2xl border border-slate-800 bg-black shadow-inner"></iframe>
           </div>
 
         </div>

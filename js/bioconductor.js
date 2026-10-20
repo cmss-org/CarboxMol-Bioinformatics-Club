@@ -297,85 +297,49 @@ cat("4. GO:0001525 - Angiogenesis and blood vessel dev (p.adj = 2.4e-03)\\n")`,
   }
 };
 
-// Klubun Rəsmi Dərc Edilmiş Layihələri (Default Published Projects)
+// Klubun Rəsmi Dərc Edilmiş Əsas Layihələri və Alətləri (Yalnız 3 Əsas Platforma)
 const INITIAL_PUBLISHED_PROJECTS = [
   {
-    id: "proj-transcriptoviz-01",
-    title: "WCU-TranscriptoViz: Avtomatlaşdırılmış RNA-seq & DESeq2 Pipeline",
+    id: "proj-bioconductor-hub",
+    title: "Bioconductor Hub (DESeq2, GenomicRanges, Biostrings)",
     category: "Genomika & NGS",
-    authors: "Süleyman Hacızadə (Klub Sədri), Fatimə Piriyeva",
-    date: "Oktyabr 2026",
-    status: "Dərc Edilib • Açıq Mənbə",
-    stack: ["R (Bioconductor 3.20)", "DESeq2", "ggplot2", "Shiny/Web"],
+    authors: "WCU Bioinformatika Klubu Tədris Heyəti",
+    date: "2026/2027 Tədris İli",
+    status: "Rəsmi Tədris Platforması",
+    stack: ["R (Bioconductor 3.20)", "DESeq2", "GenomicRanges", "Biostrings", "ggplot2"],
     biocPipelineKey: "deseq2",
-    summary: "Xərçəng hüceyrələrinin xam RNT oxuma saylarından (raw counts) ölçü faktorlarını normallaşdıran, dispersiya qrafiklərini və interaktiv Volcano/PCA xəritələrini yaradan avtomatlaşdırılmış elmi hesablama boru kəməri.",
+    summary: "RNA-seq diferensial gen ifadəsi, genom koordinatlarının annotasiyası və bioloji sekvens manipulyasiyası üçün rəsmi Bioconductor 3.20 platforması. Canlı laboratoriya kod nümunələri və interaktiv hesablama boru kəmərləri.",
     githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Klubun Rəsmi Aləti"
+    badge: "Klubun Əsas Hesablama Hub-ı",
+    actionType: "bioc"
   },
   {
-    id: "proj-genomicpeaks-02",
-    title: "WCU-GenomicPeaks: ChIP-seq & Transkripsiya Faktoru İnterval Annotasiyası",
-    category: "Genomika & NGS",
-    authors: "Süleyman Hacızadə, Xədicə Piriyeva, Anar Mirzəyev",
-    date: "Oktyabr 2026",
-    status: "Dərc Edilib • Açıq Mənbə",
-    stack: ["Bioconductor 3.20", "GenomicRanges", "IRanges", "ChIPseeker"],
-    biocPipelineKey: "genomicranges",
-    summary: "Xromosom piklərinin (peaks) promotor və gen gövdəsi sahələrinə bağlanma məsafələrini təyin edən, intervalların kəsişməsini vizual xəritələşdirən hesablama genomikası modulu.",
-    githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Genomik Alət"
-  },
-  {
-    id: "proj-alphapredict-03",
-    title: "AlphaPredict-WCU: Zülal 3D Konformasiyası və Mutasiya Təsirləri",
+    id: "proj-3d-structural-tools",
+    title: "3D Struktur Alətləri (PyMOL, ChimeraX, CarboxMol & Carbox)",
     category: "Struktur Biologiyası",
-    authors: "Süleyman Hacızadə, Zəhra Mehralizadə, Rəhim Fərzəliyev",
-    date: "Oktyabr 2026",
-    status: "Dərc Edilib • İnteraktiv",
-    stack: ["Python", "Biopython", "PyMOL", "ChimeraX", "Coot", "GemmiMol", "Carbox", "CarboxMol", "AlphaFold DB API", "Mol*"],
+    authors: "Süleyman Hacızadə & Prof. Qərib Mürşüdov (Cambridge University, MRC LMB)",
+    date: "2026/2027 Tədris İli",
+    status: "Daxili Elmi Alət & Workbench",
+    stack: ["Carbox & CarboxMol", "PyMOL", "UCSF ChimeraX", "Coot", "GemmiMol", "WebGL", "C++"],
     biocPipelineKey: null,
-    summary: "Nöqtəvi aminturşu mutasiyalarının zülalın üçölçülü struktur stabilliyinə və hidrofobik ciblərinə təsirini pLDDT etibarlılıq xalları ilə qiymətləndirən struktur analizatoru.",
+    summary: "Atomar zülal strukturlarının, Krio-EM xəritələrinin və zülal-liqand komplekslərinin 3D analizi. Xüsusi Qeyd: Carbox və CarboxMol hələ ki, rəsmi nəşr (publish) edilmədiyi üçün klubun daxili elmi aləti və workbench-i olaraq istifadə olunur və yalnız Süleyman Hacızadə və Prof. Qərib Mürşüdov tərəfindən izah edilə və tədris oluna bilər.",
     githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Struktur Biologiyası"
+    badge: "Daxili Workbench (Nəşr Edilməyib)",
+    actionType: "structural"
   },
   {
-    id: "proj-carbox-05",
-    title: "Carbox: Makromolekulyar Koordinat və Həndəsi Analiz Mühərriki",
-    category: "Struktur Biologiyası",
-    authors: "Süleyman Hacızadə (Klub Sədri & MBBİ Bioinformatika Mütəxəssisi)",
-    date: "Oktyabr 2026",
-    status: "Bizim Yerli Alət • Tədris Ediləcək",
-    stack: ["C++", "Python", "PDB/mmCIF Parser", "Carbox Engine", "Geometric Analysis"],
+    id: "proj-seqanalyzer",
+    title: "SeqAnalyzer: Canlı DNT, RNT və Zülal Ardıcıllıq Analizatoru",
+    category: "Ardıcıllıq Analizi",
+    authors: "WCU Bioinformatika Klubu Mühəndislik Qrupu",
+    date: "2026/2027 Tədris İli",
+    status: "Canlı Alət • İnteraktiv",
+    stack: ["JavaScript", "Bioinformatics Core", "FASTA Parser", "Genetic Translation"],
     biocPipelineKey: null,
-    summary: "WCU Bioinformatika Klubu tərəfindən inkişaf etdirilən yerli hesablama struktur biologiyası mühərriki. PDB və mmCIF makromolekulyar koordinatlarının emalı, atomlararası rabitə bucaqları, dihedrallar, toqquşma analizi və zülal-liqand qarşılıqlı təsirlərinin hesablanması üçün nəzərdə tutulub. Klubumuzun dərslərində praktiki tədris ediləcəkdir.",
+    summary: "Real-vaxtda FASTA ardıcıllıqlarının emalı, GC/AT faiz nisbətləri, molekulyar kütlə hesablanması, komplementar/əks-komplementar zəncir generasiyası və universal genetik kod cədvəli üzrə zülal translyasiyası mühərriki.",
     githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Bizim Yerli Proqram"
-  },
-  {
-    id: "proj-carboxmol-06",
-    title: "CarboxMol: İnteraktiv 3D Biomolekulyar Vizuallaşdırma Aləti",
-    category: "Struktur Biologiyası",
-    authors: "Süleyman Hacızadə (Klub Sədri), WCU Bioinformatika Tədqiqat Qrupu",
-    date: "Oktyabr 2026",
-    status: "Bizim Yerli Alət • Tədris Ediləcək",
-    stack: ["WebGL", "JavaScript", "CarboxMol", "PyMOL Analoqu", "3D Rendering"],
-    biocPipelineKey: null,
-    summary: "Klubumuzun hazırladığı interaktiv 3D biomolekulyar vizuallaşdırma və model render sistemi. PyMOL, UCSF ChimeraX, Coot və GemmiMol analoqu olaraq zülalların ikincili strukturlarını, aktiv mərkəz ciblərini, elektrostatik səthləri və elektron sıxlıqlarını 3D mühitdə yüksək sürətlə vizuallaşdırır və tələbələrə canlı nümayiş etdirir.",
-    githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Bizim Yerli Proqram"
-  },
-  {
-    id: "proj-bioseqml-04",
-    title: "BioSeq-ML: DNT k-mer Tezlikləri ilə Promotor Təyini və Təsnifatı",
-    category: "Süni İntellekt & ML",
-    authors: "Süleyman Hacızadə, Mələk Orucova, Gülşən Məhərrəmova",
-    date: "Oktyabr 2026",
-    status: "Dərc Edilib • Demo",
-    stack: ["Python", "Biopython", "Scikit-Learn", "Biostrings", "RandomForest"],
-    biocPipelineKey: "biostrings",
-    summary: "DNT ardıcıllıqlarında k-mer tezlik paylanmasını maşın öyrənməsi ilə təhlil edərək promotor və qeyri-promotor sahələri 94% dəqiqliklə fərqləndirən süni intellekt modeli.",
-    githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
-    badge: "Süni İntellekt Modeli"
+    badge: "Canlı Ardıcıllıq Analizatoru",
+    actionType: "seq"
   }
 ];
 
@@ -851,7 +815,7 @@ const BioconductorEngine = {
   // -------------------------------------------------------------
   getProjects() {
     const data = getClubData();
-    if (!data.publishedProjects || !Array.isArray(data.publishedProjects) || data.publishedProjects.length === 0) {
+    if (!data.publishedProjects || !Array.isArray(data.publishedProjects) || data.publishedProjects.length !== INITIAL_PUBLISHED_PROJECTS.length || data.publishedProjects.some(p => p.id.includes("transcriptoviz") || p.id.includes("genomicpeaks") || p.id.includes("alphapredict") || p.id.includes("bioseqml"))) {
       data.publishedProjects = JSON.parse(JSON.stringify(INITIAL_PUBLISHED_PROJECTS));
       saveClubData(data);
     }
@@ -893,18 +857,22 @@ const BioconductorEngine = {
         </div>
 
         <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-          ${proj.biocPipelineKey ? `
-            <button onclick="BioconductorEngine.switchTab('bioc'); BioconductorEngine.loadPipeline('${proj.biocPipelineKey}');" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow">
-              <i class="fa-solid fa-play"></i> Aləti Canlı İcra Et
+          ${proj.actionType === "bioc" || proj.biocPipelineKey ? `
+            <button onclick="BioconductorEngine.switchTab('bioc');" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-play"></i> Bioconductor Hub-ı Aç
+            </button>
+          ` : (proj.actionType === "structural" ? `
+            <button onclick="BioconductorEngine.switchTab('structural');" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-cube"></i> 3D Struktur Alətlərini Aç
             </button>
           ` : `
-            <button onclick="BioconductorEngine.switchTab('seq');" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs transition flex items-center gap-1.5 border border-slate-700">
-              <i class="fa-solid fa-microscope"></i> Analizatoru Aç
+            <button onclick="BioconductorEngine.switchTab('seq');" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-dna"></i> SeqAnalyzer-i Aç
             </button>
-          `}
+          `)}
 
           <a href="${proj.githubUrl || '#'}" target="_blank" class="p-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white transition border border-slate-800 text-xs flex items-center gap-1" title="GitHub / Repozitoriya">
-            <i class="fa-brands fa-github text-sm"></i> Kod
+            <i class="fa-brands fa-github text-sm"></i> Repozitoriya
           </a>
         </div>
       </div>

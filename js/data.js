@@ -570,22 +570,22 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
     {
       id: "tool-carbox",
       name: "Carbox",
-      badge: "Bizim Yerli Proqram • WCU",
+      badge: "Daxili Elmi Workbench (Nəşr Edilməyib)",
       category: "Hesablama Struktur Biologiyası Mühərriki",
-      developer: "Süleyman Hacızadə / WCU Bioinformatics Club",
-      status: "Tədris Proqramına Daxildir (Klubda Keçiləcək)",
-      description: "Klubumuzun elmi rəhbəri və mütəxəssislərimiz tərəfindən inkişaf etdirilən daxili hesablama struktur biologiyası aləti: PDB/mmCIF makromolekulyar koordinatlarının analizi, atomlararası məsafə və həndəsi parametrlər (rabitə bucaqları, dihedrallar, toqquşmalar), kristalloqrafik parametrlərin və zülal-liqand qarşılıqlı əlaqələrinin riyazi emalı üçün xüsusi mühərrik.",
+      developer: "Süleyman Hacızadə & Prof. Qərib Mürşüdov (Cambridge University, MRC LMB)",
+      status: "Daxili Alət • Yalnız Süleyman və Qərib Müəllim İzah Edə Bilər",
+      description: "PDB və mmCIF makromolekulyar koordinatlarının emalı, atomlararası rabitə bucaqları, dihedrallar, toqquşma analizi və zülal-liqand qarşılıqlı əlaqələrinin riyazi hesablanması üçün xüsusi mühərrik. Xüsusi Qeyd: Carbox hələ ki, rəsmi nəşr (publish) edilmədiyi üçün klubun daxili elmi aləti və workbench-i olaraq istifadə olunur və yalnız Süleyman Hacızadə və Prof. Qərib Mürşüdov tərəfindən izah edilə və tədris oluna bilər.",
       syllabusWeek: "Həftə 11, Həftə 24",
       icon: "fa-dna"
     },
     {
       id: "tool-carboxmol",
       name: "CarboxMol",
-      badge: "Bizim Yerli Proqram • WCU",
+      badge: "Daxili Elmi Workbench (Nəşr Edilməyib)",
       category: "İnteraktiv 3D Biomolekulyar Vizualizator",
-      developer: "Süleyman Hacızadə / WCU Bioinformatics Club",
-      status: "Tədris Proqramına Daxildir (Klubda Keçiləcək)",
-      description: "Klubumuzun yerli inkişaf etdirdiyi interaktiv 3D biomolekulyar vizuallaşdırma və model render proqramı (PyMOL və ChimeraX analoqu): zülalların ikincili/üçüncülü strukturlarını (alfa-spiral, beta-qat), aktiv mərkəz ciblərini, elektrostatik səthləri və elektron sıxlıqlarını 3D mühitdə yüksək sürətlə vizuallaşdırmaq və interaktiv təhlil etmək üçün tədris aləti.",
+      developer: "Süleyman Hacızadə & Prof. Qərib Mürşüdov (Cambridge University, MRC LMB)",
+      status: "Daxili Alət • Yalnız Süleyman və Qərib Müəllim İzah Edə Bilər",
+      description: "İnteraktiv 3D biomolekulyar vizuallaşdırma və model render proqramı (PyMOL və ChimeraX analoqu): zülalların ikincili/üçüncülü strukturlarını (alfa-spiral, beta-qat), aktiv mərkəz ciblərini, elektrostatik səthləri və elektron sıxlıqlarını 3D mühitdə yüksək sürətlə vizuallaşdırmaq üçün daxili alət. Xüsusi Qeyd: CarboxMol hələ ki, rəsmi nəşr (publish) edilmədiyi üçün klubun daxili elmi aləti və workbench-i olaraq istifadə olunur və yalnız Süleyman Hacızadə və Prof. Qərib Mürşüdov tərəfindən izah edilə və tədris oluna bilər.",
       syllabusWeek: "Həftə 11, Həftə 24",
       icon: "fa-atom"
     }
@@ -2241,7 +2241,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.20.v25_carbox_and_carboxmol";
+const CURRENT_DATA_VERSION = "2026.10.20.v26_clean_tools_and_live_fix";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
@@ -2403,6 +2403,16 @@ function getClubData() {
       parsed.curriculum = INITIAL_DATA.curriculum;
       parsed.curriculumModules = INITIAL_DATA.curriculumModules;
       parsed.structuralTools = INITIAL_DATA.structuralTools;
+      if (typeof INITIAL_PUBLISHED_PROJECTS !== "undefined") {
+        parsed.publishedProjects = JSON.parse(JSON.stringify(INITIAL_PUBLISHED_PROJECTS));
+      }
+      if (parsed.meetings && Array.isArray(parsed.meetings)) {
+        parsed.meetings.forEach(m => {
+          if (m.id === "meet-live-alphafold" && m.status === "live") {
+            m.status = "scheduled";
+          }
+        });
+      }
       parsed.events = INITIAL_DATA.events;
 
       // Mock dataları tam təmizlə
@@ -2833,18 +2843,18 @@ function getClubData() {
       parsed.meetings = [
         {
           id: "meet-live-alphafold",
-          title: "Canlı Praktikum: AlphaFold 3 ilə Zülal Komplekslərinin Modelləşdirilməsi",
+          title: "Praktikum: AlphaFold 3 ilə Zülal Komplekslərinin Modelləşdirilməsi",
           room: "Bioconductor & Kodlaşdırma Laboratoriyası",
           roomId: "bioc-lab",
-          meetingCode: "WCU-BIO-ALPHAFOLD-LIVE",
+          meetingCode: "WCU-BIO-ALPHAFOLD-LAB",
           hostName: "Süleyman Hacızadə",
           hostRole: "Klub Sədri",
           hostBadge: "Klub Sədri",
           hostBadgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
-          date: "20 Oktyabr 2026",
+          date: "24 Oktyabr 2026",
           startTime: "15:30",
           durationMinutes: 45,
-          status: "live",
+          status: "scheduled",
           attendeesCount: 16,
           maxAttendees: 50,
           agenda: "AlphaFold 3 JSON strukturları, pLDDT/PAE metrikalarının təhlili və PyMOL, ChimeraX, Carbox & CarboxMol ilə vizualizasiyası (hamısı tədris ediləcək).",
@@ -2896,6 +2906,17 @@ function getClubData() {
         }
       ];
       hasStorageUpdates = true;
+    }
+
+    // Həmişə ən son 3D struktur alətlərinin məlumatlarını təmin et və saxta live görüşləri təmizlə
+    parsed.structuralTools = INITIAL_DATA.structuralTools;
+    if (parsed.meetings && Array.isArray(parsed.meetings)) {
+      parsed.meetings.forEach(m => {
+        if (m.id === "meet-live-alphafold" && m.status === "live") {
+          m.status = "scheduled";
+          hasStorageUpdates = true;
+        }
+      });
     }
 
     if (hasStorageUpdates) {

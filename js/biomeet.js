@@ -646,24 +646,46 @@ const BioMeetEngine = {
         this.stopCamera();
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: true
-      });
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: true
+        });
+      } catch (errConstraint) {
+        // Fallback 1: standart məhdudiyyətsiz video və audio
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        } catch (errBoth) {
+          // Fallback 2: yalnız mikrofon
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            showToast("Kamera tapılmadı və ya bloklandı, yalnız mikrofon aktivləşdirildi.", "info");
+          } catch (errAudio) {
+            // Fallback 3: yalnız kamera
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            showToast("Mikrofon tapılmadı və ya bloklandı, yalnız kamera aktivləşdirildi.", "info");
+          }
+        }
+      }
+
+      if (!stream) throw new Error("Media axını əldə edilmədi.");
 
       this.activeStream = stream;
       const videoEl = document.getElementById("biomeetVideoPreview");
       if (videoEl) {
         videoEl.srcObject = stream;
-        videoEl.play();
+        videoEl.play().catch(() => {});
       }
 
       this.updateStatusPill(true);
-      this.initAudioVisualizer(stream);
-      showToast("Kamera və mikrofon aktivləşdirildi!", "success");
+      if (stream.getAudioTracks().length > 0) {
+        this.initAudioVisualizer(stream);
+      }
+      showToast("Kamera və mikrofon uğurla aktivləşdirildi!", "success");
     } catch (err) {
       console.warn("Media devices error:", err);
-      showToast("Kamera və ya mikrofona icazə verilmədi.", "warning");
+      showToast("Kamera və ya mikrofona icazə verilmədi. Zəhmət olmasa brauzerin URL sətrindəki kilid (🔒) işarəsinə klikləyərək Kamera və Mikrofona 'İcazə ver' (Allow) seçin.", "warning");
     }
   },
 
@@ -1039,6 +1061,13 @@ const BioMeetEngine = {
     }).catch(() => {
       copyText(url, "Dərs Zalı Linki");
     });
+  },
+
+  openInNewTab() {
+    const roomCode = encodeURIComponent(this.currentRoom.code);
+    const jitsiUrl = `https://meet.jit.si/${roomCode}#config.prejoinPageEnabled=false&config.disableDeepLinking=true&interfaceConfig.APP_NAME=WCU+Bioinformatics+Club`;
+    window.open(jitsiUrl, "_blank", "noopener,noreferrer");
+    showToast(`"${this.currentRoom.name}" yeni pəncərədə açıldı. Kamera və mikrofona icazə verərək birbaşa qoşula bilərsiniz.`, "success");
   },
 
   // ==========================================
@@ -1436,7 +1465,9 @@ const BioMeetEngine = {
     }
 
     // 1. BioMeet bölməsinə keçid et
-    if (typeof showSection === "function") {
+    if (typeof navigateTo === "function") {
+      navigateTo("biomeet");
+    } else if (typeof showSection === "function") {
       showSection("biomeet");
     }
     window.location.hash = "biomeet";
@@ -1453,10 +1484,12 @@ const BioMeetEngine = {
     this.broadcastLiveAttendeeJoin(m.id);
 
     // 5. Konfrans pleyerinə hamar sürüşmə
-    const confEl = document.getElementById("jitsiConferenceContainer");
-    if (confEl) {
-      confEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    setTimeout(() => {
+      const confEl = document.getElementById("jitsiConferenceContainer");
+      if (confEl) {
+        confEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 120);
 
     showToast(`"${m.title}" dərsinə uğurla qoşuldunuz!`, "success");
   },

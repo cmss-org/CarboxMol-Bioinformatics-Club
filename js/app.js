@@ -1279,6 +1279,7 @@ function navigateTo(sectionId) {
   }
 }
 window.navigateTo = navigateTo;
+window.showSection = navigateTo;
 
 function initNavigation() {
   document.querySelectorAll("[data-target]").forEach(btn => {
