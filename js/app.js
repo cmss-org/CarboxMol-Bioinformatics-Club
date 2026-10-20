@@ -1257,6 +1257,8 @@ function navigateTo(sectionId) {
   }
   if (sectionId === "biomeet" && window.BioMeetEngine) {
     BioMeetEngine.renderRoomsList();
+    BioMeetEngine.renderMeetings();
+    BioMeetEngine.renderRecordingsArchive();
   }
 }
 window.navigateTo = navigateTo;

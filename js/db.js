@@ -2,7 +2,7 @@
 // Hər bir üzv qeydiyyatdan keçdikdə onun üçün fərdi databaza qeydi yaranır və daimi yaddaşda qorunur.
 
 const DB_NAME = "WCU_Bioinformatics_Database";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 class ClubDatabaseEngine {
   constructor() {
@@ -69,6 +69,22 @@ class ClubDatabaseEngine {
           const secStore = db.createObjectStore("security_logs", { keyPath: "id", autoIncrement: true });
           secStore.createIndex("timestamp", "timestamp", { unique: false });
           secStore.createIndex("action", "action", { unique: false });
+        }
+
+        // 6. Dərs və Görüş Qeydləri (Recordings Table - Blobs & Metadata)
+        if (!db.objectStoreNames.contains("recordings")) {
+          const recStore = db.createObjectStore("recordings", { keyPath: "id" });
+          recStore.createIndex("timestamp", "timestamp", { unique: false });
+          recStore.createIndex("type", "type", { unique: false });
+          recStore.createIndex("roomId", "roomId", { unique: false });
+        }
+
+        // 7. Ədalətli Görüşlər və Rezervasiyalar (Scheduled & Live Meetings)
+        if (!db.objectStoreNames.contains("meetings")) {
+          const meetStore = db.createObjectStore("meetings", { keyPath: "id" });
+          meetStore.createIndex("status", "status", { unique: false });
+          meetStore.createIndex("scheduledTime", "scheduledTime", { unique: false });
+          meetStore.createIndex("roomId", "roomId", { unique: false });
         }
       };
 
@@ -301,6 +317,121 @@ class ClubDatabaseEngine {
       console.log(`[ClubDatabase] Müraciət ${appId} IndexedDB bazasından silindi.`);
     } catch (e) {
       console.warn("[ClubDatabase] deleteApplication IndexedDB xətası:", e);
+    }
+  }
+
+  // 6. Dərs Qeydləri (Recordings) Saxlama və Geri Oxuma
+  async saveRecording(meta, blob = null) {
+    if (!meta || !meta.id) return;
+
+    // 1. IndexedDB-də blob ilə birgə saxla (Limitsiz qalıcı binar yaddaş)
+    if (this.db && this.db.objectStoreNames.contains("recordings")) {
+      try {
+        const tx = this.db.transaction(["recordings"], "readwrite");
+        const store = tx.objectStore("recordings");
+        store.put({ ...meta, blob: blob || null });
+      } catch (e) {
+        console.warn("[ClubDatabase] saveRecording IndexedDB xətası:", e);
+      }
+    }
+
+    // 2. LocalStorage-da yalnız yüngül metadata saxla (blob olmadan)
+    if (typeof getClubData === "function" && typeof saveClubData === "function") {
+      const data = getClubData();
+      data.recordings = data.recordings || [];
+      const cleanMeta = { ...meta };
+      delete cleanMeta.blob; // LocalStorage 5MB limitini qorumaq üçün
+
+      const idx = data.recordings.findIndex(r => r.id === meta.id);
+      if (idx === -1) {
+        data.recordings.unshift(cleanMeta);
+      } else {
+        data.recordings[idx] = { ...data.recordings[idx], ...cleanMeta };
+      }
+      saveClubData(data);
+    }
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("RECORDING_SAVED", { recordingId: meta.id });
+    }
+    console.log(`[ClubDatabase] Dərs qeydi "${meta.title}" IndexedDB və arxiv bazasında qorundu.`);
+  }
+
+  async getRecordingBlob(recordingId) {
+    if (!this.db || !this.db.objectStoreNames.contains("recordings")) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = this.db.transaction(["recordings"], "readonly");
+        const req = tx.objectStore("recordings").get(recordingId);
+        req.onsuccess = () => {
+          const item = req.result;
+          resolve(item && item.blob ? item.blob : null);
+        };
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  }
+
+  async deleteRecording(recordingId) {
+    if (!recordingId) return;
+    if (this.db && this.db.objectStoreNames.contains("recordings")) {
+      try {
+        const tx = this.db.transaction(["recordings"], "readwrite");
+        tx.objectStore("recordings").delete(recordingId);
+      } catch (e) {}
+    }
+    if (typeof getClubData === "function" && typeof saveClubData === "function") {
+      const data = getClubData();
+      data.recordings = (data.recordings || []).filter(r => r.id !== recordingId);
+      saveClubData(data);
+    }
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("RECORDING_DELETED", { recordingId });
+    }
+  }
+
+  // 7. Ədalətli Görüşlər (Meetings) Saxlama və Geri Oxuma
+  async saveMeeting(meeting) {
+    if (!meeting || !meeting.id) return;
+    if (this.db && this.db.objectStoreNames.contains("meetings")) {
+      try {
+        const tx = this.db.transaction(["meetings"], "readwrite");
+        tx.objectStore("meetings").put(meeting);
+      } catch (e) {}
+    }
+    if (typeof getClubData === "function" && typeof saveClubData === "function") {
+      const data = getClubData();
+      data.meetings = data.meetings || [];
+      const idx = data.meetings.findIndex(m => m.id === meeting.id);
+      if (idx === -1) {
+        data.meetings.unshift(meeting);
+      } else {
+        data.meetings[idx] = { ...data.meetings[idx], ...meeting };
+      }
+      saveClubData(data);
+    }
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEETING_SAVED", { meetingId: meeting.id });
+    }
+  }
+
+  async deleteMeeting(meetingId) {
+    if (!meetingId) return;
+    if (this.db && this.db.objectStoreNames.contains("meetings")) {
+      try {
+        const tx = this.db.transaction(["meetings"], "readwrite");
+        tx.objectStore("meetings").delete(meetingId);
+      } catch (e) {}
+    }
+    if (typeof getClubData === "function" && typeof saveClubData === "function") {
+      const data = getClubData();
+      data.meetings = (data.meetings || []).filter(m => m.id !== meetingId);
+      saveClubData(data);
+    }
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("MEETING_DELETED", { meetingId });
     }
   }
 

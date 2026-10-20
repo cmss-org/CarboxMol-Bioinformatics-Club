@@ -1,7 +1,7 @@
 {
-  "version": "1.7.5",
-  "build": "20261020-1515",
-  "timestamp": 1792494900000,
-  "description": "WCU Bioinformatika Klubu v1.7.5 - Beynəlxalq Alimlər & Əməkdaşlar Şəbəkəsi (Nobel laureatları, Qərib Mürşüdov, rəsmi akademik dəvət generatoru) və WCU BioMeet Canlı Studiya & Dərs Yazma (MediaRecorder Video/Audio REC) Ekosistemi"
+  "version": "1.7.6",
+  "build": "20261020-1540",
+  "timestamp": 1792496400000,
+  "description": "WCU Bioinformatika Klubu v1.7.6 - Dərs və Görüş Qeydlərinin Qalıcı Saxlanılması (IndexedDB & LocalStorage Baza Arxivi, Playback & Download) və Ədalətli Dərs/Görüş Rezervasiyası Sistemi (Fair Meeting Scheduling & Toqquşma Nəzarəti)"
 }
 

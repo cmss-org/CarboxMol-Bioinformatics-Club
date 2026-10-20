@@ -2667,6 +2667,131 @@ function getClubData() {
       }
     }
 
+    // Recordings Arxivinin zəmanətli təminatı (Video & Audio Dərslər)
+    if (!parsed.recordings || !Array.isArray(parsed.recordings) || parsed.recordings.length === 0) {
+      parsed.recordings = [
+        {
+          id: "rec-garib-murshudov-seminar",
+          title: "Prof. Qərib Mürşüdov Xüsusi Ustad Dərsi: Bayes Statistikası və Cryo-EM",
+          room: "Beynəlxalq Alimlər & Qonaq Seminarı",
+          roomId: "guest-seminars",
+          hostName: "Prof. Qərib Mürşüdov & Süleyman Hacızadə",
+          hostRole: "Fəxri Qonaq Alim & Klub Sədri",
+          type: "video",
+          duration: "01:25:40",
+          sizeFormatted: "148.6 MB",
+          date: "20 Oktyabr 2026",
+          time: "10:30",
+          timestamp: 1792488600000,
+          tags: ["Struktur Biologiyası", "REFMAC5", "Cryo-EM"],
+          summary: "Kembric Universitetinin professoru Prof. Qərib Mürşüdovun 3D atomar makromolekulyar zülal strukturları və Bayes yanaşması üzrə ustad dərsi."
+        },
+        {
+          id: "rec-deseq2-rnaseq-lab",
+          title: "Bioconductor DESeq2 ilə Diferensial Gen Ekspressiyası Praktikumu",
+          room: "Bioconductor & Kodlaşdırma Laboratoriyası",
+          roomId: "bioc-lab",
+          hostName: "Tədris Mentoru & Bioinformatika Qrupu",
+          hostRole: "Akademik Mentor",
+          type: "video",
+          duration: "00:48:15",
+          sizeFormatted: "84.2 MB",
+          date: "18 Oktyabr 2026",
+          time: "14:00",
+          timestamp: 1792327200000,
+          tags: ["R", "Bioconductor", "DESeq2", "Volcano Plot"],
+          summary: "RNA-seq sayım matrislərinin normallaşdırılması, p-value korreksiyası və canlı Volcano Plot vizualizasiyası."
+        },
+        {
+          id: "rec-podcast-alphafold3",
+          title: "Elmi Podkast #1: AlphaFold 3 və 2024 Kimya Nobel İnqilabı",
+          room: "Journal Club & Elmi Debat Otağı",
+          roomId: "journal-club",
+          hostName: "Süleyman Hacızadə (Klub Sədri)",
+          hostRole: "Klub Sədri",
+          type: "audio",
+          duration: "00:32:10",
+          sizeFormatted: "18.5 MB",
+          date: "15 Oktyabr 2026",
+          time: "18:00",
+          timestamp: 1792072800000,
+          tags: ["Audio Podkast", "AlphaFold 3", "Nobel 2024"],
+          summary: "Süni intellektin biomolekulyar bükülmədə tətbiqi, DNT-zülal komplekslərinin proqnozu və klub üzvlərinin sualları."
+        }
+      ];
+      hasStorageUpdates = true;
+    }
+
+    // Ədalətli Görüşlər və Rezervasiyalar Sistemi (Meetings)
+    if (!parsed.meetings || !Array.isArray(parsed.meetings) || parsed.meetings.length === 0) {
+      parsed.meetings = [
+        {
+          id: "meet-live-alphafold",
+          title: "Canlı Praktikum: AlphaFold 3 ilə Zülal Komplekslərinin Modelləşdirilməsi",
+          room: "Bioconductor & Kodlaşdırma Laboratoriyası",
+          roomId: "bioc-lab",
+          meetingCode: "WCU-BIO-ALPHAFOLD-LIVE",
+          hostName: "Süleyman Hacızadə",
+          hostRole: "Klub Sədri",
+          hostBadge: "Klub Sədri",
+          hostBadgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+          date: "20 Oktyabr 2026",
+          startTime: "15:30",
+          durationMinutes: 45,
+          status: "live",
+          attendeesCount: 16,
+          maxAttendees: 50,
+          agenda: "AlphaFold 3 JSON strukturları, pLDDT/PAE metrikalarının təhlili və PyMOL vizualizasiyası.",
+          allowStudentMic: true,
+          isRecorded: true,
+          meetingType: "Praktiki Laboratoriya"
+        },
+        {
+          id: "meet-sched-journal-club",
+          title: "Journal Club: Nature 2026 — De Novo Peptid Dizaynı və Xərçəng İmmunoterapiyası",
+          room: "Journal Club & Elmi Debat Otağı",
+          roomId: "journal-club",
+          meetingCode: "WCU-BIO-JOURNAL-CLUB-08",
+          hostName: "Aytən Quliyeva",
+          hostRole: "Klub Üzvü / Tələbə Moderator",
+          hostBadge: "Klub Üzvü",
+          hostBadgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+          date: "22 Oktyabr 2026",
+          startTime: "16:00",
+          durationMinutes: 60,
+          status: "scheduled",
+          attendeesCount: 12,
+          maxAttendees: 30,
+          agenda: "David Baker laboratoriyasının son RoseTTAFold immunoterapiya dizayn məqaləsinin tələbə təqdimatı və debatı.",
+          allowStudentMic: true,
+          isRecorded: true,
+          meetingType: "Tələbə Elmi Debatı"
+        },
+        {
+          id: "meet-sched-rnaseq-workshop",
+          title: "Akademik Dərs: Linux mühitində FASTQ Quality Control və Trimming",
+          room: "Ümumi Elmi Mühazirə Zalı",
+          roomId: "general-lecture",
+          meetingCode: "WCU-BIO-NGS-QC-2026",
+          hostName: "Bioinformatika Tədris Qrupu",
+          hostRole: "Akademik Mentor",
+          hostBadge: "Müəllim / Mentor",
+          hostBadgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
+          date: "24 Oktyabr 2026",
+          startTime: "11:00",
+          durationMinutes: 90,
+          status: "scheduled",
+          attendeesCount: 22,
+          maxAttendees: 60,
+          agenda: "FastQC, MultiQC və Trimmomatic alətlərinin Bash terminalında istifadəsi və NGS sekvens xətalarının təmizlənməsi.",
+          allowStudentMic: true,
+          isRecorded: true,
+          meetingType: "Akademik Mühazirə"
+        }
+      ];
+      hasStorageUpdates = true;
+    }
+
     if (hasStorageUpdates) {
       parsed._dataVersion = CURRENT_DATA_VERSION;
       localStorage.setItem("wcu_bioinfo_club_data", JSON.stringify(parsed));

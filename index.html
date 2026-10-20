@@ -1340,11 +1340,65 @@ Seçilmiş pipeline: DESeq2
           </p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="BioMeetEngine.openScheduleModal(true)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg transition transform active:scale-95">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> <span>🔴 İndi Canlı Dərs Başlat</span>
+          </button>
+          <button onclick="BioMeetEngine.openScheduleModal(false)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition transform active:scale-95">
+            <i class="fa-solid fa-calendar-plus text-xs"></i> <span>Görüş Rezervasiya Et</span>
+          </button>
           <button onclick="BioMeetEngine.copyRoomLink()" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-bold text-xs flex items-center gap-2 transition" title="Dərs otağının dəvət linkini kopyala">
-            <i class="fa-solid fa-link text-teal-400"></i> <span>Otaq Linki</span>
+            <i class="fa-solid fa-link text-teal-400"></i> <span class="hidden sm:inline">Otaq Linki</span>
           </button>
         </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 5.2.1 ƏDALƏTLİ GÖRÜŞ VƏ DƏRS CƏDVƏLİ SİSTEMİ (FAIR MEETING SCHEDULING SYSTEM) -->
+      <!-- ========================================== -->
+      <div class="space-y-6">
+        
+        <!-- Live & Scheduled Tabs Bar -->
+        <div class="glass-panel p-5 rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 space-y-4 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-400 block flex items-center gap-1.5">
+                <i class="fa-solid fa-scale-balanced text-teal-400"></i> Ədalətli Dərs və Görüş Rezervasiyası
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Canlı Dərslər və Planlaşdırılmış Sessiyalar</h3>
+              <p class="text-xs text-slate-400">Klub üzvləri, müəllimlər və sədr üçün bərabər hüquqlu görüş təyin etmə, otaq rezervasiyası və toqquşmasız canlı dərslər cədvəli.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="liveMeetingsCountBadge" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> 1 Canlı
+              </span>
+              <span id="schedMeetingsCountBadge" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold">
+                2 Planlaşdırılmış
+              </span>
+            </div>
+          </div>
+
+          <!-- Section 1: Live Sessions Grid -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> Hazırda Canlı Davam Edən Dərslər & Sessiyalar:
+            </h4>
+            <div id="liveMeetingsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Rendered by BioMeetEngine.renderMeetings() -->
+            </div>
+          </div>
+
+          <!-- Section 2: Scheduled Upcoming Sessions Grid -->
+          <div class="space-y-3 pt-3 border-t border-slate-800/80">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1.5">
+              <i class="fa-regular fa-calendar-check"></i> Planlaşdırılmış Görüşlər, Dərslər və Journal Club:
+            </h4>
+            <div id="scheduledMeetingsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Rendered by BioMeetEngine.renderMeetings() -->
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Main BioMeet Grid Layout -->
@@ -1511,6 +1565,62 @@ Seçilmiş pipeline: DESeq2
             <iframe id="jitsiMeetingIframe" allow="camera; microphone; display-capture; autoplay; clipboard-write" class="w-full h-[480px] sm:h-[560px] rounded-2xl border border-slate-800 bg-black shadow-inner"></iframe>
           </div>
 
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 5.2.2 QALICI DƏRS VƏ GÖRÜŞ QEYDLƏRİ ARXİVİ (PERSISTENT DATABASE RECORDINGS ARCHIVE) -->
+      <!-- ========================================== -->
+      <div class="space-y-6 pt-6 border-t border-slate-800">
+        
+        <!-- Header & Filter Bar -->
+        <div class="glass-panel p-6 rounded-3xl border border-teal-500/30 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 space-y-4 shadow-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800/80">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 text-[10px] font-extrabold uppercase tracking-wider">
+                <i class="fa-solid fa-database text-teal-400"></i> INDEXEDDB & BAZADA DAİMİ QALAN QEYDLƏR
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+                📼 Dərs, Mühazirə və Podkast Qeydləri Arxivi
+              </h3>
+              <p class="text-xs text-slate-400 max-w-2xl mt-1">
+                Yazılan bütün video dərslər və səsli podkastlar brauzerin IndexedDB verilənlər bazasında saxlanılır və heç vaxt itmir. Klub üzvləri və müəllimlər istənilən vaxt dinləyə, baxa və endirə bilərlər.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="recordingsCountBadge" class="px-3.5 py-1.5 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-bold font-mono">
+                3 Qeyd
+              </span>
+            </div>
+          </div>
+
+          <!-- Controls: Search & Type Filter Tabs -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="relative flex-1 max-w-md">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input id="recordingsSearchInput" type="text" placeholder="Dərs adı, otaq və ya çıxışçı axtar (məs: DESeq2, Qərib Mürşüdov, AlphaFold)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white placeholder-slate-500 outline-none transition" />
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-filter="all" onclick="BioMeetEngine.renderRecordingsArchive('all')" class="rec-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-500 text-slate-950 shadow-md transition">
+                Hamısı
+              </button>
+              <button data-filter="video" onclick="BioMeetEngine.renderRecordingsArchive('video')" class="rec-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                <i class="fa-solid fa-video text-cyan-400"></i> Video Dərslər
+              </button>
+              <button data-filter="audio" onclick="BioMeetEngine.renderRecordingsArchive('audio')" class="rec-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                <i class="fa-solid fa-microphone-lines text-amber-400"></i> Səsli Podkastlar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recordings Grid -->
+        <div id="recordingsArchiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by BioMeetEngine.renderRecordingsArchive() -->
         </div>
 
       </div>
@@ -5511,6 +5621,173 @@ Seçilmiş pipeline: DESeq2
           </button>
         </div>
       </form>
+  </div>
+
+  <!-- Modal: Ədalətli Dərs və Görüş Rezervasiyası (Schedule Meeting Modal) -->
+  <div id="scheduleMeetingModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-400 block flex items-center gap-1.5">
+            <i class="fa-solid fa-scale-balanced text-teal-400"></i> Ədalətli Rezervasiya Qaydaları
+          </span>
+          <h3 id="schedModalTitle" class="text-lg font-extrabold text-white">📅 Yeni Dərs və ya Görüş Rezervasiya Et</h3>
+        </div>
+        <button onclick="BioMeetEngine.closeScheduleModal()" class="text-slate-400 hover:text-white p-2 text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="scheduleMeetingForm" onsubmit="BioMeetEngine.submitMeeting(event)" class="space-y-4">
+        
+        <!-- Live Now vs Later Selection -->
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-around text-xs">
+          <label class="flex items-center gap-2 cursor-pointer font-bold text-slate-200">
+            <input type="radio" id="schedIsLiveNow" name="schedMode" onchange="BioMeetEngine.toggleScheduleTime(true)" class="text-rose-500 focus:ring-rose-500" />
+            <span class="text-rose-400">🔴 İndi Canlı Başla (Dərhal)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer font-bold text-slate-200">
+            <input type="radio" id="schedIsLater" name="schedMode" checked onchange="BioMeetEngine.toggleScheduleTime(false)" class="text-teal-500 focus:ring-teal-500" />
+            <span class="text-teal-300">📅 Tarix və Saat Təyin Et</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Görüşün Mövzusu və ya Dərsin Adı *</label>
+          <input id="schedTitle" type="text" required placeholder="Məs: Bioconductor ilə RNA-seq Analizi və ya Journal Club Müzakirəsi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Dərs Zalı / Otaq *</label>
+            <select id="schedRoomId" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
+              <option value="general-lecture">Ümumi Elmi Mühazirə Zalı</option>
+              <option value="bioc-lab">Bioconductor & Kodlaşdırma Lab</option>
+              <option value="guest-seminars">Beynəlxalq Alimlər & Qonaq Seminarı</option>
+              <option value="journal-club">Journal Club & Elmi Debat Otağı</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Görüş Formatı</label>
+            <select id="schedMeetingType" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
+              <option value="Akademik Mühazirə">Akademik Mühazirə</option>
+              <option value="Praktiki Laboratoriya">Praktiki Laboratoriya</option>
+              <option value="Tələbə Elmi Debatı (Journal Club)">Tələbə Elmi Debatı (Journal Club)</option>
+              <option value="Qonaq Alim Seminarı">Qonaq Alim Seminarı</option>
+              <option value="Sual-Cavab və Açıq Mikrofon">Sual-Cavab və Açıq Mikrofon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Moderator / Çıxışçı Adı *</label>
+            <input id="schedHostName" type="text" required placeholder="Məs: Süleyman Hacızadə" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Klubdakı Rolunuz</label>
+            <select id="schedHostRole" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
+              <option value="Klub Sədri">Klub Sədri</option>
+              <option value="Müəllim / Mentor">Müəllim / Mentor</option>
+              <option value="Klub Üzvü">Klub Üzvü</option>
+              <option value="Tələbə Tədqiqatçı">Tələbə Tədqiqatçı</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date & Time Group -->
+        <div id="schedDateTimeGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Tarix</label>
+            <input id="schedDate" type="date" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Başlama Saatı</label>
+            <input id="schedTime" type="time" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Müddət (Fair Slotting)</label>
+            <select id="schedDuration" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
+              <option value="30">30 Dəqiqə (Mini Debat / Fast Sync)</option>
+              <option value="45" selected>45 Dəqiqə (Standart Dərs - Tövsiyə olunur)</option>
+              <option value="60">60 Dəqiqə (Geniş Mühazirə)</option>
+              <option value="90">90 Dəqiqə (Praktiki Kodlaşdırma & Hackathon)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Maksimum İştirakçı</label>
+            <select id="schedMaxAttendees" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none">
+              <option value="30">30 nəfər (Kamera və Mikrofon Açıq)</option>
+              <option value="50" selected>50 nəfər (Seminar Rejimi)</option>
+              <option value="100">100 nəfər (Böyük Konfrans)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Görüşün Gündəliyi (Agenda) və Məqsədi</label>
+          <textarea id="schedAgenda" rows="3" placeholder="Görüşdə hansı mövzular izah olunacaq, hansı suallar müzakirə ediləcək?" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-teal-500 text-xs text-white outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-teal-950/40 border border-teal-500/30 text-[11px] text-teal-300 leading-relaxed">
+          <i class="fa-solid fa-circle-info mr-1"></i> <strong>Ədalətli İdarəetmə Qaydası:</strong> Eyni otaqda eyni vaxtda başqa canlı dərs getdikdə sistem avtomatik toqquşmanı bildirir və digər otağı təklif edir. Bütün dərslər avtomatik arxivə yazılır.
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+          <button type="button" onclick="BioMeetEngine.closeScheduleModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition">
+            Təsdiq Et və Yadda Saxla
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Arxivdəki Qeydi İzlə / Dinlə (Recording Player Modal) -->
+  <div id="recordingPlayerModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-teal-500/50 rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-4 shadow-2xl max-h-[95vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-400 block">
+            <i class="fa-solid fa-database mr-1"></i> Qalıcı Verilənlər Bazası Qeydi (IndexedDB)
+          </span>
+          <h3 id="playerModalTitle" class="text-base sm:text-lg font-extrabold text-white">Dərs Qeydi</h3>
+          <p id="playerModalMeta" class="text-xs text-slate-400">Otaq və Çıxışçı məlumatı</p>
+        </div>
+        <button onclick="BioMeetEngine.closeRecordingPlayer()" class="text-slate-400 hover:text-white p-2 text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Audio Podcast Banner (shown only for audio recordings) -->
+      <div id="playerAudioWaveBanner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-amber-950/60 border border-amber-500/40 text-center space-y-2">
+        <i class="fa-solid fa-microphone-lines text-amber-400 text-3xl animate-pulse"></i>
+        <p class="text-xs font-bold text-amber-300">WCU Bioinformatika Klubu Səsli Podkast Arxiv Yazısı</p>
+        <p class="text-[11px] text-slate-400">Yüksək keyfiyyətli səs axını (Stereo Opus)</p>
+      </div>
+
+      <!-- Player Frame -->
+      <video id="playerModalVideo" controls class="w-full max-h-[55vh] rounded-2xl bg-black border border-slate-800 shadow-2xl"></video>
+
+      <!-- Action Footer -->
+      <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+        <span class="text-xs text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-check text-teal-400"></i> Baza Statusu: Qalıcı və Oflayn Əlçatan
+        </span>
+        <div class="flex items-center gap-2">
+          <a id="playerModalDownloadBtn" href="#" download class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md">
+            <i class="fa-solid fa-download"></i> <span>Kompüterə Yüklə</span>
+          </a>
+          <button onclick="BioMeetEngine.closeRecordingPlayer()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs">
+            Bağla
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
