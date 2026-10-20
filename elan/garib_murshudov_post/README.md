@@ -1,6 +1,6 @@
 # 🧬 Prof. Qərib Mürşüdov ilə Elmi Görüş və Təşəkkür Postu (LinkedIn & Sosial Şəbəkələr)
 
-Bu qovluqda **20 Oktyabr 2026-cı il** tarixində Qərbi Kaspi Universitetinin Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (**Programme Leader**) **Prof. Qərib Mürşüdov** ilə baş tutmuş elmi seminar və görüşün **loqolu və yazılı 4 rəsmi fotosu**, həmçinin **LinkedIn post mətnləri** yer alır.
+Bu qovluqda **20 Oktyabr 2026-cı il** tarixində Qərbi Kaspi Universitetinin Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (**Programme Leader**) **Prof. Qərib Mürşüdov** ilə baş tutmuş elmi seminar və görüşün **loqolu və yazılı 4 rəsmi fotosu**, həmçinin **LinkedIn post qaydalarına tam uyğun ikidilli (AZ + EN) paylaşım mətnləri** yer alır.
 
 ---
 
@@ -13,59 +13,67 @@ Bu qovluqda **20 Oktyabr 2026-cı il** tarixində Qərbi Kaspi Universitetinin T
 
 ---
 
-## 📝 LinkedIn üçün Hazır Təşəkkür Postu (Azərbaycan dilində)
+## 📝 Variant 1: Tək Postda İkidilli (AZ + EN) Tam LinkedIn Postu
+*(2,302 / 3,000 simvol — LinkedIn-in ilk 210 simvolluq "See more" hook qaydasına, abzas strukturuna və optimal 8 heşteq qaydasına tam uyğundur)*
 
 ```text
-🧬 Dünya şöhrətli alim Prof. Qərib Mürşüdov ilə unudulmaz elmi görüş və ustad dərsi!
+🧬 Kembric Universitetinin professoru, dünya şöhrətli alim Prof. Qərib Mürşüdov Qərbi Kaspi Universitetində! | Hosting Prof. Garib Murshudov (Cambridge University & MRC LMB) at Western Caspian University!
 
-Bu gün — 20 Oktyabr tarixində Qərbi Kaspi Universitetinin (WCU) Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın nüfuzlu MRC Molekulyar Biologiya Laboratoriyasının (MRC Laboratory of Molecular Biology, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun təqdimatında "Bayes statistikası: Struktur biologiyaya tətbiqi" (Bayesian Statistics: Application to Structural Biology) mövzusunda möhtəşəm elmi seminar baş tutdu.
+🇦🇿 AZƏRBAYCANCA:
+20 Oktyabr tarixində Qərbi Kaspi Universitetinin (WCU) Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın nüfuzlu MRC Molekulyar Biologiya Laboratoriyasının (MRC Laboratory of Molecular Biology, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun təqdimatında "Bayes statistikası: Struktur biologiyaya tətbiqi" mövzusunda xüsusi elmi seminar baş tutdu.
 
-Mühazirə zamanı hesablama struktur biologiyası, makromolekulyar kristalloqrafiya və krio-elektron mikroskopiyasında (Cryo-EM) Bayes statistikasının və ehtimal nəzəriyyəsinin tətbiqi, eləcə də zülal strukturlarının dəqiq modelləşdirilməsi ətrafında dərin elmi biliklər paylaşıldı.
+Seminarın əsas istiqamətləri:
+• Hesablama struktur biologiyası, makromolekulyar kristalloqrafiya və Cryo-EM metodları
+• Bayes statistikası və ehtimal nəzəriyyəsinin zülal strukturlarının modelləşdirilməsinə tətbiqi
+• Klub üzvlərimizlə interaktiv sual-cavab sessiyası və elmi müzakirələr
 
-🎯 Xüsusilə qürurverici məqam ondan ibarət oldu ki, WCU Bioinformatika Klubunun üzvləri seminarda yüksək fəallıq nümayiş etdirdilər, struktur biologiya və hesablama metodları ilə bağlı maraqlı suallar ünvanladılar və dəyərli alimimiz tərəfindən ətraflı elmi cavablar və tövsiyələr aldılar.
+WCU Bioinformatika Klubunun üzvləri seminarda fəal iştirak edərək öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar. Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
 
-Qərbi Kaspi Universiteti rəhbərliyi və WCU Bioinformatika Klubunun bütün üzvləri adından dəyərli vaxtını ayırıb tələbələrimizlə öz zəngin elmi təcrübəsini bölüşdüyü üçün Prof. Qərib Mürşüdova dərin təşəkkürümüzü və ehtiramımızı bildiririk! 🙏
+———————————————
 
-🔗 Tədbirdən fotolar və klubumuzun fəaliyyəti haqqında ətraflı: https://wcu-bioinformatics-club.vercel.app/#events
-👤 Klub Sədri: Süleyman Hacızadə
+🇬🇧 ENGLISH:
+On October 20, we had the honor of hosting Prof. Garib Murshudov — Professor at the University of Cambridge and Programme Leader at the MRC Laboratory of Molecular Biology (MRC LMB, Cambridge, UK) — at the Nature Campus Auditorium of Western Caspian University.
 
-#WCU #QərbiKaspiUniversiteti #WesternCaspianUniversity #Bioinformatika #Bioinformatics #GaribMurshudov #Cambridge #MRCLMB #StructuralBiology #BayesianStatistics #Elm #Təhsil #AzerbaijanScience
+Key highlights of the seminar:
+• Keynote lecture on "Bayesian Statistics: Application to Structural Biology"
+• Probabilistic modeling and refinement methods in X-ray crystallography and Cryo-EM
+• Engaging Q&A session where WCU Bioinformatics Club members discussed research questions directly with Prof. Murshudov
+
+On behalf of Western Caspian University and all members of the WCU Bioinformatics Club, we express our sincere gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
+
+🔗 Tədbir hesabatı / Event report: https://wcu-bioinformatics-club.vercel.app/#events
+👤 Süleyman Hacızadə — WCU Bioinformatika Klubunun Sədri / Club President
+
+#WesternCaspianUniversity #WCU #Bioinformatics #GaribMurshudov #MRCLMB #CambridgeUniversity #StructuralBiology #BayesianStatistics
 ```
 
 ---
 
-## 🌐 LinkedIn Post (Bilingual / English Version — Beynəlxalq auditoriya üçün)
+## 📝 Variant 2: Kompakt İkidilli (AZ + EN) LinkedIn Postu (2,000 simvoldan az tələb olunan yerlər üçün)
+*(1,911 / 2,000 simvol — Həm 2,000, həm də 3,000 simvolluq bütün LinkedIn xanalarına tam sığır)*
 
 ```text
-🧬 An Inspiring Scientific Seminar with Prof. Garib Murshudov at Western Caspian University!
+🧬 Kembric Universitetinin professoru Prof. Qərib Mürşüdov Qərbi Kaspi Universitetində! | Hosting Prof. Garib Murshudov (Cambridge University & MRC LMB) at Western Caspian University!
 
-Today, on October 20, we had the distinct honor of hosting Prof. Garib Murshudov — Professor at the University of Cambridge and Programme Leader (Group Leader) at the prestigious MRC Laboratory of Molecular Biology (MRC LMB, Cambridge, UK) — at the Main Auditorium of the Nature Campus, Western Caspian University.
+🇦🇿 AZ:
+20 Oktyabr tarixində Qərbi Kaspi Universitetinin (WCU) Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun "Bayes statistikası: Struktur biologiyaya tətbiqi" mövzusunda elmi seminarı baş tutdu.
 
-Prof. Murshudov delivered an exceptional keynote lecture on "Bayesian Statistics: Application to Structural Biology", exploring how probabilistic modeling, maximum likelihood methods, and computational algorithms drive modern macromolecular structure determination in X-ray crystallography and Cryo-EM.
-
-🎯 Following the lecture, members of the WCU Bioinformatics Club actively engaged in the Q&A session, asking insightful questions and receiving valuable scientific guidance and mentorship directly from Prof. Murshudov.
-
-On behalf of Western Caspian University and all members of the WCU Bioinformatics Club, we extend our heartfelt gratitude to Prof. Garib Murshudov for sharing his world-class expertise and inspiring the next generation of computational biologists and bioinformaticians in Azerbaijan! 🙏
-
-🔗 Event highlights & Club Portal: https://wcu-bioinformatics-club.vercel.app/#events
-👤 Club President: Suleyman Hajizadeh
-
-#WCU #WesternCaspianUniversity #Bioinformatics #ComputationalBiology #GaribMurshudov #MRCLMB #CambridgeUniversity #StructuralBiology #BayesianStatistics #ScienceInAzerbaijan
-```
-
----
-
-## 📱 Instagram / Telegram / WhatsApp üçün Qısa Təşəkkür Mətni
-
-```text
-🧬 Kembric Universitetinin professoru Qərib Mürşüdov ilə görüşümüz baş tutdu!
-
-Bu gün Qərbi Kaspi Universitetinin Təbiət Korpusunda Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge) Proqram Rəhbəri Prof. Qərib Mürşüdovun "Bayes statistikası: Struktur biologiyaya tətbiqi" mövzusunda elmi seminarı uğurla keçirildi.
-
-WCU Bioinformatika Klubunun fəal üzvləri sual-cavab sessiyasında aktiv iştirak edərək dəyərli alimimizə öz suallarını verdilər və ətraflı cavablar aldılar.
+• Makromolekulyar struktur biologiyasında və zülal modelləşdirməsində Bayes statistikasının tətbiqi müzakirə olundu.
+• WCU Bioinformatika Klubunun fəal üzvləri sual-cavab sessiyasında öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar.
 
 Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
 
-🌐 Tədbir hesabatı və fotolar saytımızda:
-👉 https://wcu-bioinformatics-club.vercel.app/#events
+———————————————
+
+🇬🇧 EN:
+On October 20, we had the honor of hosting Prof. Garib Murshudov — Professor at the University of Cambridge and Programme Leader at the MRC Laboratory of Molecular Biology (MRC LMB, Cambridge, UK) — at Western Caspian University for a keynote seminar on "Bayesian Statistics: Application to Structural Biology".
+
+• Members of the WCU Bioinformatics Club actively participated in the Q&A session, discussing research questions directly with Prof. Murshudov.
+
+On behalf of Western Caspian University and all members of the WCU Bioinformatics Club, we extend our heartfelt gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
+
+🔗 Web / Event Report: https://wcu-bioinformatics-club.vercel.app/#events
+👤 Süleyman Hacızadə — WCU Bioinformatika Klubunun Sədri / Club President
+
+#WesternCaspianUniversity #WCU #Bioinformatics #GaribMurshudov #MRCLMB #CambridgeUniversity #StructuralBiology #BayesianStatistics
 ```
