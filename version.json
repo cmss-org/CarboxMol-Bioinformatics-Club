@@ -1,6 +1,7 @@
 {
-  "version": "1.7.3",
-  "build": "20261020-1430",
-  "timestamp": 1792492200000,
-  "description": "WCU Bioinformatika Klubu v1.7.3 - Prof. Qərib Mürşüdovun elmi seminarının fotoreportajı və klub üzvlərinin aktiv iştirakı, sual-cavab qeydlərinin əlavə edilməsi"
+  "version": "1.7.4",
+  "build": "20261020-1500",
+  "timestamp": 1792494000000,
+  "description": "WCU Bioinformatika Klubu v1.7.4 - Bioconductor Studio (3.20/3.19/3.18/Devel buraxılışları, promoy R skript runner, Volcano/Genomic vizualizatoru) və Klubun Dərc Edilmiş Layihələr platforması"
 }
+

@@ -727,129 +727,316 @@
       </div>
     </section>
 
-    <!-- 4. SECTION: INTERACTIVE BIO-TOOLS -->
+    <!-- 4. SECTION: INTERACTIVE BIO-TOOLS & BIOCONDUCTOR & PROJECTS -->
     <section id="biotools" class="app-section hidden space-y-8">
+      
+      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
-          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Canlı Bioinformatika Aləti</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">DNT / RNT / Zülal Analizatoru (SeqAnalyzer)</h2>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
+            <i class="fa-solid fa-flask-vial"></i> Canlı Bioinformatika Alətləri & Tədqiqat Mərkəzi
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Bio-Alətlər, Bioconductor & Dərc Olunmuş Layihələr</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-2">
-            Brauzerdaxili canlı alət: FASTA təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və genetik kod translyasiyası.
+            R/Bioconductor paketləri (DESeq2, GenomicRanges, Biostrings, clusterProfiler), canlı R icrası və WCU Bioinformatika Klubunun dərc edilmiş elmi layihələri.
           </p>
         </div>
 
-        <!-- Sample sequence loader -->
-        <div class="flex items-center gap-2">
-          <label class="text-xs text-slate-400 whitespace-nowrap">Nümunə Seçin:</label>
-          <select id="sampleSeqSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500">
-            <option value="">-- Nümunə Gen Seçin --</option>
-            <option value="insulin">İnsan İnsulin Geni (INS)</option>
-            <option value="sarscov2">SARS-CoV-2 Spike RBD Domeni</option>
-            <option value="hbb_normal">İnsan Beta-Globin (Normal)</option>
-            <option value="hbb_sickle">Oraqvari Anemiya Mutasiyası (HbS)</option>
-          </select>
+        <!-- 3-Way Mode Switcher Tabs -->
+        <div class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shrink-0">
+          <button id="biotoolsTabBtn_bioc" onclick="BioconductorEngine.switchTab('bioc')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-teal-500 text-slate-950 shadow-lg">
+            <i class="fa-solid fa-code-compare"></i> Bioconductor Hub
+          </button>
+          <button id="biotoolsTabBtn_projects" onclick="BioconductorEngine.switchTab('projects')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-900 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-diagram-project"></i> Dərc Edilmiş Layihələr
+          </button>
+          <button id="biotoolsTabBtn_seq" onclick="BioconductorEngine.switchTab('seq')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-900 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-dna"></i> SeqAnalyzer (DNT)
+          </button>
         </div>
       </div>
 
-      <!-- Main Bio-Tool Interface -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- TAB 1: BIOCONDUCTOR HUB (BURAXILIŞLAR & CANLI PIPELINE RUNNER) -->
+      <div id="biotoolsTabPanel_bioc" class="space-y-6">
         
-        <!-- Left Column: Input Box -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-300">
-                <i class="fa-solid fa-terminal text-teal-400 mr-1.5"></i> DNT Ardıcıllığı (FASTA və ya Düz Mətn):
-              </label>
-              <button id="btnClearDna" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
-                <i class="fa-solid fa-trash-can mr-1"></i> Təmizlə
-              </button>
+        <!-- Release Selector & Conflict Prevention Banner -->
+        <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-teal-500/40 bg-gradient-to-r from-slate-900 via-teal-950/20 to-slate-900 shadow-xl space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 text-[11px] font-bold">
+                  <i class="fa-brands fa-r-project mr-1"></i> Bioconductor Architecture
+                </span>
+                <span class="text-xs text-slate-400">Paket və Asılılıq Ziddiyyətlərinin (Conflicts) Qarşısının Alınması</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white">Bioconductor Buraxılışını (Release) Seçin</h3>
             </div>
-            
-            <textarea id="dnaInput" rows="10" placeholder=">FASTA başlığı&#10;ATGGCCCTGTGGATGCGCCTCCTG..." class="w-full bg-slate-950 font-mono-seq text-xs p-3.5 rounded-xl border border-slate-800 text-teal-300 focus:outline-none focus:border-teal-500 leading-relaxed"></textarea>
 
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-[11px] text-slate-400">Xarakterlər daxil edildikcə canlı hesablanır.</span>
-              <button id="btnAnalyzeDna" class="px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold transition">
-                Hesabla
-              </button>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-400 whitespace-nowrap">Aktiv Buraxılış:</label>
+              <select id="biocReleaseSelect" class="bg-slate-950 border border-teal-500/50 text-xs rounded-xl px-3.5 py-2 text-white font-bold focus:outline-none focus:border-teal-400">
+                <!-- Populated by bioconductor.js -->
+              </select>
             </div>
           </div>
 
-          <!-- Quick Metrics Tiles -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
-              <span class="text-xs text-slate-400 block mb-1">Uzunluq (Length)</span>
-              <span id="resLength" class="text-xl font-mono font-bold text-white">0 bp</span>
-            </div>
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
-              <span class="text-xs text-slate-400 block mb-1">GC Faiz Nisbəti</span>
-              <span id="resGcPercent" class="text-xl font-mono font-bold text-emerald-400">0%</span>
-            </div>
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
-              <span class="text-xs text-slate-400 block mb-1">AT Faiz Nisbəti</span>
-              <span id="resAtPercent" class="text-xl font-mono font-bold text-cyan-400">0%</span>
-            </div>
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
-              <span class="text-xs text-slate-400 block mb-1">Təxmini Molekulyar Çəki</span>
-              <span id="resMw" class="text-xl font-mono font-bold text-amber-400">0 g/mol</span>
-            </div>
-          </div>
-
-          <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-center text-xs text-slate-400 font-mono" id="resCounts">
-            A: 0 | T: 0 | G: 0 | C: 0
+          <!-- Dynamic Release Information Card -->
+          <div id="biocReleaseInfoContainer">
+            <!-- Populated by bioconductor.js -->
           </div>
         </div>
 
-        <!-- Right Column: Results & Translation -->
-        <div class="lg:col-span-7 space-y-4">
+        <!-- Bioconductor Workspace (Pipelines, Code Editor & Interactive Visualizer) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
-          <!-- Complementary & Reverse Complement -->
-          <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-slate-300">Komplementar Zəncir (5' -> 3'):</span>
-                <button onclick="copyTextById('resComplement', 'Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
-                  <i class="fa-regular fa-copy"></i> Kopyala
-                </button>
+          <!-- Left Column: Pipelines & Script Editor -->
+          <div class="lg:col-span-6 space-y-4">
+            
+            <!-- Curated Pipeline Selector -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-list-check text-teal-400"></i> Hazır Elmi Boru Kəmərləri (Promoy Run Etmək Üçün):
+                </label>
+                <span class="text-[10px] text-teal-300 font-mono">4 R Pipeline</span>
               </div>
-              <div id="resComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-slate-300 max-h-20 overflow-y-auto">—</div>
+
+              <div id="biocPipelineList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                <!-- Populated by bioconductor.js -->
+              </div>
             </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-slate-300">Əks-Komplementar (Reverse Complement, 5' -> 3'):</span>
-                <button onclick="copyTextById('resRevComplement', 'Əks-Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
-                  <i class="fa-regular fa-copy"></i> Kopyala
+            <!-- R Script Editor -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="space-y-0.5">
+                  <span id="biocCurrentPipelineTitle" class="text-xs font-bold text-white block">DESeq2 Pipeline</span>
+                  <span id="biocCurrentPipelineDomain" class="text-[11px] text-slate-400">Transkriptomika</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="biocCurrentPipelinePkg" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-teal-300 border border-slate-700">DESeq2</span>
+                  <button id="btnDownloadBiocScript" class="text-[11px] text-slate-400 hover:text-teal-300 transition flex items-center gap-1" title="R Skriptini Yüklə">
+                    <i class="fa-solid fa-download"></i> .R
+                  </button>
+                </div>
+              </div>
+
+              <textarea id="biocScriptEditor" rows="13" class="w-full bg-slate-950 font-mono text-xs p-3.5 rounded-xl border border-slate-800 text-emerald-300 focus:outline-none focus:border-teal-500 leading-relaxed select-all" spellcheck="false"></textarea>
+
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-[11px] text-slate-400">R 4.4 / Bioconductor sintaksisi dəstəklənir.</span>
+                <button id="btnRunBiocScript" class="px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 rounded-xl text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-play"></i> Skripti İcra Et (Run Pipeline)
                 </button>
               </div>
-              <div id="resRevComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-teal-300 max-h-20 overflow-y-auto">—</div>
             </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-slate-300">Transkripsiya edilmiş mRNT (T -> U):</span>
-                <button onclick="copyTextById('resMrna', 'mRNT Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
-                  <i class="fa-regular fa-copy"></i> Kopyala
-                </button>
+          </div>
+
+          <!-- Right Column: Visualizer & R Console Output -->
+          <div class="lg:col-span-6 space-y-4">
+            
+            <!-- Scientific Visualizer (Volcano Plot / Genomic Ranges / PWM / GO Dotplot) -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-chart-line text-teal-400"></i> Qrafik & Nəticələrin Vizualizasiyası
+                </span>
+                <span class="text-[11px] text-teal-400 font-mono">Canlı Generasiya</span>
               </div>
-              <div id="resMrna" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-cyan-300 max-h-20 overflow-y-auto">—</div>
+
+              <div id="biocOutputVisualizer" class="min-h-[290px]">
+                <!-- Rendered dynamically upon pipeline run -->
+              </div>
             </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-slate-300">Zülal Translyasiyası (1-ci Oxuma Çərçivəsi / Amino Acid Sequence):</span>
-                <button onclick="copyTextById('resProtein', 'Zülal Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
-                  <i class="fa-regular fa-copy"></i> Kopyala
+            <!-- Interactive R / Bioconductor Console -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-2">
+                <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-terminal text-cyan-400"></i> R & Bioconductor Terminal Çıxışı (sessionInfo)
+                </span>
+                <button onclick="document.getElementById('biocConsoleOutput').innerHTML = '<span class=\'text-slate-500\'>Konsol təmizləndi.\n> </span>'" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
+                  <i class="fa-solid fa-trash-can mr-1"></i> Təmizlə
                 </button>
               </div>
-              <div id="resProtein" class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-amber-300 max-h-28 overflow-y-auto leading-relaxed">—</div>
+
+              <pre id="biocConsoleOutput" class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 h-44 overflow-y-auto leading-relaxed whitespace-pre-wrap select-all">R version 4.4.1 (Bioconductor 3.20) mühiti hazırdır.
+Seçilmiş pipeline: DESeq2
+> 
+              </pre>
             </div>
+
           </div>
 
         </div>
 
       </div>
+
+      <!-- TAB 2: KLUBUN DƏRC EDİLMİŞ LAYİHƏLƏRİ (PUBLISHED CLUB PROJECTS & TOOLS) -->
+      <div id="biotoolsTabPanel_projects" class="hidden space-y-6">
+        
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-500/40 bg-gradient-to-br from-slate-900 via-teal-950/20 to-slate-900 shadow-2xl space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-certificate text-emerald-400"></i> Rəsmi Klub Kataloqu
+                </span>
+                <span class="text-xs text-slate-400">Açıq Mənbəli Hesablama Alətləri</span>
+              </div>
+              <h3 class="text-xl sm:text-3xl font-black text-white">Klubun Dərc Edilmiş Elmi Layihələri və Alətləri</h3>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                WCU Bioinformatika Klubunun üzvləri və tədqiqatçıları tərəfindən hazırlanmış rəsmi bioinformatika layihələri, Bioconductor boru kəmərləri və hesablama alətləri burada dərc olunur və canlı icra edilir.
+              </p>
+            </div>
+
+            <button onclick="BioconductorEngine.openPublishModal()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-xl transition shrink-0">
+              <i class="fa-solid fa-plus-circle text-sm"></i> Yeni Layihə Dərc Et
+            </button>
+          </div>
+
+          <!-- Category filter buttons -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+            <span class="text-xs text-slate-400 mr-1">Filtr:</span>
+            <button onclick="BioconductorEngine.renderPublishedProjects('all')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold">Hamısı</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Genomika & NGS')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Genomika & NGS</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Struktur Biologiyası')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Struktur Biologiyası</button>
+            <button onclick="BioconductorEngine.renderPublishedProjects('Süni İntellekt & ML')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs">Süni İntellekt & ML</button>
+          </div>
+        </div>
+
+        <!-- Published Projects Grid -->
+        <div id="publishedProjectsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated by bioconductor.js -->
+        </div>
+
+      </div>
+
+      <!-- TAB 3: DNT / RNT / ZÜLAL ANALİZATORU (SEQANALYZER) -->
+      <div id="biotoolsTabPanel_seq" class="hidden space-y-6">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <h3 class="text-xl font-bold text-white">DNT / RNT / Zülal SeqAnalyzer Mühərriki</h3>
+            <p class="text-xs text-slate-400 mt-1">Canlı FASTA təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və genetik kod translyasiyası.</p>
+          </div>
+
+          <!-- Sample sequence loader -->
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-400 whitespace-nowrap">Nümunə Seçin:</label>
+            <select id="sampleSeqSelect" class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500">
+              <option value="">-- Nümunə Gen Seçin --</option>
+              <option value="insulin">İnsan İnsulin Geni (INS)</option>
+              <option value="sarscov2">SARS-CoV-2 Spike RBD Domeni</option>
+              <option value="hbb_normal">İnsan Beta-Globin (Normal)</option>
+              <option value="hbb_sickle">Oraqvari Anemiya Mutasiyası (HbS)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Main Bio-Tool Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left Column: Input Box -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <i class="fa-solid fa-terminal text-teal-400 mr-1.5"></i> DNT Ardıcıllığı (FASTA və ya Düz Mətn):
+                </label>
+                <button id="btnClearDna" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
+                  <i class="fa-solid fa-trash-can mr-1"></i> Təmizlə
+                </button>
+              </div>
+              
+              <textarea id="dnaInput" rows="10" placeholder=">FASTA başlığı&#10;ATGGCCCTGTGGATGCGCCTCCTG..." class="w-full bg-slate-950 font-mono-seq text-xs p-3.5 rounded-xl border border-slate-800 text-teal-300 focus:outline-none focus:border-teal-500 leading-relaxed"></textarea>
+
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-[11px] text-slate-400">Xarakterlər daxil edildikcə canlı hesablanır.</span>
+                <button id="btnAnalyzeDna" class="px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold transition">
+                  Hesabla
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Metrics Tiles -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                <span class="text-xs text-slate-400 block mb-1">Uzunluq (Length)</span>
+                <span id="resLength" class="text-xl font-mono font-bold text-white">0 bp</span>
+              </div>
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                <span class="text-xs text-slate-400 block mb-1">GC Faiz Nisbəti</span>
+                <span id="resGcPercent" class="text-xl font-mono font-bold text-emerald-400">0%</span>
+              </div>
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                <span class="text-xs text-slate-400 block mb-1">AT Faiz Nisbəti</span>
+                <span id="resAtPercent" class="text-xl font-mono font-bold text-cyan-400">0%</span>
+              </div>
+              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                <span class="text-xs text-slate-400 block mb-1">Təxmini Molekulyar Çəki</span>
+                <span id="resMw" class="text-xl font-mono font-bold text-amber-400">0 g/mol</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-center text-xs text-slate-400 font-mono" id="resCounts">
+              A: 0 | T: 0 | G: 0 | C: 0
+            </div>
+          </div>
+
+          <!-- Right Column: Results & Translation -->
+          <div class="lg:col-span-7 space-y-4">
+            
+            <!-- Complementary & Reverse Complement -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-slate-300">Komplementar Zəncir (5' -> 3'):</span>
+                  <button onclick="copyTextById('resComplement', 'Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
+                    <i class="fa-regular fa-copy"></i> Kopyala
+                  </button>
+                </div>
+                <div id="resComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-slate-300 max-h-20 overflow-y-auto">—</div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-slate-300">Əks-Komplementar (Reverse Complement, 5' -> 3'):</span>
+                  <button onclick="copyTextById('resRevComplement', 'Əks-Komplementar Zəncir')" class="text-[11px] text-teal-400 hover:underline">
+                    <i class="fa-regular fa-copy"></i> Kopyala
+                  </button>
+                </div>
+                <div id="resRevComplement" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-teal-300 max-h-20 overflow-y-auto">—</div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-slate-300">Transkripsiya edilmiş mRNT (T -> U):</span>
+                  <button onclick="copyTextById('resMrna', 'mRNT Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
+                    <i class="fa-regular fa-copy"></i> Kopyala
+                  </button>
+                </div>
+                <div id="resMrna" class="bg-slate-950 p-2.5 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-cyan-300 max-h-20 overflow-y-auto">—</div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-slate-300">Zülal Translyasiyası (1-ci Oxuma Çərçivəsi / Amino Acid Sequence):</span>
+                  <button onclick="copyTextById('resProtein', 'Zülal Ardıcıllığı')" class="text-[11px] text-teal-400 hover:underline">
+                    <i class="fa-regular fa-copy"></i> Kopyala
+                  </button>
+                </div>
+                <div id="resProtein" class="bg-slate-950 p-3 rounded-lg border border-slate-800/80 font-mono-seq text-xs text-amber-300 max-h-28 overflow-y-auto leading-relaxed">—</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- 5. SECTION: EVENTS & JOURNAL CLUB -->
@@ -2944,6 +3131,73 @@
     </div>
   </div>
 
+  <!-- Publish Club Project Modal (Yeni Klub Layihəsi Dərc Et) -->
+  <div id="publishProjectModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden" onclick="if(event.target === this) BioconductorEngine.closePublishModal()">
+    <div class="bg-slate-900 border border-teal-500/40 rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-teal-950/40 to-slate-900">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 text-lg">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Yeni Klub Layihəsi Dərc Et</h3>
+            <p class="text-xs text-teal-300/80">Bio-Alətlər & Bioconductor Platformasında Paylaş</p>
+          </div>
+        </div>
+        <button onclick="BioconductorEngine.closePublishModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="BioconductorEngine.submitPublishProject(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Layihə / Alətin Adı:</label>
+          <input type="text" id="pubProjTitle" required placeholder="Məsələn: WCU-RNAseq-Pipeline" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400 font-sans" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Tədqiqat Sahəsi:</label>
+            <select id="pubProjCategory" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400">
+              <option value="Genomika & NGS">Genomika & NGS</option>
+              <option value="Struktur Biologiyası">Struktur Biologiyası</option>
+              <option value="Süni İntellekt & ML">Süni İntellekt & ML</option>
+              <option value="Veb Alətlər & Skriptlər">Veb Alətlər & Skriptlər</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Müəlliflər (Klub Üzvləri):</label>
+            <input type="text" id="pubProjAuthors" required placeholder="Ad Soyad..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400 font-sans" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">İstifadə Edilən Texnologiyalar / Paketlər:</label>
+          <input type="text" id="pubProjStack" placeholder="Məsələn: R (Bioconductor 3.20), DESeq2, ggplot2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400 font-sans" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">GitHub / Repozitoriya və ya Veb Link:</label>
+          <input type="url" id="pubProjGithub" placeholder="https://github.com/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400 font-sans" />
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">Layihə Haqqında Xülasə və Təsvir:</label>
+          <textarea id="pubProjSummary" rows="3" required placeholder="Layihənin məqsədi, hansı bioloji suala cavab verməsi və metodologiyası..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-teal-400 leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-800">
+          <button type="button" onclick="BioconductorEngine.closePublishModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-check"></i> Layihəni Dərc Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 4. President Unified Login Modal -->
   <div id="presidentLoginModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
     <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
@@ -4814,6 +5068,7 @@
   <script src="js/security.js"></script>
   <script src="js/doc-contents.js"></script>
   <script src="js/bio-tools.js"></script>
+  <script src="js/bioconductor.js"></script>
   <script src="js/canvas.js"></script>
   <script src="js/president.js"></script>
   <script src="js/members.js"></script>

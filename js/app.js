@@ -2359,6 +2359,10 @@ window.renderEvents = initEventsView;
 
 // Interactive Bio-Tools UI Engine
 function initBioToolsView() {
+  if (window.BioconductorEngine && typeof window.BioconductorEngine.init === "function") {
+    window.BioconductorEngine.init();
+  }
+
   const input = document.getElementById("dnaInput");
   const analyzeBtn = document.getElementById("btnAnalyzeDna");
   const sampleSelect = document.getElementById("sampleSeqSelect");
