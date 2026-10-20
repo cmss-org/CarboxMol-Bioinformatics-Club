@@ -1342,28 +1342,28 @@ Seçilmiş pipeline: DESeq2
             <i class="fa-solid fa-dna"></i>
           </div>
           <div>
-            <div class="text-xs font-bold text-slate-300">Struktur Biologiyası</div>
-            <div class="text-[11px] text-slate-400">Prof. Qərib Mürşüdov (Cambridge LMB)</div>
+            <div class="text-xs font-bold text-slate-300">Kembric LMB & Struktur</div>
+            <div class="text-[11px] text-slate-400">Prof. Qərib Mürşüdov, Coot & Gemmi</div>
           </div>
         </div>
 
         <div class="glass-panel p-4 rounded-2xl border border-cyan-500/30 bg-slate-900/60 flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 text-base">
-            <i class="fa-brands fa-r-project"></i>
+            <i class="fa-solid fa-user-graduate"></i>
           </div>
           <div>
-            <div class="text-xs font-bold text-slate-300">Bioconductor & R</div>
-            <div class="text-[11px] text-slate-400">Harvard & UNC alimləri (DESeq2)</div>
+            <div class="text-xs font-bold text-slate-300">Gənc Tədqiqatçılar</div>
+            <div class="text-[11px] text-slate-400">WCU, MBBİ, Harvard & Stanford</div>
           </div>
         </div>
 
         <div class="glass-panel p-4 rounded-2xl border border-emerald-500/30 bg-slate-900/60 flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-base">
-            <i class="fa-solid fa-handshake-angle"></i>
+            <i class="fa-brands fa-r-project"></i>
           </div>
           <div>
-            <div class="text-xs font-bold text-slate-300">Dəvət & Əməkdaşlıq</div>
-            <div class="text-[11px] text-slate-400">1-kliklə rəsmi akademik məktub</div>
+            <div class="text-xs font-bold text-slate-300">Bioconductor & Genomika</div>
+            <div class="text-[11px] text-slate-400">Harvard, UNC, Broad Inst, EMBL-EBI</div>
           </div>
         </div>
       </div>
@@ -1373,11 +1373,11 @@ Seçilmiş pipeline: DESeq2
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input id="collaboratorsSearchInput" type="text" placeholder="Alim adı, institut, açar söz və ya tədqiqat sahəsi axtar (məs: Qərib Mürşüdov, AlphaFold, DESeq2, Single-Cell)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white placeholder-slate-500 outline-none transition" />
+            <input id="collaboratorsSearchInput" type="text" placeholder="Alim və ya gənc tədqiqatçı adı, institut, açar söz və ya tədqiqat sahəsi axtar (məs: Qərib Mürşüdov, Süleyman Hacızadə, ColabFold, DESeq2, Coot)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white placeholder-slate-500 outline-none transition" />
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-2">
             <span id="collaboratorsCountBadge" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold whitespace-nowrap">
-              8 Alim & Tədqiqatçı
+              15 Alim & Gənc Tədqiqatçı
             </span>
           </div>
         </div>
@@ -1392,6 +1392,9 @@ Seçilmiş pipeline: DESeq2
           </button>
           <button data-filter="Struktur Biologiyası" onclick="CollaboratorsEngine.setFilter('Struktur Biologiyası')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
             Struktur Biologiyası
+          </button>
+          <button data-filter="Gənc Tədqiqatçılar" onclick="CollaboratorsEngine.setFilter('Gənc Tədqiqatçılar')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Gənc Tədqiqatçılar
           </button>
           <button data-filter="Süni İntellekt & AlphaFold" onclick="CollaboratorsEngine.setFilter('Süni İntellekt & AlphaFold')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
             Süni İntellekt & AlphaFold
@@ -5596,16 +5599,21 @@ Seçilmiş pipeline: DESeq2
         </button>
       </div>
 
-      <!-- Alimin Əlaqə Kartı -->
-      <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 truncate">
-          <i class="fa-solid fa-envelope text-indigo-400 text-xs"></i>
-          <span class="text-xs text-slate-400">E-poçt:</span>
-          <span id="inviteCollabEmail" class="text-xs font-mono font-bold text-indigo-300 truncate">email@example.com</span>
+      <!-- Alimin Əlaqə Kartı və Elmi Linklər -->
+      <div class="space-y-2.5">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 truncate">
+            <i class="fa-solid fa-envelope text-indigo-400 text-xs"></i>
+            <span class="text-xs text-slate-400">Rəsmi E-poçt:</span>
+            <span id="inviteCollabEmail" class="text-xs font-mono font-bold text-indigo-300 truncate">email@example.com</span>
+          </div>
+          <button onclick="CollaboratorsEngine.copyInviteEmail()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold border border-indigo-500/40 shrink-0 transition" title="E-poçtu Kopyala">
+            <i class="fa-regular fa-copy mr-1"></i> Kopyala
+          </button>
         </div>
-        <button onclick="CollaboratorsEngine.copyInviteEmail()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold border border-indigo-500/40 shrink-0 transition" title="E-poçtu Kopyala">
-          <i class="fa-regular fa-copy mr-1"></i> Kopyala
-        </button>
+
+        <div id="inviteCollabLinks" class="flex flex-wrap items-center gap-2"></div>
+        <div id="inviteCollabScientificDetails" class="hidden p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1.5"></div>
       </div>
 
       <!-- Məktub Mövzusu və Mətni -->
@@ -5677,6 +5685,7 @@ Seçilmiş pipeline: DESeq2
             <label class="block text-xs font-bold text-slate-300 mb-1">Əsas Elmi Sahə</label>
             <select id="propCollabField" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none">
               <option value="Struktur Biologiyası">Struktur Biologiyası</option>
+              <option value="Gənc Tədqiqatçılar">Gənc Tədqiqatçılar</option>
               <option value="Süni İntellekt & AlphaFold">Süni İntellekt & AlphaFold</option>
               <option value="Hesablama & Bioconductor">Hesablama & Bioconductor</option>
               <option value="Genomika & NGS">Genomika & NGS</option>

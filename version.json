@@ -1,6 +1,6 @@
 {
-  "version": "1.7.9",
-  "build": "20261020-1720",
-  "timestamp": 1792502400000,
-  "description": "WCU Bioinformatika Klubu v1.7.9 - BioMeet və Alimlər menyu ikonlarının sadələşdirilməsi, yalnız real canlı dərslərdə aktivləşən CANLI indikatoru, kamera/mikrofon icazələri və yeni tab dəstəyi, elmi layihələrin 3 əsas alətə (Bioconductor Hub, 3D Struktur Alətləri, SeqAnalyzer) təmizlənməsi, Carbox/CarboxMol həmmüəllifliyi (Süleyman Hacızadə & Prof. Qərib Mürşüdov) və rəsmi sənəd yenilənmələri"
+  "version": "1.8.0",
+  "build": "20261020-1735",
+  "timestamp": 1792503300000,
+  "description": "WCU Bioinformatika Klubu v1.8.0 - Bioinformatika, Struktur və Hesablama Biologiyası alimləri və gənc tədqiqatçılar (15 aparıcı mütəxəssis, Kembric LMB, Harvard, MIT, Stanford, ETN MBBİ, WCU) üçün genişləndirilmiş profil, rəsmi əlaqə və akademik dəvət mərkəzi"
 }

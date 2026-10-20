@@ -2241,7 +2241,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.20.v26_clean_tools_and_live_fix";
+const CURRENT_DATA_VERSION = "2026.10.20.v27_scientists_and_researchers";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
@@ -2405,6 +2405,9 @@ function getClubData() {
       parsed.structuralTools = INITIAL_DATA.structuralTools;
       if (typeof INITIAL_PUBLISHED_PROJECTS !== "undefined") {
         parsed.publishedProjects = JSON.parse(JSON.stringify(INITIAL_PUBLISHED_PROJECTS));
+      }
+      if (typeof INITIAL_COLLABORATORS !== "undefined") {
+        parsed.collaborators = JSON.parse(JSON.stringify(INITIAL_COLLABORATORS));
       }
       if (parsed.meetings && Array.isArray(parsed.meetings)) {
         parsed.meetings.forEach(m => {
@@ -2908,8 +2911,12 @@ function getClubData() {
       hasStorageUpdates = true;
     }
 
-    // Həmişə ən son 3D struktur alətlərinin məlumatlarını təmin et və saxta live görüşləri təmizlə
+    // Həmişə ən son 3D struktur alətlərinin və alimlərin məlumatlarını təmin et və saxta live görüşləri təmizlə
     parsed.structuralTools = INITIAL_DATA.structuralTools;
+    if (typeof INITIAL_COLLABORATORS !== "undefined" && (!parsed.collaborators || parsed.collaborators.length !== INITIAL_COLLABORATORS.length || !parsed.collaborators.some(c => c.id === "suleyman-hajizadeh"))) {
+      parsed.collaborators = JSON.parse(JSON.stringify(INITIAL_COLLABORATORS));
+      hasStorageUpdates = true;
+    }
     if (parsed.meetings && Array.isArray(parsed.meetings)) {
       parsed.meetings.forEach(m => {
         if (m.id === "meet-live-alphafold" && m.status === "live") {
