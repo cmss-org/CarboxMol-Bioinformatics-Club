@@ -390,11 +390,13 @@ const PresidentPortal = {
     app.status = newStatus;
 
     data.members = data.members || [];
-    const memIdx = data.members.findIndex(m => 
+    let memIdx = data.members.findIndex(m => 
       (app.memberId && m.id === app.memberId) ||
       (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
       (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
     );
+
+    let activeMemberObj = null;
 
     if (newStatus === "Təsdiqləndi") {
       if (memIdx === -1) {
@@ -418,21 +420,29 @@ const PresidentPortal = {
           notes: []
         };
         data.members.unshift(newMember);
+        activeMemberObj = newMember;
         if (window.ClubDatabase) window.ClubDatabase.provisionMember(newMember);
       } else {
         data.members[memIdx].status = "Aktiv";
+        activeMemberObj = data.members[memIdx];
         if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
       }
     } else if (newStatus === "Gözləyir") {
       if (memIdx !== -1) {
         data.members[memIdx].status = "Gözləyir";
+        activeMemberObj = data.members[memIdx];
         if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
       }
     } else if (newStatus === "Rədd edildi") {
       if (memIdx !== -1) {
         data.members[memIdx].status = "Rədd edildi";
+        activeMemberObj = data.members[memIdx];
         if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[memIdx]);
       }
+    }
+
+    if (window.ClubDatabase && typeof window.ClubDatabase.saveApplication === "function") {
+      window.ClubDatabase.saveApplication(app);
     }
 
     saveClubData(data);
@@ -440,13 +450,13 @@ const PresidentPortal = {
     this.renderApplicationsTable();
     this.renderMembersAccountsTable();
 
-    // Bulud şininə və API-yə canlı yenilənməni göndər
+    // Bulud şininə və API-yə canlı status yenilənməsini göndər
     const syncStatusPayload = {
       action: "UPDATE_STATUS",
       appId: app.id,
       status: newStatus,
       application: app,
-      member: memIdx !== -1 ? data.members[memIdx] : null,
+      member: activeMemberObj,
       timestamp: Date.now()
     };
 
@@ -454,11 +464,7 @@ const PresidentPortal = {
       fetch("/api/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "SYNC_PUSH",
-          applications: [app],
-          members: data.members
-        })
+        body: JSON.stringify(syncStatusPayload)
       }).catch(() => {});
 
       fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
@@ -467,6 +473,7 @@ const PresidentPortal = {
         body: JSON.stringify(syncStatusPayload)
       }).catch(() => {});
     }
+
 
     let statusMsg = "müraciəti yeniləndi";
     if (newStatus === "Təsdiqləndi") statusMsg = "təsdiqləndi və hesabı aktivləşdirildi.";
@@ -2134,10 +2141,12 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     if (!confirm(`"${app.fullName}" adlı namizədin müraciətini və əlaqəli məlumatlarını sistemdən tamamilə silmək istədiyinizə əminsiniz?`)) return;
 
-    // 1. data.applications-dan sil
+    // 1. data.applications-dan sil və Tombstone Reyestrinə daxil et
+    data.deletedAppIds = data.deletedAppIds || [];
+    if (!data.deletedAppIds.includes(appId)) data.deletedAppIds.push(appId);
     data.applications = (data.applications || []).filter(a => a.id !== appId);
 
-    // 2. data.members-də əlaqəli üzv varsa, onu da sil
+    // 2. data.members-də əlaqəli üzv varsa, onu da sil və Tombstone-a at
     const member = (data.members || []).find(m => 
       m.id === app.memberId || 
       (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
@@ -2145,6 +2154,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     );
     const memberId = member ? member.id : null;
     if (memberId) {
+      data.deletedMemberIds = data.deletedMemberIds || [];
+      if (!data.deletedMemberIds.includes(memberId)) data.deletedMemberIds.push(memberId);
       data.members = (data.members || []).filter(m => m.id !== memberId);
       if (window.ClubDatabase && typeof window.ClubDatabase.deleteMember === "function") {
         window.ClubDatabase.deleteMember(memberId);
@@ -2174,6 +2185,17 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           timestamp: Date.now()
         })
       }).catch(e => console.warn("Delete application sync warning:", e));
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "DELETE_APPLICATION",
+          appId,
+          memberId,
+          timestamp: Date.now()
+        })
+      }).catch(() => {});
     } catch (e) {}
   },
 
@@ -2184,6 +2206,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 
     if (!confirm(`"${member.fullName}" üzvünü və əlaqəli bütün müraciət məlumatlarını sistemdən tamamilə silmək istədiyinizə əminsiniz?`)) return;
 
+    data.deletedMemberIds = data.deletedMemberIds || [];
+    if (!data.deletedMemberIds.includes(memberId)) data.deletedMemberIds.push(memberId);
     data.members = (data.members || []).filter(m => m.id !== memberId);
 
     let appId = null;
@@ -2198,6 +2222,11 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       }
       return true;
     });
+
+    if (appId) {
+      data.deletedAppIds = data.deletedAppIds || [];
+      if (!data.deletedAppIds.includes(appId)) data.deletedAppIds.push(appId);
+    }
 
     if (window.ClubDatabase) {
       if (typeof window.ClubDatabase.deleteMember === "function") window.ClubDatabase.deleteMember(memberId);
@@ -2223,8 +2252,20 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           timestamp: Date.now()
         })
       }).catch(e => console.warn("Delete member sync warning:", e));
+
+      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "DELETE_MEMBER",
+          memberId,
+          appId,
+          timestamp: Date.now()
+        })
+      }).catch(() => {});
     } catch (e) {}
   },
+
 
   openEditDossierModal(id, type = "application") {
     const data = getClubData();
@@ -2445,6 +2486,8 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       const data = getClubData();
       data.members = data.members || [];
       data.applications = data.applications || [];
+      data.deletedAppIds = data.deletedAppIds || [];
+      data.deletedMemberIds = data.deletedMemberIds || [];
       let updatedCount = 0;
       let newIncomingNames = [];
 
@@ -2454,10 +2497,27 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         if (res.ok) {
           const result = await res.json();
           if (result && result.success) {
+            // Silinmiş reyestrləri birləşdir
+            if (Array.isArray(result.deletedAppIds)) {
+              result.deletedAppIds.forEach(id => {
+                if (!data.deletedAppIds.includes(id)) data.deletedAppIds.push(id);
+              });
+            }
+            if (Array.isArray(result.deletedMemberIds)) {
+              result.deletedMemberIds.forEach(id => {
+                if (!data.deletedMemberIds.includes(id)) data.deletedMemberIds.push(id);
+              });
+            }
+
+            // Silinmiş qeydləri dərhal yerli massivlərdən təmizlə
+            data.applications = data.applications.filter(a => !data.deletedAppIds.includes(a.id));
+            data.members = data.members.filter(m => !data.deletedMemberIds.includes(m.id));
+
             // A) Üzvlər
             if (Array.isArray(result.members)) {
               result.members.forEach((serverMem) => {
                 if (!serverMem || !serverMem.username) return;
+                if (data.deletedMemberIds.includes(serverMem.id)) return;
                 const idx = data.members.findIndex(
                   (m) =>
                     m.id === serverMem.id ||
@@ -2469,6 +2529,10 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   updatedCount++;
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverMem);
                 } else {
+                  // Status qorunması: Əgər lokalda artıq "Aktiv"dirsə, serverdən gələn köhnə statusla əvəz etmə
+                  if (data.members[idx].status === "Aktiv" && serverMem.status !== "Aktiv") {
+                    serverMem.status = "Aktiv";
+                  }
                   if (serverMem.password && !data.members[idx].password) {
                     data.members[idx].password = serverMem.password;
                   }
@@ -2484,6 +2548,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             if (Array.isArray(result.applications)) {
               result.applications.forEach((serverApp) => {
                 if (!serverApp || !serverApp.id) return;
+                if (data.deletedAppIds.includes(serverApp.id)) return;
                 const idx = data.applications.findIndex(
                   (a) =>
                     a.id === serverApp.id ||
@@ -2499,6 +2564,13 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                   newIncomingNames.push(serverApp.fullName);
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(serverApp);
                 } else {
+                  // Status qorunması: Əgər lokalda artıq "Təsdiqləndi"dirsə, heç vaxt "Gözləyir"ə qaytarma!
+                  if (data.applications[idx].status === "Təsdiqləndi") {
+                    // Qoru
+                  } else if (serverApp.status === "Təsdiqləndi") {
+                    data.applications[idx].status = "Təsdiqləndi";
+                    updatedCount++;
+                  }
                   if (serverApp.photo && !data.applications[idx].photo) {
                     data.applications[idx].photo = serverApp.photo;
                     updatedCount++;
@@ -2575,14 +2647,18 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                 const incomingMem = payload.member;
                 if (isMockOrTest(incomingApp) || isMockOrTest(incomingMem)) return;
 
+                // Silinmişdirsə bərpa etmə!
+                if (incomingApp && data.deletedAppIds.includes(incomingApp.id)) return;
+                if (incomingMem && data.deletedMemberIds.includes(incomingMem.id)) return;
+
                 if (incomingApp && incomingApp.id) {
-                  const exists = data.applications.some(
+                  const existingIdx = data.applications.findIndex(
                     (a) =>
                       a.id === incomingApp.id ||
                       (a.username && incomingApp.username && a.username.toLowerCase() === incomingApp.username.toLowerCase()) ||
                       (a.email && incomingApp.email && a.email.toLowerCase() === incomingApp.email.toLowerCase())
                   );
-                  if (!exists) {
+                  if (existingIdx === -1) {
                     if (incomingApp.status !== "Təsdiqləndi" && incomingApp.status !== "Rədd edildi") {
                       incomingApp.status = "Gözləyir";
                     }
@@ -2593,16 +2669,21 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                       window._alreadyNotifiedIncomingAppIds.add(incomingApp.id);
                     }
                     if (window.ClubDatabase) window.ClubDatabase.provisionMember(incomingApp);
+                  } else {
+                    // Status qorunması: Artıq təsdiqlənibsə geri qaytarma!
+                    if (data.applications[existingIdx].status === "Təsdiqləndi") {
+                      // Qoru
+                    }
                   }
                 }
                 if (incomingMem && incomingMem.username) {
-                  const memExists = data.members.some(
+                  const memIdx = data.members.findIndex(
                     (m) =>
                       m.id === incomingMem.id ||
                       (m.username && m.username.toLowerCase() === incomingMem.username.toLowerCase()) ||
                       (m.email && incomingMem.email && m.email.toLowerCase() === incomingMem.email.toLowerCase())
                   );
-                  if (!memExists) {
+                  if (memIdx === -1) {
                     if (incomingMem.status !== "Aktiv" && incomingMem.status !== "Rədd edildi") {
                       incomingMem.status = "Gözləyir";
                     }
@@ -2610,13 +2691,40 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
                     if (window.ClubDatabase) window.ClubDatabase.provisionMember(incomingMem);
                   }
                 }
+              } else if (payload && (payload.action === "DELETE_APPLICATION" || payload.action === "APPLICATION_DELETED")) {
+                if (payload.appId) {
+                  if (!data.deletedAppIds.includes(payload.appId)) data.deletedAppIds.push(payload.appId);
+                  data.applications = data.applications.filter(a => a.id !== payload.appId);
+                  updatedCount++;
+                }
+                if (payload.memberId) {
+                  if (!data.deletedMemberIds.includes(payload.memberId)) data.deletedMemberIds.push(payload.memberId);
+                  data.members = data.members.filter(m => m.id !== payload.memberId);
+                  updatedCount++;
+                }
+              } else if (payload && (payload.action === "DELETE_MEMBER" || payload.action === "MEMBER_DELETED")) {
+                if (payload.memberId) {
+                  if (!data.deletedMemberIds.includes(payload.memberId)) data.deletedMemberIds.push(payload.memberId);
+                  data.members = data.members.filter(m => m.id !== payload.memberId);
+                  updatedCount++;
+                }
+                if (payload.appId) {
+                  if (!data.deletedAppIds.includes(payload.appId)) data.deletedAppIds.push(payload.appId);
+                  data.applications = data.applications.filter(a => a.id !== payload.appId);
+                  updatedCount++;
+                }
               } else if (payload && payload.action === "UPDATE_STATUS" && payload.appId && payload.status) {
                 const targetApp = data.applications.find(a => a.id === payload.appId);
                 if (targetApp && targetApp.status !== payload.status) {
                   targetApp.status = payload.status;
+                  if (payload.status === "Təsdiqləndi") {
+                    const targetMem = data.members.find(m => m.id === targetApp.memberId || (m.username && targetApp.username && m.username.toLowerCase() === targetApp.username.toLowerCase()));
+                    if (targetMem) targetMem.status = "Aktiv";
+                  }
                   updatedCount++;
                 }
-              } else if (payload && payload.action === "MEMBER_PHOTO_UPDATED") {
+              }
+ else if (payload && payload.action === "MEMBER_PHOTO_UPDATED") {
                 const { memberId, username, photo } = payload;
                 if (memberId || username) {
                   const m = data.members.find(m => (memberId && m.id === memberId) || (username && m.username && m.username.toLowerCase() === username.toLowerCase()));

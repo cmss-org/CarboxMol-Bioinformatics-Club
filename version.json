@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
-  "build": "20261020-1735",
-  "timestamp": 1792503300000,
-  "description": "WCU Bioinformatika Klubu v1.8.0 - Bioinformatika, Struktur və Hesablama Biologiyası alimləri və gənc tədqiqatçılar (15 aparıcı mütəxəssis, Kembric LMB, Harvard, MIT, Stanford, ETN MBBİ, WCU) üçün genişləndirilmiş profil, rəsmi əlaqə və akademik dəvət mərkəzi"
+  "version": "1.8.1",
+  "build": "20261020-1815",
+  "timestamp": 1792505700000,
+  "description": "WCU Bioinformatika Klubu v1.8.1 - Qalıcı təsdiq və silinmə (Permanent Tombstone Registry), real qeydiyyat sinxronizasiyası və Senior Red/Blue Team kibertəhlükəsizlik müdafiə sistemi"
 }

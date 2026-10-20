@@ -5,7 +5,17 @@
 // ==========================================
 
 function isPresidentLoggedIn() {
-  return localStorage.getItem("wcu_president_logged_in") === "true";
+  const isFlag = localStorage.getItem("wcu_president_logged_in") === "true";
+  if (!isFlag) return false;
+  if (window.ClubSecurity && typeof window.ClubSecurity.verifySessionToken === "function") {
+    const verified = window.ClubSecurity.verifySessionToken("president");
+    if (!verified) {
+      localStorage.removeItem("wcu_president_logged_in");
+      localStorage.removeItem("wcu_president_username");
+      return false;
+    }
+  }
+  return true;
 }
 window.isPresidentLoggedIn = isPresidentLoggedIn;
 
@@ -43,6 +53,22 @@ async function handlePresidentLogin(e) {
   const username = (userInput ? userInput.value : "").trim();
   const pass = (passInput ? passInput.value : "").trim();
 
+  // Red Team / Blue Team: Rate Limiting & Anti-Brute-Force
+  if (window.ClubSecurity && typeof window.ClubSecurity.checkRateLimit === "function") {
+    const rateCheck = window.ClubSecurity.checkRateLimit("president_login", {
+      maxAttempts: 5,
+      windowMs: 60000,
+      lockoutMs: 180000
+    });
+    if (!rateCheck.allowed) {
+      showToast(rateCheck.reason || "Həddən artıq uğursuz cəhd. Zəhmət olmasa bir qədər gözləyin.", "error");
+      if (window.ClubSecurity.log) {
+        window.ClubSecurity.log("PRESIDENT_LOGIN_LOCKED", { username }, "WARNING");
+      }
+      return;
+    }
+  }
+
   let passHash = "";
   try {
     passHash = await sha256Hex(pass);
@@ -52,6 +78,17 @@ async function handlePresidentLogin(e) {
   }
 
   if (username.toLowerCase() === PRESIDENT_USERNAME && passHash === PRESIDENT_PASS_SHA256) {
+    if (window.ClubSecurity) {
+      if (typeof window.ClubSecurity.recordAttempt === "function") {
+        window.ClubSecurity.recordAttempt("president_login", true);
+      }
+      if (typeof window.ClubSecurity.createSessionToken === "function") {
+        window.ClubSecurity.createSessionToken("president", "SuleimanHajizadeh");
+      }
+      if (typeof window.ClubSecurity.log === "function") {
+        window.ClubSecurity.log("PRESIDENT_LOGIN_SUCCESS", { username: "SuleimanHajizadeh" }, "INFO");
+      }
+    }
     localStorage.setItem("wcu_president_logged_in", "true");
     localStorage.setItem("wcu_president_username", "SuleimanHajizadeh");
     updateAuthUI();
@@ -59,6 +96,14 @@ async function handlePresidentLogin(e) {
     showToast("Xoş gəldiniz, Süleyman bəy! Sədr İdarəetmə Paneli aktivləşdirildi.", "success");
     navigateTo("president-portal");
   } else {
+    if (window.ClubSecurity) {
+      if (typeof window.ClubSecurity.recordAttempt === "function") {
+        window.ClubSecurity.recordAttempt("president_login", false);
+      }
+      if (typeof window.ClubSecurity.log === "function") {
+        window.ClubSecurity.log("PRESIDENT_LOGIN_FAIL", { username }, "WARNING");
+      }
+    }
     showToast("İstifadəçi adı və ya şifrə yanlışdır!", "error");
   }
 }
@@ -67,6 +112,12 @@ window.handlePresidentLogin = handlePresidentLogin;
 function logoutPresident() {
   localStorage.removeItem("wcu_president_logged_in");
   localStorage.removeItem("wcu_president_username");
+  if (window.ClubSecurity && typeof window.ClubSecurity.clearSession === "function") {
+    window.ClubSecurity.clearSession("president");
+  }
+  if (window.ClubSecurity && typeof window.ClubSecurity.log === "function") {
+    window.ClubSecurity.log("PRESIDENT_LOGOUT", {}, "INFO");
+  }
   updateAuthUI();
   showToast("Sədr hesabından çıxış edildi.", "info");
   window.location.hash = "home";
@@ -79,7 +130,17 @@ window.logoutPresident = logoutPresident;
 // ==========================================
 
 function getActiveMemberId() {
-  return localStorage.getItem("wcu_active_member_id") || null;
+  const id = localStorage.getItem("wcu_active_member_id") || null;
+  if (!id) return null;
+  if (window.ClubSecurity && typeof window.ClubSecurity.verifySessionToken === "function") {
+    const verified = window.ClubSecurity.verifySessionToken("member");
+    if (!verified) {
+      localStorage.removeItem("wcu_active_member_id");
+      localStorage.removeItem("wcu_active_member");
+      return null;
+    }
+  }
+  return id;
 }
 window.getActiveMemberId = getActiveMemberId;
 
@@ -273,6 +334,9 @@ async function handleMemberLogin(e) {
   // Uğurlu giriş - Brute force sayğacını sıfırla və bazanı təmin et
   if (window.ClubSecurity) {
     window.ClubSecurity.recordAttempt("member_login", true);
+    if (typeof window.ClubSecurity.createSessionToken === "function") {
+      window.ClubSecurity.createSessionToken("member", member.id);
+    }
     window.ClubSecurity.log("LOGIN_SUCCESS", { username, memberId: member.id }, "INFO");
   }
 
@@ -294,6 +358,13 @@ window.handleMemberLogin = handleMemberLogin;
 
 function logoutMember() {
   localStorage.removeItem("wcu_active_member_id");
+  localStorage.removeItem("wcu_active_member");
+  if (window.ClubSecurity && typeof window.ClubSecurity.clearSession === "function") {
+    window.ClubSecurity.clearSession("member");
+  }
+  if (window.ClubSecurity && typeof window.ClubSecurity.log === "function") {
+    window.ClubSecurity.log("MEMBER_LOGOUT", {}, "INFO");
+  }
   updateAuthUI();
   showToast("Üzv hesabından çıxış edildi.", "info");
   navigateTo("members-portal");
@@ -307,6 +378,13 @@ window.logoutMember = logoutMember;
 function getActiveTeacher() {
   const id = localStorage.getItem("wcu_active_teacher_id");
   if (!id) return null;
+  if (window.ClubSecurity && typeof window.ClubSecurity.verifySessionToken === "function") {
+    const verified = window.ClubSecurity.verifySessionToken("teacher");
+    if (!verified) {
+      localStorage.removeItem("wcu_active_teacher_id");
+      return null;
+    }
+  }
   const data = typeof getClubData === "function" ? getClubData() : null;
   if (!data || !Array.isArray(data.teachers)) return null;
   return data.teachers.find(t => t.id === id || t.username === id) || null;
@@ -446,6 +524,9 @@ function handleTeacherLogin(e) {
   // Uğurlu giriş
   if (window.ClubSecurity) {
     window.ClubSecurity.recordAttempt("teacher_login", true);
+    if (typeof window.ClubSecurity.createSessionToken === "function") {
+      window.ClubSecurity.createSessionToken("teacher", teacher.id);
+    }
     window.ClubSecurity.log("TEACHER_LOGIN_SUCCESS", { username, teacherId: teacher.id }, "INFO");
   }
 
@@ -459,6 +540,12 @@ window.handleTeacherLogin = handleTeacherLogin;
 
 function logoutTeacher() {
   localStorage.removeItem("wcu_active_teacher_id");
+  if (window.ClubSecurity && typeof window.ClubSecurity.clearSession === "function") {
+    window.ClubSecurity.clearSession("teacher");
+  }
+  if (window.ClubSecurity && typeof window.ClubSecurity.log === "function") {
+    window.ClubSecurity.log("TEACHER_LOGOUT", {}, "INFO");
+  }
   updateAuthUI();
   showToast("Müəllim hesabından çıxış edildi.", "info");
   navigateTo("home");
@@ -856,19 +943,42 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (payload.action === "REGISTER_STUDENT" || payload.action === "REGISTER_MEMBER") {
               if (isMockOrTest(payload.application) || isMockOrTest(payload.member)) return;
 
+              data.deletedAppIds = data.deletedAppIds || [];
+              data.deletedMemberIds = data.deletedMemberIds || [];
+
               if (payload.application && payload.application.id) {
-                data.applications = data.applications || [];
-                const exists = data.applications.some(a => a.id === payload.application.id || (a.username && payload.application.username && a.username.toLowerCase() === payload.application.username.toLowerCase()));
-                if (!exists) {
-                  data.applications.unshift(payload.application);
-                  changed = true;
+                if (!data.deletedAppIds.includes(payload.application.id)) {
+                  data.applications = data.applications || [];
+                  const exists = data.applications.some(a => a.id === payload.application.id || (a.username && payload.application.username && a.username.toLowerCase() === payload.application.username.toLowerCase()));
+                  if (!exists) {
+                    data.applications.unshift(payload.application);
+                    changed = true;
+                  }
                 }
               }
               if (payload.member && payload.member.username) {
+                const memId = payload.member.id || payload.memberId;
+                if (!memId || !data.deletedMemberIds.includes(memId)) {
+                  data.members = data.members || [];
+                  const exists = data.members.some(m => m.id === payload.member.id || (m.username && m.username.toLowerCase() === payload.member.username.toLowerCase()));
+                  if (!exists) {
+                    data.members.unshift(payload.member);
+                    changed = true;
+                  }
+                }
+              }
+            } else if (payload.action === "UPDATE_STATUS") {
+              if (payload.appId && payload.status) {
+                data.applications = data.applications || [];
+                const targetApp = data.applications.find(a => a.id === payload.appId);
+                if (targetApp) {
+                  targetApp.status = payload.status;
+                  changed = true;
+                }
                 data.members = data.members || [];
-                const exists = data.members.some(m => m.id === payload.member.id || (m.username && m.username.toLowerCase() === payload.member.username.toLowerCase()));
-                if (!exists) {
-                  data.members.unshift(payload.member);
+                const targetMem = data.members.find(m => m.id === payload.appId || (targetApp && m.username && targetApp.username && m.username.toLowerCase() === targetApp.username.toLowerCase()));
+                if (targetMem) {
+                  targetMem.status = (payload.status === "Təsdiqləndi") ? "Aktiv" : payload.status;
                   changed = true;
                 }
               }
@@ -890,21 +1000,41 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
               }
             } else if (payload.action === "DELETE_APPLICATION" || payload.action === "APPLICATION_DELETED") {
+              data.deletedAppIds = data.deletedAppIds || [];
+              data.deletedMemberIds = data.deletedMemberIds || [];
               if (payload.appId) {
+                if (!data.deletedAppIds.includes(payload.appId)) data.deletedAppIds.push(payload.appId);
                 data.applications = (data.applications || []).filter(a => a.id !== payload.appId);
+                if (window.ClubDatabase && typeof window.ClubDatabase.deleteApplication === "function") {
+                  window.ClubDatabase.deleteApplication(payload.appId).catch(() => {});
+                }
                 changed = true;
               }
               if (payload.memberId) {
+                if (!data.deletedMemberIds.includes(payload.memberId)) data.deletedMemberIds.push(payload.memberId);
                 data.members = (data.members || []).filter(m => m.id !== payload.memberId);
+                if (window.ClubDatabase && typeof window.ClubDatabase.deleteMember === "function") {
+                  window.ClubDatabase.deleteMember(payload.memberId).catch(() => {});
+                }
                 changed = true;
               }
             } else if (payload.action === "DELETE_MEMBER" || payload.action === "MEMBER_DELETED") {
+              data.deletedAppIds = data.deletedAppIds || [];
+              data.deletedMemberIds = data.deletedMemberIds || [];
               if (payload.memberId) {
+                if (!data.deletedMemberIds.includes(payload.memberId)) data.deletedMemberIds.push(payload.memberId);
                 data.members = (data.members || []).filter(m => m.id !== payload.memberId);
+                if (window.ClubDatabase && typeof window.ClubDatabase.deleteMember === "function") {
+                  window.ClubDatabase.deleteMember(payload.memberId).catch(() => {});
+                }
                 changed = true;
               }
               if (payload.appId) {
+                if (!data.deletedAppIds.includes(payload.appId)) data.deletedAppIds.push(payload.appId);
                 data.applications = (data.applications || []).filter(a => a.id !== payload.appId);
+                if (window.ClubDatabase && typeof window.ClubDatabase.deleteApplication === "function") {
+                  window.ClubDatabase.deleteApplication(payload.appId).catch(() => {});
+                }
                 changed = true;
               }
             } else if (payload.action === "REGISTER_TEACHER") {
@@ -2703,7 +2833,9 @@ function initApplicationForm() {
     // HƏR BİR ÜZV ÜÇÜN FƏRDİ QALICI VERİLƏNLƏR BAZASININ YARADILMASI (IndexedDB)
     if (window.ClubDatabase) {
       window.ClubDatabase.provisionMember(newMember);
-      window.ClubDatabase.provisionMember(newApp);
+      if (typeof window.ClubDatabase.saveApplication === "function") {
+        window.ClubDatabase.saveApplication(newApp);
+      }
     }
 
     // Edge Cloud API & Canlı ntfy Bulud Şini Sinxronizasiyası

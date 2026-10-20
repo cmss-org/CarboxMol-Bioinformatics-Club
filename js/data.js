@@ -1587,79 +1587,6 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
     },
     {
-      "id": "app-fatimirzz",
-      "memberId": "mem-fatimirzz",
-      "fullName": "Mirzəyeva (Fatimə)",
-      "email": "fatima.mirzayeva.david@bsu.edu.az",
-      "phone": "+994709809089",
-      "username": "fatimirzz",
-      "password": "Mirzeyeva.999",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
-      "major": "Molekulyar biologiya",
-      "course": "Magistratura",
-      "studyLang": "Azərbaycan bölməsi | GPA: 96",
-      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
-      "osType": "Windows",
-      "researchTracks": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı"
-      ],
-      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "profileUrl": "https://www.linkedin.com/in/fatimə-mirzeyeva-b09268363?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      "motivation": "Bioinformatikaya sahəsinə giriş etmək istəyirəm. İnanıram ki bu platforma mənə bu prosesdə kömək edəcək.",
-      "yearGoal": "Qeyd edilməyib",
-      "dateApplied": "2026-10-16",
-      "status": "Gözləyir",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
-    },
-    {
-      "id": "app-fidan",
-      "memberId": "mem-fidan",
-      "fullName": "Fidan Verdiyeva (Malik)",
-      "email": "fidanverdiyeva808@gmail.com",
-      "phone": "0708870494",
-      "username": "fidan",
-      "password": "Rasengan25",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
-      "major": "Biologiya",
-      "course": "Magistratura",
-      "studyLang": "Azərbaycan bölməsi | GPA: 87.34",
-      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
-      "osType": "Yalnız universitet laboratoriyası",
-      "researchTracks": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı",
-        "Transkriptomika və RNA-Seq"
-      ],
-      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "profileUrl": "https://www.linkedin.com/in/fidan-verdiyeva-753bb92ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-      "motivation": "Molekulyar biologiya və fitopatologiya sahəsində çalışdığım üçün bioinformatika biliklərimi inkişaf etdirmək istəyirəm. Xüsusilə DNT ardıcıllıqlarının analizi və Python-un bioloji tədqiqatlarda tətbiqi məni cəlb edir. Klubun praktiki fəaliyyətlərində iştirak edərək biliklərimi artırmağı və onları peşəkar fəaliyyətimdə tətbiq etməyi hədəfləyirəm.",
-      "yearGoal": "Bir il ərzində Python və Biopython vasitəsilə bitki patogenlərinin DNT ardıcıllıqlarını analiz etmək bacarığı qazanmaq istəyirəm. Məqsədim müxtəlif patogenlərin ardıcıllıqlarını müqayisə edən və nəticələri təqdim edən kiçik bioinformatik layihə hazırlamaqdır.",
-      "dateApplied": "2026-10-14",
-      "status": "Gözləyir",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
-    },
-    {
       "id": "app-nazrinahmadli",
       "memberId": "mem-nazrinahmadli",
       "fullName": "Nəzrin Əhmədli (Yaşar)",
@@ -2465,6 +2392,21 @@ function getClubData() {
     parsed.applications = parsed.applications || [];
     parsed.memberCustomTasks = parsed.memberCustomTasks || [];
     parsed.memberNotes = parsed.memberNotes || [];
+    parsed.deletedAppIds = parsed.deletedAppIds || [];
+    parsed.deletedMemberIds = parsed.deletedMemberIds || [];
+    parsed.deletedTeacherIds = parsed.deletedTeacherIds || [];
+
+    // Silinmiş qeydləri dərhal təmizlə ki, heç bir bərpa onları geri qaytara bilməsin
+    if (parsed.deletedAppIds.length > 0) {
+      parsed.applications = parsed.applications.filter(a => !parsed.deletedAppIds.includes(a.id));
+    }
+    if (parsed.deletedMemberIds.length > 0) {
+      parsed.members = parsed.members.filter(m => !parsed.deletedMemberIds.includes(m.id));
+    }
+    if (parsed.deletedTeacherIds.length > 0) {
+      parsed.teachers = (parsed.teachers || []).filter(t => !parsed.deletedTeacherIds.includes(t.id));
+      parsed.teacherApplications = (parsed.teacherApplications || []).filter(a => !parsed.deletedTeacherIds.includes(a.teacherId) && !parsed.deletedAppIds.includes(a.id));
+    }
 
     if (!parsed.structuralTools || !Array.isArray(parsed.structuralTools) || parsed.structuralTools.length === 0) {
       parsed.structuralTools = INITIAL_DATA.structuralTools;
@@ -2483,9 +2425,10 @@ function getClubData() {
       }
     });
 
-    // 2. Daimi təsdiqlənmiş ilkin üzvlərin (Seed Members) avtomatik qorunması və bərpası
+    // 2. Daimi təsdiqlənmiş ilkin üzvlərin (Seed Members) avtomatik qorunması və bərpası (Silinənlər istisna)
     if (Array.isArray(INITIAL_DATA.members)) {
       INITIAL_DATA.members.forEach((seedMem) => {
+        if (parsed.deletedMemberIds.includes(seedMem.id)) return;
         const existingIdx = parsed.members.findIndex(
           (m) =>
             (m.username && m.username.toLowerCase() === seedMem.username.toLowerCase()) ||
@@ -2518,12 +2461,18 @@ function getClubData() {
 
     if (Array.isArray(INITIAL_DATA.applications)) {
       INITIAL_DATA.applications.forEach((seedApp) => {
-        const exists = parsed.applications.some(
+        if (parsed.deletedAppIds.includes(seedApp.id)) return;
+        const existing = parsed.applications.find(
           (a) => a.id === seedApp.id || (a.username && a.username.toLowerCase() === seedApp.username.toLowerCase())
         );
-        if (!exists) {
+        if (!existing) {
           parsed.applications.unshift(JSON.parse(JSON.stringify(seedApp)));
           hasStorageUpdates = true;
+        } else {
+          // Təsdiqlənmiş statusu heç vaxt köhnə statusa qaytarma
+          if (existing.status === "Təsdiqləndi" && seedApp.status !== "Təsdiqləndi") {
+            // qoru
+          }
         }
       });
     }
@@ -2531,6 +2480,7 @@ function getClubData() {
     // 3. Tələbə Hesabları və Müraciətlər arasında ikitərəfli zəmanətli sinxronizasiya
     // A) Hər bir aktiv üzvün "Müraciətlər" cədvəlində tam profili olsun
     parsed.members.forEach((mem) => {
+      if (parsed.deletedMemberIds.includes(mem.id)) return;
       const appExists = parsed.applications.some(
         (a) =>
           (a.memberId && a.memberId === mem.id) ||
@@ -2560,7 +2510,7 @@ function getClubData() {
           motivation: mem.motivation || "Rəsmi qeydiyyatdan keçmiş klub üzvü.",
           yearGoal: mem.yearGoal || "Bioinformatika sahəsində praktiki biliklər qazanmaq.",
           dateApplied: mem.registeredAt || "2026-10-09",
-          status: "Təsdiqləndi",
+          status: mem.status === "Aktiv" ? "Təsdiqləndi" : "Gözləyir",
           adminNotes: "Rəsmi üzv hesabı aktivdir."
         });
         hasStorageUpdates = true;
@@ -2569,13 +2519,15 @@ function getClubData() {
 
     // B) Hər bir müraciətin (həm Təsdiqlənmiş, həm Gözləyən) "Üzvlər və Giriş Hesabları" cədvəlində tam hesabı olsun
     parsed.applications.forEach((app) => {
+      if (parsed.deletedAppIds.includes(app.id)) return;
       const memIdx = parsed.members.findIndex(
         (m) =>
           (m.id && m.id === app.memberId) ||
           (m.username && app.username && m.username.toLowerCase() === app.username.toLowerCase()) ||
           (m.email && app.email && m.email.toLowerCase() === app.email.toLowerCase())
       );
-      const targetStatus = (app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi") ? "Aktiv" : (app.status === "Rədd edildi" ? "Rədd edildi" : "Gözləyir");
+      const isApproved = app.status === "Təsdiqləndi" || app.status === "Qəbul Edildi";
+      const targetStatus = isApproved ? "Aktiv" : (app.status === "Rədd edildi" ? "Rədd edildi" : "Gözləyir");
       if (memIdx === -1) {
         parsed.members.unshift({
           id: app.memberId || ("mem-" + Date.now()),
@@ -2601,6 +2553,14 @@ function getClubData() {
         });
         hasStorageUpdates = true;
       } else {
+        // İkitərəfli status sinxronizasiyası: Əgər biri təsdiqlənibsə, hər ikisi aktiv/təsdiqləndi qalır
+        if (parsed.members[memIdx].status === "Aktiv" && app.status !== "Təsdiqləndi") {
+          app.status = "Təsdiqləndi";
+          hasStorageUpdates = true;
+        } else if (app.status === "Təsdiqləndi" && parsed.members[memIdx].status !== "Aktiv") {
+          parsed.members[memIdx].status = "Aktiv";
+          hasStorageUpdates = true;
+        }
         if (app.password && !parsed.members[memIdx].password) {
           parsed.members[memIdx].password = app.password;
           hasStorageUpdates = true;
@@ -2622,6 +2582,7 @@ function getClubData() {
         }
       }
     });
+
 
     // 4. Müəllim və Mentor Hesablarının və Müraciətlərinin Zəmanətli Sinxronizasiyası
     parsed.teachers = parsed.teachers || [];

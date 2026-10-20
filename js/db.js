@@ -147,13 +147,24 @@ class ClubDatabaseEngine {
         }
       }
 
-      // 2. Əgər IndexedDB-də olan amma LocalStorage-da olmayan üzv varsa, LocalStorage-a qaytar (Geri bərpa)
+      // 2. Silinmiş Namizəd və Üzvlərin (Tombstone IDs) təhlükəsiz yoxlanışı və təmizlənməsi
+      const deletedMemberIds = new Set(localData.deletedMemberIds || []);
+      const deletedAppIds = new Set(localData.deletedAppIds || []);
+
+      // 3. Əgər IndexedDB-də olan amma LocalStorage-da olmayan üzv varsa, LocalStorage-a qaytar (Silinənlər istisna)
       const getAllRequest = memberStore.getAll();
       getAllRequest.onsuccess = () => {
         const dbMembers = getAllRequest.result || [];
         let updated = false;
 
         dbMembers.forEach((dbMem) => {
+          if (!dbMem || !dbMem.id) return;
+          // Əgər rəsmi silinmiş siyahıdadırsa, IndexedDB-dən də dərhal sil və bərpa etmə!
+          if (deletedMemberIds.has(dbMem.id)) {
+            try { memberStore.delete(dbMem.id); } catch (e) {}
+            return;
+          }
+
           const localMem = (localData.members || []).find(
             (m) => m.id === dbMem.id || (m.username && m.username.toLowerCase() === (dbMem.username || "").toLowerCase())
           );
@@ -161,6 +172,11 @@ class ClubDatabaseEngine {
             localData.members.unshift(dbMem);
             updated = true;
           } else {
+            // Status qorunması: Əgər local "Aktiv"dirsə, IndexedDB-ni də aktiv et
+            if (localMem.status === "Aktiv" && dbMem.status !== "Aktiv") {
+              dbMem.status = "Aktiv";
+              try { memberStore.put(dbMem); } catch (e) {}
+            }
             if (dbMem.photo && !localMem.photo) {
               localMem.photo = dbMem.photo;
               updated = true;
@@ -168,11 +184,18 @@ class ClubDatabaseEngine {
           }
         });
 
-        // Həmçinin müraciətlər cədvəlini də yoxla və fotoları bərpa et
+        // Həmçinin müraciətlər cədvəlini də yoxla (Silinənlər istisna, təsdiqlənmiş status qorunur)
         const getAllAppsRequest = appStore.getAll();
         getAllAppsRequest.onsuccess = () => {
           const dbApps = getAllAppsRequest.result || [];
           dbApps.forEach((dbApp) => {
+            if (!dbApp || !dbApp.id) return;
+            // Əgər rəsmi silinmişdirsə, IndexedDB-dən də dərhal sil və bərpa etmə!
+            if (deletedAppIds.has(dbApp.id)) {
+              try { appStore.delete(dbApp.id); } catch (e) {}
+              return;
+            }
+
             const localApp = (localData.applications || []).find(
               (a) => a.id === dbApp.id || (a.username && a.username.toLowerCase() === (dbApp.username || "").toLowerCase())
             );
@@ -180,6 +203,11 @@ class ClubDatabaseEngine {
               localData.applications.unshift(dbApp);
               updated = true;
             } else {
+              // Status qorunması: Əgər local "Təsdiqləndi"dirsə, IndexedDB-ni də yenilə
+              if (localApp.status === "Təsdiqləndi" && dbApp.status !== "Təsdiqləndi") {
+                dbApp.status = "Təsdiqləndi";
+                try { appStore.put(dbApp); } catch (e) {}
+              }
               if (dbApp.photo && !localApp.photo) {
                 localApp.photo = dbApp.photo;
                 updated = true;
@@ -189,7 +217,7 @@ class ClubDatabaseEngine {
 
           if (updated && typeof saveClubData === "function") {
             saveClubData(localData);
-            console.log("[ClubDatabase] İtmiş üzvlər və profil şəkilləri IndexedDB bazasından uğurla bərpa edildi.");
+            console.log("[ClubDatabase] Məlumatlar sinxronlaşdırıldı (Silinənlər nəzərə alındı və təsdiq statusları qorundu).");
           }
         };
       };
@@ -197,6 +225,20 @@ class ClubDatabaseEngine {
       console.warn("[ClubDatabase] Sinxronizasiya bildirişi:", err);
     }
   }
+
+  // Müraciət qeydini birbaşa IndexedDB-də yenilə və ya saxla
+  async saveApplication(app) {
+    if (!app || !app.id) return;
+    if (this.db && this.db.objectStoreNames.contains("applications")) {
+      try {
+        const tx = this.db.transaction(["applications"], "readwrite");
+        tx.objectStore("applications").put(app);
+      } catch (e) {
+        console.warn("[ClubDatabase] saveApplication IndexedDB xətası:", e);
+      }
+    }
+  }
+
 
   // Yeni üzv üçün fərdi databaza qeydini yarat və saxla
   async provisionMember(member) {
@@ -295,6 +337,26 @@ class ClubDatabaseEngine {
       // səssiz
     }
   }
+
+  // Təhlükəsizlik audit qeydlərini oxu
+  async getSecurityLogs(limit = 100) {
+    if (!this.db || !this.db.objectStoreNames.contains("security_logs")) return [];
+    return new Promise((resolve) => {
+      try {
+        const tx = this.db.transaction(["security_logs"], "readonly");
+        const req = tx.objectStore("security_logs").getAll();
+        req.onsuccess = () => {
+          const logs = req.result || [];
+          logs.sort((a, b) => b.timestamp - a.timestamp);
+          resolve(logs.slice(0, limit));
+        };
+        req.onerror = () => resolve([]);
+      } catch (e) {
+        resolve([]);
+      }
+    });
+  }
+
 
   // Üzvü IndexedDB-dən sil
   async deleteMember(memberId) {

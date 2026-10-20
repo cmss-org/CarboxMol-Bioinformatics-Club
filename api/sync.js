@@ -1066,79 +1066,6 @@ const SEED_DATA = {
       "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
     },
     {
-      "id": "app-fatimirzz",
-      "memberId": "mem-fatimirzz",
-      "fullName": "Mirzəyeva (Fatimə)",
-      "email": "fatima.mirzayeva.david@bsu.edu.az",
-      "phone": "+994709809089",
-      "username": "fatimirzz",
-      "password": "Mirzeyeva.999",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
-      "major": "Molekulyar biologiya",
-      "course": "Magistratura",
-      "studyLang": "Azərbaycan bölməsi | GPA: 96",
-      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
-      "osType": "Windows",
-      "researchTracks": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı"
-      ],
-      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "profileUrl": "https://www.linkedin.com/in/fatimə-mirzeyeva-b09268363?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      "motivation": "Bioinformatikaya sahəsinə giriş etmək istəyirəm. İnanıram ki bu platforma mənə bu prosesdə kömək edəcək.",
-      "yearGoal": "Qeyd edilməyib",
-      "dateApplied": "2026-10-16",
-      "status": "Gözləyir",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
-    },
-    {
-      "id": "app-fidan",
-      "memberId": "mem-fidan",
-      "fullName": "Fidan Verdiyeva (Malik)",
-      "email": "fidanverdiyeva808@gmail.com",
-      "phone": "0708870494",
-      "username": "fidan",
-      "password": "Rasengan25",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
-      "major": "Biologiya",
-      "course": "Magistratura",
-      "studyLang": "Azərbaycan bölməsi | GPA: 87.34",
-      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
-      "osType": "Yalnız universitet laboratoriyası",
-      "researchTracks": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı",
-        "Transkriptomika və RNA-Seq"
-      ],
-      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "profileUrl": "https://www.linkedin.com/in/fidan-verdiyeva-753bb92ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-      "motivation": "Molekulyar biologiya və fitopatologiya sahəsində çalışdığım üçün bioinformatika biliklərimi inkişaf etdirmək istəyirəm. Xüsusilə DNT ardıcıllıqlarının analizi və Python-un bioloji tədqiqatlarda tətbiqi məni cəlb edir. Klubun praktiki fəaliyyətlərində iştirak edərək biliklərimi artırmağı və onları peşəkar fəaliyyətimdə tətbiq etməyi hədəfləyirəm.",
-      "yearGoal": "Bir il ərzində Python və Biopython vasitəsilə bitki patogenlərinin DNT ardıcıllıqlarını analiz etmək bacarığı qazanmaq istəyirəm. Məqsədim müxtəlif patogenlərin ardıcıllıqlarını müqayisə edən və nəticələri təqdim edən kiçik bioinformatik layihə hazırlamaqdır.",
-      "dateApplied": "2026-10-14",
-      "status": "Gözləyir",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
-    },
-    {
       "id": "app-nazrinahmadli",
       "memberId": "mem-nazrinahmadli",
       "fullName": "Nəzrin Əhmədli (Yaşar)",
@@ -2115,23 +2042,28 @@ module.exports = async function handler(req, res) {
         saveSyncStore(syncStore);
       }
     } catch (err) {
-      console.warn("[Sync Gateway] ntfy sync bildirişi:", err);
-    }
+    syncStore.deletedAppIds = syncStore.deletedAppIds || [];
+    syncStore.deletedMemberIds = syncStore.deletedMemberIds || [];
+
+    const safeApplications = (syncStore.applications || []).filter(a => !syncStore.deletedAppIds.includes(a.id));
+    const safeMembers = (syncStore.members || []).filter(m => !syncStore.deletedMemberIds.includes(m.id));
 
     return res.status(200).json({
       success: true,
       status: "operational",
       service: "WCU Bioinformatics Club Cloud Sync Gateway",
       action: action,
-      members: syncStore.members || [],
-      applications: syncStore.applications || [],
+      members: safeMembers,
+      applications: safeApplications,
+      deletedAppIds: syncStore.deletedAppIds,
+      deletedMemberIds: syncStore.deletedMemberIds,
       tasks: syncStore.tasks || [],
       teachers: syncStore.teachers || [],
       teacherApplications: syncStore.teacherApplications || [],
       teacherAnnouncements: syncStore.teacherAnnouncements || [],
       meetings: syncStore.meetings || [],
-      totalMembers: (syncStore.members || []).length,
-      totalApplications: (syncStore.applications || []).length,
+      totalMembers: safeMembers.length,
+      totalApplications: safeApplications.length,
       totalTasks: (syncStore.tasks || []).length,
       totalTeachers: (syncStore.teachers || []).length,
       security: {
@@ -2319,15 +2251,56 @@ module.exports = async function handler(req, res) {
         }
       }
 
-      // D) Müraciət və ya Üzvün Tamamilə Silinməsi (Sədr hüququ)
+      // D) Müraciət və ya Üzvün Statusunun Yenilənməsi (Sədr hüququ - Təsdiq / Gözləmə / İmtina)
+      if (action === "UPDATE_STATUS") {
+        const { appId, status, application, member } = body;
+        syncStore.applications = syncStore.applications || [];
+        syncStore.members = syncStore.members || [];
+        if (appId && status) {
+          const aIdx = syncStore.applications.findIndex(a => a.id === appId);
+          if (aIdx !== -1) {
+            syncStore.applications[aIdx].status = status;
+            updated = true;
+          } else if (application && application.id) {
+            syncStore.applications.unshift({ ...application, status });
+            updated = true;
+          }
+
+          if (status === "Təsdiqləndi") {
+            const mIdx = syncStore.members.findIndex(m => 
+              (member && m.id === member.id) ||
+              (application && application.memberId && m.id === application.memberId) ||
+              (application && application.username && m.username && m.username.toLowerCase() === application.username.toLowerCase())
+            );
+            if (mIdx !== -1) {
+              syncStore.members[mIdx].status = "Aktiv";
+              updated = true;
+            } else if (member && member.username) {
+              syncStore.members.unshift({ ...member, status: "Aktiv" });
+              updated = true;
+            }
+          }
+        }
+      }
+
+      // D.1) Müraciət və ya Üzvün Tamamilə Silinməsi (Sədr hüququ - Tombstone reyestri)
       if (action === "DELETE_APPLICATION" || action === "APPLICATION_DELETED") {
         const targetAppId = body.appId || body.id;
         const targetMemberId = body.memberId;
+        syncStore.deletedAppIds = syncStore.deletedAppIds || [];
+        syncStore.deletedMemberIds = syncStore.deletedMemberIds || [];
+
         if (targetAppId) {
+          if (!syncStore.deletedAppIds.includes(targetAppId)) {
+            syncStore.deletedAppIds.push(targetAppId);
+          }
           syncStore.applications = syncStore.applications.filter(a => a.id !== targetAppId);
           updated = true;
         }
         if (targetMemberId) {
+          if (!syncStore.deletedMemberIds.includes(targetMemberId)) {
+            syncStore.deletedMemberIds.push(targetMemberId);
+          }
           syncStore.members = syncStore.members.filter(m => m.id !== targetMemberId);
           updated = true;
         }
@@ -2336,15 +2309,25 @@ module.exports = async function handler(req, res) {
       if (action === "DELETE_MEMBER" || action === "MEMBER_DELETED") {
         const targetMemberId = body.memberId || body.id;
         const targetAppId = body.appId;
+        syncStore.deletedAppIds = syncStore.deletedAppIds || [];
+        syncStore.deletedMemberIds = syncStore.deletedMemberIds || [];
+
         if (targetMemberId) {
+          if (!syncStore.deletedMemberIds.includes(targetMemberId)) {
+            syncStore.deletedMemberIds.push(targetMemberId);
+          }
           syncStore.members = syncStore.members.filter(m => m.id !== targetMemberId);
           updated = true;
         }
         if (targetAppId) {
+          if (!syncStore.deletedAppIds.includes(targetAppId)) {
+            syncStore.deletedAppIds.push(targetAppId);
+          }
           syncStore.applications = syncStore.applications.filter(a => a.id !== targetAppId);
           updated = true;
         }
       }
+
 
       // E) Tapşırıqların Yaradılması, Yenilənməsi və Silinməsi
       if (action === "TASK_CREATED" || action === "TASK_UPDATED") {

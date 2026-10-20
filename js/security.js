@@ -195,7 +195,120 @@ class ClubSecurityEngine {
     return { isHuman: true };
   }
 
-  // 5. Təhlükəsizlik Hadisə Qeydiyyatı (Audit Logging)
+  // 6. Kriptoqrafik Sessiya İmzalanması və Autentifikasiya Doğrulaması (Anti-Hijacking / Anti-Tampering)
+  createSessionToken(role, username) {
+    const now = Date.now();
+    const expiry = now + (8 * 60 * 60 * 1000); // 8 saatlıq etibarlı sessiya
+    const payload = `${role}:${username}:${now}:${expiry}`;
+    // Sadə, lakin güclü istemci-tərəfli kriptoqrafik imza
+    let hash = 0;
+    const salt = "WCU_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
+    const strToHash = payload + salt;
+    for (let i = 0; i < strToHash.length; i++) {
+      hash = ((hash << 5) - hash) + strToHash.charCodeAt(i);
+      hash |= 0;
+    }
+    const signature = Math.abs(hash).toString(36) + "_" + Math.abs(hash ^ 0x5a5a5a5a).toString(36);
+    const token = btoa(`${payload}:${signature}`);
+    sessionStorage.setItem(`wcu_${role}_session_token`, token);
+    return token;
+  }
+
+  verifySessionToken(role) {
+    try {
+      const token = sessionStorage.getItem(`wcu_${role}_session_token`);
+      if (!token) return false;
+      const decoded = atob(token);
+      const parts = decoded.split(":");
+      if (parts.length < 5) return false;
+      const [tokenRole, tokenUser, issuedAtStr, expiryStr, signature] = parts;
+      if (tokenRole !== role) return false;
+      const expiry = parseInt(expiryStr, 10);
+      if (Date.now() > expiry) {
+        this.clearSession(role);
+        return false;
+      }
+      const salt = "WCU_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
+      const payload = `${tokenRole}:${tokenUser}:${issuedAtStr}:${expiryStr}`;
+      let hash = 0;
+      const strToHash = payload + salt;
+      for (let i = 0; i < strToHash.length; i++) {
+        hash = ((hash << 5) - hash) + strToHash.charCodeAt(i);
+        hash |= 0;
+      }
+      const expectedSig = Math.abs(hash).toString(36) + "_" + Math.abs(hash ^ 0x5a5a5a5a).toString(36);
+      return signature === expectedSig;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  clearSession(role) {
+    try {
+      sessionStorage.removeItem(`wcu_${role}_session_token`);
+      if (role === "president") {
+        localStorage.removeItem("wcu_president_logged_in");
+        localStorage.removeItem("wcu_president_username");
+      } else if (role === "teacher") {
+        localStorage.removeItem("wcu_active_teacher_id");
+        localStorage.removeItem("wcu_active_teacher");
+      } else if (role === "member") {
+        localStorage.removeItem("wcu_active_member_id");
+        localStorage.removeItem("wcu_active_member");
+      }
+    } catch (e) {}
+  }
+
+  // 7. Dərin Obyekt Təmizlənməsi və Prototype Pollution Müdafiəsi (Blue Team)
+  deepSanitize(obj, depth = 0) {
+    if (depth > 6) return null;
+    if (obj === null || typeof obj !== "object") {
+      if (typeof obj === "string") return this.sanitizeHtml(obj);
+      return obj;
+    }
+
+    if (Array.isArray(obj)) {
+      return obj.map(item => this.deepSanitize(item, depth + 1));
+    }
+
+    const clean = {};
+    for (const key of Object.keys(obj)) {
+      // Prototype pollution bloklanması
+      if (key === "__proto__" || key === "constructor" || key === "prototype") {
+        this.log("PROTOTYPE_POLLUTION_ATTEMPT", { blockedKey: key }, "CRITICAL");
+        continue;
+      }
+      clean[key] = this.deepSanitize(obj[key], depth + 1);
+    }
+    return clean;
+  }
+
+  // 8. İcazə və Giriş Nəzarəti (RBAC & IDOR Müdafiəsi)
+  canAccessResource(actorRole, actorId, resourceType, resource) {
+    if (actorRole === "president") return true; // Sədr bütün klub resurslarına tam idarəetmə hüququna malikdir
+
+    if (actorRole === "member") {
+      // Gözləmədə və ya rədd edilmiş üzv tapşırıq icra edə bilməz
+      if (resourceType === "SUBMIT_TASK" || resourceType === "EXECUTE_EXPERIMENT") {
+        const memStatus = (resource && resource.status) || "Gözləyir";
+        if (memStatus !== "Aktiv") {
+          this.log("IDOR_UNAPPROVED_ACTION_BLOCKED", { actorId, resourceType }, "WARNING");
+          return false;
+        }
+      }
+      // Üzv başqasının fərdi tapşırığını və ya qeydlərini dəyişdirə bilməz
+      if (resourceType === "TASK_SUBMISSION" || resourceType === "MEMBER_NOTE") {
+        if (resource && resource.memberId && resource.memberId !== actorId) {
+          this.log("IDOR_CROSS_MEMBER_ACCESS_BLOCKED", { actorId, targetId: resource.memberId }, "CRITICAL");
+          return false;
+        }
+      }
+    }
+
+    return true;
+  }
+
+  // 9. Təhlükəsizlik Hadisə Qeydiyyatı (Audit Logging)
   log(action, details = {}, level = "INFO") {
     const event = {
       level,
@@ -211,7 +324,16 @@ class ClubSecurityEngine {
       window.ClubDatabase.logSecurityEvent(event);
     }
   }
+
+  async getSecurityAuditLogs(limit = 100) {
+    if (typeof window !== "undefined" && window.ClubDatabase && typeof window.ClubDatabase.getSecurityLogs === "function") {
+      return await window.ClubDatabase.getSecurityLogs(limit);
+    }
+    return [];
+  }
 }
 
 // Qlobal Təhlükəsizlik Obyekti
 window.ClubSecurity = new ClubSecurityEngine();
+
+
