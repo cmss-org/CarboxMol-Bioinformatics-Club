@@ -114,6 +114,14 @@
           <button data-target="events" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             Tədbirlər
           </button>
+          <button data-target="collaborators" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-indigo-300 transition whitespace-nowrap flex items-center gap-1.5" title="Beynəlxalq və Yerli Alimlər Şəbəkəsi">
+            <i class="fa-solid fa-user-graduate text-[11px] text-indigo-400"></i>
+            <span class="2xl:inline hidden">Alimlər & Əməkdaşlar</span><span class="2xl:hidden">Alimlər</span>
+          </button>
+          <button data-target="biomeet" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap flex items-center gap-1.5" title="WCU BioMeet Canlı Dərs Zalı və Studiya">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>BioMeet</span>
+          </button>
           <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             <span class="2xl:inline hidden">Üzvlər Paneli</span><span class="2xl:hidden">Üzvlər</span>
           </button>
@@ -194,6 +202,12 @@
       <button data-target="curriculum" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədris Planı (Sillabus)</button>
       <button data-target="biotools" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Canlı Bio-Alət</button>
       <button data-target="events" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-slate-200 hover:bg-slate-900">Tədbirlər və Journal Club</button>
+      <button data-target="collaborators" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-indigo-300 hover:bg-slate-900 flex items-center gap-2">
+        <i class="fa-solid fa-user-graduate text-indigo-400"></i> Alimlər & Əməkdaşlar Şəbəkəsi
+      </button>
+      <button data-target="biomeet" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> BioMeet Studiya & Canlı Dərs
+      </button>
       <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">
         Üzvlər Paneli
       </button>
@@ -1200,6 +1214,305 @@ Seçilmiş pipeline: DESeq2
         <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Rendered by app.js -->
         </div>
+      </div>
+    </section>
+
+    <!-- 5.1 SECTION: COLLABORATORS & RESEARCHERS (BEYNƏLXALQ VƏ YERLİ ALİMLƏR ŞƏBƏKƏSİ) -->
+    <section id="collaborators" class="app-section hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-earth-americas text-indigo-400"></i> Beynəlxalq & Yerli Alimlər Şəbəkəsi
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Bioinformatika, Struktur və Hesablama Biologiyası Alimləri
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
+            Klub üzvləri və müəllimlərimizin dünya şöhrətli alimlərlə (Kembric LMB, Google DeepMind, RoseTTAFold, Bioconductor, EMBL-EBI və yerli elmi institutlar) birbaşa əlaqə qurması, seminarlara dəvət etməsi və birgə elmi tədqiqatlar aparması üçün yaradılmış əməkdaşlıq ekosistemi.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="CollaboratorsEngine.openProposeModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition transform active:scale-95">
+            <i class="fa-solid fa-user-plus text-xs"></i> <span>Yeni Alim Təklif Et</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Guidance Banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-panel p-4 rounded-2xl border border-indigo-500/30 bg-slate-900/60 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 text-base">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-300">Nobel Laureatları</div>
+            <div class="text-[11px] text-slate-400">2024 Kimya (Baker, Hassabis, Jumper)</div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-4 rounded-2xl border border-teal-500/30 bg-slate-900/60 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0 text-base">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-300">Struktur Biologiyası</div>
+            <div class="text-[11px] text-slate-400">Prof. Qərib Mürşüdov (Cambridge LMB)</div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-4 rounded-2xl border border-cyan-500/30 bg-slate-900/60 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 text-base">
+            <i class="fa-brands fa-r-project"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-300">Bioconductor & R</div>
+            <div class="text-[11px] text-slate-400">Harvard & UNC alimləri (DESeq2)</div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-4 rounded-2xl border border-emerald-500/30 bg-slate-900/60 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-base">
+            <i class="fa-solid fa-handshake-angle"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-slate-300">Dəvət & Əməkdaşlıq</div>
+            <div class="text-[11px] text-slate-400">1-kliklə rəsmi akademik məktub</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Field Filter Controls -->
+      <div class="glass-panel p-4 rounded-2xl border border-slate-800 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="collaboratorsSearchInput" type="text" placeholder="Alim adı, institut, açar söz və ya tədqiqat sahəsi axtar (məs: Qərib Mürşüdov, AlphaFold, DESeq2, Single-Cell)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white placeholder-slate-500 outline-none transition" />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <span id="collaboratorsCountBadge" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold whitespace-nowrap">
+              8 Alim & Tədqiqatçı
+            </span>
+          </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-800/80">
+          <span class="text-[11px] font-bold text-slate-400 mr-1 flex items-center gap-1">
+            <i class="fa-solid fa-filter text-indigo-400"></i> Sahə:
+          </span>
+          <button data-filter="all" onclick="CollaboratorsEngine.setFilter('all')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-teal-500 text-slate-950 shadow-md transition">
+            Hamısı
+          </button>
+          <button data-filter="Struktur Biologiyası" onclick="CollaboratorsEngine.setFilter('Struktur Biologiyası')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Struktur Biologiyası
+          </button>
+          <button data-filter="Süni İntellekt & AlphaFold" onclick="CollaboratorsEngine.setFilter('Süni İntellekt & AlphaFold')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Süni İntellekt & AlphaFold
+          </button>
+          <button data-filter="Hesablama & Bioconductor" onclick="CollaboratorsEngine.setFilter('Hesablama & Bioconductor')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Hesablama & Bioconductor
+          </button>
+          <button data-filter="Genomika & NGS" onclick="CollaboratorsEngine.setFilter('Genomika & NGS')" class="collab-filter-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            Genomika & NGS
+          </button>
+        </div>
+      </div>
+
+      <!-- Collaborators Cards Grid -->
+      <div id="collaboratorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered by CollaboratorsEngine -->
+      </div>
+    </section>
+
+    <!-- 5.2 SECTION: BIOMEET (CANLI DƏRS ZALI VƏ DƏRSLƏRİN YAZILMASI - RECORDER) -->
+    <section id="biomeet" class="app-section hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-800">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/30 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> WCU BioMeet Canlı Studiya & Dərs Zalı
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Canlı Video Dərslər, Ekran Paylaşımı və Dərslərin Yazılması (REC)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
+            Qərbi Kaspi Universiteti Bioinformatika Klubu adı altında interaktiv online görüşlər, mühazirələr və seminar otaqları. Canlı dərsləri və ya audio podcastları birbaşa brauzerdən yüksək keyfiyyətlə yazın (Record) və yaddaşda saxlayın.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="BioMeetEngine.copyRoomLink()" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-bold text-xs flex items-center gap-2 transition" title="Dərs otağının dəvət linkini kopyala">
+            <i class="fa-solid fa-link text-teal-400"></i> <span>Otaq Linki</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main BioMeet Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Otaq Seçimi və Otaq Məlumatı (4 cols) -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="glass-panel p-5 rounded-3xl border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-door-open text-teal-400"></i> Görüş və Dərs Otaqları
+              </h3>
+              <span class="text-[11px] text-slate-400 font-mono">4 Otaq</span>
+            </div>
+            <p class="text-[11px] text-slate-400">İştirak etmək və ya qeyd aparmaq istədiyiniz elmi otağı seçin:</p>
+            <div id="biomeetRoomsList" class="space-y-2">
+              <!-- Rendered by BioMeetEngine.renderRoomsList() -->
+            </div>
+          </div>
+
+          <!-- Active Room Details Card -->
+          <div class="glass-panel p-5 rounded-3xl border border-teal-500/30 bg-gradient-to-br from-slate-900 via-teal-950/20 to-slate-900 space-y-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 block">Aktiv Dərs Zalı:</span>
+            <h4 id="activeRoomTitle" class="text-base font-extrabold text-white">Ümumi Elmi Mühazirə Zalı</h4>
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-[11px] text-teal-300 flex items-center justify-between gap-2">
+              <span id="activeRoomCode" class="truncate">WCU_Bioinformatics_Club_General_Lecture</span>
+              <button onclick="BioMeetEngine.copyRoomLink()" class="text-slate-400 hover:text-teal-300 p-1" title="Kopyala">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Bütün dərslər və seminarlar <strong>WCU Bioinformatics Club</strong> brendi altında qorunur və tələbələrimiz üçün açıqdır.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Local Studio & Video Recorder / Jitsi Frame (8 cols) -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- 1. Local Studio Container (Default) -->
+          <div id="localStudioContainer" class="space-y-6">
+            <div class="glass-panel p-4 sm:p-6 rounded-3xl border border-slate-800 space-y-4 relative overflow-hidden bg-slate-950">
+              
+              <!-- Video Screen Frame -->
+              <div class="relative w-full h-[320px] sm:h-[420px] rounded-2xl bg-black overflow-hidden flex items-center justify-center border border-slate-800 shadow-2xl">
+                <video id="biomeetVideoPreview" autoplay playsinline muted class="w-full h-full object-cover rounded-2xl"></video>
+
+                <!-- Status Pill (Top Left) -->
+                <div id="biomeetStatusPill" class="absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur border border-slate-800 text-xs font-semibold shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                  <span class="text-slate-400">Gözləmə Rejimi (Kamera bağlıdır)</span>
+                </div>
+
+                <!-- Live REC Indicator Badge (Top Right) -->
+                <div id="recIndicatorBadge" class="hidden absolute top-3 right-3 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/80 text-rose-300 text-xs font-mono font-extrabold shadow-xl">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                  <span>CANLI YAZILIR (REC):</span>
+                  <span id="recordingTimerBadge">00:00:00</span>
+                </div>
+
+                <!-- Watermark Logo (Bottom Right) -->
+                <div class="absolute bottom-3 right-3 flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-950/70 backdrop-blur border border-slate-800/60 text-[10px] text-slate-400 pointer-events-none">
+                  <img src="favicon.svg" alt="WCU" class="w-3.5 h-3.5 rounded-full" />
+                  <span>WCU BioMeet Studio</span>
+                </div>
+              </div>
+
+              <!-- Live Audio Waveform Canvas -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                  <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-wave-square text-teal-400"></i> Səs Girişi Dalğası (Real-time Audio Visualizer)
+                  </span>
+                  <span class="font-mono text-[10px] text-teal-300">48 kHz • Stereo</span>
+                </div>
+                <canvas id="biomeetAudioCanvas" width="600" height="35" class="w-full h-9 bg-slate-900/90 rounded-xl border border-slate-800 shadow-inner"></canvas>
+              </div>
+
+              <!-- Studio Controls Bar -->
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80">
+                
+                <!-- Media Stream Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btnToggleVideo" onclick="BioMeetEngine.toggleVideo()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 transition border border-slate-700 shadow-sm" title="Kameranı aç / bağla">
+                    <i class="fa-solid fa-video text-teal-400"></i> <span>Kamera</span>
+                  </button>
+
+                  <button id="btnToggleAudio" onclick="BioMeetEngine.toggleAudio()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 transition border border-slate-700 shadow-sm" title="Mikrofonu aç / səssizləşdir">
+                    <i class="fa-solid fa-microphone text-teal-400"></i> <span>Mikrofon</span>
+                  </button>
+
+                  <button id="btnToggleScreen" onclick="BioMeetEngine.toggleScreenShare()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 transition border border-slate-700 shadow-sm" title="Kompüterinizin ekranını və ya pəncərəni paylaşın">
+                    <i class="fa-solid fa-display text-cyan-400"></i> <span>Ekran Paylaş</span>
+                  </button>
+                </div>
+
+                <!-- Recording Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btnStartRecordVideo" onclick="BioMeetEngine.startRecording('video')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg transition transform active:scale-95" title="Mühazirəni video və səslə birlikdə qeyd edin">
+                    <i class="fa-solid fa-circle-dot text-white animate-pulse"></i> <span>Video Dərs Yaz (REC)</span>
+                  </button>
+
+                  <button id="btnStartRecordAudio" onclick="BioMeetEngine.startRecording('audio')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-amber-950/80 text-amber-300 hover:text-amber-200 border border-amber-500/40 font-bold text-xs flex items-center gap-2 transition" title="Yalnız səsli podkast kimi qeyd et">
+                    <i class="fa-solid fa-microphone-lines text-amber-400"></i> <span>Səsli Yaz (Audio)</span>
+                  </button>
+
+                  <button id="btnStopRecord" onclick="BioMeetEngine.stopRecording()" class="hidden px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg animate-bounce" title="Yazmanı tamamla və faylı hazırla">
+                    <i class="fa-solid fa-stop"></i> <span>Yazmanı Dayandır & Yüklə</span>
+                  </button>
+
+                  <button onclick="BioMeetEngine.launchGroupConference()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-md transition" title="Hamı ilə birlikdə onlayn görüş otağına qoşulun">
+                    <i class="fa-solid fa-users text-xs"></i> <span>Qrup Konfransı</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Download & Playback Section (Hidden until recording stops) -->
+            <div id="recordedDownloadSection" class="hidden glass-panel p-6 rounded-3xl border border-teal-500/50 bg-gradient-to-br from-slate-900 via-teal-950/30 to-slate-900 space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Dərs Qeydi Uğurla Hazırlandı!</h4>
+                    <p class="text-[11px] text-teal-300">Aşağıdakı pleyerdə dinləyə / baxa və kompüterinizə saxlaya bilərsiniz.</p>
+                  </div>
+                </div>
+                <button onclick="document.getElementById('recordedDownloadSection').classList.add('hidden')" class="text-slate-400 hover:text-white p-1 text-xs">
+                  <i class="fa-solid fa-xmark"></i> Bağla
+                </button>
+              </div>
+
+              <!-- Playback Player -->
+              <video id="recordedPlaybackVideo" controls class="w-full max-h-64 rounded-xl bg-black border border-slate-800 shadow-inner"></video>
+
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-video text-teal-400"></i> Format: WebM Yüksək Sıxılma (Vokal & Video)
+                </span>
+                <a id="btnDownloadRecording" href="#" download="WCU_Bioinformatics_Club_Lecture.webm" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg transition transform hover:scale-105">
+                  <i class="fa-solid fa-download"></i> <span>Faylı Yüklə (.webm)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Jitsi Conference Container (Hidden by default) -->
+          <div id="jitsiConferenceContainer" class="hidden glass-panel p-4 sm:p-6 rounded-3xl border border-teal-500/40 bg-slate-950 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-video text-teal-400"></i> WCU BioMeet Qrup Konfrans Zalı
+                </h4>
+              </div>
+              <button onclick="BioMeetEngine.returnToLocalStudio()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-arrow-left text-xs"></i> <span>Lokal Studiyaya Qayıt</span>
+              </button>
+            </div>
+
+            <iframe id="jitsiMeetingIframe" allow="camera; microphone; display-capture; autoplay; clipboard-write" class="w-full h-[480px] sm:h-[560px] rounded-2xl border border-slate-800 bg-black shadow-inner"></iframe>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
@@ -5062,6 +5375,145 @@ Seçilmiş pipeline: DESeq2
     </div>
   </div>
 
+  <!-- Modal: Alimlə Əlaqə və Rəsmi Akademik Dəvət Məktubu -->
+  <div id="collabInviteModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <img id="inviteCollabAvatar" src="favicon.svg" alt="Avatar" class="w-12 h-12 rounded-2xl object-cover border border-slate-700 bg-slate-950 p-1" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 block">Akademik Əməkdaşlıq & Dəvət</span>
+            <h3 id="inviteCollabName" class="text-lg font-extrabold text-white">Alim Adı</h3>
+            <p id="inviteCollabInst" class="text-xs text-slate-400">Vəzifə və İnstitut</p>
+          </div>
+        </div>
+        <button onclick="CollaboratorsEngine.closeInviteModal()" class="text-slate-400 hover:text-white p-2 text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Alimin Əlaqə Kartı -->
+      <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 truncate">
+          <i class="fa-solid fa-envelope text-indigo-400 text-xs"></i>
+          <span class="text-xs text-slate-400">E-poçt:</span>
+          <span id="inviteCollabEmail" class="text-xs font-mono font-bold text-indigo-300 truncate">email@example.com</span>
+        </div>
+        <button onclick="CollaboratorsEngine.copyInviteEmail()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold border border-indigo-500/40 shrink-0 transition" title="E-poçtu Kopyala">
+          <i class="fa-regular fa-copy mr-1"></i> Kopyala
+        </button>
+      </div>
+
+      <!-- Məktub Mövzusu və Mətni -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Məktubun Mövzusu (Subject):</label>
+          <input id="inviteSubjectInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none font-mono" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-slate-300">Rəsmi Dəvət Məktubu Mətni:</label>
+            <button onclick="CollaboratorsEngine.copyInviteBody()" class="text-xs text-teal-400 hover:text-teal-300 font-bold flex items-center gap-1">
+              <i class="fa-regular fa-copy"></i> Mətni Kopyala
+            </button>
+          </div>
+          <textarea id="inviteBodyTextarea" rows="9" class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-slate-200 outline-none font-sans leading-relaxed resize-y"></textarea>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-slate-800">
+        <button onclick="CollaboratorsEngine.closeInviteModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+          Bağla
+        </button>
+        <button onclick="CollaboratorsEngine.openMailClient()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="fa-solid fa-paper-plane"></i> <span>E-poçt Proqramında Aç (Göndər)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Yeni Alim / Tədqiqatçı Təklif Et -->
+  <div id="collabProposeModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 block">Klub Üzvləri & Müəllimlər üçün</span>
+          <h3 class="text-lg font-extrabold text-white">Yeni Alim və ya Əməkdaş Təklif Et</h3>
+        </div>
+        <button onclick="CollaboratorsEngine.closeProposeModal()" class="text-slate-400 hover:text-white p-2 text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="proposeCollabForm" onsubmit="CollaboratorsEngine.submitNewCollaborator(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Alimin Adı və Soyadı (və dərəcəsi) *</label>
+          <input id="propCollabName" type="text" required placeholder="Məs: Prof. Jane Doe və ya Dr. Əli Əliyev" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Vəzifəsi / Laboratoriya</label>
+            <input id="propCollabTitle" type="text" placeholder="Məs: Principal Investigator" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Müəssisə / Universitet *</label>
+            <input id="propCollabInstitution" type="text" required placeholder="Məs: Oxford University / ETN MBBİ" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Şəhər / Ölkə</label>
+            <input id="propCollabLocation" type="text" placeholder="Məs: London, UK və ya Bakı, Azərbaycan" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Əsas Elmi Sahə</label>
+            <select id="propCollabField" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none">
+              <option value="Struktur Biologiyası">Struktur Biologiyası</option>
+              <option value="Süni İntellekt & AlphaFold">Süni İntellekt & AlphaFold</option>
+              <option value="Hesablama & Bioconductor">Hesablama & Bioconductor</option>
+              <option value="Genomika & NGS">Genomika & NGS</option>
+              <option value="Ümumi Bioinformatika">Ümumi Bioinformatika</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Tədqiqat Sahəsi & Açar Metodlar *</label>
+          <input id="propCollabSpecialty" type="text" required placeholder="Məs: Cryo-EM, RNA-seq, Zülal Dizaynı, docking" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">E-poçt Ünvanı</label>
+            <input id="propCollabEmail" type="email" placeholder="alim@univ.edu" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Vebsayt və ya Google Scholar</label>
+            <input id="propCollabWebsite" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Qısa Bio və Təklif Səbəbi</label>
+          <textarea id="propCollabBio" rows="3" placeholder="Nəyə görə bu alimlə əməkdaşlıq klubumuz və tələbələrimiz üçün faydalı olacaq?" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 text-xs text-white outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+          <button type="button" onclick="CollaboratorsEngine.closeProposeModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+            Ləğv Et
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-extrabold text-xs shadow-md transition">
+            Əməkdaşlar Siyahısına Əlavə Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Application Scripts -->
   <script src="js/data.js"></script>
   <script src="js/db.js"></script>
@@ -5069,6 +5521,8 @@ Seçilmiş pipeline: DESeq2
   <script src="js/doc-contents.js"></script>
   <script src="js/bio-tools.js"></script>
   <script src="js/bioconductor.js"></script>
+  <script src="js/collaborators.js"></script>
+  <script src="js/biomeet.js"></script>
   <script src="js/canvas.js"></script>
   <script src="js/president.js"></script>
   <script src="js/members.js"></script>

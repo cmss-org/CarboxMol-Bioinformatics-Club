@@ -728,6 +728,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initBioToolsView();
   initApplicationForm();
 
+  if (window.CollaboratorsEngine) {
+    CollaboratorsEngine.init();
+  }
+
+  if (window.BioMeetEngine) {
+    BioMeetEngine.init();
+  }
+
   if (window.RegistrationVideoGuide) {
     RegistrationVideoGuide.init();
   }
@@ -1243,6 +1251,12 @@ function navigateTo(sectionId) {
   }
   if (sectionId === "teacher-portal" && window.TeacherPortal) {
     TeacherPortal.renderTeacherDashboard();
+  }
+  if (sectionId === "collaborators" && window.CollaboratorsEngine) {
+    CollaboratorsEngine.renderCollaborators();
+  }
+  if (sectionId === "biomeet" && window.BioMeetEngine) {
+    BioMeetEngine.renderRoomsList();
   }
 }
 window.navigateTo = navigateTo;
