@@ -1,6 +1,6 @@
 {
-  "version": "1.8.2",
-  "build": "20261020-1830",
-  "timestamp": 1792506600000,
-  "description": "WCU Bioinformatika Klubu v1.8.2 - Bütün rəsmi sənədlərdə (Ərizə, Əsasnamə, Təşkilati Struktur, Sillabus, Üzvlük Forması və Tam Paket) Carbox və CarboxMol alətlərinin rəsmi qeydiyyatı, PDF/Word nüsxələrinin və in-app sənəd baxıcısının tam inteqrasiyası"
+  "version": "1.8.3",
+  "build": "20261020-1905",
+  "timestamp": 1792508700000,
+  "description": "WCU Bioinformatika Klubu v1.8.3 - Saytın sənədlər bölməsində yalnız İllik Fəaliyyət Planı və Sillabus ilə Təşkilati Struktur sənədlərinin saxlanılması, digər bütün rəsmi sənədlərin (Ərizə, Əsasnamə, Üzvlük Forması, Tam Paket) layihə qovluğunda Carbox & CarboxMol yeniləmələri ilə tam mühafizə olunması"
 }
