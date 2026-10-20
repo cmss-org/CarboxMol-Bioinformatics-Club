@@ -1,6 +1,6 @@
 {
-  "version": "1.8.3",
-  "build": "20261020-1905",
-  "timestamp": 1792508700000,
-  "description": "WCU Bioinformatika Klubu v1.8.3 - Saytın sənədlər bölməsində yalnız İllik Fəaliyyət Planı və Sillabus ilə Təşkilati Struktur sənədlərinin saxlanılması, digər bütün rəsmi sənədlərin (Ərizə, Əsasnamə, Üzvlük Forması, Tam Paket) layihə qovluğunda Carbox & CarboxMol yeniləmələri ilə tam mühafizə olunması"
+  "version": "1.8.4",
+  "build": "20261020-1930",
+  "timestamp": 1792510200000,
+  "description": "WCU Bioinformatika Klubu v1.8.4 - Bütün sənədlərdə, veb-saytda və verilənlər bazasında MBBİ adlandırmasının MBİ (Molekulyar Biologiya İnstitutu) / IMB (Institute of Molecular Biology) olaraq standartlaşdırılması"
 }

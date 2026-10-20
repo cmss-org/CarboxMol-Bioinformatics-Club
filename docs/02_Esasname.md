@@ -58,7 +58,7 @@ Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətl
    Tələbələr üçün hər il tətillər dövründə intensiv ixtisaslaşmış məktəblərin ("Genomics & Python Winter School", "Structural Biology Summer School") təşkili;
 
 3. **Elmi ekskursiyalar və laboratoriya ekspedisiyaları (*Arranging field trips and scientific expeditions*):**  
-   Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutuna (MBBİ), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə, genetik diaqnostika klinikalarına və biotexnologiya müəssisələrinə elmi ekskursiyaların və laboratoriya səfərlərinin təşkili;
+   Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya İnstitutuna (MBİ / IMB - Institute of Molecular Biology), Hesablama Struktur Biologiyası Laboratoriyasına, elmi-tədqiqat mərkəzlərinə, genetik diaqnostika klinikalarına və biotexnologiya müəssisələrinə elmi ekskursiyaların və laboratoriya səfərlərinin təşkili;
 
 4. **Yerli və beynəlxalq universitet klubları ilə əməkdaşlıq (*Collaborating with similar clubs from local and international universities*):**  
    Respublikanın və xarici universitetlərin bioinformatika, biologiya və data elmi klubları, həmçinin Beynəlxalq Hesablama Biologiyası Cəmiyyətinin (ISCB) tələbə qrupları ilə birgə elmi tədbirlər və tərəfdaşlıq layihələrinin keçirilməsi;
@@ -105,11 +105,11 @@ Klubun idarəetmə strukturu çevik, effektiv və birbaşa elmi nəticələrə h
 
 | Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
 | :--- | :--- | :--- |
-| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & MBBİ Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
+| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & MBİ / IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
 | **Klub Üzvləri (Members)** | **Biologiya, Biotexnologiya və İT Tələbələri** | Praktiki tədqiqatlar, laboratoriya vorkşopları, seminar iştirakı və komanda layihələri |
 
 **5.1. Təsisçi və Klub Sədri (Founder & President):**  
-- Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (ingilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (MBBİ) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan, həmçinin Kembric MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov ilə birgə makromolekulyar həndəsi və koordinat analiz mühərriki **Carbox** və interaktiv 3D biomolekulyar vizualizasiya aləti **CarboxMol** proqramlarının müəllifi olan **Süleyman Mehdi oğlu Hacızadə**dir (Xüsusi Qeyd: Carbox və CarboxMol hələ ki, rəsmi nəşr edilmədiyi üçün klubun daxili elmi aləti və workbench-i olaraq istifadə olunur və yalnız Süleyman Hacızadə və Prof. Qərib Mürşüdov tərəfindən izah edilə və tədris oluna bilər).
+- Klubun təsisçisi və ilk rəhbəri Western Caspian University Biologiya (ingilis dili, 2021–2026) ixtisası tələbəsi, Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya İnstitutunun (MBİ / IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi çalışan, həmçinin Kembric MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov ilə birgə makromolekulyar həndəsi və koordinat analiz mühərriki **Carbox** və interaktiv 3D biomolekulyar vizualizasiya aləti **CarboxMol** proqramlarının müəllifi olan **Süleyman Mehdi oğlu Hacızadə**dir (Xüsusi Qeyd: Carbox və CarboxMol hələ ki, rəsmi nəşr edilmədiyi üçün klubun daxili elmi aləti və workbench-i olaraq istifadə olunur və yalnız Süleyman Hacızadə və Prof. Qərib Mürşüdov tərəfindən izah edilə və tədris oluna bilər).
 - **Səlahiyyət və Öhdəlikləri:**
   - Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir;
   - Klubun illik və semestrlik fəaliyyət planını, dərslərin elmi məzmununu, 3D struktur laboratoriyasında PyMOL, ChimeraX, Coot, Carbox və CarboxMol alətlərinin tədrisini və dəvət olunacaq qonaq spikerləri müəyyənləşdirir;

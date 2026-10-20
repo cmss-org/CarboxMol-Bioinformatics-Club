@@ -31,7 +31,7 @@ const INITIAL_COLLABORATORS = [
     id: "suleyman-hajizadeh",
     name: "Süleyman Hacızadə (Suleyman Hajizadeh)",
     title: "WCU Bioinformatika Klubunun Təsisçisi və Sədri, Hesablama Struktur Biologiyası Gənc Tədqiqatçısı",
-    institution: "Western Caspian University & AR ETN MBBİ Hesablama Struktur Biologiyası Laboratoriyası",
+    institution: "Western Caspian University & AR ETN MBİ (IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyası",
     location: "Bakı, Azərbaycan",
     field: "Gənc Tədqiqatçılar",
     specialty: "Hesablama Struktur Biologiyası, PDB/mmCIF koordinat emalı, Carbox (həndəsi analiz) və CarboxMol (3D vizualizasiya), Python/C++ bioinformatikası",
@@ -46,7 +46,7 @@ const INITIAL_COLLABORATORS = [
     githubUrl: "https://github.com/SuleimanHajizadeh",
     orcid: "0009-0000-0000-0000",
     clubStatus: "Təsisçi & Rəhbər (Daxili Tədqiqatçı)",
-    bio: "Qərbi Kaspi Universiteti Bioinformatika Klubunun təsisçisi və sədri, AR ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutunun Hesablama Struktur Biologiyası Laboratoriyasında tədqiqatçı. Prof. Qərib Mürşüdovla birlikdə Carbox və CarboxMol daxili struktur biologiyası layihələri üzərində çalışır.",
+    bio: "Qərbi Kaspi Universiteti Bioinformatika Klubunun təsisçisi və sədri, AR ETN Molekulyar Biologiya İnstitutunun (MBİ / IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyasında tədqiqatçı. Prof. Qərib Mürşüdovla birlikdə Carbox və CarboxMol daxili struktur biologiyası layihələri üzərində çalışır.",
     cooperationAreas: [
       "Klubun illik tədris sillabusunun rəhbərliyi və tələbə komandalarının mentorluğu",
       "Carbox və CarboxMol alətlərinin praktiki laboratoriya dərslərində nümayişi",
@@ -302,13 +302,13 @@ const INITIAL_COLLABORATORS = [
     id: "ismayil-zulfugarov",
     name: "Dr. İsmayıl Zülfüqarov (İsmayil Zulfugarov)",
     title: "Professor & Baş Elmi İşçi, Hesablama Biofizikası və Struktur Biologiyası",
-    institution: "AR ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ) & Pusan National University",
+    institution: "AR ETN Molekulyar Biologiya İnstitutu (MBİ / IMB) & Pusan National University",
     location: "Bakı, Azərbaycan / Pusan, Cənubi Koreya",
     field: "Struktur Biologiyası",
     specialty: "Fotosintetik Membran Zülal Kompleksləri, Spektroskopiya, Zülalların Biofiziki Dinamikası və Həndəsi Modelləşdirmə",
     keySoftware: "Biophysical Modeling, Kinetic Spectral Analysis",
     keyPublications: "Structural dynamics and photoprotective mechanisms in photosynthetic complexes (BBA); Macromolecular organization of thylakoid membranes",
-    badge: "Beynəlxalq Tədqiqatçı • MBBİ",
+    badge: "Beynəlxalq Tədqiqatçı • MBİ / IMB",
     badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
     avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=ismayilzulfugarov",
     email: "ismayil.zulfugarov@pusan.ac.kr",
@@ -324,22 +324,22 @@ const INITIAL_COLLABORATORS = [
   },
   {
     id: "samir-mammadov",
-    name: "Dr. Samir Məmmədov & ETN MBBİ Tədqiqat Qrupu",
+    name: "Dr. Samir Məmmədov & ETN MBİ Tədqiqat Qrupu",
     title: "Aparıcı Elmi İşçi, Hesablama Genomikası və Bioinformatika Qrupu",
-    institution: "AR ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ)",
+    institution: "AR ETN Molekulyar Biologiya İnstitutu (MBİ / IMB - Institute of Molecular Biology)",
     location: "Bakı, Azərbaycan",
     field: "Genomika & NGS",
     specialty: "Yerli Biomüxtəliflik, Kənd Təsərrüfatı Genomikası, NGS Filogenetika, Quraqlıq və Şoranlıq Stress Genləri",
     keySoftware: "NGS Pipeline, BLAST local clusters, MEGA, BioEdit",
     keyPublications: "Genome-wide identification and expression profiling of stress-responsive genes in Azerbaijani wheat cultivars; Phylogenetic analysis using NGS barcode markers",
-    badge: "Milli Tərəfdaş • ETN MBBİ",
+    badge: "Milli Tərəfdaş • ETN MBİ / IMB",
     badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
     avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=samirmammadov",
     email: "samir.mammadov@imbb.science.az",
     labUrl: "http://www.imbb.science.az/",
     scholarUrl: "https://scholar.google.com/",
-    clubStatus: "Aktiv Yerli Tərəfdaşlıq (MBBİ)",
-    bio: "AR ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutunun qabaqcıl hesablama biologiyası qrupu. Azərbaycanın kənd təsərrüfatı bitkilərinin və endemik növlərinin DNT/RNT səviyyəsində sekvens analizi ilə məşğuldur.",
+    clubStatus: "Aktiv Yerli Tərəfdaşlıq (MBİ / IMB)",
+    bio: "AR ETN Molekulyar Biologiya İnstitutunun (MBİ / IMB) qabaqcıl hesablama biologiyası qrupu. Azərbaycanın kənd təsərrüfatı bitkilərinin və endemik növlərinin DNT/RNT səviyyəsində sekvens analizi ilə məşğuldur.",
     cooperationAreas: [
       "Azərbaycan biomüxtəlifliyi üzrə birgə NGS sekvens və mutasiya analizi",
       "Klub üzvü olan tələbələrin institut laboratoriyalarında praktiki elmi təcrübəsi",
@@ -347,23 +347,23 @@ const INITIAL_COLLABORATORS = [
     ]
   },
   {
-    id: "mbbi-young-scientists",
-    name: "ETN MBBİ Gənc Tədqiqatçılar Qrupu",
+    id: "mbi-young-scientists",
+    name: "ETN MBİ Gənc Tədqiqatçılar Qrupu",
     title: "Gənc Alim və Mütəxəssislər Şurası (GAMS), Bioinformatika & Struktur Qrupu",
-    institution: "AR ETN Molekulyar Biologiya və Biotexnologiyalar İnstitutu (MBBİ)",
+    institution: "AR ETN Molekulyar Biologiya İnstitutu (MBİ / IMB - Institute of Molecular Biology)",
     location: "Bakı, Azərbaycan",
     field: "Gənc Tədqiqatçılar",
     specialty: "DNT Ştrixkodlaşdırma (DNA Barcoding), Zülal Sekvenslənməsi, De Novo Kloroplast Genomu Yığılması, Filogenetik Ağaclar",
     keySoftware: "MEGA, FastQC, SPAdes, Unipro UGENE, Biopython",
     keyPublications: "Molecular characterization of local grapevine and cereal landraces; Comparative genomics of endemic species",
-    badge: "Gənc Alimlər Şurası • MBBİ",
+    badge: "Gənc Alimlər Şurası • MBİ / IMB",
     badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
-    avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=mbbiyoungresearchers",
+    avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=mbiyoungresearchers",
     email: "gams@imbb.science.az",
     labUrl: "http://www.imbb.science.az/az/pages/council-of-young-scientists.html",
     scholarUrl: "https://scholar.google.com/",
     clubStatus: "Həmyaşıd Gənc Tədqiqatçı Şəbəkəsi",
-    bio: "MBBİ-nin gənc doktorant və magistrantlarından ibarət tədqiqat komandası. WCU Bioinformatika Klubu ilə sıx elmi ünsiyyətdə olaraq gənc kadrların tədqiqat layihələrinə cəlb olunmasına və təcrübə mübadiləsinə dəstək verirlər.",
+    bio: "MBİ-nin (IMB) gənc doktorant və magistrantlarından ibarət tədqiqat komandası. WCU Bioinformatika Klubu ilə sıx elmi ünsiyyətdə olaraq gənc kadrların tədqiqat layihələrinə cəlb olunmasına və təcrübə mübadiləsinə dəstək verirlər.",
     cooperationAreas: [
       "Gənc tədqiqatçılar arasında seminar və laboratoriya təcrübə mübadiləsi",
       "Journal Club elmi müzakirələrində birgə məqalə təqdimatları",
@@ -645,7 +645,7 @@ Tədbir formatı və tarixi Sizin sıx elmi qrafikinizə tam uyğunlaşdırıla 
 Hörmət və ehtiramla,
 Süleyman Mehdi oğlu Hacızadə
 Qərbi Kaspi Universiteti Bioinformatika Klubunun Sədri
-AR ETN MBBİ Hesablama Struktur Biologiyası Laboratoriyasında Tədqiqatçı
+AR ETN MBİ (IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyasında Tədqiqatçı
 E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
 Vebsayt: https://wcu-bioinformatics-club.vercel.app/`;
     } else {
@@ -668,7 +668,7 @@ Thank you very much for your time, consideration, and leadership in advancing op
 Warm regards,
 Suleyman Hajizadeh
 President & Founder, WCU Bioinformatics Club
-Researcher, Computational Structural Biology Laboratory (IMBB)
+Researcher, Computational Structural Biology Laboratory, Institute of Molecular Biology (IMB / MBİ)
 Western Caspian University, Baku, Azerbaijan
 Email: suleyman.hacizade.232bioing@wcu.edu.az
 Portal: https://wcu-bioinformatics-club.vercel.app/`;

@@ -56,7 +56,7 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ## 🤝 Necə Qoşulmaq Olar?
 
-1. Qərbi Kaspi Universiteti ilə yanaşı, Azərbaycanın və xarici ölkələrin bütün **Universitetlərinin** (BDU, ATU, ADNSU, ADA, BMU və s.) və **Elmi-Tədqiqat İnstitutlarının** (MBBİ, GEİ, Biofizika və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları tamhüquqlu üzv ola bilər.
+1. Qərbi Kaspi Universiteti ilə yanaşı, Azərbaycanın və xarici ölkələrin bütün **Universitetlərinin** (BDU, ATU, ADNSU, ADA, BMU və s.) və **Elmi-Tədqiqat İnstitutlarının** (MBİ / IMB - Institute of Molecular Biology, GEİ, Biofizika və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları tamhüquqlu üzv ola bilər.
 2. [docs/05_Uzvluk_Formasi.md](docs/05_Uzvluk_Formasi.md) faylındakı anket linki və ya veb-sayt üzərindən canlı qeydiyyatdan keçin.
 3. Həm proqramlaşdırma bilməyən biologiya tələbələri, həm də biologiya bilməyən İT tələbələri üçün xüsusi mentorluq təşkil olunur!
 
@@ -100,7 +100,7 @@ Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanm
 
 ## 📬 Əlaqə və Klub Rəhbərliyi
 * **Təsisçi və Klub Sədri:** Süleyman Mehdi oğlu Hacızadə
-* **Elmi Status:** Bioinformatika Mütəxəssisi (Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutu, Hesablama Struktur Biologiyası Laboratoriyası)
+* **Elmi Status:** Bioinformatika Mütəxəssisi (Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutu - MBİ / IMB - Institute of Molecular Biology, Hesablama Struktur Biologiyası Laboratoriyası)
 * **Təhsil:** Qərbi Kaspi Universiteti (Biologiya, ingilis dili, V kurs tələbəsi) | Holberton School Azerbaijan (Computer Science)
 * **Əlaqə Telefonları:** 
   * [+994 70 550 69 07](tel:+994705506907)
