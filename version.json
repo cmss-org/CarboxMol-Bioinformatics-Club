@@ -1,7 +1,6 @@
 {
-  "version": "1.7.6",
-  "build": "20261020-1540",
-  "timestamp": 1792496400000,
-  "description": "WCU Bioinformatika Klubu v1.7.6 - Dərs və Görüş Qeydlərinin Qalıcı Saxlanılması (IndexedDB & LocalStorage Baza Arxivi, Playback & Download) və Ədalətli Dərs/Görüş Rezervasiyası Sistemi (Fair Meeting Scheduling & Toqquşma Nəzarəti)"
+  "version": "1.7.7",
+  "build": "20261020-1615",
+  "timestamp": 1792498500000,
+  "description": "WCU Bioinformatika Klubu v1.7.7 - Carbox və CarboxMol yerli struktur biologiyası və 3D vizuallaşdırma alətlərinin sistemə inteqrasiyası, PyMOL, ChimeraX, Coot və GemmiMol ilə birgə sillabusda və veb-portaldakı canlı tədris proqramına daxil edilməsi"
 }
-

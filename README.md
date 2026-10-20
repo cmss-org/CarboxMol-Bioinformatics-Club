@@ -49,8 +49,8 @@ Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqları
 
 ## 🗓️ 2026/2027 İllik Tədris Proqramından İxtisarlar
 
-- **Payız Semestri:** Bioloji Verilənlər Bazaları (NCBI, UniProt, PDB), Biopython ilə DNT Analizi, PyMOL və AlphaFold ilə 3D Struktur Modelləşdirməsi.
-- **Yaz Semestri:** R və Bioconductor ilə Gen İfadə Analizi (RNA-seq), Bioinformatikada Maşın Öyrənməsi (AI/ML), Daxili "WCU Bio-Data Challenge" Hakatoni.
+- **Payız Semestri:** Bioloji Verilənlər Bazaları (NCBI, UniProt, PDB), Biopython ilə DNT Analizi, 3D Struktur Modelləşdirməsi və Vizuallaşdırma (AlphaFold, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol - hamısı tədris ediləcək).
+- **Yaz Semestri:** R və Bioconductor ilə Gen İfadə Analizi (RNA-seq), Molekulyar Dokinq (AutoDock Vina, Carbox, CarboxMol), Bioinformatikada Maşın Öyrənməsi (AI/ML), Daxili "WCU Bio-Data Challenge" Hakatoni.
 
 ---
 

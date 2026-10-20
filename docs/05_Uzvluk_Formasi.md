@@ -80,7 +80,7 @@
     - [ ] UniProt zülal bazası
     - [ ] RCSB PDB (Protein Data Bank)
     - [ ] Ensembl Genome Browser
-    - [ ] PyMOL və ya UCSF Chimera / ChimeraX
+    - [ ] PyMOL, UCSF Chimera / ChimeraX, Coot, GemmiMol, Carbox və ya CarboxMol
     - [ ] AlphaFold Protein Structure Database
     - [ ] MEGA və ya Clustal Omega
     - [ ] Hələlik heç biri ilə işləməmişəm

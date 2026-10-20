@@ -16,7 +16,7 @@ Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiya
 
 Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının 2021–2026 (V kurs) tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (MBBİ) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərirəm və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
 
-Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji böyük verilənlərin analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
+Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol), Python və R proqramlaşdırma dilləri vasitəsilə bioloji böyük verilənlərin analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
 **Klubun universitetimizdəki əsas məqsədləri aşağıdakılardır:**
 1. Fənlərarası (biologiya + biotexnologiya + kompüter elmləri) əməkdaşlığı təşviq etmək;

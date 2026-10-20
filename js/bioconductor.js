@@ -332,11 +332,37 @@ const INITIAL_PUBLISHED_PROJECTS = [
     authors: "Süleyman Hacızadə, Zəhra Mehralizadə, Rəhim Fərzəliyev",
     date: "Oktyabr 2026",
     status: "Dərc Edilib • İnteraktiv",
-    stack: ["Python", "Biopython", "PyMOL", "AlphaFold DB API", "Mol*"],
+    stack: ["Python", "Biopython", "PyMOL", "ChimeraX", "Coot", "GemmiMol", "Carbox", "CarboxMol", "AlphaFold DB API", "Mol*"],
     biocPipelineKey: null,
     summary: "Nöqtəvi aminturşu mutasiyalarının zülalın üçölçülü struktur stabilliyinə və hidrofobik ciblərinə təsirini pLDDT etibarlılıq xalları ilə qiymətləndirən struktur analizatoru.",
     githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
     badge: "Struktur Biologiyası"
+  },
+  {
+    id: "proj-carbox-05",
+    title: "Carbox: Makromolekulyar Koordinat və Həndəsi Analiz Mühərriki",
+    category: "Struktur Biologiyası",
+    authors: "Süleyman Hacızadə (Klub Sədri & MBBİ Bioinformatika Mütəxəssisi)",
+    date: "Oktyabr 2026",
+    status: "Bizim Yerli Alət • Tədris Ediləcək",
+    stack: ["C++", "Python", "PDB/mmCIF Parser", "Carbox Engine", "Geometric Analysis"],
+    biocPipelineKey: null,
+    summary: "WCU Bioinformatika Klubu tərəfindən inkişaf etdirilən yerli hesablama struktur biologiyası mühərriki. PDB və mmCIF makromolekulyar koordinatlarının emalı, atomlararası rabitə bucaqları, dihedrallar, toqquşma analizi və zülal-liqand qarşılıqlı təsirlərinin hesablanması üçün nəzərdə tutulub. Klubumuzun dərslərində praktiki tədris ediləcəkdir.",
+    githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
+    badge: "Bizim Yerli Proqram"
+  },
+  {
+    id: "proj-carboxmol-06",
+    title: "CarboxMol: İnteraktiv 3D Biomolekulyar Vizuallaşdırma Aləti",
+    category: "Struktur Biologiyası",
+    authors: "Süleyman Hacızadə (Klub Sədri), WCU Bioinformatika Tədqiqat Qrupu",
+    date: "Oktyabr 2026",
+    status: "Bizim Yerli Alət • Tədris Ediləcək",
+    stack: ["WebGL", "JavaScript", "CarboxMol", "PyMOL Analoqu", "3D Rendering"],
+    biocPipelineKey: null,
+    summary: "Klubumuzun hazırladığı interaktiv 3D biomolekulyar vizuallaşdırma və model render sistemi. PyMOL, UCSF ChimeraX, Coot və GemmiMol analoqu olaraq zülalların ikincili strukturlarını, aktiv mərkəz ciblərini, elektrostatik səthləri və elektron sıxlıqlarını 3D mühitdə yüksək sürətlə vizuallaşdırır və tələbələrə canlı nümayiş etdirir.",
+    githubUrl: "https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club",
+    badge: "Bizim Yerli Proqram"
   },
   {
     id: "proj-bioseqml-04",
@@ -364,6 +390,7 @@ const BioconductorEngine = {
     this.renderPipelinesList();
     this.loadPipeline(this.currentPipelineKey);
     this.renderPublishedProjects();
+    this.renderStructuralTools();
     this.bindEvents();
   },
 
@@ -885,7 +912,7 @@ const BioconductorEngine = {
   },
 
   switchTab(tabKey) {
-    const tabs = ["seq", "bioc", "projects"];
+    const tabs = ["seq", "bioc", "projects", "structural"];
     tabs.forEach(t => {
       const panel = document.getElementById(`biotoolsTabPanel_${t}`);
       const btn = document.getElementById(`biotoolsTabBtn_${t}`);
@@ -904,11 +931,83 @@ const BioconductorEngine = {
       }
     });
 
+    if (tabKey === "structural") {
+      this.renderStructuralTools();
+    }
+
     // Auto scroll if needed
     const section = document.getElementById("biotools");
     if (section && section.classList.contains("hidden")) {
       navigateTo("biotools");
     }
+  },
+
+  renderStructuralTools() {
+    const container = document.getElementById("structuralToolsGrid");
+    if (!container) return;
+
+    const data = getClubData();
+    const tools = data.structuralTools || [];
+
+    container.innerHTML = tools.map(tool => {
+      const isOurs = tool.id === "tool-carbox" || tool.id === "tool-carboxmol";
+      return `
+        <div class="rounded-3xl p-6 transition flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden group ${
+          isOurs
+            ? 'bg-gradient-to-br from-teal-950/70 via-slate-900 to-cyan-950/60 border-2 border-teal-500/80 shadow-teal-500/10'
+            : 'bg-slate-900/90 border border-slate-800 hover:border-teal-500/40'
+        }">
+          ${isOurs ? `
+            <div class="absolute -right-12 -top-12 w-28 h-28 bg-teal-500/15 rounded-full blur-xl pointer-events-none"></div>
+          ` : ''}
+
+          <div class="space-y-3 relative z-10">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+                isOurs
+                  ? 'bg-gradient-to-r from-teal-500/30 to-cyan-500/30 text-teal-300 border border-teal-400/50 shadow'
+                  : 'bg-slate-800 text-slate-300 border border-slate-700'
+              }">
+                <i class="fa-solid ${tool.icon} mr-1 text-teal-400"></i> ${tool.badge}
+              </span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                ${tool.syllabusWeek}
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-lg sm:text-xl font-black text-white group-hover:text-teal-300 transition">${tool.name}</h4>
+                ${isOurs ? '<span class="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">Bizim Alət</span>' : ''}
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5 font-medium">Müəllif / Mühit: <span class="text-slate-300">${tool.developer}</span></p>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">${tool.description}</p>
+
+            <div class="p-3 rounded-2xl ${isOurs ? 'bg-slate-950/80 border border-teal-500/30' : 'bg-slate-950/60 border border-slate-800/80'} space-y-1.5 text-[11px]">
+              <div class="flex items-center gap-1.5 text-teal-300 font-bold">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Tədris Statusu:</span>
+                <span class="text-emerald-400">${tool.status}</span>
+              </div>
+              <p class="text-slate-400 text-[10px] leading-relaxed">
+                PyMOL, ChimeraX, Coot və GemmiMol ilə yanaşı klubumuzun yerli <strong>${tool.name}</strong> proqramı da WCU Bioinformatika Klubunda dərslərdə və laboratoriyalarda tələbələrə canlı tədris olunacaqdır.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 relative z-10 flex-wrap">
+            <button onclick="navigateTo('curriculum')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-bold transition flex items-center gap-1.5 border border-slate-700">
+              <i class="fa-solid fa-calendar-check"></i> Sillabusda Bax
+            </button>
+            <button onclick="navigateTo('tasks')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-flask"></i> Laboratoriya #2
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
   },
 
   openPublishModal() {

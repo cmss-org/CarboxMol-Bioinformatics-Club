@@ -64,7 +64,7 @@ Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətl
    Respublikanın və xarici universitetlərin bioinformatika, biologiya və data elmi klubları, həmçinin Beynəlxalq Hesablama Biologiyası Cəmiyyətinin (ISCB) tələbə qrupları ilə birgə elmi tədbirlər və tərəfdaşlıq layihələrinin keçirilməsi;
 
 5. **Təlim sessiyaları, konfrans və seminarların keçirilməsi (*Conducting training sessions, conferences, and seminars*):**  
-   Bioinformatika proqramlaşdırma dilləri (Python, Biopython, R, Bash/Linux), 3D vizuallaşdırma alətləri (PyMOL, ChimeraX) üzrə praktiki dərslər, yerli və xarici alimlərin, biotexnologiya mütəxəssislərinin iştirakı ilə ustad dərsləri və seminarların təşkili;
+   Bioinformatika proqramlaşdırma dilləri (Python, Biopython, R, Bash/Linux), 3D vizuallaşdırma və struktur analizi alətləri (PyMOL, ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox / CarboxMol) üzrə praktiki dərslər, yerli və xarici alimlərin, biotexnologiya mütəxəssislərinin iştirakı ilə ustad dərsləri və seminarların təşkili;
 
 6. **Elmi debatlar, Journal Club, kvizlər və akademik tədbirlər (*Participating in scientific debates, seminars, quizzes, and other academic events*):**  
    Beynəlxalq elmi jurnallarda (*Nature, Bioinformatics, Nucleic Acids Research*) dərc olunmuş ən son elmi məqalələrin təhlili üzrə müntəzəm "Journal Club" sessiyaları, elmi debatlar, intellektual "Bio-Quiz" yarışları və tələbə Bio-Hakatonları (*Bio-Hackathons*);

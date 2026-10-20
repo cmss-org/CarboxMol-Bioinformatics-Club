@@ -30,7 +30,7 @@ Müasir dövrdə biologiya, biotexnologiya, genetika və informasiya texnologiya
 
 Mən, Süleyman Mehdi oğlu Hacızadə, Qərbi Kaspi Universitetinin Biologiya (ingilis dili) ixtisasının 2021–2026 (V kurs) tələbəsi olmaqla yanaşı, eyni zamanda Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (MBBİ) Hesablama Struktur Biologiyası Laboratoriyasında Bioinformatika Mütəxəssisi (Bioinformatics Specialist) vəzifəsində elmi-tədqiqat fəaliyyəti göstərirəm və Holberton School Azerbaijan proqramlaşdırma mərkəzində kompüter elmləri təhsili almışam.
 
-Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL), Python və R proqramlaşdırma dilləri vasitəsilə bioloji böyük verilənlərin analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
+Universitetimizdə təhsil alan tələbələrin bu sahədə bilik və bacarıqlarını artırmaq, praktiki genomika, zülalların 3D struktur modelləşdirməsi (AlphaFold, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol), Python və R proqramlaşdırma dilləri vasitəsilə bioloji böyük verilənlərin analizi vərdişləri qazandırmaq məqsədilə tələbələr adından "WCU Bioinformatics Club" (WCU Bioinformatika Klubu) təsis etmək təşəbbüsü ilə çıxış edirik.
 
 **Klubun universitetimizdəki əsas məqsədləri aşağıdakılardır:**
 1. Fənlərarası (biologiya + biotexnologiya + kompüter elmləri) əməkdaşlığı təşviq etmək;
@@ -117,7 +117,7 @@ Bioinformatika Klubunun praktiki fəaliyyət proqramı aşağıdakı istiqamətl
    Respublikanın və xarici universitetlərin bioinformatika, biologiya və data elmi klubları, həmçinin Beynəlxalq Hesablama Biologiyası Cəmiyyətinin (ISCB) tələbə qrupları ilə birgə elmi tədbirlər və tərəfdaşlıq layihələrinin keçirilməsi;
 
 5. **Təlim sessiyaları, konfrans və seminarların keçirilməsi (*Conducting training sessions, conferences, and seminars*):**  
-   Bioinformatika proqramlaşdırma dilləri (Python, Biopython, R, Bash/Linux), 3D vizuallaşdırma alətləri (PyMOL, ChimeraX) üzrə praktiki dərslər, yerli və xarici alimlərin, biotexnologiya mütəxəssislərinin iştirakı ilə ustad dərsləri və seminarların təşkili;
+   Bioinformatika proqramlaşdırma dilləri (Python, Biopython, R, Bash/Linux), 3D vizuallaşdırma və struktur analizi alətləri (PyMOL, ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox / CarboxMol) üzrə praktiki dərslər, yerli və xarici alimlərin, biotexnologiya mütəxəssislərinin iştirakı ilə ustad dərsləri və seminarların təşkili;
 
 6. **Elmi debatlar, Journal Club, kvizlər və akademik tədbirlər (*Participating in scientific debates, seminars, quizzes, and other academic events*):**  
    Beynəlxalq elmi jurnallarda (*Nature, Bioinformatics, Nucleic Acids Research*) dərc olunmuş ən son elmi məqalələrin təhlili üzrə müntəzəm "Journal Club" sessiyaları, elmi debatlar, intellektual "Bio-Quiz" yarışları və tələbə Bio-Hakatonları (*Bio-Hackathons*);
@@ -257,7 +257,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 1. **Bioinformatik Alqoritmlər və Skriptləşdirmə:** Python və R proqramlaşdırma dillərində bioloji verilənlər dəstlərini müstəqil şəkildə təmizləmək, analiz etmək və avtomatlaşdırmaq;
 2. **Omics Məlumat Bazaları ilə Peşəkar İş:** NCBI, Ensembl, UniProt, PDB və TCGA platformalarından genetik və zülal məlumatlarını proqram təminatı vasitəsilə sorğulamaq;
 3. **Ardıcıllıq və Genom Analizi:** DNT/RNT sekvenslərinin qlobal və lokal hizalanması (Needleman-Wunsch, Smith-Waterman, BLAST), NGS ardıcıllıqlarının ilkin keyfiyyət analizi və mutasiya aşkarlanması;
-4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülalların 3D modellərini proqnozlaşdırmaq, PyMOL ilə zülal-liqand qarşılıqlı təsirlərini vizuallaşdırmaq və AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
+4. **Struktur Biologiyası və Dərman Dizaynı:** AlphaFold və ESMFold ilə zülalların 3D modellərini proqnozlaşdırmaq, PyMOL, UCSF ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi **Carbox / CarboxMol** proqramları ilə zülal-liqand qarşılıqlı təsirlərini, kristalloqrafik koordinatları və 3D biomolekulyar konformasiyaları vizuallaşdırmaq, AutoDock Vina ilə molekulyar dokinq həyata keçirmək;
 5. **Transkriptomika və Diferensial Ekspressiya:** R/Bioconductor və DESeq2 vasitəsilə RNA-seq məlumatlarını analiz edərək Volcano plot, istilik xəritələri (Heatmaps) və PCA qrafikləri qurmaq;
 6. **Süni İntellekt və Biotibb:** Scikit-learn kitabxanası ilə xərçəng və genetik xəstəliklərin biomarkerlərini aşkar edən maşın öyrənməsi (ML) modellərini qurmaq;
 7. **Elmi Tədqiqat və Komanda Hakatonu:** Real kliniki/bioloji məlumatlar üzərində komanda şəklində layihə işləmək, beynəlxalq "Journal Club" məqalələrini təhlil etmək və elmi nəticələri poster şəklində müdafiə etmək.
@@ -279,7 +279,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 | **08** | **BLAST Alqoritmi və Verilənlər Axtarışı** | Hevristik axtarış, E-value statistikası, Bit-score. `blastn`, `blastp`, `blastx`, `tblastn`. | `Bio.Blast.NCBIWWW` ilə avtomatlaşdırılmış mutasiyalı gen axtarışı və homoloqların tapılması. | NCBI BLAST+, Biopython |
 | **09** | **Journal Club #1: Elmi Müzakirə** | CRISPR-Cas9 gen redaktəsində kompüter alətlərinin rolu və off-target mutasiyaların proqnozu. | Beynəlxalq Nature/Science məqaləsinin tələbələr tərəfindən slaydlarla tənqidi təhlili. | Elmi Məqalə Təqdimatı |
 | **10** | **Struktur Bioinformatikası Əsasları** | Zülalların 1-ci, 2-ci və 3-cü dərəcəli quruluşu. Peptid rabitələri, Ramachandran sahəsi. | RCSB PDB bazasından koordinat fayllarının oxunması və `Bio.PDB` modulu ilə atom məsafələri. | RCSB PDB, `Bio.PDB` |
-| **11** | **3D Vizuallaşdırma və PyMOL Laboratoriyası** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər və aktiv mərkəz. | SARS-CoV-2 Spike zülalı və ya insan insulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi. | PyMOL, UCSF ChimeraX |
+| **11** | **3D Vizuallaşdırma və Struktur Laboratoriyası (PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol)** | Struktur vizuallaşdırma prinsipləri, hidrogen rabitələri, elektrostatik səthlər, elektron sıxlığı və aktiv mərkəz. Beynəlxalq proqramlar (PyMOL, ChimeraX, Coot, GemmiMol) və klubumuzun yerli elmi inkişafı olan **Carbox** (makromolekulyar koordinat və həndəsi analiz mühərriki) və **CarboxMol** (interaktiv 3D biomolekulyar vizualizator) alətlərinin iş prinsipləri və tədrisi. | SARS-CoV-2 Spike zülalı və ya insan insulininin 3D vizuallaşdırılması, mutasiyaların rənglənməsi; PyMOL, ChimeraX, Coot, GemmiMol, Carbox və CarboxMol vasitəsilə koordinatların təhlili. | PyMOL, UCSF ChimeraX, Coot, GemmiMol, Carbox, CarboxMol (Hamısı tədris ediləcək) |
 | **12** | **AlphaFold & AI Struktur İnqilabı** | Dərin neyron şəbəkələri ilə zülal bükülməsinin proqnozu. pLDDT etibarlılıq və PAE qrafikləri. | AlphaFold Protein Structure Database-dən modellərin endirilməsi və eksperimental PDB ilə tutuşdurulması. | AlphaFold DB, ColabFold |
 | **13** | **Filogenetik Analiz və Təkamül Ağacları** | Çoxsaylı hizalama (MSA), Clustal Omega, MUSCLE. UPGMA və Neighbor-Joining ağacqurma metodları. | Fərqli növlərin hemoqlobin zülalları əsasında filogenetik təkamül ağacının qurulması. | Clustal Omega, MEGA, FigTree |
 | **14** | **Semestr Sonu Qiymətləndirməsi və Bio-Quiz** | I Semestrdə keçilmiş bütün modulların təkrarı, komanda layihələrinin ilkin hesabatı. | İnteraktiv "Bio-Quiz" bilik yarışması, ən fəal tələbələrin rəsmi sertifikatla mükafatlandırılması. | Kahoot / Bio-Quiz Platforması |
@@ -307,7 +307,7 @@ Bu proqramı uğurla tamamlayan klub üzvləri aşağıdakı bilik və sərişt�
 | **21** | **Qabaqcıl RNA-Seq Vizuallaşdırması** | Çoxölçülü məlumatların reduksiyası (PCA). P-dəyəri və Fold Change nisbəti. | Volcano plot (əhəmiyyətli genlərin vurğulanması) və Clustered Heatmap (istilik xəritəsi) qurulması. | `EnhancedVolcano`, `pheatmap` |
 | **22** | **Funksional Zənginləşdirmə: GO & KEGG** | Gen Ontologiyası (Bioloji Proses, Molekulyar Funksiya, Hüceyrə Komponenti), Siqnal yolları. | Diferensial genlərin hansı bioloji yollarda zənginləşdiyinin statistik analizi (Over-representation test). | `clusterProfiler`, STRING-DB |
 | **23** | **Journal Club #2: Dəqiq Onkologiya** | Xərçəng genomikası, mutasiya yüklənməsi (TMB) və immunoterapiya biomarkerləri. | "Cell" və ya "Lancet Oncology" jurnalından bioinformatik tədqiqat məqaləsinin müzakirəsi. | Elmi Müzakirə Paneli |
-| **24** | **Molekulyar Dokinq və Dərman Dizaynı** | Zülal-liqand qarşılıqlı təsirləri, rabitə enerjisi ($\Delta G$), aktiv mərkəz şəbəkəsi. | Məlum inhibitor liqandın hədəf xərçəng zülalına virtual dokinqi və bağlanma enerjisinin təhlili. | AutoDock Vina, PyMOL |
+| **24** | **Molekulyar Dokinq və Dərman Dizaynı** | Zülal-liqand qarşılıqlı təsirləri, rabitə enerjisi ($\Delta G$), aktiv mərkəz şəbəkəsi. | Məlum inhibitor liqandın hədəf xərçəng zülalına virtual dokinqi və bağlanma enerjisinin təhlili; PyMOL, ChimeraX, Carbox və CarboxMol ilə komplekslərin konformasiya analizi. | AutoDock Vina, PyMOL, UCSF ChimeraX, Carbox, CarboxMol |
 | **25** | **Bioinformatikada Maşın Öyrənməsi (ML)** | Supervised / Unsupervised learning, təsnifat (Classification) və klasterləşmə alqoritmləri. | Xərçəng xəstələrinin gen ekspressiyası profilinə əsasən Random Forest və SVM ilə təsnifatı. | Python `scikit-learn` |
 | **26** | **WCU Bio-Data Hackathon: Start və Təlimat** | Hakatonun elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik verilənlər dəstlərinin təqdimi. | Komandaların formalaşdırılması, iş bölgüsü, hipotezlərin qurulması və məlumatların təmizlənməsi. | Kaggle / GitHub Classroom |
 | **27** | **Hakaton: Mentorluq və Layihə İnkişafı** | Mentor saatları: Klub Sədri və dəvət olunmuş elmi tədqiqatçılar tərəfindən komandalara bələdçilik. | Tələbə komandalarının analiz skriptlərinin tamamlanması, elmi nəticələrin və posterlərin hazırlanması. | Kod Yoxlanışı və Mentorluq |
@@ -417,7 +417,7 @@ Tarix: ____ / ____ / 2026-cı il
     - [ ] UniProt zülal bazası
     - [ ] RCSB PDB (Protein Data Bank)
     - [ ] Ensembl Genome Browser
-    - [ ] PyMOL və ya UCSF Chimera / ChimeraX
+    - [ ] PyMOL, UCSF Chimera / ChimeraX, Coot, GemmiMol, Carbox və ya CarboxMol
     - [ ] AlphaFold Protein Structure Database
     - [ ] MEGA və ya Clustal Omega
     - [ ] Hələlik heç biri ilə işləməmişəm

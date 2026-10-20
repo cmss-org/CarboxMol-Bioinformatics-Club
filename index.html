@@ -308,7 +308,7 @@
               </div>
               <div>
                 <span class="text-xl sm:text-2xl font-black text-cyan-400">AlphaFold</span>
-                <span class="text-[11px] sm:text-xs text-slate-400 block">& PyMOL 3D Lab</span>
+                <span class="text-[11px] sm:text-xs text-slate-400 block">& 3D Lab (PyMOL, Carbox)</span>
               </div>
               <div>
                 <span class="text-xl sm:text-2xl font-black text-emerald-400">Hakaton</span>
@@ -383,9 +383,9 @@
             <div class="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800/60 flex items-center justify-center text-cyan-400 text-xl mb-4 group-hover:scale-110 transition">
               <i class="fa-solid fa-cube"></i>
             </div>
-            <h3 class="text-base font-bold text-white mb-2">AlphaFold və 3D Struktur Biologiyası</h3>
+            <h3 class="text-base font-bold text-white mb-2">AlphaFold & 3D Struktur Biologiyası</h3>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Zülal strukturlarının 3D modelləşdirilməsi, PyMOL ilə liqandların təhlili və müasir dərman dizaynı prinsiplərinin öyrənilməsi.
+              Zülal strukturlarının 3D modelləşdirilməsi, PyMOL, ChimeraX, Coot, GemmiMol və klubumuzun yerli Carbox / CarboxMol proqramları ilə liqandların təhlili və müasir dərman dizaynı (hamısı tədris ediləcək).
             </p>
           </div>
 
@@ -708,7 +708,7 @@
             <i class="fa-solid fa-cubes text-emerald-400 mt-0.5"></i>
             <div>
               <strong class="text-white block mb-0.5">AlphaFold & Struktur Biologiyası</strong>
-              <span>Zülalların 3D modelləşdirilməsi, PyMOL və AutoDock Vina ilə dərman dokinqi.</span>
+              <span>Zülalların 3D modelləşdirilməsi, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol və AutoDock Vina ilə dərman dokinqi (keçiləcək).</span>
             </div>
           </div>
           <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start gap-2.5">
@@ -756,13 +756,16 @@
           </p>
         </div>
 
-        <!-- 3-Way Mode Switcher Tabs -->
-        <div class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shrink-0">
+        <!-- Mode Switcher Tabs (Bioconductor, Projects, 3D Structural Tools, SeqAnalyzer) -->
+        <div class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shrink-0 flex-wrap">
           <button id="biotoolsTabBtn_bioc" onclick="BioconductorEngine.switchTab('bioc')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-teal-500 text-slate-950 shadow-lg">
             <i class="fa-solid fa-code-compare"></i> Bioconductor Hub
           </button>
           <button id="biotoolsTabBtn_projects" onclick="BioconductorEngine.switchTab('projects')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-900 text-slate-300 hover:text-white">
             <i class="fa-solid fa-diagram-project"></i> Dərc Edilmiş Layihələr
+          </button>
+          <button id="biotoolsTabBtn_structural" onclick="BioconductorEngine.switchTab('structural')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-900 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-cube"></i> 3D Struktur Alətləri (PyMOL, ChimeraX, Carbox, CarboxMol)
           </button>
           <button id="biotoolsTabBtn_seq" onclick="BioconductorEngine.switchTab('seq')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-slate-900 text-slate-300 hover:text-white">
             <i class="fa-solid fa-dna"></i> SeqAnalyzer (DNT)
@@ -927,7 +930,34 @@ Seçilmiş pipeline: DESeq2
 
       </div>
 
-      <!-- TAB 3: DNT / RNT / ZÜLAL ANALİZATORU (SEQANALYZER) -->
+      <!-- TAB 3: 3D STRUKTUR BİOLOGİYASI ALƏTLƏRİ (PYMOL, CHIMERAX, COOT, GEMMIMOL, CARBOX & CARBOXMOL) -->
+      <div id="biotoolsTabPanel_structural" class="hidden space-y-6">
+        <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-teal-500/30 bg-gradient-to-r from-slate-900 via-teal-950/20 to-slate-900 shadow-xl space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-teal-400 uppercase tracking-widest flex items-center gap-1.5">
+                <i class="fa-solid fa-cube"></i> Tədris Ediləcək 3D Struktur Analiz & Modelləşdirmə Proqramları
+              </span>
+              <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Struktur Biologiyası Proqram Təminatları və Klubun Yerli Alətləri</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl">
+                WCU Bioinformatika Klubunun illik sillabusunda və praktiki laboratoriya dərslərində həm beynəlxalq standartlara malik vizuallaşdırıcılar (<span class="text-teal-300 font-semibold">PyMOL</span>, <span class="text-teal-300 font-semibold">UCSF ChimeraX</span>, <span class="text-teal-300 font-semibold">Coot</span>, <span class="text-teal-300 font-semibold">GemmiMol</span>), həm də klubumuzun yerli inkişaf etdirdiyi <span class="text-cyan-300 font-bold">Carbox</span> və <span class="text-cyan-300 font-bold">CarboxMol</span> proqramları tələbələrə canlı tədris ediləcəkdir.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-300 text-xs font-bold whitespace-nowrap">
+                <i class="fa-solid fa-graduation-cap mr-1"></i> Hamısı Tədris Ediləcək
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Structural Tools Grid populated by BioconductorEngine.renderStructuralTools() -->
+        <div id="structuralToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated from data.structuralTools -->
+        </div>
+      </div>
+
+      <!-- TAB 4: DNT / RNT / ZÜLAL ANALİZATORU (SEQANALYZER) -->
       <div id="biotoolsTabPanel_seq" class="hidden space-y-6">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800">
@@ -3000,7 +3030,7 @@ Seçilmiş pipeline: DESeq2
                   <input type="checkbox" name="bioToolsCheck" value="RCSB PDB" class="text-cyan-500" /> RCSB PDB (Protein Data Bank)
                 </label>
                 <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
-                  <input type="checkbox" name="bioToolsCheck" value="PyMOL / ChimeraX" class="text-cyan-500" /> PyMOL / UCSF Chimera
+                  <input type="checkbox" name="bioToolsCheck" value="PyMOL / ChimeraX / Coot / Carbox / CarboxMol" class="text-cyan-500" /> PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol (Tədris ediləcək)
                 </label>
                 <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
                   <input type="checkbox" name="bioToolsCheck" value="AlphaFold DB" class="text-cyan-500" /> AlphaFold Database
@@ -4661,7 +4691,7 @@ Seçilmiş pipeline: DESeq2
                 <input type="checkbox" name="mepBioToolsCheck" value="RCSB PDB" class="text-cyan-500" /> RCSB PDB (Protein Data Bank)
               </label>
               <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
-                <input type="checkbox" name="mepBioToolsCheck" value="PyMOL / ChimeraX" class="text-cyan-500" /> PyMOL / UCSF Chimera
+                <input type="checkbox" name="mepBioToolsCheck" value="PyMOL / ChimeraX / Coot / Carbox / CarboxMol" class="text-cyan-500" /> PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol (Tədris ediləcək)
               </label>
               <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-cyan-500/50">
                 <input type="checkbox" name="mepBioToolsCheck" value="AlphaFold DB" class="text-cyan-500" /> AlphaFold Database
@@ -5003,7 +5033,7 @@ Seçilmiş pipeline: DESeq2
             <label class="block text-slate-300 font-semibold mb-1">Kateqoriya: *</label>
             <select id="taskModalCategory" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
               <option value="Biopython & Kodlaşdırma">Biopython & Kodlaşdırma</option>
-              <option value="Struktur Biologiyası">Struktur Biologiyası (PyMOL & AlphaFold)</option>
+              <option value="Struktur Biologiyası">Struktur Biologiyası (PyMOL, ChimeraX, Coot, Carbox & CarboxMol)</option>
               <option value="Genomika & Bazalar">Genomika & Məlumat Bazaları</option>
               <option value="R & Bio-Statistika">R & Bio-Statistika</option>
               <option value="Hakaton & Tədqiqat">Hakaton & Tədqiqat Layihəsi</option>
@@ -5179,7 +5209,7 @@ Seçilmiş pipeline: DESeq2
         <!-- Code & Resources -->
         <div class="space-y-3">
           <div>
-            <label class="block text-slate-300 font-semibold mb-1">Başlanğıc Kod Nümunəsi (Python / PyMOL / Bash):</label>
+            <label class="block text-slate-300 font-semibold mb-1">Başlanğıc Kod Nümunəsi (Python / PyMOL / CarboxMol / Bash):</label>
             <textarea id="taskModalStarterCode" rows="3" placeholder="# Nümunə starter kod..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-400 font-mono text-xs"></textarea>
           </div>
 

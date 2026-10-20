@@ -287,7 +287,7 @@ const SEED_DATA = {
         "BLAST"
       ],
       "motivation": "Molekulyar biologiya və bioinformatikanın kəsişməsində innovativ layihələrdə çalışmaq.",
-      "yearGoal": "3D zülal modelləşdirməsi və PyMOL vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
+      "yearGoal": "3D zülal modelləşdirməsi, PyMOL və CarboxMol vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
       "customTasks": [],
       "notes": []
     },
@@ -422,11 +422,12 @@ const SEED_DATA = {
       "photo": "",
       "skills": [
         "PyMOL",
+        "CarboxMol",
         "AlphaFold",
         "3D Zülal Modelləşdirməsi",
         "Python"
       ],
-      "motivation": "AlphaFold və PyMOL vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
+      "motivation": "AlphaFold, PyMOL və CarboxMol vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
       "yearGoal": "Zülalların 3D strukturlarının təhlili və zülal-liqand qarşılıqlı təsirlərinin modelləşdirilməsi.",
       "customTasks": [],
       "notes": []
@@ -759,7 +760,8 @@ const SEED_DATA = {
       "bioTools": [
         "NCBI",
         "PDB",
-        "PyMOL"
+        "PyMOL",
+        "CarboxMol"
       ],
       "researchTracks": [
         "Struktur Biologiyası"
@@ -767,7 +769,7 @@ const SEED_DATA = {
       "roleInterest": "Aktiv Klub Üzvü",
       "weeklyTime": "Həftədə 4–6 saat",
       "motivation": "Molekulyar biologiya və bioinformatikanın kəsişməsində innovativ layihələrdə çalışmaq.",
-      "yearGoal": "3D zülal modelləşdirməsi və PyMOL vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
+      "yearGoal": "3D zülal modelləşdirməsi, PyMOL və CarboxMol vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
       "dateApplied": "2026-10-11",
       "status": "Təsdiqləndi",
       "adminNotes": "Rəsmi təsdiqlənmiş klub üzvü."
@@ -943,11 +945,12 @@ const SEED_DATA = {
       "researchTracks": [
         "3D Struktur Biologiyası",
         "AlphaFold",
-        "PyMOL"
+        "PyMOL",
+        "CarboxMol"
       ],
       "roleInterest": "Aktiv Tələbə / Tədqiqatçı",
       "weeklyTime": "Həftədə 4–6 saat",
-      "motivation": "AlphaFold və PyMOL vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
+      "motivation": "AlphaFold, PyMOL və CarboxMol vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
       "yearGoal": "Zülalların 3D strukturlarının təhlili və zülal-liqand qarşılıqlı təsirlərinin modelləşdirilməsi.",
       "dateApplied": "2026-10-11",
       "status": "Təsdiqləndi",
@@ -1383,7 +1386,7 @@ const SEED_DATA = {
         "NCBI / BLAST",
         "UniProt",
         "RCSB PDB",
-        "PyMOL / ChimeraX",
+        "PyMOL / ChimeraX / Coot / Carbox / CarboxMol",
         "AlphaFold DB",
         "Ensembl"
       ],

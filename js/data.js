@@ -125,14 +125,14 @@ const INITIAL_DATA = {
     },
     {
       id: "ev-5",
-      title: "Zülal Modelləşdirməsi: PyMOL və AlphaFold Dərinliyi",
+      title: "Zülal Modelləşdirməsi: PyMOL, ChimeraX, Coot, Carbox & CarboxMol",
       category: "3D Modelləşdirmə",
       date: "05 Dekabr 2026",
       time: "14:00 - 16:00",
       location: "Laboratoriya #304",
       badge: "3D Strukturlar",
-      description: "Zülalların kristalloqrafik məlumatlarının PDB-dən çəkilməsi, AlphaFold proqnozlarının 3D analizi və liqand birləşmə sahələri.",
-      speaker: "Struktur Biologiyası Mütəxəssisi",
+      description: "Zülalların kristalloqrafik məlumatlarının PDB-dən çəkilməsi, AlphaFold proqnozlarının 3D analizi, PyMOL, ChimeraX, Coot və klubumuzun yerli Carbox / CarboxMol proqramları ilə vizuallaşdırma və liqand birləşmə sahələri (hamısı tədris olunacaq).",
+      speaker: "Struktur Biologiyası Mütəxəssisi (Süleyman Hacızadə)",
       status: "upcoming"
     }
   ],
@@ -211,9 +211,9 @@ const INITIAL_DATA = {
           icon: "fa-cubes"
         },
         {
-          title: "3D Vizuallaşdırma və PyMOL Laboratoriyası",
-          tools: "PyMOL, UCSF ChimeraX",
-          details: "Spike zülalı və ya İnsulinin 3D səth modelləri, elektrostatik potensial və aktiv mərkəz cəlb edilməsi.",
+          title: "3D Vizuallaşdırma və Struktur Laboratoriyası: PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol",
+          tools: "PyMOL, UCSF ChimeraX, Coot, GemmiMol, Carbox, CarboxMol (Hamısı Tədris Ediləcək)",
+          details: "Spike zülalı və ya İnsulinin 3D səth modelləri, elektrostatik potensial, kristalloqrafik elektron sıxlıqları və aktiv mərkəz sahələri; PyMOL, ChimeraX, Coot, GemmiMol və klubumuzun daxili elmi alətləri olan Carbox (həndəsi və koordinat analizi mühərriki) və CarboxMol (3D vizualizasiya aləti) proqramlarının praktiki tədrisi.",
           icon: "fa-cube"
         },
         {
@@ -323,8 +323,8 @@ const INITIAL_DATA = {
         },
         {
           title: "Molekulyar Dokinq və Kompüter Dərman Dizaynı",
-          tools: "AutoDock Vina, PyMOL, Discovery Studio",
-          details: "Xərçəng hədəf zülalının aktiv cibi ilə kiçik molekullu dərman namizədinin virtual bağlanma enerjisi (ΔG).",
+          tools: "AutoDock Vina, PyMOL, UCSF ChimeraX, Carbox, CarboxMol (Tədris Ediləcək)",
+          details: "Xərçəng hədəf zülalının aktiv cibi ilə kiçik molekullu dərman namizədinin virtual bağlanma enerjisi (ΔG); PyMOL, ChimeraX, Carbox və CarboxMol ilə komplekslərin konformasiya analizi.",
           icon: "fa-capsules"
         },
         {
@@ -404,31 +404,32 @@ print(f"GC nisbəti: {gc_content:.2f}%")`,
     },
     {
       id: "task-102",
-      title: "Laboratoriya #2: PyMOL və AlphaFold ilə 3D Zülal Strukturu Analizi",
+      title: "Laboratoriya #2: 3D Zülal Strukturu Analizi (PyMOL, ChimeraX, Coot, Carbox & CarboxMol)",
       category: "Struktur Biologiyası",
       difficulty: "Orta / İrəli",
       deadline: "28 Noyabr 2026",
       targetGroup: "Bütün Klub Üzvləri & Tədqiqat Komandası",
       status: "Aktiv",
-      summary: "RCSB PDB bazasından Spike qlikoprotein (PDB ID: 6VXX) strukturunu yükləyərək PyMOL-da ikincili strukturları rəngləndirin və AlphaFold proqnozu ilə müqayisə edin.",
+      summary: "RCSB PDB bazasından Spike qlikoprotein (PDB ID: 6VXX) strukturunu yükləyərək PyMOL, UCSF ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox & CarboxMol proqramlarında ikincili strukturları, aktiv mərkəz sahələrini rəngləndirin və AlphaFold proqnozu ilə müqayisə edin (Bütün bu alətlər klubumuzun dərslərində praktiki tədris olunacaq).",
       imageUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80",
-      imageCaption: "PyMOL ilə 3D zülal kristalloqrafik modeli və alfa-spiral zəncirləri",
+      imageCaption: "3D zülal kristalloqrafik modeli, elektron sıxlığı və alfa-spiral zəncirləri (PyMOL, ChimeraX, Coot, Carbox & CarboxMol)",
       videoUrl: "https://www.youtube.com/watch?v=FqB8Y_Qx4lI",
       videoEmbed: "https://www.youtube.com/embed/FqB8Y_Qx4lI",
-      videoTitle: "PyMOL ilə 3D Zülal Vizuallaşdırması və Liqand Analizi (360p Dərslik)",
+      videoTitle: "3D Zülal Vizuallaşdırması və Liqand Analizi: PyMOL, ChimeraX, Coot, Carbox & CarboxMol (360p Dərslik)",
       videoDuration: "03:45",
       videoQuality: "360p",
       document: {
-        name: "PyMOL_3D_Modeling_Protokol.md",
+        name: "3D_Structural_Biology_Protocols.md",
         type: "markdown",
-        size: "6.8 KB",
+        size: "8.5 KB",
         url: "",
-        rawContent: `# PyMOL və AlphaFold ilə 3D Zülal Strukturu Analiz Protokolu
+        rawContent: `# 3D Zülal Strukturu və Vizuallaşdırma Protokolu
 ## Məqsəd və Elmi Tələblər:
-RCSB PDB bazasından Spike qlikoprotein (6VXX) strukturunun yüklənməsi, liqand sahələrinin seçilməsi və AlphaFold DB proqnozu ilə müqayisəli qiymətləndirilməsi.
+RCSB PDB bazasından Spike qlikoprotein (6VXX) strukturunun yüklənməsi, liqand sahələrinin seçilməsi, PyMOL, UCSF ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox / CarboxMol proqramları ilə müqayisəli qiymətləndirilməsi. Bu alətlərin hamısı WCU Bioinformatika Klubunda dərslərdə praktiki olaraq keçiriləcəkdir.
 
-### 1. PyMOL Terminal Əmrləri:
+### 1. PyMOL & CarboxMol Əmrləri:
 \`\`\`bash
+# PyMOL / CarboxMol interaktiv terminalı
 fetch 6VXX
 remove solvent
 show cartoon, chain A
@@ -441,18 +442,28 @@ set ray_opaque_background, 0
 png spike_rbd_render.png, dpi=300
 \`\`\`
 
-### 2. AlphaFold pLDDT Təhlili:
+### 2. Carbox Mühərriki ilə Həndəsi Analiz:
+- mmCIF/PDB koordinatlarının avtomatlaşdırılmış emalı
+- Atomlararası rabitə bucaqları, dihedrallar və van-der-Vaals toqquşmaları
+- Zülal-liqand qarşılıqlı təsir ciblərinin dəqiq koordinat xəritəsi
+
+### 3. Coot & ChimeraX ilə Elektron Sıxlığı Təhlili:
+- 2Fo-Fc və Fo-Fc fərq xəritələrində aminturşu rotamerlərinin real-space refinementi
+- Krio-EM həcm sıxlığı və elektrostatik Kolomb potensial xəritələnməsi
+
+### 4. AlphaFold pLDDT Təhlili:
 - **pLDDT > 90**: Yüksək dəqiqlikli sahələr (Mavi)
 - **70 < pLDDT < 90**: Yaxşı etibarlılıq (Açıq mavi)
 - **50 < pLDDT < 70**: Aşağı etibarlılıq (Sarı)
 - **pLDDT < 50**: Qeyri-müəyyən və ya nizamsız konformasiya (Narıncı/Qırmızı)`
       },
-      instructions: `1. RCSB PDB-dən 6VXX strukturunu PyMOL daxilində 'fetch 6VXX' əmri ilə yükləyin.
+      instructions: `1. RCSB PDB-dən 6VXX strukturunu PyMOL və ya CarboxMol daxilində 'fetch 6VXX' əmri ilə yükləyin.
 2. Su molekullarını (remove solvent) və lazımsız heterogen atomları təmizləyin.
 3. Zülalı 'cartoon' rejimində göstərib ikincili strukturlara görə rəngləndirin (alfa-spirallar: firuzəyi, beta-qatlar: narıncı).
 4. Reseptor birləşmə domenini (RBD: Chain A, 319-541 aminturşuları) seçərək 'surface' formatında göstərin və yüksək keyfiyyətli skrinşot çəkin.
-5. AlphaFold Database-dən (AF-P0DTC2-F1) pLDDT etibarlılıq xəritəsini çıxararaq müqayisəli qeyd yazın.`,
-      starterCode: `# PyMOL Terminal Skripti
+5. Klubumuzun Carbox həndəsi analiz aləti və Coot/ChimeraX alətlərində eyni strukturu açıb fərqləri qeyd edin (Klub dərslərində hamısı keçiriləcək).
+6. AlphaFold Database-dən (AF-P0DTC2-F1) pLDDT etibarlılıq xəritəsini çıxararaq müqayisəli qeyd yazın.`,
+      starterCode: `# 3D Struktur Analizi və Skripti (PyMOL, ChimeraX, Carbox & CarboxMol)
 fetch 6VXX
 hide everything
 show cartoon, chain A
@@ -508,6 +519,75 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       resourceLink: "https://blast.ncbi.nlm.nih.gov/Blast.cgi",
       resourceName: "NCBI BLAST Aləti",
       submissions: []
+    }
+  ],
+
+  structuralTools: [
+    {
+      id: "tool-pymol",
+      name: "PyMOL",
+      badge: "Beynəlxalq Standart",
+      category: "3D Molekulyar Qrafika",
+      developer: "Schrödinger, Inc.",
+      status: "Tədris Proqramına Daxildir (Keçiləcək)",
+      description: "Zülal və nuklein turşusu makromolekullarının 3D renderi, elektron səthləri, zülal-liqand hidrogen rabitələri və nəşr səviyyəli illüstrasiyaların hazırlanması üçün dünyada ən çox istifadə olunan molekulyar qrafika sistemi.",
+      syllabusWeek: "Həftə 11, Həftə 24",
+      icon: "fa-cube"
+    },
+    {
+      id: "tool-chimera",
+      name: "UCSF Chimera / ChimeraX",
+      badge: "Krio-EM & Komplekslər",
+      category: "İnteraktiv Struktur Analizi",
+      developer: "Resource for Biocomputing, UCSF",
+      status: "Tədris Proqramına Daxildir (Keçiləcək)",
+      description: "Böyük supramolekulyar komplekslərin, Krio-EM (Cryo-EM) sıxlıq xəritələrinin, ribosom və virus kapsidlərinin qabaqcıl vizuallaşdırılması və konformasiya analizləri üçün peşəkar proqram təminatı.",
+      syllabusWeek: "Həftə 11, Həftə 24",
+      icon: "fa-cubes"
+    },
+    {
+      id: "tool-coot",
+      name: "Coot (Crystallographic Object-Oriented Toolkit)",
+      badge: "Kristalloqrafik Model Qurma",
+      category: "Elektron Sıxlığı & Model İnşası",
+      developer: "Paul Emsley & Kevin Cowtan",
+      status: "Tədris Proqramına Daxildir (Keçiləcək)",
+      description: "Makromolekulyar rentgen-kristalloqrafiyası və Krio-EM elektron sıxlığı xəritələrinə (electron density maps) atomik modellərin yerləşdirilməsi, rotamerlərin tənzimlənməsi və real-space refinement üçün qlobal standart alət.",
+      syllabusWeek: "Həftə 11",
+      icon: "fa-network-wired"
+    },
+    {
+      id: "tool-gemmimol",
+      name: "Gemmi / GemmiMol",
+      badge: "Müasir C++ & Python Kitabxanası",
+      category: "Makromolekulyar Koordinat Emalı",
+      developer: "Marcin Wojdyr (CCP4 / Global Phasing)",
+      status: "Tədris Proqramına Daxildir (Keçiləcək)",
+      description: "Yeni nəsil mmCIF, PDB, MTZ və SF-convert fayllarının yüksək sürətlə oxunması, atomik həndəsənin, simmetriya əməliyyatlarının və kristalloqrafik məlumatların proqramlaşdırılması üçün müasir kitabxana.",
+      syllabusWeek: "Həftə 11",
+      icon: "fa-microchip"
+    },
+    {
+      id: "tool-carbox",
+      name: "Carbox",
+      badge: "Bizim Yerli Proqram • WCU",
+      category: "Hesablama Struktur Biologiyası Mühərriki",
+      developer: "Süleyman Hacızadə / WCU Bioinformatics Club",
+      status: "Tədris Proqramına Daxildir (Klubda Keçiləcək)",
+      description: "Klubumuzun elmi rəhbəri və mütəxəssislərimiz tərəfindən inkişaf etdirilən daxili hesablama struktur biologiyası aləti: PDB/mmCIF makromolekulyar koordinatlarının analizi, atomlararası məsafə və həndəsi parametrlər (rabitə bucaqları, dihedrallar, toqquşmalar), kristalloqrafik parametrlərin və zülal-liqand qarşılıqlı əlaqələrinin riyazi emalı üçün xüsusi mühərrik.",
+      syllabusWeek: "Həftə 11, Həftə 24",
+      icon: "fa-dna"
+    },
+    {
+      id: "tool-carboxmol",
+      name: "CarboxMol",
+      badge: "Bizim Yerli Proqram • WCU",
+      category: "İnteraktiv 3D Biomolekulyar Vizualizator",
+      developer: "Süleyman Hacızadə / WCU Bioinformatics Club",
+      status: "Tədris Proqramına Daxildir (Klubda Keçiləcək)",
+      description: "Klubumuzun yerli inkişaf etdirdiyi interaktiv 3D biomolekulyar vizuallaşdırma və model render proqramı (PyMOL və ChimeraX analoqu): zülalların ikincili/üçüncülü strukturlarını (alfa-spiral, beta-qat), aktiv mərkəz ciblərini, elektrostatik səthləri və elektron sıxlıqlarını 3D mühitdə yüksək sürətlə vizuallaşdırmaq və interaktiv təhlil etmək üçün tədris aləti.",
+      syllabusWeek: "Həftə 11, Həftə 24",
+      icon: "fa-atom"
     }
   ],
 
@@ -727,7 +807,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
         "BLAST"
       ],
       "motivation": "Molekulyar biologiya və bioinformatikanın kəsişməsində innovativ layihələrdə çalışmaq.",
-      "yearGoal": "3D zülal modelləşdirməsi və PyMOL vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
+      "yearGoal": "3D zülal modelləşdirməsi, PyMOL və CarboxMol vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
       "customTasks": [],
       "notes": []
     },
@@ -862,11 +942,12 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "photo": "",
       "skills": [
         "PyMOL",
+        "CarboxMol",
         "AlphaFold",
         "3D Zülal Modelləşdirməsi",
         "Python"
       ],
-      "motivation": "AlphaFold və PyMOL vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
+      "motivation": "AlphaFold, PyMOL və CarboxMol vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
       "yearGoal": "Zülalların 3D strukturlarının təhlili və zülal-liqand qarşılıqlı təsirlərinin modelləşdirilməsi.",
       "customTasks": [],
       "notes": []
@@ -1200,7 +1281,8 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "bioTools": [
         "NCBI",
         "PDB",
-        "PyMOL"
+        "PyMOL",
+        "CarboxMol"
       ],
       "researchTracks": [
         "Struktur Biologiyası"
@@ -1208,7 +1290,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "roleInterest": "Aktiv Klub Üzvü",
       "weeklyTime": "Həftədə 4–6 saat",
       "motivation": "Molekulyar biologiya və bioinformatikanın kəsişməsində innovativ layihələrdə çalışmaq.",
-      "yearGoal": "3D zülal modelləşdirməsi və PyMOL vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
+      "yearGoal": "3D zülal modelləşdirməsi, PyMOL və CarboxMol vasitəsilə zülal-liqand qarşılıqlı təsirlərini öyrənmək.",
       "dateApplied": "2026-10-11",
       "status": "Təsdiqləndi",
       "adminNotes": "Rəsmi təsdiqlənmiş klub üzvü."
@@ -1384,11 +1466,12 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "researchTracks": [
         "3D Struktur Biologiyası",
         "AlphaFold",
-        "PyMOL"
+        "PyMOL",
+        "CarboxMol"
       ],
       "roleInterest": "Aktiv Tələbə / Tədqiqatçı",
       "weeklyTime": "Həftədə 4–6 saat",
-      "motivation": "AlphaFold və PyMOL vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
+      "motivation": "AlphaFold, PyMOL və CarboxMol vasitəsilə 3D zülal modelləşdirməsi və struktur bioinformatikası üzrə tədqiqatlar aparmaq.",
       "yearGoal": "Zülalların 3D strukturlarının təhlili və zülal-liqand qarşılıqlı təsirlərinin modelləşdirilməsi.",
       "dateApplied": "2026-10-11",
       "status": "Təsdiqləndi",
@@ -1824,7 +1907,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
         "NCBI / BLAST",
         "UniProt",
         "RCSB PDB",
-        "PyMOL / ChimeraX",
+        "PyMOL / ChimeraX / Coot / Carbox / CarboxMol",
         "AlphaFold DB",
         "Ensembl"
       ],
@@ -2158,7 +2241,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.20.v24_garib_murshudov_photos";
+const CURRENT_DATA_VERSION = "2026.10.20.v25_carbox_and_carboxmol";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -2304,6 +2387,8 @@ function getClubData() {
       parsed.clubInfo = INITIAL_DATA.clubInfo;
       parsed.documents = INITIAL_DATA.documents;
       parsed.curriculum = INITIAL_DATA.curriculum;
+      parsed.curriculumModules = INITIAL_DATA.curriculumModules;
+      parsed.structuralTools = INITIAL_DATA.structuralTools;
       parsed.events = INITIAL_DATA.events;
 
       // Mock dataları tam təmizlə
@@ -2354,7 +2439,14 @@ function getClubData() {
     parsed.memberCustomTasks = parsed.memberCustomTasks || [];
     parsed.memberNotes = parsed.memberNotes || [];
 
-    let hasStorageUpdates = false;
+    if (!parsed.structuralTools || !Array.isArray(parsed.structuralTools) || parsed.structuralTools.length === 0) {
+      parsed.structuralTools = INITIAL_DATA.structuralTools;
+      hasStorageUpdates = true;
+    }
+    if (!parsed.curriculumModules || !Array.isArray(parsed.curriculumModules)) {
+      parsed.curriculumModules = INITIAL_DATA.curriculumModules;
+      hasStorageUpdates = true;
+    }
 
     // 1. Status uyğunlaşdırılması: Bütün "Qəbul Edildi" statuslarını rəsmi "Təsdiqləndi" statusuna keçir
     parsed.applications.forEach((a) => {
@@ -2741,7 +2833,7 @@ function getClubData() {
           status: "live",
           attendeesCount: 16,
           maxAttendees: 50,
-          agenda: "AlphaFold 3 JSON strukturları, pLDDT/PAE metrikalarının təhlili və PyMOL vizualizasiyası.",
+          agenda: "AlphaFold 3 JSON strukturları, pLDDT/PAE metrikalarının təhlili və PyMOL, ChimeraX, Carbox & CarboxMol ilə vizualizasiyası (hamısı tədris ediləcək).",
           allowStudentMic: true,
           isRecorded: true,
           meetingType: "Praktiki Laboratoriya"
