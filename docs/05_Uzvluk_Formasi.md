@@ -102,7 +102,7 @@
 
 16. **Bioinformatikanın hansı istiqamətləri sizi daha çox cəlb edir?** *(1 və ya bir neçə variant seçin)*:
     - [ ] **Genomika və NGS Ardıcıllıq Analizi** *(DNT sekvensləri, mutasiya xəritələnməsi, variant calling)*
-    - [ ] **Struktur Biologiyası və Dərman Dizaynı** *(AlphaFold, 3D zülal modelləşdirməsi, molekulyar dokinq)*
+    - [ ] **Struktur Biologiyası və Dərman Dizaynı** *(AlphaFold, PyMOL, ChimeraX, Coot, Carbox & CarboxMol, 3D zülal modelləşdirməsi, molekulyar dokinq)*
     - [ ] **Transkriptomika və Gen Ekspressiyası** *(RNA-seq analizi, diferensial ifadə, biologiya statistikası)*
     - [ ] **Bioinformatikada Süni İntellekt və Maşın Öyrənməsi** *(Scikit-learn, xərçəng diaqnostikası, bio-NLP)*
     - [ ] **Filogenetika və Təkamül Biologiyası** *(Növlərarası qohumluq ağacları, virus təkamülü)*

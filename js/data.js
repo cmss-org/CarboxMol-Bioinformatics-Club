@@ -28,6 +28,28 @@ const INITIAL_DATA = {
 
   documents: [
     {
+      id: "01_erize",
+      title: "Rəsmi Təsis Ərizəsi",
+      subtitle: "Rektorluğa və Tələbə İşləri Departamentinə Müraciət Ərizəsi",
+      category: "Ərizə",
+      pdfUrl: "docs/01_Muraciet_Erizesi.pdf",
+      docxUrl: "docs/01_Muraciet_Erizesi.docx",
+      mdUrl: "docs/01_Muraciet_Erizesi.md",
+      icon: "fa-file-signature",
+      description: "Klubun təsis təşəbbüsü, 3D zülal modelləşdirməsi (AlphaFold, PyMOL, ChimeraX, Coot, Carbox & CarboxMol) və elmi hədəfləri barədə rəsmi müraciət ərizəsi."
+    },
+    {
+      id: "02_esasname",
+      title: "Klubun Rəsmi Əsasnaməsi",
+      subtitle: "Nizamnamə, missiya, məqsədlər və fəaliyyət istiqamətləri",
+      category: "Əsasnamə",
+      pdfUrl: "docs/02_Esasname.pdf",
+      docxUrl: "docs/02_Esasname.docx",
+      mdUrl: "docs/02_Esasname.md",
+      icon: "fa-scale-balanced",
+      description: "Klubun fəaliyyət istiqamətləri, 3D vizuallaşdırma və struktur analizi alətləri (PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol), hüquq və vəzifələr toplusu."
+    },
+    {
       id: "03_struktur",
       title: "Təşkilati Struktur",
       subtitle: "Klub Sədri və Klub Üzvləri vəzifə bölgüsü",
@@ -36,7 +58,7 @@ const INITIAL_DATA = {
       docxUrl: "docs/03_Teshkilati_Struktur.docx",
       mdUrl: "docs/03_Teshkilati_Struktur.md",
       icon: "fa-sitemap",
-      description: "Çevik və sadə idarəetmə: Klub Sədri və Klub Üzvlərinin hüquq və öhdəliklərinin bölgüsü."
+      description: "Klub Sədri (Carbox & CarboxMol həmmüəllifi) və Klub Üzvlərinin vəzifə bölgüsü, 3D struktur laboratoriyalarında tədris rəhbərliyi."
     },
     {
       id: "04_plan",
@@ -47,7 +69,29 @@ const INITIAL_DATA = {
       docxUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx",
       mdUrl: "docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md",
       icon: "fa-calendar-check",
-      description: "Payız və Yaz semestrləri (28 həftə): Linux/Bash, Python, Biopython, BLAST, AlphaFold, R/Bioconductor, RNA-seq, ML və WCU Hakaton planı."
+      description: "Payız və Yaz semestrləri (28 həftə): Linux/Bash, Python, Biopython, BLAST, AlphaFold, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol laboratoriyaları, R/Bioconductor, RNA-seq, ML və WCU Hakaton planı."
+    },
+    {
+      id: "05_uzvluk",
+      title: "Üzvlük və Qeydiyyat Forması",
+      subtitle: "Diaqnostik anket, texniki bacarıqlar və maraq istiqamətləri",
+      category: "Qeydiyyat",
+      pdfUrl: "docs/05_Uzvluk_Formasi.pdf",
+      docxUrl: "docs/05_Uzvluk_Formasi.docx",
+      mdUrl: "docs/05_Uzvluk_Formasi.md",
+      icon: "fa-id-card",
+      description: "Tələbə və tədqiqatçılar üçün diaqnostik anket: proqramlaşdırma dilləri, PyMOL, ChimeraX, Coot, Carbox & CarboxMol təcrübəsi və tədqiqat qrupları seçimi."
+    },
+    {
+      id: "tam_paket",
+      title: "Tam Rəsmi Sənədlər Paketi",
+      subtitle: "Bütün sənədlərin vahid birləşdirilmiş toplusu (43+ səhifə)",
+      category: "Tam Paket",
+      pdfUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf",
+      docxUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx",
+      mdUrl: "docs/WCU_Bioinformatika_Klubu_Tam_Paket.md",
+      icon: "fa-folder-open",
+      description: "Klubun Ərizəsi, Əsasnaməsi, Təşkilati Strukturu, Carbox & CarboxMol xüsusi laboratoriyalı 28 həftəlik Sillabusu və Üzvlük Formasını ehtiva edən tam rəsmi sənədlər toplusu."
     }
   ],
 
@@ -2309,12 +2353,11 @@ function getClubData() {
   try {
     const parsed = JSON.parse(stored);
 
-    // Yalnız Təşkilati Struktur və İllik Fəaliyyət Planı və Sillabus sənədlərini göstər (digərlərini filtrlə)
+    // Bütün rəsmi sənədləri (Ərizə, Əsasnamə, Struktur, Plan, Üzvlük və Tam Paket) təmin et
+    const validDocIds = ["01_erize", "02_esasname", "03_struktur", "04_plan", "05_uzvluk", "tam_paket"];
     if (parsed.documents && Array.isArray(parsed.documents)) {
-      parsed.documents = parsed.documents.filter(
-        d => ["03_struktur", "04_plan"].includes(d.id)
-      );
-      if (parsed.documents.length === 0) {
+      parsed.documents = parsed.documents.filter(d => validDocIds.includes(d.id));
+      if (parsed.documents.length < validDocIds.length) {
         parsed.documents = JSON.parse(JSON.stringify(INITIAL_DATA.documents));
       }
     } else {

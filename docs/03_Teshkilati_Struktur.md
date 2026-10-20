@@ -19,11 +19,12 @@ Klubun idarəetmə strukturu çevik, sadə və effektiv elmi fəaliyyəti təmin
 * **Akademik və Elmi Status:** 
   * Western Caspian University, Biologiya (ingilis dili), 2021–2026 (V kurs tələbəsi);
   * Azərbaycan Respublikası Elm və Təhsil Nazirliyinin Molekulyar Biologiya və Biotexnologiyalar İnstitutunun (MBBİ) Hesablama Struktur Biologiyası Laboratoriyasında **Bioinformatika Mütəxəssisi (Bioinformatics Specialist)**;
+  * Kembric MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov ilə birgə makromolekulyar koordinat və həndəsi analiz mühərriki **Carbox** və interaktiv 3D biomolekulyar vizualizator **CarboxMol** proqram təminatlarının müəllifi və tərtibatçısı (Hələ rəsmi nəşr edilmədiyi üçün daxili elmi alət kimi yalnız onlar tərəfindən tədris olunur);
   * Holberton School Azerbaijan, Kompüter Elmləri məzunu.
 * **Əlaqə:** +994 70 550 69 07 | +994 99 350 69 07 | suleyman.hacizade.232bioing@wcu.edu.az | GitHub: [SuleimanHajizadeh](https://github.com/SuleimanHajizadeh)
 * **Vəzifə Öhdəlikləri:**
   * **Rəsmi Təmsilçilik:** Klubu rəsmi olaraq Qərbi Kaspi Universitetinin rəhbərliyi, dekanlıq, Tələbə İşləri Departamenti və Tələbə Gənclər Təşkilatı (TGT) qarşısında təmsil edir.
-  * **Elmi və Tədris Rəhbərliyi:** Seminarların, vorkşopların və elmi araşdırmaların proqramını tərtib edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.
+  * **Elmi və Tədris Rəhbərliyi:** Seminarların, vorkşopların və elmi araşdırmaların proqramını tərtib edir, 3D struktur laboratoriyasında PyMOL, ChimeraX, Coot, Carbox və CarboxMol alətlərinin tədrisinə rəhbərlik edir, real laboratoriya təcrübəsini tələbələrlə bölüşür.
   * **Təşkilati İşlər:** Kompüter laboratoriyalarının və auditoriyaların ayrılması üçün universitet strukturları ilə rəsmi yazışmaları aparır.
   * **Koordinasiya və Qəbul:** Üzvlük müraciətlərini dəyərləndirir, tələbələrin inkişaf istiqamətlərini (kodlaşdırma və ya biologiya) istiqamətləndirir.
   * **Hesabatlılıq:** Hər semestrin sonunda klubun elmi və ictimai fəaliyyət hesabatını hazırlayaraq universitet rəhbərliyinə təqdim edir.

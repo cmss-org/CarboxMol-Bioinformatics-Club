@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.8.1
+// Versiya: 1.8.2
  
-const CACHE_VERSION = 'wcu-bioinformatics-club-v1.8.1';
+const CACHE_VERSION = 'wcu-bioinformatics-club-v1.8.2';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -43,9 +43,13 @@ const PRECACHE_ASSETS = [
   './assets/audio/guide/step4.mp3',
   './manifest.webmanifest',
   './manifest.json',
-  // Sənəd və Tədris Resursları (Təşkilati Struktur & Fəaliyyət Planı / Sillabus)
+  // Sənəd və Tədris Resursları (Bütün Rəsmi Sənədlər Paketi)
+  './docs/01_Muraciet_Erizesi.pdf',
+  './docs/02_Esasname.pdf',
   './docs/03_Teshkilati_Struktur.pdf',
   './docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf',
+  './docs/05_Uzvluk_Formasi.pdf',
+  './docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf',
   // Əsas CDN resursları
   'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'

@@ -1,6 +1,6 @@
 {
-  "version": "1.8.1",
-  "build": "20261020-1815",
-  "timestamp": 1792505700000,
-  "description": "WCU Bioinformatika Klubu v1.8.1 - Qalıcı təsdiq və silinmə (Permanent Tombstone Registry), real qeydiyyat sinxronizasiyası və Senior Red/Blue Team kibertəhlükəsizlik müdafiə sistemi"
+  "version": "1.8.2",
+  "build": "20261020-1830",
+  "timestamp": 1792506600000,
+  "description": "WCU Bioinformatika Klubu v1.8.2 - Bütün rəsmi sənədlərdə (Ərizə, Əsasnamə, Təşkilati Struktur, Sillabus, Üzvlük Forması və Tam Paket) Carbox və CarboxMol alətlərinin rəsmi qeydiyyatı, PDF/Word nüsxələrinin və in-app sənəd baxıcısının tam inteqrasiyası"
 }

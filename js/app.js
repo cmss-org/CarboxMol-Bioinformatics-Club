@@ -1482,8 +1482,12 @@ async function openDocumentPreview(docId) {
   if (!doc) return;
 
   const keyMap = {
+    "01_erize": "01_Muraciet_Erizesi",
+    "02_esasname": "02_Esasname",
     "03_struktur": "03_Teshkilati_Struktur",
-    "04_plan": "04_Illik_Fealiyyet_Plani_ve_Sillabus"
+    "04_plan": "04_Illik_Fealiyyet_Plani_ve_Sillabus",
+    "05_uzvluk": "05_Uzvluk_Formasi",
+    "tam_paket": "WCU_Bioinformatika_Klubu_Tam_Paket"
   };
   const docKey = keyMap[docId] || docId;
   const rawText = window.DOCUMENT_CONTENTS && window.DOCUMENT_CONTENTS[docKey] ? window.DOCUMENT_CONTENTS[docKey] : "";
