@@ -1698,7 +1698,8 @@ const SEED_DATA = {
       "adminNotes": "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir."
     }
   ],
-  teacherAnnouncements: []
+  teacherAnnouncements: [],
+  meetings: []
 };
 
 let inMemorySyncCache = null;
@@ -1735,6 +1736,7 @@ function loadSyncStore() {
         parsed.teachers = parsed.teachers || [];
         parsed.teacherApplications = parsed.teacherApplications || [];
         parsed.teacherAnnouncements = parsed.teacherAnnouncements || [];
+        parsed.meetings = parsed.meetings || [];
         let changed = false;
         SEED_DATA.applications.forEach((seedApp) => {
           const exists = parsed.applications.some(
@@ -2075,6 +2077,37 @@ module.exports = async function handler(req, res) {
             syncStore.teacherApplications = (syncStore.teacherApplications || []).filter(item => item.teacherId !== msg.teacherId && item.id !== msg.applicationId);
             hasRemoteUpdates = true;
           }
+        } else if (msg.action === "LIVE_MEETING_STARTED") {
+          if (msg.meeting && msg.meeting.id) {
+            syncStore.meetings = syncStore.meetings || [];
+            const mIdx = syncStore.meetings.findIndex(m => m.id === msg.meeting.id);
+            if (mIdx === -1) {
+              syncStore.meetings.unshift(msg.meeting);
+            } else {
+              syncStore.meetings[mIdx] = { ...syncStore.meetings[mIdx], ...msg.meeting, status: "live" };
+            }
+            hasRemoteUpdates = true;
+          }
+        } else if (msg.action === "LIVE_MEETING_ENDED") {
+          const mId = msg.meetingId || (msg.meeting && msg.meeting.id);
+          if (mId) {
+            syncStore.meetings = syncStore.meetings || [];
+            const m = syncStore.meetings.find(item => item.id === mId);
+            if (m) {
+              m.status = "finished";
+              hasRemoteUpdates = true;
+            }
+          }
+        } else if (msg.action === "LIVE_MEETING_ATTENDEE_JOINED") {
+          const mId = msg.meetingId;
+          if (mId) {
+            syncStore.meetings = syncStore.meetings || [];
+            const m = syncStore.meetings.find(item => item.id === mId);
+            if (m) {
+              m.attendeesCount = (m.attendeesCount || 1) + 1;
+              hasRemoteUpdates = true;
+            }
+          }
         }
       });
 
@@ -2096,6 +2129,7 @@ module.exports = async function handler(req, res) {
       teachers: syncStore.teachers || [],
       teacherApplications: syncStore.teacherApplications || [],
       teacherAnnouncements: syncStore.teacherAnnouncements || [],
+      meetings: syncStore.meetings || [],
       totalMembers: (syncStore.members || []).length,
       totalApplications: (syncStore.applications || []).length,
       totalTasks: (syncStore.tasks || []).length,
@@ -2510,6 +2544,58 @@ module.exports = async function handler(req, res) {
               updated = true;
             }
           });
+        }
+        if (Array.isArray(body.meetings)) {
+          syncStore.meetings = syncStore.meetings || [];
+          body.meetings.forEach(inMeet => {
+            if (!inMeet || !inMeet.id) return;
+            const idx = syncStore.meetings.findIndex(m => m.id === inMeet.id);
+            if (idx === -1) {
+              syncStore.meetings.unshift(inMeet);
+              updated = true;
+            } else {
+              syncStore.meetings[idx] = { ...syncStore.meetings[idx], ...inMeet };
+              updated = true;
+            }
+          });
+        }
+      }
+
+      // L) Canlı Dərslər (Live Meetings) Sinxronizasiyası
+      if (action === "LIVE_MEETING_STARTED") {
+        if (body.meeting && body.meeting.id) {
+          syncStore.meetings = syncStore.meetings || [];
+          const mIdx = syncStore.meetings.findIndex(m => m.id === body.meeting.id);
+          if (mIdx === -1) {
+            syncStore.meetings.unshift(body.meeting);
+          } else {
+            syncStore.meetings[mIdx] = { ...syncStore.meetings[mIdx], ...body.meeting, status: "live" };
+          }
+          updated = true;
+        }
+      }
+
+      if (action === "LIVE_MEETING_ENDED") {
+        const mId = body.meetingId || (body.meeting && body.meeting.id);
+        if (mId) {
+          syncStore.meetings = syncStore.meetings || [];
+          const m = syncStore.meetings.find(item => item.id === mId);
+          if (m) {
+            m.status = "finished";
+            updated = true;
+          }
+        }
+      }
+
+      if (action === "LIVE_MEETING_ATTENDEE_JOINED") {
+        const mId = body.meetingId;
+        if (mId) {
+          syncStore.meetings = syncStore.meetings || [];
+          const m = syncStore.meetings.find(item => item.id === mId);
+          if (m) {
+            m.attendeesCount = (m.attendeesCount || 1) + 1;
+            updated = true;
+          }
         }
       }
 

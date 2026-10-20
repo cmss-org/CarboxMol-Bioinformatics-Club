@@ -55,12 +55,17 @@ const BioMeetEngine = {
   activeMeeting: null,
   recordingsFilter: "all",
   recordingsSearchQuery: "",
+  liveSyncHeartbeatInterval: null,
+  originalDocTitle: "",
+  bannerDismissedMeetingId: null,
 
   init() {
     this.renderRoomsList();
     this.renderMeetings();
     this.renderRecordingsArchive();
     this.bindEvents();
+    this.checkAndSyncLiveMeetingState();
+    this.startLiveSyncHeartbeat();
   },
 
   renderRoomsList() {
@@ -368,6 +373,7 @@ const BioMeetEngine = {
     if (isLiveNow) {
       this.selectRoom(selectedRoom.id);
       this.activeMeeting = newMeeting;
+      this.broadcastLiveMeetingStart(newMeeting);
       showToast(`"${title}" canlı dərsi başladı! Otağa daxil oldunuz.`, "success");
     } else {
       showToast(`Görüş uğurla cədvələ rezervasiya edildi!`, "success");
@@ -375,21 +381,7 @@ const BioMeetEngine = {
   },
 
   joinMeeting(meetingId) {
-    const meetings = this.getMeetings();
-    const m = meetings.find(item => item.id === meetingId);
-    if (!m) return;
-
-    this.selectRoom(m.roomId);
-    this.activeMeeting = m;
-
-    // Increment attendee count
-    m.attendeesCount = (m.attendeesCount || 1) + 1;
-    if (window.ClubDatabase && typeof window.ClubDatabase.saveMeeting === "function") {
-      window.ClubDatabase.saveMeeting(m);
-    }
-
-    this.renderMeetings();
-    showToast(`"${m.title}" canlı dərsinə uğurla qoşuldunuz!`, "success");
+    this.joinActiveLiveMeeting(meetingId);
   },
 
   startScheduledMeeting(meetingId) {
@@ -407,6 +399,7 @@ const BioMeetEngine = {
 
     this.selectRoom(m.roomId);
     this.activeMeeting = m;
+    this.broadcastLiveMeetingStart(m);
     this.renderMeetings();
     this.renderRoomsList();
     showToast(`"${m.title}" dərsi canlı rejimə keçirildi!`, "success");
@@ -778,6 +771,8 @@ const BioMeetEngine = {
   async startRecording(type = "video") {
     if (this.isRecording) return;
 
+    this.ensureLiveMeetingForRoom(this.currentRoom, type === "audio" ? "Səsli Mühazirə (Audio)" : "Görüntülü Dərs (Video & Səs)");
+
     if (!this.activeStream && !this.screenStream) {
       await this.startCamera();
       if (!this.activeStream) return;
@@ -1015,6 +1010,9 @@ const BioMeetEngine = {
 
     this.stopCamera();
 
+    // Avtomatik olaraq bu zal üçün canlı dərsi təmin et və bütün sayta yayımla
+    this.ensureLiveMeetingForRoom(this.currentRoom, "Qrup Konfransı (Video & Audio)");
+
     const roomCode = encodeURIComponent(this.currentRoom.code);
     frame.src = `https://meet.jit.si/${roomCode}#config.prejoinPageEnabled=false&config.disableDeepLinking=true&interfaceConfig.APP_NAME=WCU+Bioinformatics+Club`;
 
@@ -1041,6 +1039,448 @@ const BioMeetEngine = {
     }).catch(() => {
       copyText(url, "Dərs Zalı Linki");
     });
+  },
+
+  // ==========================================
+  // 7. BÜTÜN SAYT ÜZRƏ REALTAYM CANLI DƏRS SİNXRONİZASİYASI VƏ QOŞULMA SİSTEMİ
+  // ==========================================
+
+  getCurrentHostInfo() {
+    let hostName = "Klub Üzvü";
+    let hostRole = "Klub Üzvü";
+    let hostBadgeColor = "bg-teal-500/20 text-teal-300 border-teal-500/40";
+
+    if (typeof isPresidentLoggedIn === "function" && isPresidentLoggedIn()) {
+      hostName = "Süleyman Hacızadə";
+      hostRole = "Klub Sədri";
+      hostBadgeColor = "bg-amber-500/20 text-amber-300 border-amber-500/40";
+    } else if (typeof isTeacherLoggedIn === "function" && isTeacherLoggedIn()) {
+      const teacher = typeof getActiveTeacher === "function" ? getActiveTeacher() : null;
+      hostName = teacher ? teacher.fullName : "Akademik Mentor";
+      hostRole = "Müəllim / Mentor";
+      hostBadgeColor = "bg-indigo-500/20 text-indigo-300 border-indigo-500/40";
+    } else if (typeof getActiveMember === "function" && getActiveMember()) {
+      hostName = getActiveMember().fullName;
+      hostRole = "Klub Üzvü";
+      hostBadgeColor = "bg-teal-500/20 text-teal-300 border-teal-500/40";
+    }
+    return { hostName, hostRole, hostBadgeColor };
+  },
+
+  getActiveLiveMeeting() {
+    const meetings = this.getMeetings();
+    const live = meetings.filter(m => m.status === "live");
+    if (live.length === 0) return null;
+    return live[0];
+  },
+
+  checkAndSyncLiveMeetingState() {
+    const liveMeeting = this.getActiveLiveMeeting();
+    const banner = document.getElementById("globalLiveMeetingBanner");
+    const navDot = document.getElementById("navBioMeetPulseDot");
+    const navBadge = document.getElementById("navBioMeetLiveBadge");
+    const mobileDot = document.getElementById("mobileBioMeetPulseDot");
+    const mobileBadge = document.getElementById("mobileBioMeetLiveBadge");
+
+    if (!this.originalDocTitle && document.title && !document.title.includes("[CANLI DƏRS]")) {
+      this.originalDocTitle = document.title;
+    }
+
+    if (liveMeeting) {
+      this.activeMeeting = liveMeeting;
+
+      // 1. Navigation live pulse indicators
+      if (navDot) navDot.classList.remove("hidden");
+      if (navBadge) navBadge.classList.remove("hidden");
+      if (mobileDot) mobileDot.classList.remove("hidden");
+      if (mobileBadge) mobileBadge.classList.remove("hidden");
+
+      // 2. Global banner content & visibility (if not dismissed for this meeting id)
+      if (banner) {
+        if (this.bannerDismissedMeetingId !== liveMeeting.id) {
+          banner.classList.remove("hidden");
+        }
+        const titleEl = document.getElementById("liveBannerTitle");
+        const roomEl = document.getElementById("liveBannerRoom");
+        const typeEl = document.getElementById("liveBannerType");
+        const hostEl = document.getElementById("liveBannerHost");
+        const attendeesEl = document.getElementById("liveBannerAttendees");
+
+        if (titleEl) titleEl.innerText = liveMeeting.title || "Canlı Elmi Mühazirə";
+        if (roomEl) roomEl.innerText = liveMeeting.room || "Ümumi Elmi Mühazirə Zalı";
+        if (typeEl) typeEl.innerText = liveMeeting.meetingType || "Canlı Mühazirə";
+        if (hostEl) hostEl.innerText = liveMeeting.hostName || "Klub Rəhbərliyi";
+        if (attendeesEl) attendeesEl.innerText = `${liveMeeting.attendeesCount || 1} iştirakçı`;
+      }
+
+      // 3. Browser tab title indicator
+      const dynamicTitle = `🔴 [CANLI DƏRS] ${liveMeeting.title} — WCU Bioinformatika Klubu`;
+      if (document.title !== dynamicTitle) {
+        document.title = dynamicTitle;
+      }
+    } else {
+      // Hazırda canlı dərs yoxdur
+      if (navDot) navDot.classList.add("hidden");
+      if (navBadge) navBadge.classList.add("hidden");
+      if (mobileDot) mobileDot.classList.add("hidden");
+      if (mobileBadge) mobileBadge.classList.add("hidden");
+      if (banner) banner.classList.add("hidden");
+
+      if (this.originalDocTitle && document.title.includes("[CANLI DƏRS]")) {
+        document.title = this.originalDocTitle;
+      }
+    }
+  },
+
+  startLiveSyncHeartbeat() {
+    if (this.liveSyncHeartbeatInterval) {
+      clearInterval(this.liveSyncHeartbeatInterval);
+    }
+    this.liveSyncHeartbeatInterval = setInterval(() => {
+      this.checkAndSyncLiveMeetingState();
+    }, 4000);
+  },
+
+  playLiveChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === "suspended") {
+        ctx.resume();
+      }
+
+      const now = ctx.currentTime;
+      // Ton 1: C5 (523.25 Hz)
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(523.25, now);
+      gain1.gain.setValueAtTime(0.12, now);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.35);
+
+      // Ton 2: G5 (783.99 Hz)
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(783.99, now + 0.15);
+      gain2.gain.setValueAtTime(0.15, now + 0.15);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(now + 0.15);
+      osc2.stop(now + 0.55);
+    } catch (e) {
+      console.warn("Live chime audio error:", e);
+    }
+  },
+
+  async broadcastLiveMeetingStart(meeting) {
+    if (!meeting) return;
+    meeting.status = "live";
+    this.activeMeeting = meeting;
+    this.bannerDismissedMeetingId = null;
+
+    const payload = {
+      type: "LIVE_MEETING_STARTED",
+      action: "LIVE_MEETING_STARTED",
+      meeting: meeting,
+      timestamp: Date.now()
+    };
+
+    // 1. Yerli brauzer tabları üçün BroadcastChannel
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("LIVE_MEETING_STARTED", payload);
+    }
+
+    // 2. Storage event sinxronizasiyası
+    try {
+      localStorage.setItem("wcu_live_meeting_sync_event", JSON.stringify(payload));
+    } catch (e) {}
+
+    // 3. Bulud SSE / API sinxronizasiyası
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.checkAndSyncLiveMeetingState();
+  },
+
+  async broadcastLiveMeetingEnd(meetingId) {
+    const id = meetingId || (this.activeMeeting ? this.activeMeeting.id : null);
+    if (!id) return;
+
+    const meetings = this.getMeetings();
+    const target = meetings.find(m => m.id === id);
+    if (target) {
+      target.status = "finished";
+      if (window.ClubDatabase && typeof window.ClubDatabase.saveMeeting === "function") {
+        window.ClubDatabase.saveMeeting(target);
+      } else {
+        const data = typeof getClubData === "function" ? getClubData() : null;
+        if (data && typeof saveClubData === "function") saveClubData(data);
+      }
+    }
+
+    this.activeMeeting = null;
+
+    const payload = {
+      type: "LIVE_MEETING_ENDED",
+      action: "LIVE_MEETING_ENDED",
+      meetingId: id,
+      timestamp: Date.now()
+    };
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("LIVE_MEETING_ENDED", payload);
+    }
+
+    try {
+      localStorage.setItem("wcu_live_meeting_sync_event", JSON.stringify(payload));
+    } catch (e) {}
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.renderMeetings();
+    this.renderRoomsList();
+    this.checkAndSyncLiveMeetingState();
+  },
+
+  broadcastLiveAttendeeJoin(meetingId) {
+    if (!meetingId) return;
+    const meetings = this.getMeetings();
+    const target = meetings.find(m => m.id === meetingId);
+    if (target) {
+      target.attendeesCount = (target.attendeesCount || 1) + 1;
+      if (window.ClubDatabase && typeof window.ClubDatabase.saveMeeting === "function") {
+        window.ClubDatabase.saveMeeting(target);
+      }
+    }
+
+    const payload = {
+      type: "LIVE_MEETING_ATTENDEE_JOINED",
+      action: "LIVE_MEETING_ATTENDEE_JOINED",
+      meetingId: meetingId,
+      attendeesCount: target ? target.attendeesCount : 2,
+      timestamp: Date.now()
+    };
+
+    if (window.SyncEngine) {
+      window.SyncEngine.broadcast("LIVE_MEETING_ATTENDEE_JOINED", payload);
+    }
+
+    try {
+      localStorage.setItem("wcu_live_meeting_sync_event", JSON.stringify(payload));
+    } catch (e) {}
+
+    try {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+
+    this.checkAndSyncLiveMeetingState();
+  },
+
+  handleLiveSyncEvent(event) {
+    if (!event) return;
+    const type = event.type || event.action;
+
+    if (type === "LIVE_MEETING_STARTED") {
+      const incoming = event.meeting || event.payload?.meeting;
+      if (!incoming) return;
+
+      // Yerli verilənlər bazasını yenilə
+      const data = typeof getClubData === "function" ? getClubData() : null;
+      if (data) {
+        data.meetings = data.meetings || [];
+        const idx = data.meetings.findIndex(m => m.id === incoming.id);
+        if (idx === -1) {
+          data.meetings.unshift(incoming);
+        } else {
+          data.meetings[idx] = { ...data.meetings[idx], ...incoming, status: "live" };
+        }
+        if (typeof saveClubData === "function") saveClubData(data);
+      }
+
+      this.activeMeeting = incoming;
+      this.bannerDismissedMeetingId = null;
+
+      // Xoş səsli zəng siqnalı
+      this.playLiveChime();
+
+      // Birbaşa dərsə qoşulmaq üçün interaktiv kliklənən Toast bildirişi
+      if (typeof showToast === "function") {
+        showToast(
+          `🔴 CANLI DƏRS: "${incoming.title}" başladı! Qoşulmaq üçün bura klikləyin.`,
+          "success",
+          () => BioMeetEngine.joinActiveLiveMeeting(incoming.id)
+        );
+      }
+
+      this.renderMeetings();
+      this.renderRoomsList();
+      this.checkAndSyncLiveMeetingState();
+    } else if (type === "LIVE_MEETING_ENDED") {
+      const mId = event.meetingId || event.payload?.meetingId;
+      const data = typeof getClubData === "function" ? getClubData() : null;
+      if (data && data.meetings && mId) {
+        const m = data.meetings.find(item => item.id === mId);
+        if (m) m.status = "finished";
+        if (typeof saveClubData === "function") saveClubData(data);
+      }
+
+      if (this.activeMeeting && this.activeMeeting.id === mId) {
+        this.activeMeeting = null;
+      }
+
+      if (typeof showToast === "function") {
+        showToast("Canlı dərs yekunlaşdı.", "info");
+      }
+
+      this.renderMeetings();
+      this.renderRoomsList();
+      this.checkAndSyncLiveMeetingState();
+    } else if (type === "LIVE_MEETING_ATTENDEE_JOINED") {
+      const mId = event.meetingId || event.payload?.meetingId;
+      const count = event.attendeesCount || event.payload?.attendeesCount;
+      const data = typeof getClubData === "function" ? getClubData() : null;
+      if (data && data.meetings && mId) {
+        const m = data.meetings.find(item => item.id === mId);
+        if (m) {
+          m.attendeesCount = count || ((m.attendeesCount || 1) + 1);
+        }
+      }
+      this.checkAndSyncLiveMeetingState();
+    } else if (type === "MEETING_SAVED" || type === "DATA_SAVED" || type === "STORAGE_UPDATED") {
+      this.renderMeetings();
+      this.renderRoomsList();
+      this.checkAndSyncLiveMeetingState();
+    }
+  },
+
+  ensureLiveMeetingForRoom(room, meetingType = "Canlı Görüş") {
+    const selectedRoom = room || this.currentRoom;
+    const existing = this.getMeetings();
+    let live = existing.find(m => m.roomId === selectedRoom.id && m.status === "live");
+
+    if (!live) {
+      const hostInfo = this.getCurrentHostInfo();
+      const codeSuffix = Math.random().toString(36).substring(2, 7).toUpperCase();
+      live = {
+        id: `meet_${Date.now()}`,
+        title: `${selectedRoom.name} — Canlı Dərs Sessiyası`,
+        room: selectedRoom.name,
+        roomId: selectedRoom.id,
+        meetingCode: `WCU-BIO-${codeSuffix}`,
+        hostName: hostInfo.hostName,
+        hostRole: hostInfo.hostRole,
+        hostBadge: hostInfo.hostRole,
+        hostBadgeColor: hostInfo.hostBadgeColor,
+        date: "İndi Canlı",
+        startTime: "Hazırda",
+        durationMinutes: 60,
+        status: "live",
+        attendeesCount: 1,
+        maxAttendees: 50,
+        agenda: "Canlı görüntülü və səsli dərslər, ekran paylaşımı və interaktiv elmi seminar.",
+        allowStudentMic: true,
+        isRecorded: true,
+        meetingType: meetingType
+      };
+
+      if (window.ClubDatabase && typeof window.ClubDatabase.saveMeeting === "function") {
+        window.ClubDatabase.saveMeeting(live);
+      } else {
+        const data = typeof getClubData === "function" ? getClubData() : null;
+        if (data) {
+          data.meetings = data.meetings || [];
+          data.meetings.unshift(live);
+          if (typeof saveClubData === "function") saveClubData(data);
+        }
+      }
+
+      this.activeMeeting = live;
+      this.broadcastLiveMeetingStart(live);
+      this.renderMeetings();
+      this.renderRoomsList();
+    } else {
+      this.activeMeeting = live;
+    }
+    return live;
+  },
+
+  joinActiveLiveMeeting(meetingId) {
+    const meetings = this.getMeetings();
+    let m = meetingId ? meetings.find(item => item.id === meetingId) : this.getActiveLiveMeeting();
+    if (!m && meetings.length > 0) m = meetings[0];
+    if (!m) {
+      showToast("Hazırda heç bir aktiv dərs tapılmadı.", "warning");
+      return;
+    }
+
+    // 1. BioMeet bölməsinə keçid et
+    if (typeof showSection === "function") {
+      showSection("biomeet");
+    }
+    window.location.hash = "biomeet";
+
+    // 2. Müvafiq zalı aktivləşdir
+    if (m.roomId) {
+      this.selectRoom(m.roomId);
+    }
+
+    // 3. Konfransı dərhal işə sal
+    this.launchGroupConference();
+
+    // 4. İştirakçı sayını sinxron artır və yay
+    this.broadcastLiveAttendeeJoin(m.id);
+
+    // 5. Konfrans pleyerinə hamar sürüşmə
+    const confEl = document.getElementById("jitsiConferenceContainer");
+    if (confEl) {
+      confEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    showToast(`"${m.title}" dərsinə uğurla qoşuldunuz!`, "success");
+  },
+
+  endCurrentLiveMeeting() {
+    if (!confirm("Canlı dərsi bütün iştirakçılar üçün yekunlaşdırmaq və yayımı dayandırmaq istədiyinizə əminsiniz?")) {
+      return;
+    }
+
+    const meetingToClose = this.activeMeeting || this.getActiveLiveMeeting();
+    if (meetingToClose) {
+      this.broadcastLiveMeetingEnd(meetingToClose.id);
+    }
+    this.returnToLocalStudio();
+    showToast("Canlı dərs yekunlaşdırıldı.", "info");
+  },
+
+  dismissLiveBanner() {
+    const active = this.getActiveLiveMeeting();
+    if (active) {
+      this.bannerDismissedMeetingId = active.id;
+    }
+    const banner = document.getElementById("globalLiveMeetingBanner");
+    if (banner) banner.classList.add("hidden");
   },
 
   bindEvents() {

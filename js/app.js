@@ -748,6 +748,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.SyncEngine) {
     SyncEngine.listen((msg) => {
       console.log("[SyncEngine Update Received]:", msg);
+      if (window.BioMeetEngine && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+        window.BioMeetEngine.handleLiveSyncEvent(msg);
+      }
       if (window.PresidentPortal) {
         PresidentPortal.renderMetrics();
         PresidentPortal.renderApplicationsTable();
@@ -805,6 +808,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const data = getClubData();
             let changed = false;
+
+            if (payload.action && (payload.action.startsWith("LIVE_MEETING_") || payload.action.startsWith("MEETING_"))) {
+              if (window.BioMeetEngine && typeof window.BioMeetEngine.handleLiveSyncEvent === "function") {
+                window.BioMeetEngine.handleLiveSyncEvent(payload);
+              }
+            }
 
             if (payload.action === "TASK_CREATED" || payload.action === "TASK_UPDATED") {
               if (payload.task && payload.task.id) {
@@ -1135,7 +1144,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 // Toast System
-function showToast(message, type = "info") {
+function showToast(message, type = "info", onClick = null) {
   const container = document.getElementById("toastContainer");
   if (!container) return;
 
@@ -1154,8 +1163,16 @@ function showToast(message, type = "info") {
     icon = "fa-circle-xmark text-rose-400";
   }
 
-  toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 text-sm font-medium ${bg}`;
-  toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i> <span>${message}</span>`;
+  const cursorClass = typeof onClick === "function" ? "cursor-pointer hover:scale-102 hover:border-teal-400" : "";
+  toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 text-sm font-medium ${cursorClass} ${bg}`;
+  toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i> <span class="flex-1">${message}</span>`;
+
+  if (typeof onClick === "function") {
+    toast.addEventListener("click", () => {
+      try { onClick(); } catch (e) {}
+      toast.remove();
+    });
+  }
 
   container.appendChild(toast);
 
@@ -1166,7 +1183,7 @@ function showToast(message, type = "info") {
   setTimeout(() => {
     toast.classList.add("opacity-0", "translate-y-2");
     setTimeout(() => toast.remove(), 300);
-  }, 4000);
+  }, 4500);
 }
 window.showToast = showToast;
 

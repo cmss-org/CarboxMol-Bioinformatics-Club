@@ -2243,17 +2243,26 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
 
 const CURRENT_DATA_VERSION = "2026.10.20.v25_carbox_and_carboxmol";
 
-// Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
+// Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
   channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("wcu_bio_sync_channel") : null,
   broadcast(type, payload = {}) {
+    let eventObj;
+    if (typeof type === "object" && type !== null) {
+      eventObj = { ...type, action: type.action || type.type, timestamp: type.timestamp || Date.now() };
+    } else {
+      eventObj = { type, payload, action: type, timestamp: Date.now() };
+    }
     if (this.channel) {
       try {
-        this.channel.postMessage({ type, payload, timestamp: Date.now() });
+        this.channel.postMessage(eventObj);
       } catch (e) {
         console.warn("SyncEngine broadcast error:", e);
       }
     }
+    try {
+      localStorage.setItem("wcu_bio_sync_last_event", JSON.stringify(eventObj));
+    } catch (e) {}
   },
   listen(callback) {
     if (this.channel) {
@@ -2264,6 +2273,11 @@ const SyncEngine = {
     window.addEventListener("storage", (e) => {
       if (e.key === "wcu_bioinfo_club_data") {
         callback({ type: "STORAGE_UPDATED", timestamp: Date.now() });
+      } else if ((e.key === "wcu_bio_sync_last_event" || e.key === "wcu_live_meeting_sync_event") && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          callback(parsed);
+        } catch (err) {}
       }
     });
   }

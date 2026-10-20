@@ -1,6 +1,6 @@
 {
-  "version": "1.7.7",
-  "build": "20261020-1615",
-  "timestamp": 1792498500000,
-  "description": "WCU Bioinformatika Klubu v1.7.7 - Carbox və CarboxMol yerli struktur biologiyası və 3D vizuallaşdırma alətlərinin sistemə inteqrasiyası, PyMOL, ChimeraX, Coot və GemmiMol ilə birgə sillabusda və veb-portaldakı canlı tədris proqramına daxil edilməsi"
+  "version": "1.7.8",
+  "build": "20261020-1635",
+  "timestamp": 1792499700000,
+  "description": "WCU Bioinformatika Klubu v1.7.8 - Bütün üzvlər üçün canlı görüntülü və səsli dərslərin realtaym sinxron yayımı, qlobal bildiriş radar banneri, naviqasiya canlı indikatorları, səsli zəng siqnalı və bir kliklə dərsə qoşulma sistemi"
 }

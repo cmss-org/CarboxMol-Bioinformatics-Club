@@ -119,8 +119,9 @@
             <span class="2xl:inline hidden">Alimlər & Əməkdaşlar</span><span class="2xl:hidden">Alimlər</span>
           </button>
           <button data-target="biomeet" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap flex items-center gap-1.5" title="WCU BioMeet Canlı Dərs Zalı və Studiya">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="navBioMeetPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>BioMeet</span>
+            <span id="navBioMeetLiveBadge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-black uppercase tracking-wider animate-pulse">CANLI</span>
           </button>
           <button data-target="members-portal" id="navMemberPortalBtn" class="nav-link px-1.5 xl:px-2 2xl:px-2.5 py-1 text-slate-300 hover:text-teal-300 transition whitespace-nowrap">
             <span class="2xl:inline hidden">Üzvlər Paneli</span><span class="2xl:hidden">Üzvlər</span>
@@ -205,8 +206,11 @@
       <button data-target="collaborators" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-indigo-300 hover:bg-slate-900 flex items-center gap-2">
         <i class="fa-solid fa-user-graduate text-indigo-400"></i> Alimlər & Əməkdaşlar Şəbəkəsi
       </button>
-      <button data-target="biomeet" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> BioMeet Studiya & Canlı Dərs
+      <button data-target="biomeet" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <span id="mobileBioMeetPulseDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> BioMeet Studiya & Canlı Dərs
+        </span>
+        <span id="mobileBioMeetLiveBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">CANLI</span>
       </button>
       <button data-target="members-portal" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-teal-300 hover:bg-slate-900 font-semibold">
         Üzvlər Paneli
@@ -261,6 +265,62 @@
   <!-- MAIN CONTENT CONTAINER -->
   <!-- ========================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 lg:pb-8">
+
+    <!-- ======================================================= -->
+    <!-- GLOBAL SYNCHRONOUS LIVE MEETING / CLASS NOTIFICATION BANNER -->
+    <!-- Bütün səhifələrdə görünən canlı video/səsli dərs bildirişi -->
+    <!-- ======================================================= -->
+    <div id="globalLiveMeetingBanner" class="hidden mb-6 rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-rose-950 via-slate-900 to-teal-950 border-2 border-rose-500/80 shadow-2xl shadow-rose-950/50 relative overflow-hidden transition-all duration-300">
+      <!-- Ambient Glow & Radar Accents -->
+      <div class="absolute -right-10 -top-10 w-36 h-36 bg-rose-500/20 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-36 h-36 bg-teal-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/50 flex items-center justify-center shrink-0 shadow-lg text-rose-400">
+            <span class="relative flex h-5 w-5 items-center justify-center">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <i class="fa-solid fa-video text-rose-400 relative z-10 text-lg"></i>
+            </span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-sm flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> CANLI DƏRS GETMƏKDƏDİR
+              </span>
+              <span id="glbLiveMeetingRoomBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-teal-300 border border-slate-700">
+                Ümumi Elmi Mühazirə Zalı
+              </span>
+              <span id="glbLiveMeetingTypeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                Görüntülü & Səsli Dərs
+              </span>
+            </div>
+
+            <h3 id="glbLiveMeetingTitle" class="text-base sm:text-lg font-black text-white line-clamp-1">
+              AlphaFold 3 & Zülal Struktur Analizi Canlı Laboratoriyası
+            </h3>
+
+            <p class="text-xs text-slate-300 flex items-center gap-2 flex-wrap">
+              <span><i class="fa-solid fa-chalkboard-user text-teal-400 mr-1"></i> Moderator: <strong id="glbLiveMeetingHost">Süleyman Hacızadə</strong></span>
+              <span class="text-slate-500">•</span>
+              <span><i class="fa-solid fa-users text-teal-400 mr-1"></i> <strong id="glbLiveMeetingAttendees">16</strong> nəfər hazırda zalda</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-signal mr-1"></i> Real-Time Sinxron Yayımlanır</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-end md:self-center shrink-0">
+          <button id="glbJoinLiveMeetingBtn" onclick="BioMeetEngine.joinActiveLiveMeeting()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 hover:from-emerald-400 hover:to-cyan-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-teal-500/20 transition transform active:scale-95">
+            <i class="fa-solid fa-door-open text-sm"></i> <span>Dərsə Canlı Qoşul</span>
+          </button>
+          <button onclick="BioMeetEngine.dismissLiveBanner()" class="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-700/60 transition" title="Bildirişi Gizlət">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 1. SECTION: HOME / HERO -->
     <section id="home" class="app-section space-y-16">
@@ -1587,9 +1647,14 @@ Seçilmiş pipeline: DESeq2
                   <i class="fa-solid fa-video text-teal-400"></i> WCU BioMeet Qrup Konfrans Zalı
                 </h4>
               </div>
-              <button onclick="BioMeetEngine.returnToLocalStudio()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-arrow-left text-xs"></i> <span>Lokal Studiyaya Qayıt</span>
-              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="BioMeetEngine.endCurrentLiveMeeting()" class="px-3.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow transition" title="Canlı dərsi rəsmi olaraq yekunlaşdır">
+                  <i class="fa-solid fa-phone-slash text-xs"></i> <span>Dərsi Yekunlaşdır</span>
+                </button>
+                <button onclick="BioMeetEngine.returnToLocalStudio()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-arrow-left text-xs"></i> <span>Lokal Studiyaya Qayıt</span>
+                </button>
+              </div>
             </div>
 
             <iframe id="jitsiMeetingIframe" allow="camera; microphone; display-capture; autoplay; clipboard-write" class="w-full h-[480px] sm:h-[560px] rounded-2xl border border-slate-800 bg-black shadow-inner"></iframe>
