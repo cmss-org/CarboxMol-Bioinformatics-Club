@@ -82,3 +82,22 @@ Biologiya, bioinformatika, İT və tibb sahəsində oxuyan bütün tələbələr
 
 Ətraflı: https://wcu-bioinformatics-club.vercel.app/
 ```
+
+---
+
+## 📸 Tədbir Uğurla Keçirildi — Fotoreportaj və Klub Üzvlərinin İştirakı
+
+**Tarix:** 20 Oktyabr 2026 (10:00 – 13:00)  
+**Məkan:** Qərbi Kaspi Universiteti, Təbiət Korpusu, Akt Zalı  
+**Məruzəçi:** Prof. Qərib Mürşüdov (MRC Laboratory of Molecular Biology, Cambridge, UK)  
+**Təşkilatçı:** WCU Bioinformatika Klubu & Qərbi Kaspi Universiteti  
+
+### 💡 Elmi Müzakirə və Klub Üzvlərinin Fəal İştirakı:
+Tədbirdə **WCU Bioinformatika Klubunun üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim Prof. Qərib Mürşüdov tərəfindən ətraflı cavab aldılar**. Seminarda Bayes statistikası, makromolekulyar kristalloqrafiya metodları, krio-elektron mikroskopiyası (cryo-EM) məlumatlarının emalı və zülal komplekslərinin 3D modelləşdirilməsi üzrə qabaqcıl elmi yanaşmalar müzakirə olundu.
+
+### 🖼️ Xatirə Fotoları:
+1. **Ümumi Kollektiv Fotosu:** Qərbi Kaspi Universiteti rəhbərliyi, müəllimlər, tələbələr və klub üzvləri Prof. Qərib Mürşüdov ilə (`assets/images/events/garib_murshudov_seminar_group.jpg`).
+2. **Klub Sədri və Qonaq Alim:** WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov (`assets/images/events/garib_murshudov_seminar_president.jpg`).
+3. **Klub Üzvü ilə Görüş:** Sual-cavab sessiyasında fəal iştirak edən klub üzvü, Sədr Süleyman Hacızadə və Prof. Qərib Mürşüdov (`assets/images/events/garib_murshudov_seminar_member1.jpg`).
+4. **Klub Üzvü ilə Görüş:** Klub üzvü, Prof. Qərib Mürşüdov və Klub Sədri (`assets/images/events/garib_murshudov_seminar_member2.jpg`).
+

@@ -864,8 +864,155 @@
         </div>
       </div>
 
-      <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Rendered by app.js -->
+      <!-- Xüsusi Seminar Fotoreportajı və Canlı Müzakirə: Prof. Qərib Mürşüdov -->
+      <div id="garibSeminarShowcase" class="glass-panel p-6 sm:p-8 rounded-3xl border border-teal-500/40 relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950/30 to-slate-900 shadow-2xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-circle-check text-emerald-400 animate-pulse"></i> Uğurla Keçirildi • Fotoreportaj
+              </span>
+              <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-building-columns text-indigo-400"></i> Kembric Universiteti • MRC LMB (UK)
+              </span>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-medium">
+                <i class="fa-solid fa-camera mr-1 text-amber-400"></i> 4 Xatirə Fotosu
+              </span>
+            </div>
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">
+              Prof. Qərib Mürşüdov ilə Xüsusi Elmi Seminar və Ustad Dərsi
+            </h3>
+            <div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-300 pt-1">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar-check text-teal-400"></i>
+                <strong>20 Oktyabr 2026</strong> (10:00 - 13:00)
+              </span>
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-location-dot text-rose-400"></i>
+                <span>Qərbi Kaspi Universiteti, Təbiət Korpusu, Akt Zalı</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-chalkboard-user text-cyan-400"></i>
+                <span>Məruzəçi: <strong>Prof. Qərib Mürşüdov</strong> (MRC LMB Cambridge) & Klub Sədri <strong>Süleyman Hacızadə</strong></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Müzakirə və Klub Üzvlərinin İştirakı Haqqında Xüsusi Qeyd -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-teal-950/50 border border-teal-500/40 backdrop-blur space-y-2.5 shadow-lg">
+          <div class="flex items-center gap-2 text-teal-300 font-bold text-xs sm:text-sm">
+            <i class="fa-solid fa-comments-question-check text-teal-400 text-base"></i>
+            <span>Tədbir Təəssüratı və Elmi Müzakirə:</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Seminarda <strong>klub üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim tərəfindən ətraflı cavab aldılar</strong>. Görüş çərçivəsində Bayes statistikasının struktur biologiyasına tətbiqi, makromolekulyar kristalloqrafiya, zülal modelləşdirməsi və Kembric MRC LMB laboratoriyasında həyata keçirilən qabaqcıl beynəlxalq elmi tədqiqatlar ətrafında səmərəli və canlı fikir mübadiləsi aparıldı.
+          </p>
+        </div>
+
+        <!-- Fotolar Qalereyası (4 Foto) -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-regular fa-images text-teal-400"></i> Tədbirdən Xatirə Fotoları (Böyütmək üçün üzərinə klikləyin)
+            </span>
+            <span class="text-[11px] text-teal-400 font-mono">4 Fotoşəkil</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Foto 1: Böyük Kollektiv -->
+            <div onclick="openEventPhotoModal(0)" class="group cursor-pointer bg-slate-950/80 rounded-2xl border border-slate-800 hover:border-teal-400/60 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 flex flex-col justify-between">
+              <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+                <img src="assets/images/events/garib_murshudov_seminar_group.jpg" alt="Prof. Qərib Mürşüdov Seminarı Qrup Fotosu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/90 text-teal-300 text-[10px] font-bold border border-slate-700 backdrop-blur">
+                  Böyük Kollektiv
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                  <span class="px-3 py-1.5 rounded-xl bg-teal-500/90 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> Şəkli Böyüt
+                  </span>
+                </div>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white group-hover:text-teal-300 transition">Seminar Kollektivi</h5>
+                <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">Universitet rəhbərliyi, tələbələr, klub üzvləri və Prof. Qərib Mürşüdov.</p>
+              </div>
+            </div>
+
+            <!-- Foto 2: Sədr və Qərib Müəllim -->
+            <div onclick="openEventPhotoModal(1)" class="group cursor-pointer bg-slate-950/80 rounded-2xl border border-slate-800 hover:border-teal-400/60 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 flex flex-col justify-between">
+              <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+                <img src="assets/images/events/garib_murshudov_seminar_president.jpg" alt="Süleyman Hacızadə və Prof. Qərib Mürşüdov" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/90 text-amber-300 text-[10px] font-bold border border-slate-700 backdrop-blur">
+                  Klub Sədri
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                  <span class="px-3 py-1.5 rounded-xl bg-teal-500/90 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> Şəkli Böyüt
+                  </span>
+                </div>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white group-hover:text-teal-300 transition">Sədr və Prof. Qərib Mürşüdov</h5>
+                <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">Süleyman Hacızadə və dünya şöhrətli alim Prof. Qərib Mürşüdov.</p>
+              </div>
+            </div>
+
+            <!-- Foto 3: Klub Üzvü ilə Görüş -->
+            <div onclick="openEventPhotoModal(2)" class="group cursor-pointer bg-slate-950/80 rounded-2xl border border-slate-800 hover:border-teal-400/60 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 flex flex-col justify-between">
+              <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+                <img src="assets/images/events/garib_murshudov_seminar_member1.jpg" alt="Klub Üzvü və Prof. Qərib Mürşüdov" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/90 text-cyan-300 text-[10px] font-bold border border-slate-700 backdrop-blur">
+                  Klub Üzvü
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                  <span class="px-3 py-1.5 rounded-xl bg-teal-500/90 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> Şəkli Böyüt
+                  </span>
+                </div>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white group-hover:text-teal-300 transition">Klub Üzvü ilə Xatirə</h5>
+                <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">Sual-cavab sessiyasında fəal iştirak edən üzvümüz və Qərib müəllim.</p>
+              </div>
+            </div>
+
+            <!-- Foto 4: Klub Üzvü ilə Görüş -->
+            <div onclick="openEventPhotoModal(3)" class="group cursor-pointer bg-slate-950/80 rounded-2xl border border-slate-800 hover:border-teal-400/60 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-teal-500/10 flex flex-col justify-between">
+              <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-900">
+                <img src="assets/images/events/garib_murshudov_seminar_member2.jpg" alt="Klub Üzvü və Prof. Qərib Mürşüdov" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/90 text-cyan-300 text-[10px] font-bold border border-slate-700 backdrop-blur">
+                  Klub Üzvü
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                  <span class="px-3 py-1.5 rounded-xl bg-teal-500/90 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> Şəkli Böyüt
+                  </span>
+                </div>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white group-hover:text-teal-300 transition">Klub Üzvü ilə Görüş</h5>
+                <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5">Elmi seminar sonrası xatirə fotosu və fikir mübadiləsi saatı.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Digər Planlaşdırılan Tədbirlər Cədvəli -->
+      <div class="pt-4">
+        <h4 class="text-base sm:text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-calendar-days text-teal-400"></i> Planlaşdırılan Seminarlar, Vörkşoplar və Journal Club
+        </h4>
+        <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by app.js -->
+        </div>
       </div>
     </section>
 
@@ -2759,6 +2906,40 @@
         <a id="successWhatsAppBtn" href="#" target="_blank" class="w-full py-2.5 bg-slate-900 border border-emerald-700/60 hover:bg-emerald-950 text-emerald-300 font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition">
           <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Sədrə WhatsApp ilə Bildir (+994 70 550 69 07)
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Photo Lightbox Modal (Tədbir Xatirə Fotoları üçün Tam Ekran Görüntüləyici) -->
+  <div id="eventPhotoLightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 hidden" onclick="if(event.target === this) closeEventPhotoModal()">
+    <div class="max-w-4xl w-full max-h-[96vh] flex flex-col items-center relative">
+      <!-- Close button -->
+      <button onclick="closeEventPhotoModal()" class="self-end mb-2 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white transition z-10 flex items-center gap-1.5 text-xs border border-slate-700">
+        <i class="fa-solid fa-xmark text-sm"></i> <span>Bağla (ESC)</span>
+      </button>
+
+      <!-- Main Photo Frame -->
+      <div class="relative w-full flex items-center justify-center bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+        <img id="eventPhotoLightboxImg" src="assets/images/events/garib_murshudov_seminar_group.jpg" alt="Tədbir Fotoşəkli" class="max-h-[72vh] w-auto max-w-full object-contain" />
+        
+        <!-- Prev button -->
+        <button onclick="navigateEventPhoto(-1)" aria-label="Əvvəlki foto" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-teal-500 hover:text-slate-950 text-white flex items-center justify-center transition border border-slate-700/80 shadow-lg cursor-pointer">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Next button -->
+        <button onclick="navigateEventPhoto(1)" aria-label="Növbəti foto" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-teal-500 hover:text-slate-950 text-white flex items-center justify-center transition border border-slate-700/80 shadow-lg cursor-pointer">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Caption & Counter -->
+      <div class="w-full mt-3 px-2 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-slate-300 gap-2">
+        <div class="space-y-0.5">
+          <h4 id="eventPhotoLightboxTitle" class="font-bold text-white text-sm">Tədbir Xatirə Fotosu</h4>
+          <p id="eventPhotoLightboxCaption" class="text-slate-400 text-xs">Açıqlama</p>
+        </div>
+        <span id="eventPhotoLightboxCounter" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 font-mono text-[11px] text-teal-400 shrink-0">1 / 4</span>
       </div>
     </div>
   </div>

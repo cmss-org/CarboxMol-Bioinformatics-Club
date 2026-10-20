@@ -59,10 +59,33 @@ const INITIAL_DATA = {
       date: "20 Oktyabr 2026",
       time: "10:00 - 13:00",
       location: "WCU Təbiət Korpusu, Akt Zalı",
-      badge: "Kembric • MRC LMB",
-      description: "Kembric Universitetinin professoru və MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun məruzəsi və ustad dərsi.",
-      speaker: "Prof. Qərib Mürşüdov (MRC LMB Cambridge, Programme Leader)",
-      status: "upcoming"
+      badge: "Uğurla Keçirildi • 4 Foto",
+      description: "Kembric Universitetinin professoru və MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri Prof. Qərib Mürşüdovun ustad dərsi və elmi seminarı. Klub üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim tərəfindən ətraflı cavab aldılar.",
+      speaker: "Prof. Qərib Mürşüdov (MRC LMB Cambridge) & Süleyman Hacızadə (Klub Sədri)",
+      status: "completed",
+      report: "Klub üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına cavab aldılar.",
+      photos: [
+        {
+          src: "assets/images/events/garib_murshudov_seminar_group.jpg",
+          title: "Böyük Qrup Xatirə Fotosu",
+          caption: "Qərbi Kaspi Universiteti rəhbərliyi, tələbələr, klub üzvləri və Prof. Qərib Mürşüdov"
+        },
+        {
+          src: "assets/images/events/garib_murshudov_seminar_president.jpg",
+          title: "Klub Sədri və Qonaq Alim",
+          caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
+        },
+        {
+          src: "assets/images/events/garib_murshudov_seminar_member1.jpg",
+          title: "Klub Üzvü ilə Görüş",
+          caption: "Klub Üzvü, Sədr Süleyman Hacızadə və Prof. Qərib Mürşüdov (Sual-cavab sessiyası xatirəsi)"
+        },
+        {
+          src: "assets/images/events/garib_murshudov_seminar_member2.jpg",
+          title: "Klub Üzvü ilə Görüş",
+          caption: "Klub Üzvü, Prof. Qərib Mürşüdov və Klub Sədri Süleyman Hacızadə"
+        }
+      ]
     },
     {
       id: "ev-2",
@@ -2135,7 +2158,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.10.20.v23_garib_murshudov_seminar";
+const CURRENT_DATA_VERSION = "2026.10.20.v24_garib_murshudov_photos";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab və PWA Canlı Əlaqə)
 const SyncEngine = {
@@ -2606,13 +2629,41 @@ function getClubData() {
       }
     });
 
-    // Sabahkı Açılış Tədbirinin vaxtının və məlumatlarının zəmanətli yenilənməsi
+    // Prof. Qərib Mürşüdov Elmi Seminarının fotoreportajı və məlumatlarının zəmanətli yenilənməsi
     if (Array.isArray(parsed.events)) {
       const ev1 = parsed.events.find(e => e.id === "ev-1");
-      if (ev1 && (ev1.time !== "10:00 - 13:00" || !ev1.speaker.includes("Süleyman Hacızadə"))) {
+      if (ev1) {
         ev1.time = "10:00 - 13:00";
-        ev1.speaker = "Klub Sədri (Süleyman Hacızadə) & Qonaq Professor";
-        hasStorageUpdates = true;
+        ev1.status = "completed";
+        ev1.badge = "Uğurla Keçirildi • 4 Foto";
+        if (!ev1.photos || ev1.photos.length === 0 || !ev1.description.includes("aktiv iştirak etdilər")) {
+          ev1.description = "Kembric Universitetinin professoru və MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri Prof. Qərib Mürşüdovun ustad dərsi və elmi seminarı. Klub üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim tərəfindən ətraflı cavab aldılar.";
+          ev1.speaker = "Prof. Qərib Mürşüdov (MRC LMB Cambridge) & Süleyman Hacızadə (Klub Sədri)";
+          ev1.report = "Klub üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına cavab aldılar.";
+          ev1.photos = [
+            {
+              src: "assets/images/events/garib_murshudov_seminar_group.jpg",
+              title: "Böyük Qrup Xatirə Fotosu",
+              caption: "Qərbi Kaspi Universiteti rəhbərliyi, tələbələr, klub üzvləri və Prof. Qərib Mürşüdov"
+            },
+            {
+              src: "assets/images/events/garib_murshudov_seminar_president.jpg",
+              title: "Klub Sədri və Qonaq Alim",
+              caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
+            },
+            {
+              src: "assets/images/events/garib_murshudov_seminar_member1.jpg",
+              title: "Klub Üzvü ilə Görüş",
+              caption: "Klub Üzvü, Sədr Süleyman Hacızadə və Prof. Qərib Mürşüdov (Sual-cavab sessiyası xatirəsi)"
+            },
+            {
+              src: "assets/images/events/garib_murshudov_seminar_member2.jpg",
+              title: "Klub Üzvü ilə Görüş",
+              caption: "Klub Üzvü, Prof. Qərib Mürşüdov və Klub Sədri Süleyman Hacızadə"
+            }
+          ];
+          hasStorageUpdates = true;
+        }
       }
     }
 

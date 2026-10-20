@@ -2203,6 +2203,81 @@ function initCurriculumView() {
   `).join("");
 }
 
+// Event Photos Data & Lightbox Logic (Prof. Qərib Mürşüdov Seminarı və Klub Tədbirləri)
+const EVENT_PHOTOS = [
+  {
+    src: "assets/images/events/garib_murshudov_seminar_group.jpg",
+    title: "Böyük Kollektiv: Qərbi Kaspi Universiteti və Bioinformatika Klubu",
+    caption: "Seminar iştirakçıları, professor-müəllim heyəti, tələbələr və WCU Bioinformatika Klubunun üzvləri Prof. Qərib Mürşüdov ilə xatirə fotosu."
+  },
+  {
+    src: "assets/images/events/garib_murshudov_seminar_president.jpg",
+    title: "Klub Sədri və Qonaq Alim",
+    caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Kembric Universitetinin professoru, MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov."
+  },
+  {
+    src: "assets/images/events/garib_murshudov_seminar_member1.jpg",
+    title: "Klub Üzvü və Qərib Müəllim",
+    caption: "Elmi seminarın sual-cavab sessiyasında fəal iştirak edən klub üzvümüz, Sədr Süleyman Hacızadə və Prof. Qərib Mürşüdov."
+  },
+  {
+    src: "assets/images/events/garib_murshudov_seminar_member2.jpg",
+    title: "Klub Üzvü ilə Görüş",
+    caption: "Klub üzvümüz, Prof. Qərib Mürşüdov və Klub Sədri Süleyman Hacızadə elmi müzakirə sonrası xatirə fotosunda."
+  }
+];
+
+let currentEventPhotoIndex = 0;
+
+function openEventPhotoModal(index) {
+  currentEventPhotoIndex = (typeof index === "number" && !isNaN(index)) ? index : 0;
+  updateEventPhotoLightbox();
+  const modal = document.getElementById("eventPhotoLightboxModal");
+  if (modal) modal.classList.remove("hidden");
+}
+window.openEventPhotoModal = openEventPhotoModal;
+
+function closeEventPhotoModal() {
+  const modal = document.getElementById("eventPhotoLightboxModal");
+  if (modal) modal.classList.add("hidden");
+}
+window.closeEventPhotoModal = closeEventPhotoModal;
+
+function navigateEventPhoto(step) {
+  currentEventPhotoIndex = (currentEventPhotoIndex + step + EVENT_PHOTOS.length) % EVENT_PHOTOS.length;
+  updateEventPhotoLightbox();
+}
+window.navigateEventPhoto = navigateEventPhoto;
+
+function updateEventPhotoLightbox() {
+  const item = EVENT_PHOTOS[currentEventPhotoIndex];
+  if (!item) return;
+  const img = document.getElementById("eventPhotoLightboxImg");
+  const title = document.getElementById("eventPhotoLightboxTitle");
+  const caption = document.getElementById("eventPhotoLightboxCaption");
+  const counter = document.getElementById("eventPhotoLightboxCounter");
+  if (img) {
+    img.src = item.src;
+    img.alt = item.title;
+  }
+  if (title) title.innerText = item.title;
+  if (caption) caption.innerText = item.caption;
+  if (counter) counter.innerText = `${currentEventPhotoIndex + 1} / ${EVENT_PHOTOS.length}`;
+}
+
+// Klaviatura ilə foto qalereyanı idarə etmə (ESC və ox düymələri)
+document.addEventListener("keydown", (e) => {
+  const modal = document.getElementById("eventPhotoLightboxModal");
+  if (!modal || modal.classList.contains("hidden")) return;
+  if (e.key === "Escape") {
+    closeEventPhotoModal();
+  } else if (e.key === "ArrowLeft") {
+    navigateEventPhoto(-1);
+  } else if (e.key === "ArrowRight") {
+    navigateEventPhoto(1);
+  }
+});
+
 // Render Events Schedule
 function initEventsView() {
   const container = document.getElementById("eventsContainer");
@@ -2211,19 +2286,51 @@ function initEventsView() {
   const data = getClubData();
   const events = data.events || [];
 
-  container.innerHTML = events.map(ev => `
-    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-teal-500/40 transition flex flex-col justify-between space-y-4">
+  container.innerHTML = events.map(ev => {
+    const hasPhotos = Array.isArray(ev.photos) && ev.photos.length > 0;
+    const isCompleted = ev.status === "completed" || (ev.badge && ev.badge.includes("Keçirildi"));
+
+    return `
+    <div class="bg-slate-900/80 border ${isCompleted ? 'border-teal-500/50 bg-gradient-to-b from-teal-950/20 to-slate-900/90' : 'border-slate-800'} rounded-2xl p-6 hover:border-teal-500/60 transition flex flex-col justify-between space-y-4 shadow-lg relative overflow-hidden">
+      ${isCompleted ? '<div class="absolute top-0 right-0 w-28 h-28 bg-teal-500/10 rounded-full blur-xl pointer-events-none"></div>' : ''}
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
-            ${ev.category}
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${isCompleted ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-teal-500/20 text-teal-300 border border-teal-500/30'}">
+            ${isCompleted ? '<i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i>' : ''}${ev.category}
           </span>
-          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${isCompleted ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-amber-300 border border-slate-700'}">
             ${ev.badge}
           </span>
         </div>
         <h4 class="text-base font-bold text-white hover:text-teal-300 transition">${ev.title}</h4>
         <p class="text-xs text-slate-300 leading-relaxed">${ev.description}</p>
+        
+        ${ev.report ? `
+        <div class="p-3 rounded-xl bg-teal-950/60 border border-teal-500/30 text-[11px] text-teal-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-bold text-teal-300">
+            <i class="fa-solid fa-comment-dots text-teal-400"></i>
+            <span>Tədbir Qeydi:</span>
+          </div>
+          <p class="leading-relaxed">${ev.report}</p>
+        </div>
+        ` : ''}
+
+        ${hasPhotos ? `
+        <div class="pt-2">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5 font-semibold">
+            <span class="flex items-center gap-1"><i class="fa-regular fa-images text-teal-400"></i> Fotoreportaj (${ev.photos.length} Foto):</span>
+            <button onclick="document.getElementById('garibSeminarShowcase')?.scrollIntoView({behavior:'smooth'})" class="text-teal-300 hover:underline">Geniş bax</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            ${ev.photos.map((p, idx) => `
+              <div onclick="openEventPhotoModal(${idx})" class="h-14 rounded-lg overflow-hidden border border-slate-700 hover:border-teal-400 cursor-pointer transition relative group">
+                <img src="${p.src || p}" alt="${p.title || 'Foto'}" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" loading="lazy" />
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        ` : ''}
       </div>
 
       <div class="space-y-2 pt-4 border-t border-slate-800/80 text-xs text-slate-400">
@@ -2239,9 +2346,14 @@ function initEventsView() {
           <i class="fa-solid fa-chalkboard-user text-cyan-400 w-4"></i>
           <span class="text-slate-300">${ev.speaker}</span>
         </div>
+        ${hasPhotos ? `
+        <button onclick="openEventPhotoModal(0)" class="w-full mt-2 py-2 rounded-xl bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-teal-300 font-bold transition flex items-center justify-center gap-1.5 text-xs border border-slate-700">
+          <i class="fa-regular fa-images"></i> Fotoreportajı Tam Ekranda Aç (4 Foto)
+        </button>
+        ` : ''}
       </div>
     </div>
-  `).join("");
+  `}).join("");
 }
 window.renderEvents = initEventsView;
 

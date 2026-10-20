@@ -1,7 +1,7 @@
 // WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 1.7.2
+// Versiya: 1.7.3
  
-const CACHE_VERSION = 'wcu-bioinformatics-club-v1.7.2';
+const CACHE_VERSION = 'wcu-bioinformatics-club-v1.7.3';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -25,6 +25,10 @@ const PRECACHE_ASSETS = [
   './favicon.svg',
   './apple-touch-icon.png',
   './assets/images/president.jpg',
+  './assets/images/events/garib_murshudov_seminar_group.jpg',
+  './assets/images/events/garib_murshudov_seminar_president.jpg',
+  './assets/images/events/garib_murshudov_seminar_member1.jpg',
+  './assets/images/events/garib_murshudov_seminar_member2.jpg',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
