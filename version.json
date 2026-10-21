@@ -1,6 +1,6 @@
 {
-  "version": "1.8.4",
-  "build": "20261020-1930",
-  "timestamp": 1792510200000,
-  "description": "WCU Bioinformatika Klubu v1.8.4 - Bütün sənədlərdə, veb-saytda və verilənlər bazasında MBBİ adlandırmasının MBİ (Molekulyar Biologiya İnstitutu) / IMB (Institute of Molecular Biology) olaraq standartlaşdırılması"
+  "version": "1.8.5",
+  "build": "20261021-1755",
+  "timestamp": 1792590900000,
+  "description": "WCU Bioinformatika Klubu v1.8.5 - Hərtərəfli universal responsivlik və çarpaz platforma optimizasiyası: iOS, iPadOS, Android, macOS, Windows, Linux, veb və PWA standalone tam uyğunlaşdırılması"
 }

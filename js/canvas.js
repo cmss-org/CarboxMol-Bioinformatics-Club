@@ -34,7 +34,15 @@
     }
   }
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(resize, 100), { passive: true });
+
+  if (window.ResizeObserver && canvas.parentElement) {
+    try {
+      new ResizeObserver(() => resize()).observe(canvas.parentElement);
+    } catch (e) {}
+  }
+
   window.addEventListener("mousemove", (e) => {
     const rect = canvas.getBoundingClientRect();
     mouseX = (e.clientX - rect.left) - width / 2;
