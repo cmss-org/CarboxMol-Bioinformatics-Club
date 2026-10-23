@@ -1,7 +1,7 @@
-// WCU Bioinformatika Klubu - Avtomatlaşdırılmış Çoxqatlı Tələbə Verilənlər Bazası (IndexedDB & Multi-Layer Persistent Database Engine)
+// CarboxMol Bioinformatika Klubu - Avtomatlaşdırılmış Çoxqatlı Tələbə Verilənlər Bazası (IndexedDB & Multi-Layer Persistent Database Engine)
 // Hər bir üzv qeydiyyatdan keçdikdə onun üçün fərdi databaza qeydi yaranır və daimi yaddaşda qorunur.
 
-const DB_NAME = "WCU_Bioinformatics_Database";
+const DB_NAME = "CarboxMol_Bioinformatics_Database";
 const DB_VERSION = 4;
 
 class ClubDatabaseEngine {

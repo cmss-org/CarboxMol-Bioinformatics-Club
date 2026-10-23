@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Bioconductor Hesablama Genomikası Mərkəzi və Layihələr Platforması
+// CarboxMol Bioinformatika Klubu - Bioconductor Hesablama Genomikası Mərkəzi və Layihələr Platforması
 // Releases İdarəetməsi, Promoy Pipeline İcrası və Klub Layihələrinin Dərci
 
 const BIOCONDUCTOR_RELEASES = {
@@ -86,7 +86,7 @@ const BIOCONDUCTOR_PIPELINES = {
     domain: "Transkriptomika & Xərçəng Biotibbi",
     description: "Xam RNT-seq saylarından (raw read counts) ölçü faktorlarının normallaşdırılması, genlərarası dispersiyanın modelləşdirilməsi, Wald testi və Volcano qrafiki.",
     code: `# ==============================================================
-# WCU Bioinformatika Klubu — Bioconductor 3.20 DESeq2 Pipeline
+# CarboxMol Bioinformatika Klubu — Bioconductor 3.20 DESeq2 Pipeline
 # Layihə: Onkoloji Nümunələrdə Differensial Ekspressiya Analizi
 # ==============================================================
 
@@ -161,7 +161,7 @@ print(head(sig_genes[order(sig_genes$padj), ]))`,
     domain: "Hesablama Genomikası & ChIP-seq",
     description: "Xromosom koordinatları (chr, start, end, strand) üzrə interval kəsişmələrinin axtarışı, TSS transkripsiya başlanğıc pəncərələri və peak annotasiyası.",
     code: `# ==============================================================
-# WCU Bioinformatika Klubu — Bioconductor GenomicRanges Pipeline
+# CarboxMol Bioinformatika Klubu — Bioconductor GenomicRanges Pipeline
 # Genom İntervalları, Promotor Sahələri və Kəsişmə Analizi (GRCh38)
 # ==============================================================
 
@@ -209,7 +209,7 @@ print(promoter_regions)`,
     domain: "Sekvens Analizi & Transkripsiya Faktorları",
     description: "DNAStringSet obyektləri ilə manipulyasiya, k-mer tezlikləri, transkripsiya faktoru bağlanma motifi konsensusi və Position Weight Matrix (PWM).",
     code: `# ==============================================================
-# WCU Bioinformatika Klubu — Bioconductor Biostrings Pipeline
+# CarboxMol Bioinformatika Klubu — Bioconductor Biostrings Pipeline
 # DNT Ardıcıllıqları, TATA-Box və Konsensus Motif Modelləşdirməsi
 # ==============================================================
 
@@ -261,7 +261,7 @@ print(rev_seqs[[1]])`,
     domain: "Bioloji Yollar & Gen Ontologiyası (GO)",
     description: "Differensial ekspressiya olunmuş genlərin Gene Ontology (Biological Process) və KEGG metabolik yolları üzrə hiperhəndəsi zənginləşdirmə analizi.",
     code: `# ==============================================================
-# WCU Bioinformatika Klubu — Bioconductor clusterProfiler Pipeline
+# CarboxMol Bioinformatika Klubu — Bioconductor clusterProfiler Pipeline
 # Differensial Genlər üçün Funksional Zənginləşdirmə (GO & KEGG)
 # ==============================================================
 
@@ -303,7 +303,7 @@ const INITIAL_PUBLISHED_PROJECTS = [
     id: "proj-bioconductor-hub",
     title: "Bioconductor Hub (DESeq2, GenomicRanges, Biostrings)",
     category: "Genomika & NGS",
-    authors: "WCU Bioinformatika Klubu Tədris Heyəti",
+    authors: "CarboxMol Bioinformatika Klubu Tədris Heyəti",
     date: "2026/2027 Tədris İli",
     status: "Rəsmi Tədris Platforması",
     stack: ["R (Bioconductor 3.20)", "DESeq2", "GenomicRanges", "Biostrings", "ggplot2"],
@@ -331,7 +331,7 @@ const INITIAL_PUBLISHED_PROJECTS = [
     id: "proj-seqanalyzer",
     title: "SeqAnalyzer: Canlı DNT, RNT və Zülal Ardıcıllıq Analizatoru",
     category: "Ardıcıllıq Analizi",
-    authors: "WCU Bioinformatika Klubu Mühəndislik Qrupu",
+    authors: "CarboxMol Bioinformatika Klubu Mühəndislik Qrupu",
     date: "2026/2027 Tədris İli",
     status: "Canlı Alət • İnteraktiv",
     stack: ["JavaScript", "Bioinformatics Core", "FASTA Parser", "Genetic Translation"],
@@ -960,7 +960,7 @@ const BioconductorEngine = {
                 <span class="text-emerald-400">${tool.status}</span>
               </div>
               <p class="text-slate-400 text-[10px] leading-relaxed">
-                PyMOL, ChimeraX, Coot və GemmiMol ilə yanaşı klubumuzun yerli <strong>${tool.name}</strong> proqramı da WCU Bioinformatika Klubunda dərslərdə və laboratoriyalarda tələbələrə canlı tədris olunacaqdır.
+                PyMOL, ChimeraX, Coot və GemmiMol ilə yanaşı klubumuzun yerli <strong>${tool.name}</strong> proqramı da CarboxMol Bioinformatika Klubunda dərslərdə və laboratoriyalarda tələbələrə canlı tədris olunacaqdır.
               </p>
             </div>
           </div>

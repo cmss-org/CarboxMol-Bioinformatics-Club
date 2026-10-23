@@ -1,11 +1,11 @@
-// WCU Bioinformatika Klubu - BioMeet Studio & Live Lecture Room Engine
+// CarboxMol Bioinformatika Klubu - BioMeet Studio & Live Lecture Room Engine
 // Canlı Görüntülü, Səsli Dərs Zalı, Ekran Paylaşımı, Ədalətli Görüş Sistemi və Qalıcı Dərs Qeydləri (IndexedDB Recorder Archive)
 
 const BIOMEET_ROOMS = [
   {
     id: "general-lecture",
     name: "Ümumi Elmi Mühazirə Zalı",
-    code: "WCU_Bioinformatics_Club_General_Lecture",
+    code: "CarboxMol_Bioinformatics_Club_General_Lecture",
     description: "Klubun həftəlik elmi mühazirələri, açılış dərsləri və ümumi tələbə görüşləri.",
     badge: "Əsas Zal",
     badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/30"
@@ -13,7 +13,7 @@ const BIOMEET_ROOMS = [
   {
     id: "bioc-lab",
     name: "Bioconductor & Kodlaşdırma Laboratoriyası",
-    code: "WCU_Bioinformatics_Club_Bioc_Lab",
+    code: "CarboxMol_Bioinformatics_Club_Bioc_Lab",
     description: "R, Python, Bash, NGS və AlphaFold üzrə praktiki kompüter laboratoriyası və canlı kod paylaşımı.",
     badge: "Praktiki Kod",
     badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
@@ -21,7 +21,7 @@ const BIOMEET_ROOMS = [
   {
     id: "guest-seminars",
     name: "Beynəlxalq Alimlər & Qonaq Seminarı",
-    code: "WCU_Bioinformatics_Club_Guest_Seminars",
+    code: "CarboxMol_Bioinformatics_Club_Guest_Seminars",
     description: "Dünya şöhrətli alimlər (Prof. Qərib Mürşüdov və s.) ilə onlayn elmi müzakirələr və ustad dərsləri.",
     badge: "Xüsusi Zal",
     badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30"
@@ -29,7 +29,7 @@ const BIOMEET_ROOMS = [
   {
     id: "journal-club",
     name: "Journal Club & Elmi Debat Otağı",
-    code: "WCU_Bioinformatics_Club_Journal_Club",
+    code: "CarboxMol_Bioinformatics_Club_Journal_Club",
     description: "Nature, Cell, Science jurnallarındakı ən son bioinformatika məqalələrinin müzakirəsi.",
     badge: "Elmi Debat",
     badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30"
@@ -349,7 +349,7 @@ const BioMeetEngine = {
       status: isLiveNow ? "live" : "scheduled",
       attendeesCount: 1,
       maxAttendees: parseInt(maxAttendees) || 50,
-      agenda: agenda || "WCU Bioinformatika Klubu elmi tədris sessiyası.",
+      agenda: agenda || "CarboxMol Bioinformatika Klubu elmi tədris sessiyası.",
       allowStudentMic: true,
       isRecorded: true,
       meetingType: meetingType || "Ümumi Mühazirə"
@@ -411,7 +411,7 @@ const BioMeetEngine = {
     if (!m) return;
 
     const url = `${window.location.origin}${window.location.pathname}#biomeet?meeting=${m.id}&code=${m.meetingCode}`;
-    const text = `🧬 [WCU Bioinformatika Klubu] Canlı Dərs Dəvəti:\n\nMövzu: ${m.title}\nZal: ${m.room}\nModerator: ${m.hostName}\nVaxt: ${m.date} (${m.startTime})\nLink: ${url}`;
+    const text = `🧬 [CarboxMol Bioinformatika Klubu] Canlı Dərs Dəvəti:\n\nMövzu: ${m.title}\nZal: ${m.room}\nModerator: ${m.hostName}\nVaxt: ${m.date} (${m.startTime})\nLink: ${url}`;
 
     navigator.clipboard.writeText(text).then(() => {
       showToast("Görüşün rəsmi dəvət linki kopyalandı!", "success");
@@ -566,7 +566,7 @@ const BioMeetEngine = {
       videoEl.src = url;
       if (downloadBtn) {
         downloadBtn.href = url;
-        downloadBtn.download = `WCU_Bioinformatics_Club_${rec.roomId}_${rec.id}.webm`;
+        downloadBtn.download = `CarboxMol_Bioinformatics_Club_${rec.roomId}_${rec.id}.webm`;
       }
     } else {
       // Fallback demo sample video/audio
@@ -609,7 +609,7 @@ const BioMeetEngine = {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `WCU_Bioinformatics_Club_${rec.roomId}_${rec.id}.webm`;
+      a.download = `CarboxMol_Bioinformatics_Club_${rec.roomId}_${rec.id}.webm`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -877,7 +877,7 @@ const BioMeetEngine = {
     const now = new Date();
     const dateStr = `${now.getFullYear()}_${String(now.getMonth() + 1).padStart(2, '0')}_${String(now.getDate()).padStart(2, '0')}`;
     const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    const filename = `WCU_Bioinformatics_Club_${this.currentRoom.id}_${dateStr}.${extension}`;
+    const filename = `CarboxMol_Bioinformatics_Club_${this.currentRoom.id}_${dateStr}.${extension}`;
 
     // Format duration
     const hrs = String(Math.floor(this.recordingSeconds / 3600)).padStart(2, "0");
@@ -921,7 +921,7 @@ const BioMeetEngine = {
       date: `${now.getDate()} Oktyabr ${now.getFullYear()}`,
       time: timeStr,
       timestamp: Date.now(),
-      tags: [this.currentRoom.badge, isAudio ? "Səsli Podkast" : "Video Dərs", "WCU BioClub"],
+      tags: [this.currentRoom.badge, isAudio ? "Səsli Podkast" : "Video Dərs", "CarboxMol BioClub"],
       summary: `${this.currentRoom.name} üzrə canlı dərs və mühazirə qeydi.`
     };
 
@@ -1143,7 +1143,7 @@ const BioMeetEngine = {
       }
 
       // 3. Browser tab title indicator
-      const dynamicTitle = `🔴 [CANLI DƏRS] ${liveMeeting.title} — WCU Bioinformatika Klubu`;
+      const dynamicTitle = `🔴 [CANLI DƏRS] ${liveMeeting.title} — CarboxMol Bioinformatika Klubu`;
       if (document.title !== dynamicTitle) {
         document.title = dynamicTitle;
       }

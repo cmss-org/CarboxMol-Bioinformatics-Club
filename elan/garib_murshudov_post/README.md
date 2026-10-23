@@ -7,7 +7,7 @@ Bu qovluqda **20 Oktyabr 2026-cı il** tarixində Qərbi Kaspi Universitetinin T
 ## 🖼️ Hazırlanmış Rəsmi Şəkillər (4 Ədəd — Universitet və Klub Loqolu)
 
 1. **`1_garib_murshudov_qrup_gorushu.jpg`** — Böyük Qrup Xatirə Fotosu (Universitet rəhbərliyi, müəllim heyəti, klub üzvləri və Prof. Qərib Mürşüdov)
-2. **`2_garib_murshudov_ve_klub_sedri.jpg`** — Prof. Qərib Mürşüdov və WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə
+2. **`2_garib_murshudov_ve_klub_sedri.jpg`** — Prof. Qərib Mürşüdov və CarboxMol Bioinformatika Klubunun Sədri Süleyman Hacızadə
 3. **`3_garib_murshudov_klub_uzvu_1.jpg`** — Sual-cavab sessiyasında fəal iştirak edən klub üzvü, Klub Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov
 4. **`4_garib_murshudov_klub_uzvu_2.jpg`** — Sual-cavab sessiyasında fəal iştirak edən klub üzvü, Prof. Qərib Mürşüdov və Klub Sədri Süleyman Hacızadə
 
@@ -27,7 +27,7 @@ Seminarın əsas istiqamətləri:
 • Bayes statistikası və ehtimal nəzəriyyəsinin zülal strukturlarının modelləşdirilməsinə tətbiqi
 • Klub üzvlərimizlə interaktiv sual-cavab sessiyası və elmi müzakirələr
 
-WCU Bioinformatika Klubunun üzvləri seminarda fəal iştirak edərək öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar. Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
+CarboxMol Bioinformatika Klubunun üzvləri seminarda fəal iştirak edərək öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar. Qərbi Kaspi Universiteti və CarboxMol Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
 
 ———————————————
 
@@ -37,12 +37,12 @@ On October 20, we had the honor of hosting Prof. Garib Murshudov — Professor a
 Key highlights of the seminar:
 • Keynote lecture on "Bayesian Statistics: Application to Structural Biology"
 • Probabilistic modeling and refinement methods in X-ray crystallography and Cryo-EM
-• Engaging Q&A session where WCU Bioinformatics Club members discussed research questions directly with Prof. Murshudov
+• Engaging Q&A session where CarboxMol Bioinformatics Club members discussed research questions directly with Prof. Murshudov
 
-On behalf of Western Caspian University and all members of the WCU Bioinformatics Club, we express our sincere gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
+On behalf of Western Caspian University and all members of the CarboxMol Bioinformatics Club, we express our sincere gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
 
-🔗 Tədbir hesabatı / Event report: https://wcu-bioinformatics-club.vercel.app/#events
-👤 Süleyman Hacızadə — WCU Bioinformatika Klubunun Sədri / Club President
+🔗 Tədbir hesabatı / Event report: https://carboxmol-bioinformatics-club.github.io/#events
+👤 Süleyman Hacızadə — CarboxMol Bioinformatika Klubunun Sədri / Club President
 
 #WesternCaspianUniversity #WCU #Bioinformatics #GaribMurshudov #MRCLMB #CambridgeUniversity #StructuralBiology #BayesianStatistics
 ```
@@ -59,21 +59,21 @@ On behalf of Western Caspian University and all members of the WCU Bioinformatic
 20 Oktyabr tarixində Qərbi Kaspi Universitetinin (WCU) Təbiət Korpusunun Akt Zalında Kembric Universitetinin professoru, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdovun "Bayes statistikası: Struktur biologiyaya tətbiqi" mövzusunda elmi seminarı baş tutdu.
 
 • Makromolekulyar struktur biologiyasında və zülal modelləşdirməsində Bayes statistikasının tətbiqi müzakirə olundu.
-• WCU Bioinformatika Klubunun fəal üzvləri sual-cavab sessiyasında öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar.
+• CarboxMol Bioinformatika Klubunun fəal üzvləri sual-cavab sessiyasında öz suallarını ünvanladılar və dəyərli alimimizdən ətraflı elmi cavablar aldılar.
 
-Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
+Qərbi Kaspi Universiteti və CarboxMol Bioinformatika Klubu üzvləri adından Prof. Qərib Mürşüdova dərin təşəkkürümüzü bildiririk! 🙏
 
 ———————————————
 
 🇬🇧 EN:
 On October 20, we had the honor of hosting Prof. Garib Murshudov — Professor at the University of Cambridge and Programme Leader at the MRC Laboratory of Molecular Biology (MRC LMB, Cambridge, UK) — at Western Caspian University for a keynote seminar on "Bayesian Statistics: Application to Structural Biology".
 
-• Members of the WCU Bioinformatics Club actively participated in the Q&A session, discussing research questions directly with Prof. Murshudov.
+• Members of the CarboxMol Bioinformatics Club actively participated in the Q&A session, discussing research questions directly with Prof. Murshudov.
 
-On behalf of Western Caspian University and all members of the WCU Bioinformatics Club, we extend our heartfelt gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
+On behalf of Western Caspian University and all members of the CarboxMol Bioinformatics Club, we extend our heartfelt gratitude to Prof. Garib Murshudov for sharing his invaluable expertise and inspiring our students! 🙏
 
-🔗 Web / Event Report: https://wcu-bioinformatics-club.vercel.app/#events
-👤 Süleyman Hacızadə — WCU Bioinformatika Klubunun Sədri / Club President
+🔗 Web / Event Report: https://carboxmol-bioinformatics-club.github.io/#events
+👤 Süleyman Hacızadə — CarboxMol Bioinformatika Klubunun Sədri / Club President
 
 #WesternCaspianUniversity #WCU #Bioinformatics #GaribMurshudov #MRCLMB #CambridgeUniversity #StructuralBiology #BayesianStatistics
 ```

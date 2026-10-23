@@ -1,7 +1,7 @@
 """
-WCU Bioinformatics Club - Təlim Dərsi #1
+CarboxMol Bioinformatics Club - Təlim Dərsi #1
 Mövzu: Biopython ilə Təməl DNT Analizi və Translyasiya
-Tərtib etdi: WCU Bioinformatika Klubu Texniki Heyəti
+Tərtib etdi: CarboxMol Bioinformatika Klubu Texniki Heyəti
 """
 
 try:

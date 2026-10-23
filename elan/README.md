@@ -8,7 +8,7 @@ Bu qovluqda sosial şəbəkələrdə (LinkedIn, Instagram, WhatsApp, Telegram v�
 ![Qərbi Kaspi Universiteti Bioinformatika Klubu Afişası](./afisa.jpg)
 
 * **Fayl adı:** `afisa.jpg` (1024x1024, yüksək keyfiyyətli, loqolu və qeydiyyat keçidli)
-* **Qeydiyyat linki:** https://wcu-bioinformatics-club.vercel.app/#register
+* **Qeydiyyat linki:** https://carboxmol-bioinformatics-club.github.io/#register
 
 ---
 
@@ -29,7 +29,7 @@ Klubumuzda nələrlə məşğul olacağıq?
 
 Klubun rəsmi platforması vasitəsilə tələbələr onlayn tapşırıqları icra edə və rəylər ala bilərlər. Platforma həm veb-sayt, həm də oflayn işləyən tətbiq (PWA) kimidir.
 
-🔗 Birbaşa qeydiyyat keçidi: https://wcu-bioinformatics-club.vercel.app/#register
+🔗 Birbaşa qeydiyyat keçidi: https://carboxmol-bioinformatics-club.github.io/#register
 👤 Klub sədri: Süleyman Hacızadə
 📩 Əlaqə: suleyman.hacizade.232bioing@wcu.edu.az | +994 70 550 69 07
 
@@ -51,7 +51,7 @@ Həm biologiya, həm də kompüter elmlərinə marağın varsa, komandamıza qo�
 ✅ Real elmi layihələr və keyslər
 
 Qeydiyyatdan keçmək üçün birbaşa link:
-👉 https://wcu-bioinformatics-club.vercel.app/#register
+👉 https://carboxmol-bioinformatics-club.github.io/#register
 
 Əlaqə:
 📞 +994 70 550 69 07

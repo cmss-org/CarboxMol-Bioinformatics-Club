@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Brauzerdaxili Bioinformatika Laboratoriya Aləti
+// CarboxMol Bioinformatika Klubu - Brauzerdaxili Bioinformatika Laboratoriya Aləti
 // SeqAnalyzer: DNT/RNT/Zülal Analizi və Translyasiya Mühərriki
 
 const GENETIC_CODE = {

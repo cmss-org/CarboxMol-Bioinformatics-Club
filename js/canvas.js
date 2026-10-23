@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - İnteraktiv 3D DNT Qrafik Animasiyası (Canvas Helix)
+// CarboxMol Bioinformatika Klubu - İnteraktiv 3D DNT Qrafik Animasiyası (Canvas Helix)
 
 (function () {
   const canvas = document.getElementById("dnaCanvas");

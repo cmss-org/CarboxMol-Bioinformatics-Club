@@ -1,8 +1,9 @@
-name: Deploy WCU Bioinformatics Club Website to GitHub Pages
+name: Deploy CarboxMol Bioinformatics Club Website to GitHub Pages
 
 on:
   push:
     branches:
+      - main
       - master
   workflow_dispatch:
 

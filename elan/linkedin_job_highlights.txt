@@ -30,7 +30,7 @@ Namizədlərə olan tələblər:
 
 Necə müraciət etməli?
 Müraciət üçün aşağıdakı linkdən qeydiyyat formasını doldurmağınız kifayətdir:
-👉 https://wcu-bioinformatics-club.vercel.app/#register
+👉 https://carboxmol-bioinformatics-club.github.io/#register
 
 Əlaqə və suallar:
 👤 Klub Sədri: Süleyman Hacızadə
@@ -69,7 +69,7 @@ What You Will Gain:
 
 How to Apply:
 Submit your application through our official club platform:
-👉 https://wcu-bioinformatics-club.vercel.app/#register
+👉 https://carboxmol-bioinformatics-club.github.io/#register
 
 Contact:
 👤 Club President: Suleyman Hajizadeh

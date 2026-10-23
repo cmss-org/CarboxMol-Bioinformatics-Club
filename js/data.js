@@ -1,9 +1,9 @@
-// WCU Bioinformatika Klubu - İlkin Verilənlər Bazası (Local DB)
+// CarboxMol Bioinformatika Klubu - İlkin Verilənlər Bazası (Local DB)
 
 const INITIAL_DATA = {
   clubInfo: {
-    name: "WCU Bioinformatika Klubu",
-    englishName: "WCU Bioinformatics Club",
+    name: "CarboxMol Bioinformatika Klubu",
+    englishName: "CarboxMol Bioinformatics Club",
     university: "Qərbi Kaspi Universiteti (Western Caspian University)",
     year: "2026/2027",
     president: "Süleyman Mehdi oğlu Hacızadə",
@@ -73,7 +73,7 @@ const INITIAL_DATA = {
         {
           src: "assets/images/events/garib_murshudov_seminar_president.jpg",
           title: "Klub Sədri və Qonaq Alim",
-          caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
+          caption: "CarboxMol Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
         },
         {
           src: "assets/images/events/garib_murshudov_seminar_member1.jpg",
@@ -334,7 +334,7 @@ const INITIAL_DATA = {
           icon: "fa-robot"
         },
         {
-          title: "WCU Bio-Data Hakatonu: Başlanğıc & Datasetlər",
+          title: "CarboxMol Bio-Data Hakatonu: Başlanğıc & Datasetlər",
           tools: "Kaggle, Real Klinik Datasetlər, GitHub",
           details: "Hakaton elanı: Tələbə komandalarına real anonimləşdirilmiş xəstəlik verilənlərinin təqdimi və hipotezlər.",
           icon: "fa-flag-checkered"
@@ -425,7 +425,7 @@ print(f"GC nisbəti: {gc_content:.2f}%")`,
         url: "",
         rawContent: `# 3D Zülal Strukturu və Vizuallaşdırma Protokolu
 ## Məqsəd və Elmi Tələblər:
-RCSB PDB bazasından Spike qlikoprotein (6VXX) strukturunun yüklənməsi, liqand sahələrinin seçilməsi, PyMOL, UCSF ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox / CarboxMol proqramları ilə müqayisəli qiymətləndirilməsi. Bu alətlərin hamısı WCU Bioinformatika Klubunda dərslərdə praktiki olaraq keçiriləcəkdir.
+RCSB PDB bazasından Spike qlikoprotein (6VXX) strukturunun yüklənməsi, liqand sahələrinin seçilməsi, PyMOL, UCSF ChimeraX, Coot, GemmiMol və klubumuzun yerli inkişaf etdirdiyi Carbox / CarboxMol proqramları ilə müqayisəli qiymətləndirilməsi. Bu alətlərin hamısı CarboxMol Bioinformatika Klubunda dərslərdə praktiki olaraq keçiriləcəkdir.
 
 ### 1. PyMOL & CarboxMol Əmrləri:
 \`\`\`bash
@@ -641,7 +641,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
         "Struktur Biologiyası və Dərman Dizaynı",
         "Süni İntellekt və Biotibb ML"
       ],
-      "motivation": "Texniki məlumatlarımı daha üst səviyyəyə qaldırıb biologiya ilə inteqrasiya etmək istəyirəm. WCU Bioinformatika klubunun müasir standartları ilə özümü inkişaf etdirmək arzusundayam.",
+      "motivation": "Texniki məlumatlarımı daha üst səviyyəyə qaldırıb biologiya ilə inteqrasiya etmək istəyirəm. CarboxMol Bioinformatika klubunun müasir standartları ilə özümü inkişaf etdirmək arzusundayam.",
       "yearGoal": "Şəxsi elmi məqaləmi hazırlamaq və beynəlxalq layihələrdə iştirak etmək.",
       "customTasks": [],
       "notes": []
@@ -1806,7 +1806,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "roleInterest": "Təşkilatçı Üzv (Tədbir təşkili, PR, Dizayn və Texniki dəstək)",
       "weeklyTime": "Həftədə 2–4 saat",
       "profileUrl": "https://www.linkedin.com/in/rasimabiyev/",
-      "motivation": "WCU Bioinformatika Klubuna qoşulmaqda əsas məqsədim süni intellekt, maşın öyrənməsi və bioinformatikanın kəsişməsində biliklərimi genişləndirmək, bu sahədə aparılan tədqiqatlarla tanış olmaqdır. Xüsusilə, AI metodlarının bioloji məlumatların təhlilində, DNT ardıcıllıqlarının təsnifatında və mürəkkəb elmi problemlərin həllində tətbiqi məni maraqlandırır. Artıq süni intellekt və kvant maşın öyrənməsi istiqamətlərində öyrənmə və tədqiqat fəaliyyətim olduğuna görə, bioinformatika sahəsində də praktiki təcrübə qazanmaq, digər tələbələrlə bilik mübadiləsi aparmaq və gələcək elmi layihələrdə iştirak etmək istəyirəm. İnanıram ki, klub bu maraqları real layihələrə çevirmək və multidissiplinar tədqiqat bacarıqlarımı inkişaf etdirmək üçün uyğun mühitdir.",
+      "motivation": "CarboxMol Bioinformatika Klubuna qoşulmaqda əsas məqsədim süni intellekt, maşın öyrənməsi və bioinformatikanın kəsişməsində biliklərimi genişləndirmək, bu sahədə aparılan tədqiqatlarla tanış olmaqdır. Xüsusilə, AI metodlarının bioloji məlumatların təhlilində, DNT ardıcıllıqlarının təsnifatında və mürəkkəb elmi problemlərin həllində tətbiqi məni maraqlandırır. Artıq süni intellekt və kvant maşın öyrənməsi istiqamətlərində öyrənmə və tədqiqat fəaliyyətim olduğuna görə, bioinformatika sahəsində də praktiki təcrübə qazanmaq, digər tələbələrlə bilik mübadiləsi aparmaq və gələcək elmi layihələrdə iştirak etmək istəyirəm. İnanıram ki, klub bu maraqları real layihələrə çevirmək və multidissiplinar tədqiqat bacarıqlarımı inkişaf etdirmək üçün uyğun mühitdir.",
       "yearGoal": "Bir il ərzində süni intellekt və bioinformatikanı birləşdirən, bioloji məlumatların təhlilinə yönəlmiş işlək bir layihə hazırlamaq istəyirəm. Konkret ideyam maşın öyrənməsi metodlarından istifadə etməklə DNT ardıcıllıqlarının təsnifatı və potensial risklərin müəyyənləşdirilməsi üçün eksperimental model qurmaqdır. Layihə çərçivəsində açıq bioloji məlumat dəstləri ilə işləməyi, modellərin nəticələrini müqayisə etməyi və onların dəqiqliyini elmi əsaslarla qiymətləndirməyi hədəfləyirəm. İlin sonunda nəticələri GitHub-da sənədləşdirilmiş, təkrarlana bilən kiçik bir tədqiqat layihəsi təqdim etmək və bioinformatika sahəsində gələcək araşdırmalar üçün möhkəm təməl formalaşdırmaq istəyirəm.",
       "dateApplied": "2026-10-13",
       "status": "Gözləyir",
@@ -2042,7 +2042,7 @@ GACAGTGAAGAAGAAATTAGAGAAGCGTTCCGTGTGTTTGATAAGGATGGCAATGGCTAC`,
       "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
       "weeklyTime": "Həftədə 6 saatdan çox",
       "profileUrl": "https://www.linkedin.com/in/reyhan-malikova-337360329?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-      "motivation": "Biotexnologiya sahəsində təhsil aldığım üçün molekulyar biologiya, genetika və bioinformatikaya xüsusi marağım var. Mənim üçün ən maraqlı məqamlardan biri bioloji məlumatların kompüter texnologiyaları vasitəsilə necə təhlil edildiyini öyrənməkdir. WCU Bioinformatika Klubuna qoşulmaq istəyirəm, çünki burada nəzəri biliklərimi praktik bacarıqlarla inkişaf etdirmək, xüsusilə Python, Biopython və genomik məlumatların analizi üzrə təcrübə qazanmaq imkanım olacaq. Eyni zamanda, elmi layihələrdə iştirak etmək, yeni insanlarla tanış olmaq və komanda şəklində işləmək mənim üçün çox dəyərlidir.",
+      "motivation": "Biotexnologiya sahəsində təhsil aldığım üçün molekulyar biologiya, genetika və bioinformatikaya xüsusi marağım var. Mənim üçün ən maraqlı məqamlardan biri bioloji məlumatların kompüter texnologiyaları vasitəsilə necə təhlil edildiyini öyrənməkdir. CarboxMol Bioinformatika Klubuna qoşulmaq istəyirəm, çünki burada nəzəri biliklərimi praktik bacarıqlarla inkişaf etdirmək, xüsusilə Python, Biopython və genomik məlumatların analizi üzrə təcrübə qazanmaq imkanım olacaq. Eyni zamanda, elmi layihələrdə iştirak etmək, yeni insanlarla tanış olmaq və komanda şəklində işləmək mənim üçün çox dəyərlidir.",
       "yearGoal": "Bir il ərzində əsas məqsədim bioinformatika sahəsində praktik biliklərimi inkişaf etdirmək və müstəqil şəkildə bioloji məlumatların analizini həyata keçirə bilməkdir. Xüsusilə Python və Biopython vasitəsilə DNT ardıcıllıqlarının müqayisəsi, genetik variasiyaların araşdırılması və əldə olunan nəticələrin vizuallaşdırılması üzərində işləmək istərdim. Gələcəkdə bu biliklərdən istifadə edərək genetika və molekulyar biologiya ilə bağlı kiçik bir tədqiqat layihəsi hazırlamaq və nəticələrimi elmi təqdimat şəklində paylaşmaq istəyirəm.",
       "dateApplied": "2026-10-12",
       "status": "Gözləyir",
@@ -2728,7 +2728,7 @@ function getClubData() {
             {
               src: "assets/images/events/garib_murshudov_seminar_president.jpg",
               title: "Klub Sədri və Qonaq Alim",
-              caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
+              caption: "CarboxMol Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov"
             },
             {
               src: "assets/images/events/garib_murshudov_seminar_member1.jpg",

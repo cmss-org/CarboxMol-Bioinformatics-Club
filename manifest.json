@@ -1,8 +1,8 @@
 {
-  "id": "wcu-bioinformatics-club-portal",
-  "name": "Bioinformatics Club",
-  "short_name": "Bioinformatics Club",
-  "description": "Qərbi Kaspi Universiteti Bioinformatika Klubu — Rəsmi Portal, Tədris və İdarəetmə Sistemi",
+  "id": "carboxmol-bioinformatics-club-portal",
+  "name": "CarboxMol Bioinformatics Club",
+  "short_name": "CarboxMol BioClub",
+  "description": "CarboxMol Bioinformatika Klubu — Rəsmi Portal, Tədris, Hesablama Biologiyası və Tədqiqat Mərkəzi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

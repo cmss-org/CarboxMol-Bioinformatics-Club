@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Beynəlxalq Alimlər, Əməkdaşlar və Gənc Tədqiqatçılar Şəbəkəsi
+// CarboxMol Bioinformatika Klubu - Beynəlxalq Alimlər, Əməkdaşlar və Gənc Tədqiqatçılar Şəbəkəsi
 // Tanınmış Bioinformatika, Struktur və Hesablama Biologiyası Alimləri ilə Əməkdaşlıq Sistemi
 
 const INITIAL_COLLABORATORS = [
@@ -30,18 +30,18 @@ const INITIAL_COLLABORATORS = [
   {
     id: "suleyman-hajizadeh",
     name: "Süleyman Hacızadə (Suleyman Hajizadeh)",
-    title: "WCU Bioinformatika Klubunun Təsisçisi və Sədri, Hesablama Struktur Biologiyası Gənc Tədqiqatçısı",
+    title: "CarboxMol Bioinformatika Klubunun Təsisçisi və Sədri, Hesablama Struktur Biologiyası Gənc Tədqiqatçısı",
     institution: "Western Caspian University & AR ETN MBİ (IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyası",
     location: "Bakı, Azərbaycan",
     field: "Gənc Tədqiqatçılar",
     specialty: "Hesablama Struktur Biologiyası, PDB/mmCIF koordinat emalı, Carbox (həndəsi analiz) və CarboxMol (3D vizualizasiya), Python/C++ bioinformatikası",
     keySoftware: "Carbox, CarboxMol, SeqAnalyzer, BioMeet WebRTC Engine",
-    keyPublications: "Carbox: Macromolecular Coordinate and Geometry Engine (Daxili Layihə); WCU Bioinformatika Kurrikulumu və Laboratoriya Sillabusu (2026)",
+    keyPublications: "Carbox: Macromolecular Coordinate and Geometry Engine (Daxili Layihə); CarboxMol Bioinformatika Kurrikulumu və Laboratoriya Sillabusu (2026)",
     badge: "Klub Sədri & Gənc Tədqiqatçı",
     badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
     avatar: "assets/images/suleyman_hajizadeh.jpg",
     email: "suleyman.hacizade.232bioing@wcu.edu.az",
-    labUrl: "https://wcu-bioinformatics-club.vercel.app/",
+    labUrl: "https://carboxmol-bioinformatics-club.github.io/",
     scholarUrl: "https://scholar.google.com/",
     githubUrl: "https://github.com/SuleimanHajizadeh",
     orcid: "0009-0000-0000-0000",
@@ -363,7 +363,7 @@ const INITIAL_COLLABORATORS = [
     labUrl: "http://www.imbb.science.az/az/pages/council-of-young-scientists.html",
     scholarUrl: "https://scholar.google.com/",
     clubStatus: "Həmyaşıd Gənc Tədqiqatçı Şəbəkəsi",
-    bio: "MBİ-nin (IMB) gənc doktorant və magistrantlarından ibarət tədqiqat komandası. WCU Bioinformatika Klubu ilə sıx elmi ünsiyyətdə olaraq gənc kadrların tədqiqat layihələrinə cəlb olunmasına və təcrübə mübadiləsinə dəstək verirlər.",
+    bio: "MBİ-nin (IMB) gənc doktorant və magistrantlarından ibarət tədqiqat komandası. CarboxMol Bioinformatika Klubu ilə sıx elmi ünsiyyətdə olaraq gənc kadrların tədqiqat layihələrinə cəlb olunmasına və təcrübə mübadiləsinə dəstək verirlər.",
     cooperationAreas: [
       "Gənc tədqiqatçılar arasında seminar və laboratoriya təcrübə mübadiləsi",
       "Journal Club elmi müzakirələrində birgə məqalə təqdimatları",
@@ -626,7 +626,7 @@ const CollaboratorsEngine = {
     let defaultBody = "";
 
     if (isLocalOrDiaspora) {
-      defaultSubject = `[WCU Bioinformatika Klubu] Elmi Əməkdaşlıq, Qonaq Mühazirə və Mentorluq Təklifi`;
+      defaultSubject = `[CarboxMol Bioinformatika Klubu] Elmi Əməkdaşlıq, Qonaq Mühazirə və Mentorluq Təklifi`;
       defaultBody = `Hörmətli ${collab.name},
 
 Qərbi Kaspi Universiteti (Western Caspian University, Bakı) Bioinformatika Klubu adından Sizi dərin hörmət və ehtiramla salamlayırıq.
@@ -634,7 +634,7 @@ Qərbi Kaspi Universiteti (Western Caspian University, Bakı) Bioinformatika Klu
 Sizin ${collab.specialty} sahəsində apardığınız fundamental tədqiqatları, elmi nəşrləri və gənc mütəxəssislərin yetişdirilməsindəki xidmətlərinizi klubumuzun üzvləri və gənc tədqiqatçıları böyük maraq və fəxrlə izləyirlər.
 
 Universitetimizin bioinformatika, struktur biologiyası, genomika və biotibb ixtisasları üzrə təhsil alan tələbələri və gənc elmi işçiləri üçün Sizinlə:
-1. Klubumuzun WCU BioMeet platformasında və ya əyani laboratoriyamızda qonaq seminar/ustad dərsi (Guest Lecture),
+1. Klubumuzun CarboxMol BioMeet platformasında və ya əyani laboratoriyamızda qonaq seminar/ustad dərsi (Guest Lecture),
 2. Tələbə tədqiqat layihələrinə və beynəlxalq müsabiqələrə elmi rəy/mentorluq,
 3. Birgə elmi məqalə və hesablama biologiyası qrantları çərçivəsində tərəfdaşlıq etmək bizim üçün ən böyük şərəf olardı.
 
@@ -647,16 +647,16 @@ Süleyman Mehdi oğlu Hacızadə
 Qərbi Kaspi Universiteti Bioinformatika Klubunun Sədri
 AR ETN MBİ (IMB - Institute of Molecular Biology) Hesablama Struktur Biologiyası Laboratoriyasında Tədqiqatçı
 E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
-Vebsayt: https://wcu-bioinformatics-club.vercel.app/`;
+Vebsayt: https://carboxmol-bioinformatics-club.github.io/`;
     } else {
-      defaultSubject = `[WCU Bioinformatics Club] Scientific Collaboration & Guest Lecture Proposal: ${collab.name}`;
+      defaultSubject = `[CarboxMol Bioinformatics Club] Scientific Collaboration & Guest Lecture Proposal: ${collab.name}`;
       defaultBody = `Dear ${collab.name},
 
 Greetings from the Western Caspian University (WCU) Bioinformatics Club in Baku, Azerbaijan.
 
 Our student research community and young computational biologists actively follow and study your pioneering contributions in ${collab.specialty}. Your groundbreaking work and software tools (${collab.keySoftware || 'computational biology tools'}) form a core inspiration for our annual curriculum and student research projects.
 
-We would be deeply honored to invite you for an online guest lecture (via our interactive WCU BioMeet platform) or to explore potential academic collaboration with our young researchers in:
+We would be deeply honored to invite you for an online guest lecture (via our interactive CarboxMol BioMeet platform) or to explore potential academic collaboration with our young researchers in:
 - Computational structural biology, molecular modeling, and genomics data science
 - Feedback and mentorship on student research papers and open-source bio-tools
 - Collaborative student exchange and scientific webinars
@@ -667,11 +667,11 @@ Thank you very much for your time, consideration, and leadership in advancing op
 
 Warm regards,
 Suleyman Hajizadeh
-President & Founder, WCU Bioinformatics Club
+President & Founder, CarboxMol Bioinformatics Club
 Researcher, Computational Structural Biology Laboratory, Institute of Molecular Biology (IMB / MBİ)
 Western Caspian University, Baku, Azerbaijan
 Email: suleyman.hacizade.232bioing@wcu.edu.az
-Portal: https://wcu-bioinformatics-club.vercel.app/`;
+Portal: https://carboxmol-bioinformatics-club.github.io/`;
     }
 
     if (subjectEl) subjectEl.value = defaultSubject;

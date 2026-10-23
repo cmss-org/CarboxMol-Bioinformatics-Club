@@ -12,7 +12,7 @@
 * **Saat:** 10:00 – 13:00
 * **Məkan:** Qərbi Kaspi Universiteti, **Təbiət Korpusu, Akt Zalı**
 * **İştirak:** Açıq və sərbəstdir (bütün maraqlanan tələbələr, magistrlər, doktorantlar və elmi tədqiqatçılar dəvətlidir).
-* **Rəsmi Platforma:** https://wcu-bioinformatics-club.vercel.app/
+* **Rəsmi Platforma:** https://carboxmol-bioinformatics-club.github.io/
 
 ---
 
@@ -21,7 +21,7 @@
 ### 1. LinkedIn və Rəsmi Akademik Elan (Peşəkar format)
 
 ```text
-🔬 Qərbi Kaspi Universiteti və WCU Bioinformatika Klubu fəxrlə elan edir:
+🔬 Qərbi Kaspi Universiteti və CarboxMol Bioinformatika Klubu fəxrlə elan edir:
 
 Kembric Universitetinin professoru, dünya şöhrətli alim və Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC Laboratory of Molecular Biology, Cambridge, UK) Proqram Rəhbəri (Programme Leader) Prof. Qərib Mürşüdov Qərbi Kaspi Universitetinin qonağı olacaq!
 
@@ -39,7 +39,7 @@ Seminar çərçivəsində:
 
 Giriş bütün tələbələr, gənc alimlər, biologiya, biotexnologiya və informasiya texnologiyaları sahəsində çalışan tədqiqatçılar üçün sərbəstdir!
 
-🔗 Ətraflı məlumat və klub platforması: https://wcu-bioinformatics-club.vercel.app/
+🔗 Ətraflı məlumat və klub platforması: https://carboxmol-bioinformatics-club.github.io/
 📩 Əlaqə: suleyman.hacizade.232bioing@wcu.edu.az | +994 70 550 69 07
 
 #WCU #Bioinformatika #Cambridge #MRCLMB #StrukturBiologiyası #BayesStatistikası #Elm #Seminar #QərbiKaspi
@@ -52,7 +52,7 @@ Giriş bütün tələbələr, gənc alimlər, biologiya, biotexnologiya və info
 ```text
 🧬 Kembric Universitetinin professoru Qərib Mürşüdov Qərbi Kaspi Universitetində!
 
-WCU Bioinformatika Klubu olaraq hər kəsi dünya şöhrətli azərbaycanlı alim, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge) Proqram Rəhbəri Prof. Qərib Mürşüdovun ustad dərsinə dəvət edirik.
+CarboxMol Bioinformatika Klubu olaraq hər kəsi dünya şöhrətli azərbaycanlı alim, Böyük Britaniyanın MRC Molekulyar Biologiya Laboratoriyasının (MRC LMB, Cambridge) Proqram Rəhbəri Prof. Qərib Mürşüdovun ustad dərsinə dəvət edirik.
 
 📌 Mövzu: "Bayes statistikası: Struktur biologiyaya tətbiqi"
 🗓 Tarix: 20 Oktyabr 2026
@@ -61,7 +61,7 @@ WCU Bioinformatika Klubu olaraq hər kəsi dünya şöhrətli azərbaycanlı ali
 
 Müasir biologiya, riyazi statistika və zülal strukturlarının öyrənilməsinə marağı olan hər kəsi gözləyirik. İştirak sərbəstdir!
 
-🌐 Klub platforması: https://wcu-bioinformatics-club.vercel.app/
+🌐 Klub platforması: https://carboxmol-bioinformatics-club.github.io/
 Əlaqə: +994 70 550 69 07
 ```
 
@@ -80,7 +80,7 @@ Məkan: WCU Təbiət Korpusu, Akt Zalı
 
 Biologiya, bioinformatika, İT və tibb sahəsində oxuyan bütün tələbələrimiz dəvətlidir. Giriş sərbəstdir!
 
-Ətraflı: https://wcu-bioinformatics-club.vercel.app/
+Ətraflı: https://carboxmol-bioinformatics-club.github.io/
 ```
 
 ---
@@ -90,14 +90,14 @@ Biologiya, bioinformatika, İT və tibb sahəsində oxuyan bütün tələbələr
 **Tarix:** 20 Oktyabr 2026 (10:00 – 13:00)  
 **Məkan:** Qərbi Kaspi Universiteti, Təbiət Korpusu, Akt Zalı  
 **Məruzəçi:** Prof. Qərib Mürşüdov (MRC Laboratory of Molecular Biology, Cambridge, UK)  
-**Təşkilatçı:** WCU Bioinformatika Klubu & Qərbi Kaspi Universiteti  
+**Təşkilatçı:** CarboxMol Bioinformatika Klubu & Qərbi Kaspi Universiteti  
 
 ### 💡 Elmi Müzakirə və Klub Üzvlərinin Fəal İştirakı:
-Tədbirdə **WCU Bioinformatika Klubunun üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim Prof. Qərib Mürşüdov tərəfindən ətraflı cavab aldılar**. Seminarda Bayes statistikası, makromolekulyar kristalloqrafiya metodları, krio-elektron mikroskopiyası (cryo-EM) məlumatlarının emalı və zülal komplekslərinin 3D modelləşdirilməsi üzrə qabaqcıl elmi yanaşmalar müzakirə olundu.
+Tədbirdə **CarboxMol Bioinformatika Klubunun üzvlərindən bəzi üzvlər aktiv iştirak etdilər, suallar verdilər və suallarına dünya şöhrətli alim Prof. Qərib Mürşüdov tərəfindən ətraflı cavab aldılar**. Seminarda Bayes statistikası, makromolekulyar kristalloqrafiya metodları, krio-elektron mikroskopiyası (cryo-EM) məlumatlarının emalı və zülal komplekslərinin 3D modelləşdirilməsi üzrə qabaqcıl elmi yanaşmalar müzakirə olundu.
 
 ### 🖼️ Xatirə Fotoları:
 1. **Ümumi Kollektiv Fotosu:** Qərbi Kaspi Universiteti rəhbərliyi, müəllimlər, tələbələr və klub üzvləri Prof. Qərib Mürşüdov ilə (`assets/images/events/garib_murshudov_seminar_group.jpg`).
-2. **Klub Sədri və Qonaq Alim:** WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov (`assets/images/events/garib_murshudov_seminar_president.jpg`).
+2. **Klub Sədri və Qonaq Alim:** CarboxMol Bioinformatika Klubunun Sədri Süleyman Hacızadə və Prof. Qərib Mürşüdov (`assets/images/events/garib_murshudov_seminar_president.jpg`).
 3. **Klub Üzvü ilə Görüş:** Sual-cavab sessiyasında fəal iştirak edən klub üzvü, Sədr Süleyman Hacızadə və Prof. Qərib Mürşüdov (`assets/images/events/garib_murshudov_seminar_member1.jpg`).
 4. **Klub Üzvü ilə Görüş:** Klub üzvü, Prof. Qərib Mürşüdov və Klub Sədri (`assets/images/events/garib_murshudov_seminar_member2.jpg`).
 

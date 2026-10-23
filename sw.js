@@ -1,7 +1,7 @@
-// WCU Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
+// CarboxMol Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
 // Versiya: 1.8.5
  
-const CACHE_VERSION = 'wcu-bioinformatics-club-v1.8.5';
+const CACHE_VERSION = 'carboxmol-bioinformatics-club-v2.0.0';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -140,7 +140,7 @@ self.addEventListener('fetch', (event) => {
           const cachedIndex = await caches.match('./index.html') || await caches.match('/');
           if (cachedIndex) return cachedIndex;
           return new Response(
-            `<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><title>WCU BioClub - Oflayn</title></head><body style="background:#070e17;color:#fff;text-align:center;padding:50px;font-family:sans-serif;"><h1>📡 Oflayn Rejim</h1><p>WCU Bioinformatika Klubu portalı yüklənir...</p></body></html>`,
+            `<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><title>WCU BioClub - Oflayn</title></head><body style="background:#070e17;color:#fff;text-align:center;padding:50px;font-family:sans-serif;"><h1>📡 Oflayn Rejim</h1><p>CarboxMol Bioinformatika Klubu portalı yüklənir...</p></body></html>`,
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })

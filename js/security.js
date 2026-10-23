@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Çoxqatlı Kiber Təhlükəsizlik və DDoS Müdafiə Modulu (ClubSecurity Engine)
+// CarboxMol Bioinformatika Klubu - Çoxqatlı Kiber Təhlükəsizlik və DDoS Müdafiə Modulu (ClubSecurity Engine)
 // Bu modul ön (front) və arxa (back) təhlükəsizlik qaydalarını tətbiq edir:
 // 1. DDoS və Sorğu Seli (Flood / Request Spikes) Müdafiəsi
 // 2. Anti-Brute-Force (Giriş cəhdlərinin məhdudlaşdırılması və qoruyucu kilid)
@@ -202,7 +202,7 @@ class ClubSecurityEngine {
     const payload = `${role}:${username}:${now}:${expiry}`;
     // Sadə, lakin güclü istemci-tərəfli kriptoqrafik imza
     let hash = 0;
-    const salt = "WCU_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
+    const salt = "CARBOXMOL_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
     const strToHash = payload + salt;
     for (let i = 0; i < strToHash.length; i++) {
       hash = ((hash << 5) - hash) + strToHash.charCodeAt(i);
@@ -228,7 +228,7 @@ class ClubSecurityEngine {
         this.clearSession(role);
         return false;
       }
-      const salt = "WCU_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
+      const salt = "CARBOXMOL_BIOINFO_SECURE_SALT_2026_RED_BLUE_TEAM";
       const payload = `${tokenRole}:${tokenUser}:${issuedAtStr}:${expiryStr}`;
       let hash = 0;
       const strToHash = payload + salt;

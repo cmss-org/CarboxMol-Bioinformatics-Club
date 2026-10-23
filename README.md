@@ -1,110 +1,133 @@
-# 🧬 Qərbi Kaspi Universiteti Bioinformatika Klubu
-### *Western Caspian University (WCU) Bioinformatics Club*
+# 🧬 CarboxMol Bioinformatika Klubu
+### *CarboxMol Bioinformatics Club — Computational Biology, Structural Genomics & AI Research Hub*
 
+[![Platform: GitHub Pages](https://img.shields.io/badge/Platform-CarboxMol--Bioinformatics--Club.github.io-06b6d4?style=flat&logo=github)](https://carboxmol-bioinformatics-club.github.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Founding](https://img.shields.io/badge/Status-Founding%20%2F%20Təsis-success.svg)](#)
 [![Field: Computational Biology](https://img.shields.io/badge/Field-Bioinformatics%20%26%20Genomics-darkgreen.svg)](#)
-[![University: WCU](https://img.shields.io/badge/University-Western%20Caspian%20University-maroon.svg)](https://wcu.edu.az)
+[![Status: Active](https://img.shields.io/badge/Status-Active%20%2F%20R%C9%99smi-success.svg)](#)
 
-Xoş gəlmisiniz! Bu repozitoriya **Qərbi Kaspi Universiteti Bioinformatika Klubu**nun təsis sənədlərini, nizamnaməsini (əsasnamə), fəaliyyət planını və praktiki tədris materiallarını özündə birləşdirən rəsmi mərkəzdir.
-
----
-
-## 📌 Missiyamız və Məqsədimiz
-
-Bioinformatika — biologiya, biotexnologiya, genetika və kompüter elmlərinin kəsişməsində yerləşən ən dinamik fənlərarası sahələrdən biridir.
-
-**Klubun əsas məqsədi:**
-- Qərbi Kaspi Universitetində biologiya və informasiya texnologiyaları sahəsində təhsil alan tələbələri bir araya gətirmək;
-- Genomika, zülal strukturları və tibbi data analizi sahəsində praktiki biliklər (Python, R, Linux, Biopython, AlphaFold) aşılamaq;
-- Tələbələri yerli və beynəlxalq hakatonlara, elmi konfranslara və tədqiqat layihələrinə hazırlamaq;
-- Qonaq mühazirələri və beynəlxalq elmi məqalələrin müzakirəsi ("Journal Club") mühiti formalaşdırmaq.
+<div align="center">
+  <img src="assets/images/carboxmol_bioclub_logo.png" alt="CarboxMol Bioinformatics Club Logo" width="180" style="border-radius: 28px; box-shadow: 0 10px 30px rgba(6,182,212,0.3);" />
+  <p><strong>🌐 Rəsmi Veb Platforma:</strong> <a href="https://carboxmol-bioinformatics-club.github.io">CarboxMol-Bioinformatics-Club.github.io</a></p>
+</div>
 
 ---
 
-## 📂 Repozitoriyanın Strukturu və Sənədlər
+## 📌 Missiyamız və Haqqımızda
 
-Bütün rəsmi və təşkilati sənədlər `docs/` və `curriculum/` qovluqlarında toplanmışdır:
+**CarboxMol Bioinformatika Klubu** — biologiya, biotexnologiya, genomika, struktur biologiyası və süni intellektin kəsişməsində yerləşən qabaqcıl akademik və tədqiqat birliyidir.
+
+Klubumuz tələbələrə, gənc tədqiqatçılara və proqramçılara real bioloji və tibbi verilənləri (RCSB PDB, AlphaFold, NCBI, UniProt) analiz etmək, zülalların 3D struktur kristalloqrafiyasını, katalitik karboksil dyadlarını (**Carbox & CarboxMol** mühərrikləri vasitəsilə), DNT/RNT ardıcıllıqlarını və maşın öyrənməsi modellərini tətbiq etmək bacarığı qazandırır.
+
+### Klubun Əsas İstiqamətləri:
+- 🧬 **Struktur Biologiyası və Hesablama Kristalloqrafiyası:** Karboksil dyadları (Aspartate/Glutamate), hidrogen rabitələri, protonlaşma halları, elektron sıxlığı xəritələri (2Fo-Fc, Fo-Fc) və 3D molekulyar modelləşdirmə (**CarboxMol**, PyMOL, ChimeraX, Coot).
+- 🔬 **Genomika və Bioinformatika Alqoritmləri:** Python (Biopython), R (Bioconductor: DESeq2, GenomicRanges, Biostrings, clusterProfiler), Linux mühiti və boru kəmərləri (pipelines).
+- 🤖 **Bio-Süni İntellekt (AI in Biology):** Zülal qatlanması proqnozları (AlphaFold2/3, ESMFold), molekulyar dokinq və tibbi verilənlər bazalarının analizi.
+- 👥 **Journal Club & Qonaq Seminarları:** Dünya şöhrətli alimlər (MRC Laboratory of Molecular Biology, Cambridge University və s.) ilə ustad dərsləri və beynəlxalq elmi müzakirələr.
+
+---
+
+## 🏛️ Repozitoriya Arxitekturası
+
+CarboxMol Bioinformatika Klubu infrastrukturu iki ixtisaslaşmış GitHub repozitoriyası üzərində təşkil olunmuşdur:
+
+1. **🌐 Veb Platforma (Frontend & Live Deploy):**
+   - **Repozitoriya:** [`CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformatics-Club.github.io`](https://github.com/CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformatics-Club.github.io)
+   - **Canlı Sayt URL:** [`https://carboxmol-bioinformatics-club.github.io`](https://carboxmol-bioinformatics-club.github.io)
+   - **Təyinatı:** Saytın veb interfeysi, interaktiv alətlər, PWA oflayn nüvəsi, 3D vizuallaşdırma və sənəd baxış mühərriki.
+
+2. **🗄️ Əsas Repozitoriya (Backend, Database, Algorithms & Docs):**
+   - **Repozitoriya:** [`CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformatics-Club`](https://github.com/CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformatics-Club)
+   - **Təyinatı:** Layihənin arxa plan xidmətləri (`api/`), tədris alqoritmləri (`curriculum/`), rəsmi təsis və idarəetmə sənədləri (`docs/`), tədbir arxivləri (`elan/`) və məlumat bazaları.
+
+---
+
+## 📂 Layihə Qovluq Strukturu
+
+```bash
+CarboxMol-Bioinformatics-Club/
+├── index.html                   # Əsas veb platforma tətbiqi (SPA & PWA)
+├── favicon.svg                  # Rəsmi vektor loqo (CarboxMol Dyad + DNT Heliks)
+├── apple-touch-icon.png         # iOS və mobil tətbiq loqosu (180x180)
+├── manifest.json                # PWA manifest konfiqurasiyası
+├── manifest.webmanifest         # Standart PWA veb manifest
+├── sw.js                        # Service Worker (Oflayn rejim və avto-sinxronizasiya)
+├── version.json                 # Cari versiya və reliz qeydləri
+├── assets/
+│   ├── icons/                   # Bütün ölçülərdə yüksək keyfiyyətli tətbiq ikonları
+│   └── images/                  # Rəsmi afişalar, loqolar və tədbir fotoları
+├── css/
+│   └── style.css                # Qlobal stillər, animasiyalar və responsiv qaydalar
+├── js/
+│   ├── app.js                   # Əsas idarəetmə və naviqasiya mühərriki
+│   ├── data.js                  # Daxili elmi və təşkilati verilənlər bazası
+│   ├── db.js                    # IndexedDB yerli saxlanc mühərriki
+│   ├── security.js              # Kiber təhlükəsizlik və kriptoqrafik audit
+│   ├── bio-tools.js             # Canlı DNT/RNT/Zülal analiz aləti (SeqAnalyzer)
+│   ├── bioconductor.js          # Canlı R & Bioconductor kod icraçısı
+│   ├── biomeet.js               # CarboxMol BioMeet canlı dərs və studiya zalları
+│   ├── collaborators.js         # Beynəlxalq alimlər və tədqiqatçılar şəbəkəsi
+│   ├── members.js               # Tələbə üzvlər portalı və tapşırıqlar
+│   ├── president.js             # Sədr idarəetmə və qeydiyyat qəbul paneli
+│   └── doc-contents.js          # Rəsmi sənədlərin brauzerdaxili oxu mühərriki
+├── docs/                        # Klubun rəsmi təsis sənədləri (PDF, DOCX, MD)
+├── curriculum/                  # Tədris kodları, laboratoriya ssenariləri və alqoritmlər
+├── elan/                        # Tədbir elanları, afişalar və fotoreportajlar
+├── api/                         # Backend sinxronizasiya şlüzü
+└── scripts/                     # Sənəd və məlumat avtomatlaşdırma skriptləri
+```
+
+---
+
+## 📜 Rəsmi Sənədlər Kolleksiyası
+
+Klubun bütün rəsmi təsis və nizamnamə sənədləri qorunur və həm sayt üzərindən oxuna, həm də yüklənə bilər:
 
 | Sənəd | Təsvir | Formatlar |
 | :--- | :--- | :--- |
-| **Tam Sənədlər Paketi (Bütün sənədlər bir yerdə)** | Ərizə, Əsasnamə, Struktur, Plan və Anketin vahid toplusu | [📄 PDF](docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf) \| [📝 Word](docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx) \| [MD](docs/WCU_Bioinformatika_Klubu_Tam_Paket.md) |
-| **01. Rəsmi Müraciət Ərizəsi** | Rektorluq və TGT-yə təqdim ediləcək təsis ərizəsi | [📄 PDF](docs/01_Muraciet_Erizesi.pdf) \| [📝 Word](docs/01_Muraciet_Erizesi.docx) \| [MD](docs/01_Muraciet_Erizesi.md) |
+| **Tam Sənədlər Paketi** | Ərizə, Əsasnamə, Struktur, Plan və Anketin vahid toplusu | [📄 PDF](docs/WCU_Bioinformatika_Klubu_Tam_Paket.pdf) \| [📝 Word](docs/WCU_Bioinformatika_Klubu_Tam_Paket.docx) \| [MD](docs/WCU_Bioinformatika_Klubu_Tam_Paket.md) |
+| **01. Rəsmi Müraciət Ərizəsi** | Rəhbərliyə təqdim edilən təsis ərizəsi | [📄 PDF](docs/01_Muraciet_Erizesi.pdf) \| [📝 Word](docs/01_Muraciet_Erizesi.docx) \| [MD](docs/01_Muraciet_Erizesi.md) |
 | **02. Klubun Əsasnaməsi** | Klubun hüquqi fəaliyyət qaydaları, hüquq və vəzifələr | [📄 PDF](docs/02_Esasname.pdf) \| [📝 Word](docs/02_Esasname.docx) \| [MD](docs/02_Esasname.md) |
 | **03. Təşkilati Struktur** | Klub Sədri və Klub Üzvləri vəzifə öhdəlikləri | [📄 PDF](docs/03_Teshkilati_Struktur.pdf) \| [📝 Word](docs/03_Teshkilati_Struktur.docx) \| [MD](docs/03_Teshkilati_Struktur.md) |
-| **04. İllik Fəaliyyət Planı** | 2 semestrlik təlimlər, vörkşoplar, yarışma təqvimi | [📄 PDF](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf) \| [📝 Word](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx) \| [MD](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md) |
-| **05. Üzvlük Anketi** | Tələbə qeydiyyatı və seçim anketi sualları | [📄 PDF](docs/05_Uzvluk_Formasi.pdf) \| [📝 Word](docs/05_Uzvluk_Formasi.docx) \| [MD](docs/05_Uzvluk_Formasi.md) |
-| **Tədris Materialları** | İlk laboratoriya dərsi və Biopython kod nümunəsi | [🐍 Python Script](curriculum/01_biopython_starter.py) |
+| **04. İllik Fəaliyyət Planı** | 2 semestrlik təlimlər, laboratoriya dərsləri və vörkşoplar | [📄 PDF](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf) \| [📝 Word](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx) \| [MD](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md) |
+| **05. Üzvlük Anketi** | Tələbə qeydiyyatı və seçim anketi | [📄 PDF](docs/05_Uzvluk_Formasi.pdf) \| [📝 Word](docs/05_Uzvluk_Formasi.docx) \| [MD](docs/05_Uzvluk_Formasi.md) |
 
 ---
 
-## 🏛️ Təşkilati Struktur Qrafiki
+## 💻 Kompüterdə Lokal İcra
 
-| Səviyyə / Vəzifə | Təmsilçi / Tərkib | Əsas Funksiya və Rolu |
-| :--- | :--- | :--- |
-| **Klub Sədri (President)** | **Süleyman Mehdi oğlu Hacızadə** *(WCU Biologiya & IMB Bioinformatika Mütəxəssisi)* | Ümumi rəhbərlik, elmi-tədris proqramının tərtibi, rəsmi təmsilçilik və layihə mentorluğu |
-| **Klub Üzvləri (Members)** | **Universitet və Elmi-Tədqiqat İnstitutu Tələbələri & Tədqiqatçıları** | Praktiki tədqiqatlar, laboratoriya vörkşopları, seminar iştirakı və komanda layihələri |
-
----
-
-## 🗓️ 2026/2027 İllik Tədris Proqramından İxtisarlar
-
-- **Payız Semestri:** Bioloji Verilənlər Bazaları (NCBI, UniProt, PDB), Biopython ilə DNT Analizi, 3D Struktur Modelləşdirməsi və Vizuallaşdırma (AlphaFold, PyMOL, ChimeraX, Coot, GemmiMol, Carbox & CarboxMol - hamısı tədris ediləcək).
-- **Yaz Semestri:** R və Bioconductor ilə Gen İfadə Analizi (RNA-seq), Molekulyar Dokinq (AutoDock Vina, Carbox, CarboxMol), Bioinformatikada Maşın Öyrənməsi (AI/ML), Daxili "WCU Bio-Data Challenge" Hakatoni.
-
----
-
-## 🤝 Necə Qoşulmaq Olar?
-
-1. Qərbi Kaspi Universiteti ilə yanaşı, Azərbaycanın və xarici ölkələrin bütün **Universitetlərinin** (BDU, ATU, ADNSU, ADA, BMU və s.) və **Elmi-Tədqiqat İnstitutlarının** (MBİ / IMB - Institute of Molecular Biology, GEİ, Biofizika və s.) tələbələri, magistrantları, doktorantları və gənc elmi tədqiqatçıları tamhüquqlu üzv ola bilər.
-2. [docs/05_Uzvluk_Formasi.md](docs/05_Uzvluk_Formasi.md) faylındakı anket linki və ya veb-sayt üzərindən canlı qeydiyyatdan keçin.
-3. Həm proqramlaşdırma bilməyən biologiya tələbələri, həm də biologiya bilməyən İT tələbələri üçün xüsusi mentorluq təşkil olunur!
-
----
-
-## 🌐 Rəsmi Veb-Sayt (Web Platform)
-
-Klubun rəsmi veb-saytı `index.html` faylı üzərindən işləyir və GitHub Pages üzərindən dərhal yayımlana bilir.
-
-### Saytın Əsas İmkanları:
-- 📱 **Progressive Web App (PWA) & Oflayn Rejim:** Tətbiq mobil telefonlara (Android / iOS) və kompüterlərə (Chrome / Edge / Safari / macOS) native tətbiq kimi quraşdırıla bilir və **tamamilə internetsiz (oflayn)** işləyir.
-- 📡 **Service Worker & Keşləmə Texnologiyası:** Saytın bütün nüvə faylları, canlı bioinformatika alətləri, sənədlər və PDF-lər keşlənir, internet kəsildikdə belə tətbiq 0 ms gecikmə ilə açılır.
-- 🔄 **Oflayn Qeydiyyat və Avto-Sinxronizasiya:** İstifadəçi oflayn olarkən edilən müraciətlər yerli yaddaşda saxlanılır və internet bərpa olunan kimi avtomatik Sədrə yönləndirilir.
-- 🧬 **3D DNT Qrafik Heliks Animasiyası:** HTML5 Canvas üzərində interaktiv molekulyar animasiya.
-- 📜 **Əsasnamə və Sənədlər Portalı:** Rəsmi ərizə, nizamnamə və planların brauzerdaxili oxunması və birbaşa PDF/Word yüklənməsi.
-- 🧪 **Canlı Bioinformatika Aləti (SeqAnalyzer):** Brauzerdə DNT təmizlənməsi, GC faizi, transkripsiya, komplementar zəncir və zülal translyasiyası.
-- 👥 **Klub Üzvləri Zalı (Member Hub):** Tədris resursları, laboratoriya skriptləri, tərəqqi izləyicisi və Journal Club müzakirə forumu.
-- 🛡️ **Klub Rəhbəri Paneli (President Dashboard):** Üzvlük müraciətlərinin idarəsi (təsdiq/rədd), CSV ixracı (Excel), universitetə rəsmi məktub generatoru (otaq tələbi, spiker dəvəti).
-- 📝 **Canlı Qeydiyyat Forması:** Tələbələrin onlayn üzvlük anketi və avtomatik qeydiyyat.
-
-### Saytı Kompüterdə Açmaq:
-Birbaşa `index.html` faylını iki dəfə klikləyərək brauzerinizdə aça və ya lokal server vasitəsilə baxa bilərsiniz:
+Saytı kompüterinizdə dərhal açmaq üçün:
 ```bash
+# Repozitoriyanı klonlayın
+git clone https://github.com/CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformatics-Club.github.io.git
+cd CarboxMol-Bioinformatics-Club.github.io
+
+# Sadə lokal HTTP server başladın
 python3 -m http.server 8000
-# Brauzerdə açın: http://localhost:8000
+
+# Brauzerinizdə daxil olun:
+# http://localhost:8000
 ```
 
-### 🚀 Vercel-də Canlı Yayımlamaq (Deploy):
-Layihə Vercel üçün xüsusi `vercel.json` və `package.json` ilə tam sazlanmışdır:
-1. Repozitoriyanı GitHub-a göndərin:
-   ```bash
-   git add .
-   git commit -m "feat: Add Vercel deployment config and web platform"
-   git push origin master
-   ```
-2. [vercel.com](https://vercel.com) saytına daxil olun və **"Add New Project"** düyməsinə klikləyin.
-3. GitHub hesabınızı seçib **`WCU-Bioinformatics-Club`** repozitoriyasını seçin və **"Deploy"** vurun.
-4. Saytınız 10-15 saniyə ərzində qlobal CDN üzərində pulsuz SSL sertifikatı ilə canlı yayımlanacaq!
+---
+
+## 🚀 GitHub Pages Üzərində Canlı Yayım
+
+Platforma avtomatlaşdırılmış GitHub Actions iş axını (`.github/workflows/deploy.yml`) vasitəsilə `main` və ya `master` budağına push edildikdə avtomatik olaraq **GitHub Pages** üzərində canlı yayımlanır:
+```bash
+git add .
+git commit -m "feat: release CarboxMol Bioinformatics Club portal v2.0.0"
+git push origin main
+```
+Sayt birbaşa [https://carboxmol-bioinformatics-club.github.io](https://carboxmol-bioinformatics-club.github.io) ünvanında canlı açılır.
 
 ---
 
 ## 📬 Əlaqə və Klub Rəhbərliyi
+
 * **Təsisçi və Klub Sədri:** Süleyman Mehdi oğlu Hacızadə
 * **Elmi Status:** Bioinformatika Mütəxəssisi (Azərbaycan Elm və Təhsil Nazirliyi Molekulyar Biologiya İnstitutu - MBİ / IMB - Institute of Molecular Biology, Hesablama Struktur Biologiyası Laboratoriyası)
-* **Təhsil:** Qərbi Kaspi Universiteti (Biologiya, ingilis dili, V kurs tələbəsi) | Holberton School Azerbaijan (Computer Science)
-* **Əlaqə Telefonları:** 
-  * [+994 70 550 69 07](tel:+994705506907)
-  * [+994 99 350 69 07](tel:+994993506907)
-* **Korporativ E-poçt:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)
-* **Rəsmi GitHub Repozitoriyası:** [https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club](https://github.com/SuleimanHajizadeh/WCU-Bioinformatics-Club)
-* **Universitet:** Qərbi Kaspi Universiteti (Western Caspian University), Bakı, Azərbaycan
+* **Klub Portalı:** [CarboxMol-Bioinformatics-Club.github.io](https://carboxmol-bioinformatics-club.github.io)
+* **Rəsmi Təşkilat:** [github.com/CarboxMol-Bioinformatics-Club](https://github.com/CarboxMol-Bioinformatics-Club)
+* **Telefon / WhatsApp:** [+994 70 550 69 07](tel:+994705506907) | [+994 99 350 69 07](tel:+994993506907)
+* **E-poçt:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)

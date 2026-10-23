@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Klub Rəhbəri (Sədr) İdarəetmə Paneli Modulu
+// CarboxMol Bioinformatika Klubu - Klub Rəhbəri (Sədr) İdarəetmə Paneli Modulu
 
 function escapeHtml(str) {
   if (!str) return "";
@@ -467,7 +467,7 @@ const PresidentPortal = {
         body: JSON.stringify(syncStatusPayload)
       }).catch(() => {});
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(syncStatusPayload)
@@ -525,7 +525,7 @@ const PresidentPortal = {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
-    link.setAttribute("download", `WCU_Bioinformatika_Uzvlük_Muracietleri_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute("download", `CarboxMol_Bioinformatika_Uzvlük_Muracietleri_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -542,7 +542,7 @@ const PresidentPortal = {
       body = `
 Qərbi Kaspi Universitetinin Tədris və Tələbə İşləri Departamentinə
 
-Bildiririk ki, universitetimiz nəzdində fəaliyyət göstərən "WCU Bioinformatika Klubu" tərəfindən 
+Bildiririk ki, universitetimiz nəzdində fəaliyyət göstərən "CarboxMol Bioinformatika Klubu" tərəfindən 
 növbəti həftə tələbələr üçün "Biopython və Bioloji Verilənlər Bazaları" mövzusunda praktiki 
 laboratoriya seminarı nəzərdə tutulmuşdur.
 
@@ -551,7 +551,7 @@ Seminarın yüksək səviyyədə təşkili məqsədilə internet bağlantısı v
 klubun istifadəsinə ayrılmasını Sizdən xahiş edirik.
 
 Tarix: ${today}
-WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
+CarboxMol Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
 E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
       `;
@@ -560,7 +560,7 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
       body = `
 Hörmətli Həmkar / Professor,
 
-Sizi Qərbi Kaspi Universitetinin "WCU Bioinformatika Klubu" tələbələri adından universitetimizdə 
+Sizi Qərbi Kaspi Universitetinin "CarboxMol Bioinformatika Klubu" tələbələri adından universitetimizdə 
 keçiriləcək "Hesablama Genomikası və Müasir Biotexnologiya" seminarında fəxri qonaq və 
 məruzəçi kimi çıxış etməyə dəvət edirik.
 
@@ -570,7 +570,7 @@ razılaşdırılacaqdır.
 
 Tarix: ${today}
 Dərin hörmətlə,
-WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
+CarboxMol Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 Qərbi Kaspi Universiteti
 Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
 E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
@@ -580,7 +580,7 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az
       body = `
 Qərbi Kaspi Universitetinin Rektorluğuna / TGT İdarə Heyətinə
 
-"WCU Bioinformatika Klubu"nun cari semestr üzrə fəaliyyət hesabatını təqdim edirik:
+"CarboxMol Bioinformatika Klubu"nun cari semestr üzrə fəaliyyət hesabatını təqdim edirik:
 - Təşkil olunmuş praktiki seminar və laboratoriya dərsləri: 5 ədəd;
 - Journal Club çərçivəsində təhlil edilmiş beynəlxalq elmi məqalələr: 2 ədəd;
 - Qeydiyyatdan keçmiş və fəal iştirak edən klub üzvlərinin sayı: 45 nəfər;
@@ -590,7 +590,7 @@ Klubun fəaliyyəti universitetin elmi reytinqinin və fənlərarası tələbə 
 xidmət edir.
 
 Tarix: ${today}
-WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
+CarboxMol Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
 Əlaqə: +994 70 550 69 07 | +994 99 350 69 07
       `;
     }
@@ -599,7 +599,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
     printWindow.document.write(`
       <html>
         <head>
-          <title>${title} - WCU Bioinformatika Klubu</title>
+          <title>${title} - CarboxMol Bioinformatika Klubu</title>
           <style>
             body { font-family: 'Times New Roman', serif; padding: 40px; line-height: 1.6; color: #111; }
             .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 30px; }
@@ -1900,7 +1900,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
       specialties: ["Bioinformatika", "Genom Analizi"],
       officeLocation: "Əhməd Rəcəbli korpusu",
       consultationHours: "Razılaşma ilə",
-      bio: bio || "WCU Bioinformatika Klubu akademik mentoru.",
+      bio: bio || "CarboxMol Bioinformatika Klubu akademik mentoru.",
       status: "Aktiv",
       registeredAt: new Date().toISOString().split("T")[0],
       approvedAt: new Date().toISOString(),
@@ -2186,7 +2186,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         })
       }).catch(e => console.warn("Delete application sync warning:", e));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2253,7 +2253,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         })
       }).catch(e => console.warn("Delete member sync warning:", e));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2624,7 +2624,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
           return mockKeywords.some(k => name.includes(k) || user.includes(k) || email.includes(k) || id.includes(k));
         };
 
-        const ntfyRes = await fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/json?poll=1");
+        const ntfyRes = await fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/json?poll=1");
         if (ntfyRes.ok) {
           const text = await ntfyRes.text();
           const lines = text.trim().split("\n").filter(Boolean);
@@ -3358,7 +3358,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         })
       }).catch(e => console.warn("[BulkImport] Cloud sync push error:", e));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -3486,7 +3486,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
   exportFullClubBackup() {
     const data = getClubData();
     const backupObj = {
-      app: "WCU Bioinformatics Club",
+      app: "CarboxMol Bioinformatics Club",
       version: "1.6.9",
       exportedAt: new Date().toISOString(),
       membersCount: (data.members || []).length,
@@ -3579,7 +3579,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
             tasks: data.tasks || []
           })
         });
-        await fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+        await fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -3794,7 +3794,7 @@ WCU Bioinformatika Klubu Sədri: Süleyman Mehdi oğlu Hacızadə
         body: JSON.stringify(studentPayload)
       }).catch((err) => console.warn("Cloud sync error:", err));
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(studentPayload)

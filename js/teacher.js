@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Müəllim və Mentor Paneli Modulu (Teacher / Mentor Portal)
+// CarboxMol Bioinformatika Klubu - Müəllim və Mentor Paneli Modulu (Teacher / Mentor Portal)
 // Bu modul akademik müəllimlər və laboratoriya mentorları üçün nəzərdə tutulub:
 // 1. Tələbə həllərinin (submissions) yoxlanılması, qiymətləndirilməsi (0-100) və akademik rəy yazılması
 // 2. Müəllim elanları, elmi tövsiyələr, sillabus resursları və məsləhət saatlarının dərci

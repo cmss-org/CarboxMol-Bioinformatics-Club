@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Əsas İdarəetmə və Naviqasiya Mühərriki
+// CarboxMol Bioinformatika Klubu - Əsas İdarəetmə və Naviqasiya Mühərriki
 
 // ==========================================
 // 1. SƏDR (PRESIDENT) AUTENTİFİKASİYASI
@@ -675,7 +675,7 @@ function handleTeacherRegistration(e) {
     orcid: orcid,
     officeLocation: officeLocation || "Qeyd edilməyib",
     consultationHours: consultationHours || "Razılaşma ilə",
-    bio: sanitizedBio || "WCU Bioinformatika Klubu akademik mentoru.",
+    bio: sanitizedBio || "CarboxMol Bioinformatika Klubu akademik mentoru.",
     status: "Gözləyir", // TƏHLÜKƏSİZLİK: Yalnız Sədr təsdiq etdikdən sonra 'Aktiv' olur
     registeredAt: todayStr
   };
@@ -865,7 +865,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function initRealtimeCloudSSE() {
     if (typeof EventSource === "undefined") return;
     try {
-      const sse = new EventSource("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/sse");
+      const sse = new EventSource("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/sse");
       sse.onmessage = (event) => {
         try {
           const item = JSON.parse(event.data);
@@ -2376,12 +2376,12 @@ const EVENT_PHOTOS = [
   {
     src: "assets/images/events/garib_murshudov_seminar_group.jpg",
     title: "Böyük Kollektiv: Qərbi Kaspi Universiteti və Bioinformatika Klubu",
-    caption: "Seminar iştirakçıları, professor-müəllim heyəti, tələbələr və WCU Bioinformatika Klubunun üzvləri Prof. Qərib Mürşüdov ilə xatirə fotosu."
+    caption: "Seminar iştirakçıları, professor-müəllim heyəti, tələbələr və CarboxMol Bioinformatika Klubunun üzvləri Prof. Qərib Mürşüdov ilə xatirə fotosu."
   },
   {
     src: "assets/images/events/garib_murshudov_seminar_president.jpg",
     title: "Klub Sədri və Qonaq Alim",
-    caption: "WCU Bioinformatika Klubunun Sədri Süleyman Hacızadə və Kembric Universitetinin professoru, MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov."
+    caption: "CarboxMol Bioinformatika Klubunun Sədri Süleyman Hacızadə və Kembric Universitetinin professoru, MRC LMB Proqram Rəhbəri Prof. Qərib Mürşüdov."
   },
   {
     src: "assets/images/events/garib_murshudov_seminar_member1.jpg",
@@ -2873,7 +2873,7 @@ function initApplicationForm() {
         timestamp: Date.now()
       };
 
-      fetch("https://ntfy.sh/wcu_bioinfo_cloud_sync_v2_secure/publish", {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(ntfyPayload)
@@ -2902,7 +2902,7 @@ function initApplicationForm() {
       "Həftəlik Ayıra Biləcəyi Vaxt": weeklyTime,
       "Motivasiya Məktubu": motivation,
       "1 İllik Şəxsi Hədəf": yearGoal || "Qeyd edilməyib",
-      "_subject": `🧬 Yeni WCU Bioinformatika Klubu Üzvlüyü: ${fullName} (@${rawUsername})`,
+      "_subject": `🧬 Yeni CarboxMol Bioinformatika Klubu Üzvlüyü: ${fullName} (@${rawUsername})`,
       "_template": "table",
       "_captcha": "false",
       "_replyto": email,
@@ -2953,7 +2953,7 @@ function initApplicationForm() {
     const waBtn = document.getElementById("successWhatsAppBtn");
     if (waBtn) {
       const trackSummary = tracks.length ? tracks.join(", ") : "Bioinformatika";
-      const waMsg = `Salam Süleyman bəy! Mən ${fullName}. WCU Bioinformatika Klubuna qeydiyyatdan keçdim.\n\nİstifadəçi adım: @${rawUsername}\nŞifrəm: ${rawPassword}\nİxtisas: ${major} (${course})\nMaraq sahələrim: ${trackSummary}\nTel: ${phone}`;
+      const waMsg = `Salam Süleyman bəy! Mən ${fullName}. CarboxMol Bioinformatika Klubuna qeydiyyatdan keçdim.\n\nİstifadəçi adım: @${rawUsername}\nŞifrəm: ${rawPassword}\nİxtisas: ${major} (${course})\nMaraq sahələrim: ${trackSummary}\nTel: ${phone}`;
       waBtn.href = `https://wa.me/994705506907?text=${encodeURIComponent(waMsg)}`;
     }
 

@@ -1,4 +1,4 @@
-// WCU Bioinformatika Klubu - Progressive Web App (PWA) və Canlı Avto-Sinxronizasiya Mühərriki
+// CarboxMol Bioinformatika Klubu - Progressive Web App (PWA) və Canlı Avto-Sinxronizasiya Mühərriki
 
 let deferredInstallPrompt = null;
 let swRegistration = null;
