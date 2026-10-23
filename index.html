@@ -49,6 +49,14 @@
   
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Instant Redirection to New Official Domain -->
+  <meta http-equiv="refresh" content="0; url=https://carboxmol-bioinformatics-club.github.io/" />
+  <script>
+    if (window.location.hostname !== 'carboxmol-bioinformatics-club.github.io') {
+      var target = 'https://carboxmol-bioinformatics-club.github.io' + window.location.pathname + window.location.search + window.location.hash;
+      window.location.replace(target);
+    }
+  </script>
 </head>
 <body class="bg-[#070e17] text-slate-100 min-h-screen flex flex-col selection:bg-teal-500 selection:text-black">
 
