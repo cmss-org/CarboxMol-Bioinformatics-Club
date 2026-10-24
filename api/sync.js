@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
-const NTFY_TOPIC_URL = "https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v2_secure";
+const NTFY_TOPIC_URL = "https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure";
 
 function fetchNtfyMessages() {
   return new Promise((resolve) => {
@@ -1633,22 +1633,9 @@ let inMemorySyncCache = null;
 
 function isMockOrTestRecord(item) {
   if (!item) return true;
-  const name = (item.fullName || "").toLowerCase();
-  const email = (item.email || "").toLowerCase();
-  const username = (item.username || "").toLowerCase();
   const id = (item.id || "").toLowerCase();
-  if (name.includes("test") || email.includes("test") || username.includes("test") || id.includes("test")) return true;
-  const mockKeywords = [
-    "leyla məmmədova", "leylamammadova",
-    "rəşad əliyev", "rashadaliyev",
-    "aytən quliyeva", "aytenquliyeva",
-    "kamran nəsirov", "kamrannasirov",
-    "rəhim əliyev", "rahimaliyev",
-    "fərid həsənli", "faridhasanli",
-    "zeynəb qasımova", "zeynabqasimova",
-    "səkinə ismayılova", "sakinaway"
-  ];
-  return mockKeywords.some(k => name.includes(k) || username.includes(k) || email.includes(k) || id.includes(k));
+  if (id === "dummy" || id === "prototype-dummy" || id === "app-dummy-proto-00" || id === "mem-dummy-proto-00") return true;
+  return false;
 }
 
 function loadSyncStore() {
@@ -2608,4 +2595,5 @@ module.exports = async function handler(req, res) {
   }
 
   return res.status(405).json({ success: false, error: "Method not allowed" });
+};
 };
