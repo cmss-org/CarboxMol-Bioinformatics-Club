@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yönləndirilir... | CarboxMol Bioinformatika Klubu</title>
+  <script>
+    (function() {
+      var h = window.location.hostname;
+      if (h && h !== 'carboxmol-bioinformatics-club.github.io') {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(keys) {
+            for (var j = 0; j < keys.length; j++) { caches.delete(keys[j]); }
+          });
+        }
+        window.location.replace('https://carboxmol-bioinformatics-club.github.io' + window.location.pathname + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>
