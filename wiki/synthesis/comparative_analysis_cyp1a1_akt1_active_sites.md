@@ -15,7 +15,7 @@ sources: ["raw/club_curriculum_and_annual_plan.md"]
 
 ## 🔬 Müqayisə Cədvəli
 
-| Parametr | Sitoxrom P450 1A1 ([[pdb_4i8v_cyp1a1\|4I8V]]) | AKT1 Kinazı ([[pdb_4gv1_akt1\|4GV1]]) |
+| Parametr | Sitoxrom P450 1A1 ([[pdb_4i8v_cyp1a1]]) | AKT1 Kinazı ([[pdb_4gv1_akt1]]) |
 | :--- | :--- | :--- |
 | **Bioloji Sinif** | Monooksigenaza (Oksidoreduktaza) | Fosfotransferaza (Serin/Treonin Kinaz) |
 | **Katalitik Nüvə** | Protoporfirin IX HEM qrupu + $Fe^{3+}$ | ATP-bağlayan cib + Maqnezium ($Mg^{2+}$) koordinasiyası |

@@ -14,7 +14,7 @@
 
 ## [2026-10-27] ingest | Prof. Qərib Mürşüdovun Qərbi Kaspi Universiteti Seminarı
 - **Mənbə:** `raw/garib_murshudov_seminar_oct2026.md`
-- **Xülasə:** `wiki/summaries/garib_murshudov_seminar_oct2026.md`
+- **Xülasə:** `wiki/summaries/summary_garib_murshudov_seminar_oct2026.md`
 - **Toxunulan Varlıqlar:** `wiki/entities/garib_murshudov.md`, `wiki/entities/mrc_lmb_cambridge.md`, `wiki/entities/western_caspian_university.md`.
 - **Toxunulan Konseptlər:** `wiki/concepts/bayesian_statistics_in_structural_biology.md`, `wiki/concepts/macromolecular_crystallography.md`.
 
@@ -46,9 +46,17 @@
   - `wiki/architecture/system_architecture.md` (Platformanın tam sistem diaqramı, SPA və WebGL mühəndisliyi)
   - `wiki/curriculum/annual_syllabus_breakdown.md` (4 semestr, 12 modul üzrə 1 illik dərin tədris sillabusu)
 
-## [2026-10-27] synthesis | CYP1A1 və AKT1 Aktiv Mərkəzlərinin Müqayisəli Biokimyəvi Təhlili
-- **Nəticə:** `wiki/synthesis/comparative_analysis_cyp1a1_akt1_active_sites.md`
-- **Mövzu:** Monooksigenaza HEM dəmir aktiv mərkəzi ilə allosterik kinaz cibi arasındakı dərman dizaynı fərqləri.
+## [2026-10-28] expand | Təşkilat Profili, Süni İntellekt Modelləri və Mühəndislik
+- **Yaradılan Əsas Sənədlər:**
+  - `wiki/entities/carboxmol_bioinformatics_club.md` (Klubun tam təşkilati konstitusiyası və idarəetmə strukturu)
+  - `wiki/concepts/allosteric_kinase_inhibition.md` (AKT1 kinom selektivliyi və PH domeni allosterik blokadası)
+  - `wiki/concepts/cytochrome_p450_catalytic_cycle.md` (CYP1A1 Compound I və 8 mərhələli monooksigenaza tsikli)
+  - `wiki/concepts/alphafold_and_ai_protein_folding.md` (Transformer, Evoformer, IPA, pLDDT və PAE)
+  - `wiki/concepts/molecular_docking_virtual_screening.md` (AutoDock Vina, $\Delta G_{\text{bind}}$ və Lipinski 5 qaydası)
+  - `wiki/curriculum/journal_club_framework.md` (20 dəqiqəlik elmi məqalə təhlil və tənqid çərçivəsi)
+  - `wiki/architecture/database_and_state_management.md` (Local-first state, IndexedDB, localStorage, BroadcastChannel)
+  - `wiki/architecture/molstar_webgl_rendering_pipeline.md` (Mol* WebGL şeyderləri, dərinlik dumanı, orientasiya tripodu)
+  - `wiki/synthesis/integrating_computational_biology_into_undergraduate_curriculum.md` (Bakalavr təhsilinə 4 mərhələli inteqrasiya modeli)
 
-## [2026-10-27] lint | Bütövlük və Çarpaz Keçid Sağlamlıq Yoxlanışı (Health-Check)
-- **Status:** Orphan səhifə: 0. Dead wikilink: 0. Bütün səhifələr `wiki/index.md` daxilində tam indeksləndi.
+## [2026-10-28] lint | Tam Qraf Bütövlüyü və 100% Keçid Doğrulaması
+- **Nəticə:** Bütün 40 Markdown sənədi yoxlanıldı. 0 xətalı/ölü link (0 dead links), 0 yetim səhifə (0 orphan pages). 100% bütövlük təmin edildi.

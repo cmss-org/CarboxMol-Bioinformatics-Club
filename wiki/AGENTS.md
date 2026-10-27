@@ -43,13 +43,13 @@
    * Dərin, elmi cəhətdən əsaslandırılmış və çarpaz istinadlı cavab hazırlayır.
 2. Əgər sual və cavab yeni bir elmi müqayisə, sintez və ya təlimat yaradırsa:
    * **Bu cavab çata atılıb itirilmir!**
-   * `wiki/synthesis/` daxilində daimi səhifə kimi qeyd edilir (məsələn: `[[bayesian_refinement_in_carboxmol]]`).
+   * `wiki/synthesis/` daxilində daimi səhifə kimi qeyd edilir (məsələn: `[[crystallographic_bayesian_refinement_in_carboxmol]]`).
    * İndeksə və jurnala daxil edilir.
 
 ### C. Lint (Sağlamlıq və Bütövlük Yoxlanışı)
 Agent vaxtaşırı viki üzərində analiz aparır:
 * **Orphan səhifələr:** Heç bir başqa səhifədən link verilməyən qeydlər.
-* **Dead links:** Mövcud olmayan səhifələrə verilmiş `[[link]]`-lər.
+* **Dead links:** Mövcud olmayan səhifələrə verilmiş keçidlər.
 * **Elmi Ziddiyyətlər:** Fərqli mənbələrdən gələn ziddiyyətli iddialar.
 * **Bilik Boşluqları:** Çox adı çəkilən, lakin hələ ayrıca səhifəsi olmayan vacib zülallar/konseptlər.
 
@@ -57,7 +57,7 @@ Agent vaxtaşırı viki üzərində analiz aparır:
 
 ## 3. 📝 Format və Əlaqələndirmə Standartları
 
-* **Wikilinks:** Obsidian və Markdown qraf dəstəyi üçün daxili linklər `[[fayl_adı]]` formatında yazılır (məsələn: `[[garib_murshudov]]`, `[[bayesian_statistics_in_structural_biology]]`).
+* **Wikilinks:** Obsidian və Markdown qraf dəstəyi üçün daxili linklər standart fayl adı formatında yazılır (məsələn: `[[garib_murshudov]]`, `[[bayesian_statistics_in_structural_biology]]`).
 * **YAML Frontmatter:** Hər viki səhifəsinin başında meta-verilənlər yer alır:
   ```yaml
   ---
