@@ -169,6 +169,12 @@
         <!-- Right Side: Separate Student Register & Member Login & Single President Login -->
         <div class="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0">
 
+          <!-- Private Data Access Pill (Navbar) -->
+          <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[10px] xl:text-[11px] font-semibold transition shrink-0 whitespace-nowrap" title="Əsas tədqiqat dataları və mənbə kodu Private-dir. Giriş (Access) əldə etmək üçün elektron poçta müraciət edin.">
+            <i class="fa-solid fa-lock text-[10px] text-amber-400"></i>
+            <span>Private Data · Access</span>
+          </a>
+
           <!-- PWA Install Button (Desktop - Ultra Compact & Neat) -->
           <button id="pwaInstallBtn" class="hidden px-2 py-1 rounded-lg bg-cyan-950/90 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/40 text-[10px] xl:text-[11px] font-bold items-center gap-1 transition shadow-sm hover:scale-105 shrink-0 whitespace-nowrap" title="Tətbiqi cihazınıza quraşdırın (PWA oflayn)">
             <i class="fa-solid fa-download text-[10px] text-cyan-400"></i>
@@ -290,6 +296,11 @@
         <button id="mobilePresidentLogoutBtn" onclick="logoutPresident()" class="hidden w-full text-center py-2 rounded-xl bg-slate-900 hover:bg-rose-950 text-slate-300 hover:text-rose-300 border border-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-right-from-bracket"></i> Sistemdən Çıxış
         </button>
+
+        <!-- Mobile Private Data Notice Button -->
+        <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="w-full text-center py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-lock text-amber-400"></i> Datalar Private-dir · Access Müraciəti
+        </a>
       </div>
     </div>
   </nav>
@@ -401,7 +412,7 @@
               </div>
               <div>
                 <span class="text-xl sm:text-2xl font-black text-cyan-400">AlphaFold</span>
-                <span class="text-[11px] sm:text-xs text-slate-400 block">& 3D Lab (PyMOL, Carbox)</span>
+                <span class="text-[11px] sm:text-xs text-slate-400 block">& 3D Lab (CarboxMol, PyMOL)</span>
               </div>
               <div>
                 <span class="text-xl sm:text-2xl font-black text-emerald-400">Hakaton</span>
@@ -411,9 +422,11 @@
 
           </div>
 
-          <!-- Interactive Real 3D Biomolecular Studio (DNT, CYP1A1, AKT1) -->
+          <!-- Right Column: Interactive Real 3D Biomolecular Studio + Official Academic Reference -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+
           <!-- Interactive Real 3D Biomolecular Studio (CarboxMol Engine: DNT, CYP1A1, AKT1) -->
-          <div id="molStudioWrapper" data-keep-white="true" class="lg:col-span-5 rounded-3xl relative overflow-hidden bg-[#090d16] border border-cyan-500/40 shadow-2xl shadow-cyan-950/50 flex flex-col justify-between group transition-all text-slate-200">
+          <div id="molStudioWrapper" data-keep-white="true" class="w-full rounded-3xl relative overflow-hidden bg-[#090d16] border border-cyan-500/40 shadow-2xl shadow-cyan-950/50 flex flex-col justify-between group transition-all text-slate-200">
             
             <!-- Top Studio Header: CarboxMol Brand + Molecule Tabs -->
             <div class="studio-header p-4 sm:p-5 bg-[#0c1221] border-b border-cyan-500/25 flex flex-col gap-3 z-10 backdrop-blur-md">
@@ -491,8 +504,8 @@
               <canvas id="studio-orientation-tripod" width="70" height="70" class="absolute top-2 right-2 z-10 pointer-events-none" title="Kamera Orientasiyası (X, Y, Z)"></canvas>
 
               <!-- CarboxMol Signature Badge (Bottom Right) -->
-              <div class="signature-pill absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono shadow-lg pointer-events-none" style="background: rgba(10, 16, 30, 0.95) !important; border: 1px solid rgba(56, 189, 248, 0.5) !important; color: #38bdf8 !important;">
-                <img src="assets/images/carboxmol_logo.png" alt="CarboxMol" class="w-4 h-4 rounded-full object-cover ring-1 ring-cyan-400" />
+              <div class="signature-pill absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-mono shadow-lg pointer-events-none" style="background: rgba(10, 16, 30, 0.95) !important; border: 1px solid rgba(56, 189, 248, 0.5) !important; color: #38bdf8 !important;">
+                <img src="assets/images/carboxmol_logo.png" alt="CarboxMol" class="w-4 h-4 rounded-md object-cover ring-1 ring-cyan-400" />
                 <span style="color: #38bdf8 !important; font-weight: 700 !important;">CarboxMol Studio Engine</span>
               </div>
 
@@ -538,6 +551,108 @@
                 <span><i class="fa-solid fa-atom mr-1"></i> CarboxMol Render</span>
               </div>
             </div>
+
+          </div>
+
+          <!-- CarboxMol Official Platform & Academic Reference Card -->
+          <div id="carboxmolRefCard" class="w-full rounded-2xl p-3.5 sm:p-4 transition-all">
+            <!-- Top Row: Academic Header + Official Platform Link -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/90">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="ref-icon-box w-6 h-6 rounded-lg flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-graduation-cap text-[11px]"></i>
+                </span>
+                <div class="min-w-0">
+                  <span class="ref-header-label text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider block leading-tight">
+                    Elmi İstinad &amp; Rəsmi Platforma <span class="text-teal-700 font-bold normal-case tracking-normal">(Reference • Under Development)</span>
+                  </span>
+                </div>
+              </div>
+
+              <a href="https://carboxmol.github.io" target="_blank" rel="noopener noreferrer" class="carboxmol-url-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition shrink-0" title="CarboxMol Rəsmi Veb Platforması (carboxmol.github.io)">
+                <i class="fa-solid fa-globe text-[10px]"></i>
+                <span>carboxmol.github.io</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-80"></i>
+              </a>
+            </div>
+
+            <!-- Middle Row: Formal Academic Citation Block -->
+            <div class="ref-citation-box mt-2.5 pl-3 py-1.5 pr-2.5 rounded-r-xl text-[11px] sm:text-[11.5px] leading-relaxed" data-selectable="true">
+              <span class="font-extrabold text-slate-900">Hajizadeh, S. M., &amp; Murshudov, G. N.</span>
+              <span class="text-slate-700 font-medium"> (2026). </span>
+              <em class="font-semibold text-slate-800">CarboxMol: Macromolecular Crystallography &amp; Structural Bioinformatics Workbench</em>
+              <span class="text-teal-800 font-semibold"> (Under Active Development / İnkişaf mərhələsindədir).</span>
+              <span class="text-slate-600"> Rəsmi Platforma: </span>
+              <a href="https://carboxmol.github.io" target="_blank" rel="noopener noreferrer" class="ref-inline-link font-mono font-bold underline underline-offset-2">https://carboxmol.github.io</a>
+            </div>
+
+            <!-- Bottom Row: Institutional Affiliations & One-Click Copy Citation -->
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[10.5px]">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600 font-medium min-w-0">
+                <span class="inline-flex items-center gap-1" title="Institute of Molecular Biology (AR ETN MBİ) &amp; Western Caspian University">
+                  <i class="fa-solid fa-building-columns text-teal-700 text-[9.5px]"></i>
+                  <span>AR ETN MBİ (IMB) &amp; WCU</span>
+                </span>
+                <span class="text-slate-300 font-bold">•</span>
+                <span class="inline-flex items-center gap-1" title="MRC Laboratory of Molecular Biology, Cambridge, United Kingdom">
+                  <i class="fa-solid fa-atom text-sky-700 text-[9.5px]"></i>
+                  <span>MRC LMB (Cambridge, UK)</span>
+                </span>
+              </div>
+
+              <button type="button" id="copyCarboxMolRefBtn" onclick="window.copyCarboxMolReference && window.copyCarboxMolReference(this)" class="carboxmol-copy-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold transition shrink-0 cursor-pointer" title="Akademik istinadı (APA formatında) mübadilə buferinə kopyala">
+                <i class="fa-regular fa-copy text-[10px]"></i>
+                <span>İstinadı Kopyala</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Private Research Data & Access Notice Card -->
+          <div id="privateDataAccessCard" class="w-full rounded-2xl p-3.5 sm:p-4 transition-all">
+            <!-- Top Row: Lock Header + Status Pill -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-200/90">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="priv-icon-box w-6 h-6 rounded-lg flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-lock text-[11px]"></i>
+                </span>
+                <div class="min-w-0">
+                  <span class="priv-header-label text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider block leading-tight">
+                    Məxfi Tədqiqat Dataları &amp; Giriş İcazəsi <span class="text-amber-800 font-bold normal-case tracking-normal">(Private Access)</span>
+                  </span>
+                </div>
+              </div>
+
+              <span class="priv-status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-bold shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>DATA: PRIVATE</span>
+              </span>
+            </div>
+
+            <!-- Middle Row: Explanatory Notice -->
+            <div class="priv-body-box mt-2.5 pl-3 py-2 pr-2.5 rounded-r-xl text-[11px] sm:text-[11.5px] leading-relaxed">
+              <p class="font-medium text-slate-800">
+                Klubun əsas tədqiqat dataları, xam sekvensiya analizləri, daxili laboratoriya skriptləri və mərkəzi kod repozitoriyası (<strong>CarboxMol-Bioinformatics-Club</strong>) <strong>Private</strong> (məxfi) statusdadır.
+              </p>
+              <p class="priv-subtext text-[10.5px] mt-1">
+                Akademik tədqiqat, tələbə laboratoriya işi və ya elmi əməkdaşlıq üçün giriş (access) əldə etmək istəyirsinizsə, rəsmi elektron poçt ünvanımıza müraciət edə bilərsiniz.
+              </p>
+            </div>
+
+            <!-- Bottom Row: Email Actions -->
+            <div class="mt-2.5 pt-2 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+              <div class="flex flex-wrap items-center gap-1.5 text-amber-900 font-semibold min-w-0">
+                <i class="fa-solid fa-envelope text-amber-700 text-xs"></i>
+                <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="font-mono text-amber-800 hover:text-amber-950 underline underline-offset-2 break-all font-semibold">
+                  suleyman.hacizade.232bioing@wcu.edu.az
+                </a>
+              </div>
+
+              <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="priv-email-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10.5px] font-bold transition shrink-0 cursor-pointer text-white no-underline">
+                <i class="fa-solid fa-paper-plane text-[9.5px]"></i>
+                <span>Giriş (Access) İstə</span>
+              </a>
+            </div>
+          </div>
 
           </div>
 
@@ -659,6 +774,59 @@
             <button data-target="register" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition text-center shadow-lg shadow-emerald-500/20">
               Qeydiyyatdan Keç
             </button>
+          </div>
+        </div>
+
+        <!-- Organization Architecture & Private Data Governance Banner -->
+        <div class="rounded-3xl glass-panel p-6 sm:p-7 border border-amber-500/40 bg-gradient-to-r from-amber-950/20 via-slate-900/60 to-slate-950/80 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-500/20">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-base shrink-0">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-white">Təşkilati Arxitektura və Məlumat Təhlükəsizliyi</h3>
+                <p class="text-xs text-amber-300 font-medium">İkili Repozitoriya Modeli: Açıq Veb Portal vs Məxfi Elmi Arxiv</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 shrink-0 self-start sm:self-center">
+              <i class="fa-solid fa-lock text-amber-400 mr-1"></i> Data: Private
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-white text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe text-cyan-400"></i> CarboxMol-Bioinformatics-Club.github.io
+                </strong>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-950 text-cyan-300 border border-cyan-800">Public Portal</span>
+              </div>
+              <p class="text-slate-300 leading-relaxed">
+                İctimai interaktiv portal, 3D kristalloqrafiya vizualizatoru, PWA oflayn tədris mühərriki, tədbir afişaları və tələbə qeydiyyat interfeysi.
+              </p>
+              <div class="text-[11px] font-mono text-cyan-400 pt-1">
+                🌐 Canlı Link: <a href="https://carboxmol-bioinformatics-club.github.io" class="underline">carboxmol-bioinformatics-club.github.io</a>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-white text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-lock text-amber-400"></i> CarboxMol-Bioinformatics-Club
+                </strong>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800">Private Codebase</span>
+              </div>
+              <p class="text-slate-300 leading-relaxed">
+                Əsas mənbə kodu, xam sekvensiya analizləri, daxili laboratoriya skriptləri, 40 fayllıq elmi LLM Viki bazası və akademik əsasnamələr.
+              </p>
+              <div class="text-[11px] font-mono text-amber-300 pt-1 flex items-center justify-between flex-wrap gap-2">
+                <span>📧 Giriş (Access): <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="underline font-bold text-amber-200">Müraciət et</a></span>
+                <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] transition">
+                  <i class="fa-solid fa-paper-plane mr-1"></i> Access İstə
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2272,11 +2440,14 @@ Seçilmiş pipeline: DESeq2
           <form onsubmit="handleTeacherLogin(event)" class="space-y-3 text-xs">
             <div>
               <label class="block text-slate-300 font-semibold mb-1">İstifadəçi Adı və ya E-poçt:</label>
-              <input type="text" id="teacherLoginUsernameGateway" oninput="const u = document.getElementById('teacherLoginUsername'); if(u) u.value = this.value;" required placeholder="məs: rashad_ismayilov" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-400 font-mono text-xs" />
+              <input type="text" id="teacherLoginUsernameGateway" oninput="const u = document.getElementById('teacherLoginUsername'); if(u) u.value = this.value;" required placeholder="məs: sefanyamuellim" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-400 font-mono text-xs" />
             </div>
             <div>
               <label class="block text-slate-300 font-semibold mb-1">Giriş Şifrəsi:</label>
               <input type="password" id="teacherLoginPasswordGateway" oninput="const p = document.getElementById('teacherLoginPassword'); if(p) p.value = this.value;" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-400 text-xs" />
+              <button type="button" onclick="document.getElementById('teacherLoginUsernameGateway').value='sefanyamuellim'; document.getElementById('teacherLoginPasswordGateway').value='Sefanya993506907'; const u = document.getElementById('teacherLoginUsername'); if(u) u.value='sefanyamuellim'; const p = document.getElementById('teacherLoginPassword'); if(p) p.value='Sefanya993506907';" class="text-[10px] text-indigo-400 hover:text-indigo-300 underline mt-1.5 block text-right font-mono transition">
+                <i class="fa-solid fa-key text-[9px] mr-1"></i> Sürətli Doldur: @sefanyamuellim
+              </button>
             </div>
             <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs shadow-lg transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-right-to-bracket"></i> Müəllim Panelinə Daxil Ol
@@ -2297,7 +2468,7 @@ Seçilmiş pipeline: DESeq2
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex flex-col sm:flex-row sm:items-center gap-5">
             <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-0.5 shadow-2xl shrink-0 overflow-hidden group">
-              <img id="teacherActiveAvatar" src="https://api.dicebear.com/7.x/identicon/svg?seed=teacher" alt="Müəllim Avatarı" class="w-full h-full object-cover rounded-[14px] bg-slate-900" />
+              <img id="teacherActiveAvatar" src="https://api.dicebear.com/7.x/identicon/svg?seed=sefanya" alt="Müəllim Avatarı" class="w-full h-full object-cover rounded-[14px] bg-slate-900" />
               <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                 <i class="fa-solid fa-camera text-white text-xs"></i>
               </div>
@@ -2313,13 +2484,13 @@ Seçilmiş pipeline: DESeq2
                 </span>
               </div>
               <h2 id="teacherActiveName" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Dos. Dr. Rəşad İsmayılov
+                Sefanya Hacızadə
               </h2>
               <p id="teacherActiveTitle" class="text-xs sm:text-sm font-semibold text-indigo-300">
-                Dosent, Biologiya Elmləri Üzrə Fəlsəfə Doktoru
+                Akademik Mentor & Tədqiqatçı
               </p>
               <p id="teacherActiveMeta" class="text-xs text-slate-400">
-                Western Caspian University • Təbiət Elmləri Kafedrası • @rashad_ismayilov
+                Western Caspian University • Təbiət Elmləri Kafedrası • @sefanyamuellim
               </p>
             </div>
           </div>
@@ -2447,17 +2618,23 @@ Seçilmiş pipeline: DESeq2
         </div>
       </div>
 
-      <!-- Section 3: 15 Club Students Roster (Academic Oversight) -->
+      <!-- Section 3: Club Students Roster (Academic Oversight) -->
       <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
           <div>
             <span class="text-xs font-bold text-teal-400 uppercase tracking-widest flex items-center gap-1.5">
               <i class="fa-solid fa-users text-teal-400"></i> Klub Tələbə Heyəti
             </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">15 Rəsmi Klub Tələbəsi (Elmi & Tədris İzləməsi)</h3>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1 flex items-center gap-2 flex-wrap">
+              <span>Rəsmi Klub Tələbələri Heyəti</span>
+              <span id="teacherRosterCountBadge" class="text-xs bg-indigo-500/20 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-500/40 font-bold font-mono">31 Tələbə</span>
+            </h3>
             <p class="text-xs text-slate-300 mt-0.5">
-              Klubun 15 rəsmi üzvünün elmi ixtisasları, tədqiqat maraqları və əlaqə məlumatları.
+              Klubun rəsmi üzvlərinin elmi ixtisasları, tədqiqat maraqları və əlaqə məlumatları.
             </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="teacherStudentSearchInput" oninput="TeacherPortal.filterStudents(this.value)" placeholder="Tələbə axtarışı (Ad, e-poçt, ixtisas)..." class="bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400 w-full sm:w-64" />
           </div>
         </div>
 
@@ -2662,6 +2839,9 @@ Seçilmiş pipeline: DESeq2
 
           <!-- Quick Action Buttons for President -->
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="PresidentPortal.approveAllPendingApplications()" title="Bütün gözləyən müraciətləri dərhal təsdiqlə və rəsmi üzv et" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition">
+              <i class="fa-solid fa-check-double"></i> <span>Hamısını Təsdiq Et</span>
+            </button>
             <button onclick="PresidentPortal.openBulkEmailImportModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition">
               <i class="fa-solid fa-envelope-open-text"></i> <span>E-poçtdan İdxal Et</span>
             </button>
@@ -2671,8 +2851,11 @@ Seçilmiş pipeline: DESeq2
             <button onclick="PresidentPortal.openAddStudentModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition">
               <i class="fa-solid fa-user-plus text-teal-400"></i> <span>Əl ilə Əlavə Et</span>
             </button>
-            <button onclick="PresidentPortal.exportFullClubBackup()" title="Bütün klub məlumatlarının JSON ehtiyat nüsxəsini yüklə" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs flex items-center gap-1 border border-slate-700 transition">
-              <i class="fa-solid fa-download"></i>
+            <button onclick="PresidentPortal.exportDatabaseJSON()" title="Bütün Verilənlər Bazasını JSON faylı kimi endir (Ehtiyat nüsxə)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition">
+              <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Baza İxrac</span>
+            </button>
+            <button onclick="PresidentPortal.importDatabaseJSON()" title="JSON Ehtiyat nüsxəsini sistemə yüklə və bərpa et" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition">
+              <i class="fa-solid fa-upload"></i> <span class="hidden sm:inline">JSON Bərpa</span>
             </button>
             <button onclick="PresidentPortal.syncFromCloud(false)" title="Server və Şinlə yenilə" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center gap-1 border border-slate-700 transition">
               <i class="fa-solid fa-arrows-rotate"></i>
@@ -2906,6 +3089,39 @@ Seçilmiş pipeline: DESeq2
           </form>
         </div>
 
+      </div>
+
+      <!-- Existing Events Management Table (Sədr Tədbirlər İdarəetmə Cədvəli) -->
+      <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days text-teal-400"></i> Klub Tədbirləri və Seminarların İdarə Edilməsi
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">
+              Klubda keçirilmiş və ya planlaşdırılan rəsmi elmi tədbirlərin siyahısı. Yalnız Klub Sədri tərəfindən idarə olunur.
+            </p>
+          </div>
+          <span id="presidentEventsCountBadge" class="text-xs px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 font-bold self-start sm:self-auto whitespace-nowrap">1 Tədbir</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">Tədbir Başlığı</th>
+                <th class="py-2.5 px-3">Kateqoriya</th>
+                <th class="py-2.5 px-3">Tarix & Saat</th>
+                <th class="py-2.5 px-3">Məruzəçi & Məkan</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3 text-right">Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="presidentEventsTableBody" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Dynamically rendered by PresidentPortal.renderEventsTable() -->
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </section>
@@ -4072,7 +4288,7 @@ Seçilmiş pipeline: DESeq2
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
               <i class="fa-solid fa-at"></i>
             </span>
-            <input type="text" id="teacherLoginUsername" required placeholder="rashad_ismayilov" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs font-mono" />
+            <input type="text" id="teacherLoginUsername" required placeholder="sefanyamuellim" class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-indigo-500 text-xs font-mono" />
           </div>
         </div>
 
@@ -4140,7 +4356,7 @@ Seçilmiş pipeline: DESeq2
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-slate-300 font-semibold mb-1">Ad, Soyad və Elmi Dərəcə *</label>
-            <input type="text" id="tRegFullName" required placeholder="məs: Dos. Dr. Rəşad İsmayılov" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
+            <input type="text" id="tRegFullName" required placeholder="məs: Sefanya Hacızadə (və ya Dosent/Müəllim)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400" />
           </div>
 
           <div>
@@ -5666,6 +5882,30 @@ Seçilmiş pipeline: DESeq2
           <p class="text-slate-400 leading-relaxed max-w-sm">
             Qərbi Kaspi Universiteti tələbələrinin elmi və innovativ potensialını inkişaf etdirmək üçün tələbə təşəbbüsü əsasında yaradılmış rəsmi akademik platforma.
           </p>
+
+          <div class="bg-amber-950/40 border border-amber-500/40 rounded-2xl p-3.5 space-y-2 max-w-md mt-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-amber-300 font-bold text-xs">
+                <i class="fa-solid fa-lock text-amber-400"></i>
+                <span>Mənbə Kodu və Datalar (Private Access)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[9.5px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                PRIVATE
+              </span>
+            </div>
+            <p class="text-slate-300 text-[11px] leading-relaxed">
+              Bu layihənin əsas mənbə kodu, xam sekvensiya analizləri və elmi məlumat bazası (data) <strong>Private</strong> (məxfi) rejimdə qorunur. Giriş icazəsi (Access) əldə etmək üçün elektron poçt vasitəsilə müraciət edə bilərsiniz:
+            </p>
+            <div class="pt-1 flex items-center justify-between flex-wrap gap-2">
+              <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white font-mono text-[11px] transition break-all underline underline-offset-2">
+                <i class="fa-solid fa-envelope text-amber-400 text-xs"></i>
+                <span>suleyman.hacizade.232bioing@wcu.edu.az</span>
+              </a>
+              <a href="mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] transition shrink-0">
+                Access Müraciəti
+              </a>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -5717,24 +5957,28 @@ Seçilmiş pipeline: DESeq2
   <!-- ========================================== -->
   <!-- MOBILE / PWA BOTTOM APP DOCK BAR -->
   <!-- ========================================== -->
-  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070e17]/95 backdrop-blur-xl border-t border-slate-800/90 py-1.5 px-3 flex items-center justify-around text-slate-400 text-[10px] font-medium shadow-2xl safe-area-bottom">
-    <button data-target="home" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95 text-teal-400">
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070e17]/95 backdrop-blur-xl border-t border-slate-800/90 py-1 px-1.5 flex items-center justify-around text-slate-400 text-[10px] font-medium shadow-2xl safe-area-bottom">
+    <button data-target="home" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-teal-400 active:scale-95 text-teal-400">
       <i class="fa-solid fa-house text-base mb-0.5"></i>
       <span>Ana Səhifə</span>
     </button>
-    <button data-target="biotools" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-cyan-400 active:scale-95">
+    <button data-target="biotools" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-cyan-400 active:scale-95">
       <i class="fa-solid fa-flask-vial text-base mb-0.5"></i>
       <span>Bio-Alət</span>
     </button>
-    <button data-target="curriculum" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95">
+    <button data-target="curriculum" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-teal-400 active:scale-95">
       <i class="fa-solid fa-graduation-cap text-base mb-0.5"></i>
       <span>Sillabus</span>
     </button>
-    <button data-target="members-portal" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-teal-400 active:scale-95">
+    <button data-target="teacher-portal" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-indigo-400 active:scale-95 text-indigo-300">
+      <i class="fa-solid fa-chalkboard-user text-base mb-0.5 text-indigo-400"></i>
+      <span>Müəllim</span>
+    </button>
+    <button data-target="members-portal" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-teal-400 active:scale-95">
       <i class="fa-solid fa-list-check text-base mb-0.5"></i>
       <span>Tapşırıqlar</span>
     </button>
-    <button data-target="register" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition hover:text-emerald-400 active:scale-95 text-emerald-400 font-semibold">
+    <button data-target="register" class="mobile-tab-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition hover:text-emerald-400 active:scale-95 text-emerald-400 font-semibold">
       <i class="fa-solid fa-user-plus text-base mb-0.5"></i>
       <span>Üzvlük</span>
     </button>

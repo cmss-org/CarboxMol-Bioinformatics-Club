@@ -2,6 +2,8 @@
 ### *CarboxMol Bioinformatics Club — Computational Biology, Structural Genomics & AI Research Hub*
 
 [![Platform: GitHub Pages](https://img.shields.io/badge/Platform-CarboxMol--Bioinformatics--Club.github.io-06b6d4?style=flat&logo=github)](https://carboxmol-bioinformatics-club.github.io)
+[![Research Data](https://img.shields.io/badge/Research_Data-Private_🔒-f59e0b?style=flat)](mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request)
+[![Request Access](https://img.shields.io/badge/Request_Access-Email_Chair-ef4444?style=flat&logo=gmail&logoColor=white)](mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Field: Computational Biology](https://img.shields.io/badge/Field-Bioinformatics%20%26%20Genomics-darkgreen.svg)](#)
 [![Status: Active](https://img.shields.io/badge/Status-Active%20%2F%20R%C9%99smi-success.svg)](#)
@@ -10,6 +12,17 @@
   <img src="assets/images/carboxmol_bioclub_logo.png" alt="CarboxMol Bioinformatics Club Logo" width="180" style="border-radius: 28px; box-shadow: 0 10px 30px rgba(6,182,212,0.3);" />
   <p><strong>🌐 Rəsmi Veb Platforma:</strong> <a href="https://carboxmol-bioinformatics-club.github.io">CarboxMol-Bioinformatics-Club.github.io</a></p>
 </div>
+
+---
+
+> [!IMPORTANT]
+> ### 🔒 Məxfi Datalar və Giriş İcazəsi (Private Research Data & Repository Access Notice)
+>
+> **🇦🇿 Azərbaycan dili:** CarboxMol Bioinformatika Klubunun əsas tədqiqat dataları, daxili skriptləri, tədris bazası və bu mərkəzi kod repozitoriyası (**`CarboxMol-Bioinformatics-Club`**) **məxfi (Private)** statusdadır. Tələbələr, müəllimlər, beynəlxalq tədqiqatçılar və ya elmi əməkdaşlıq üçün giriş icazəsi (**Access**) əldə etmək istəyirsinizsə, rəsmi elektron poçt ünvanımıza müraciət edə bilərsiniz:
+> - 📧 **Rəsmi E-poçt:** [**suleyman.hacizade.232bioing@wcu.edu.az**](mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request) / [**suleyman.hacizade1@gmail.com**](mailto:suleyman.hacizade1@gmail.com?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request)
+>
+> **🇬🇧 English:** The core research datasets, internal algorithmic pipelines, syllabi data, and this repository (**`CarboxMol-Bioinformatics-Club`**) are **Private**. If you wish to request repository or data **access** for academic, research, or collaborative purposes, please contact the club chair via email:
+> - 📧 **Email:** [**suleyman.hacizade.232bioing@wcu.edu.az**](mailto:suleyman.hacizade.232bioing@wcu.edu.az?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request) / [**suleyman.hacizade1@gmail.com**](mailto:suleyman.hacizade1@gmail.com?subject=CarboxMol%20Bioinformatics%20Club%20-%20Private%20Data%20Access%20Request)
 
 ---
 
