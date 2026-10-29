@@ -1630,34 +1630,6 @@ const SEED_DATA = {
       "registeredAt": "2026-10-10",
       "approvedAt": "2026-10-10",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
-    },
-    {
-      "id": "teacher-fidan",
-      "fullName": "Fidan Məhərrəmova (Verdiyeva)",
-      "title": "Akademik Mentor & Tədqiqatçı",
-      "academicDegree": "Magistr / Tədqiqatçı",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Biologiya Fakültəsi",
-      "department": "Molekulyar Biologiya və Biotexnologiya Kafedrası",
-      "email": "fidanverdiyeva808@gmail.com",
-      "phone": "+994 70 887 04 94",
-      "username": "fidan",
-      "password": "Rasengan25",
-      "photo": "",
-      "specialties": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı",
-        "Transkriptomika və RNA-Seq",
-        "Python",
-        "Biopython"
-      ],
-      "orcid": "",
-      "googleScholar": "https://www.linkedin.com/in/fidan-verdiyeva-753bb92ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-      "bio": "Molekulyar biologiya, fitopatologiya və DNT ardıcıllıqlarının bioinformatik analizi üzrə tədqiqatçı və klub mentoru.",
-      "status": "Aktiv",
-      "registeredAt": "2026-10-14",
-      "approvedAt": "2026-10-14",
-      "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
     }
   ],
   teacherApplications: [
@@ -1685,32 +1657,6 @@ const SEED_DATA = {
       "status": "Təsdiqləndi",
       "dateApplied": "2026-10-10",
       "adminNotes": "Sədr tərəfindən rəsmi akademik mentor olaraq təsdiqlənmişdir."
-    },
-    {
-      "id": "teach-app-fidan",
-      "teacherId": "teacher-fidan",
-      "fullName": "Fidan Məhərrəmova (Verdiyeva)",
-      "title": "Akademik Mentor & Tədqiqatçı",
-      "academicDegree": "Magistr / Tədqiqatçı",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Biologiya Fakültəsi",
-      "department": "Molekulyar Biologiya və Biotexnologiya Kafedrası",
-      "email": "fidanverdiyeva808@gmail.com",
-      "phone": "+994 70 887 04 94",
-      "username": "fidan",
-      "password": "Rasengan25",
-      "specialties": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı",
-        "Transkriptomika və RNA-Seq",
-        "Python",
-        "Biopython"
-      ],
-      "orcid": "",
-      "bio": "Molekulyar biologiya, fitopatologiya və DNT ardıcıllıqlarının bioinformatik analizi üzrə tədqiqatçı və klub mentoru.",
-      "status": "Təsdiqləndi",
-      "dateApplied": "2026-10-14",
-      "adminNotes": "Sədr tərəfindən rəsmi akademik mentor və müəllim olaraq təsdiqlənmişdir."
     }
   ],
   teacherAnnouncements: [],
@@ -2075,6 +2021,10 @@ module.exports = async function handler(req, res) {
           }
         } else if (msg.action === "DELETE_TEACHER") {
           if (msg.teacherId) {
+            syncStore.deletedTeacherIds = syncStore.deletedTeacherIds || [];
+            if (!syncStore.deletedTeacherIds.includes(msg.teacherId)) {
+              syncStore.deletedTeacherIds.push(msg.teacherId);
+            }
             syncStore.teachers = (syncStore.teachers || []).filter(item => item.id !== msg.teacherId);
             syncStore.teacherApplications = (syncStore.teacherApplications || []).filter(item => item.teacherId !== msg.teacherId && item.id !== msg.applicationId);
             hasRemoteUpdates = true;
@@ -2536,6 +2486,10 @@ module.exports = async function handler(req, res) {
       // I) Müəllimin Silinməsi (Sədr hüququ)
       if (action === "DELETE_TEACHER") {
         const { teacherId, applicationId } = body;
+        syncStore.deletedTeacherIds = syncStore.deletedTeacherIds || [];
+        if (teacherId && !syncStore.deletedTeacherIds.includes(teacherId)) {
+          syncStore.deletedTeacherIds.push(teacherId);
+        }
         if (teacherId) {
           syncStore.teachers = (syncStore.teachers || []).filter(item => item.id !== teacherId);
           syncStore.teacherApplications = (syncStore.teacherApplications || []).filter(item => item.teacherId !== teacherId && item.id !== applicationId);
