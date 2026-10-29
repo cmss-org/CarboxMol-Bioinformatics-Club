@@ -1600,43 +1600,6 @@ const SEED_DATA = {
       "status": "Gözləyir",
       "photo": "",
       "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
-    },
-    {
-      "id": "app-fidan",
-      "memberId": "mem-fidan",
-      "fullName": "Fidan Verdiyeva (Malik)",
-      "email": "fidanverdiyeva808@gmail.com",
-      "phone": "0708870494",
-      "username": "fidan",
-      "password": "Rasengan25",
-      "university": "Bakı Dövlət Universiteti (BDU)",
-      "faculty": "Bakı Dövlət Universiteti (BDU) - Biologiya Fakültəsi",
-      "major": "Biologiya",
-      "course": "Magistratura",
-      "studyLang": "Azərbaycan bölməsi | GPA: 87.34",
-      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
-      "osType": "Yalnız universitet laboratoriyası",
-      "researchTracks": [
-        "Genomika və NGS Analizi",
-        "Struktur Biologiyası və Dərman Dizaynı",
-        "Transkriptomika və RNA-Seq"
-      ],
-      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "profileUrl": "https://www.linkedin.com/in/fidan-verdiyeva-753bb92ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-      "motivation": "Molekulyar biologiya və fitopatologiya sahəsində çalışdığım üçün bioinformatika biliklərimi inkişaf etdirmək istəyirəm. Xüsusilə DNT ardıcıllıqlarının analizi və Python-un bioloji tədqiqatlarda tətbiqi məni cəlb edir. Klubun praktiki fəaliyyətlərində iştirak edərək biliklərimi artırmağı və onları peşəkar fəaliyyətimdə tətbiq etməyi hədəfləyirəm.",
-      "yearGoal": "Bir il ərzində Python və Biopython vasitəsilə bitki patogenlərinin DNT ardıcıllıqlarını analiz etmək bacarığı qazanmaq istəyirəm. Məqsədim müxtəlif patogenlərin ardıcıllıqlarını müqayisə edən və nəticələri təqdim edən kiçik bioinformatik layihə hazırlamaqdır.",
-      "dateApplied": "2026-10-14",
-      "status": "Gözləyir",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən daxil olmuş rəsmi müraciət."
     }
   ],
   tasks: [],
