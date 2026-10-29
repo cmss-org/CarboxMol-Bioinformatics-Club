@@ -228,6 +228,71 @@ async function handleMemberLogin(e) {
 
   const data = getClubData();
   data.members = data.members || [];
+  data.teachers = data.teachers || [];
+  data.teacherApplications = data.teacherApplications || [];
+
+  const cleanUser = username.toLowerCase().trim().replace(/^@/, "");
+  const normalized = cleanUser
+    .replace(/[\s_.-]/g, "")
+    .replace(/ü/g, "u")
+    .replace(/ə/g, "e")
+    .replace(/ı/g, "i")
+    .replace(/ç/g, "c")
+    .replace(/ş/g, "s")
+    .replace(/ğ/g, "g");
+
+  const matchTeacher = (t) => {
+    if (!t) return false;
+    const tUser = (t.username || "").toLowerCase().replace(/^@/, "");
+    const tNormUser = tUser.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g");
+    const tEmail = (t.email || "").toLowerCase();
+    const tName = (t.fullName || "").toLowerCase();
+    const tNormName = tName.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g");
+    const tPhone = (t.phone || "").replace(/[\s\-\(\)\+]/g, "");
+    const inPhone = cleanUser.replace(/[\s\-\(\)\+]/g, "");
+
+    return tUser === cleanUser ||
+           tNormUser === normalized ||
+           tEmail === cleanUser ||
+           tName === cleanUser ||
+           tNormName === normalized ||
+           (inPhone.length >= 7 && tPhone.includes(inPhone)) ||
+           (cleanUser.length >= 4 && (tUser.includes(cleanUser) || tNormUser.includes(normalized) || tName.includes(cleanUser) || tNormName.includes(normalized)));
+  };
+
+  // 1. İNTELLEKTUAL ROL YÖNLƏNDİRMƏSİ: Əgər bu istifadəçi Müəllim/Mentor bazasındadırsa,
+  // onu tələbə panelinə deyil, dərhal Akademik Müəllim Panelinə yönləndir!
+  const teacher = (data.teachers || []).find(matchTeacher) || (data.teacherApplications || []).find(matchTeacher);
+
+  if (teacher) {
+    if (teacher.password && teacher.password !== password) {
+      if (window.ClubSecurity) {
+        window.ClubSecurity.recordAttempt("member_login", false);
+        window.ClubSecurity.log("LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+      }
+      showToast("Giriş şifrəsi yanlışdır!", "error");
+      return;
+    }
+    if (teacher.status === "Gözləyir") {
+      showToast(`Hörmətli ${teacher.fullName}, müəllim/mentor qeydiyyatınız qəbul edilib və hazırda Sədrin təsdiqini gözləyir. Sədr təsdiq etdikdən dərhal sonra Müəllim Paneliniz aktivləşəcək.`, "warning");
+      return;
+    }
+    if (teacher.status === "Rədd edildi") {
+      showToast(`Hörmətli ${teacher.fullName}, müəllim hesabınız klub rəhbərliyi tərəfindən deaktiv edilmişdir.`, "error");
+      return;
+    }
+    // Avtomatik Müəllim Panelinə daxil et və yönləndir
+    const targetTeacherId = teacher.id || teacher.teacherId || "teacher-sefanya";
+    localStorage.setItem("wcu_active_teacher_id", targetTeacherId);
+    if (window.ClubSecurity && typeof window.ClubSecurity.createSessionToken === "function") {
+      window.ClubSecurity.createSessionToken("teacher", targetTeacherId);
+    }
+    if (typeof closeMemberLoginModal === "function") closeMemberLoginModal();
+    updateAuthUI();
+    showToast(`Xoş gəldiniz, ${teacher.fullName}! Akademik Mentor Panelinə yönləndirildiniz.`, "success");
+    navigateTo("teacher-portal");
+    return;
+  }
 
   // Axtarış: username (@ ilə və ya olmadan, boşluq/altxətt toleransı ilə), email və ya telefon nömrəsi üzrə
   const cleanInputUser = username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "");
@@ -304,11 +369,60 @@ async function handleMemberLogin(e) {
   }
 
   if (!member) {
+    // Əgər üzv kimi tapılmadısa, müəllim və mentor bazasından da yoxla!
+    const cleanUser = username.toLowerCase().trim().replace(/^@/, "");
+    const normalized = cleanUser
+      .replace(/[\s_.-]/g, "")
+      .replace(/ü/g, "u")
+      .replace(/ə/g, "e")
+      .replace(/ı/g, "i");
+
+    const teacher = (data.teachers || []).find(t => {
+      if (!t) return false;
+      const tUser = (t.username || "").toLowerCase().replace(/^@/, "");
+      const tNormUser = tUser.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+      const tEmail = (t.email || "").toLowerCase();
+      const tName = (t.fullName || "").toLowerCase();
+      const tNormName = tName.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+      return tUser === cleanUser || tNormUser === normalized || tEmail === cleanUser || tName === cleanUser || tNormName === normalized || (cleanUser.length >= 4 && (tUser.includes(cleanUser) || tNormUser.includes(normalized) || tName.includes(cleanUser)));
+    }) || (data.teacherApplications || []).find(a => {
+      if (!a) return false;
+      const aUser = (a.username || "").toLowerCase().replace(/^@/, "");
+      const aNormUser = aUser.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+      const aEmail = (a.email || "").toLowerCase();
+      const aName = (a.fullName || "").toLowerCase();
+      return aUser === cleanUser || aNormUser === normalized || aEmail === cleanUser || aName === cleanUser;
+    });
+
+    if (teacher) {
+      if (teacher.password && teacher.password !== password) {
+        if (window.ClubSecurity) {
+          window.ClubSecurity.recordAttempt("member_login", false);
+          window.ClubSecurity.log("LOGIN_FAIL_WRONG_PASSWORD", { username }, "WARNING");
+        }
+        showToast("Müəllim hesabı aşkarlandı, lakin şifrə yanlışdır!", "error");
+        return;
+      }
+      if (teacher.status === "Gözləyir") {
+        showToast(`Hörmətli ${teacher.fullName}, müəllim qeydiyyatınız hələ Sədrin təsdiqini gözləyir.`, "warning");
+        return;
+      }
+      // Avtomatik Müəllim Panelinə daxil et və yönləndir
+      localStorage.setItem("wcu_active_teacher_id", teacher.id || teacher.teacherId || "teacher-sefanya");
+      if (window.ClubSecurity && typeof window.ClubSecurity.createSessionToken === "function") {
+        window.ClubSecurity.createSessionToken("teacher", teacher.id || teacher.teacherId || "teacher-sefanya");
+      }
+      if (typeof closeMemberLoginModal === "function") closeMemberLoginModal();
+      showToast(`Xoş gəldiniz, ${teacher.fullName}! Akademik Mentor Panelinə daxil oldunuz.`, "success");
+      navigateTo("teacher-portal");
+      return;
+    }
+
     if (window.ClubSecurity) {
       window.ClubSecurity.recordAttempt("member_login", false);
       window.ClubSecurity.log("LOGIN_FAIL_USER_NOT_FOUND", { username }, "WARNING");
     }
-    showToast("Bu istifadəçi adı ilə qeydiyyatdan keçmiş üzv tapılmadı. Zəhmət olmasa qeydiyyat formasından müraciət edin.", "error");
+    showToast("Bu istifadəçi adı ilə qeydiyyatdan keçmiş üzv və ya müəllim tapılmadı. Zəhmət olmasa qeydiyyat formasından müraciət edin.", "error");
     return;
   }
 
@@ -338,6 +452,19 @@ async function handleMemberLogin(e) {
       window.ClubSecurity.createSessionToken("member", member.id);
     }
     window.ClubSecurity.log("LOGIN_SUCCESS", { username, memberId: member.id }, "INFO");
+  }
+
+  // Əgər istifadəçinin üzv profilində rolu Müəllim / Akademik Mentor kimi qeyd edilibsə, onu Müəllim Panelinə yönləndir
+  if (member.role === "Akademik Mentor / Müəllim" || (member.role && (member.role.includes("Müəllim") || member.role.includes("Mentor")))) {
+    localStorage.setItem("wcu_active_teacher_id", member.id);
+    if (window.ClubSecurity && typeof window.ClubSecurity.createSessionToken === "function") {
+      window.ClubSecurity.createSessionToken("teacher", member.id);
+    }
+    closeMemberLoginModal();
+    updateAuthUI();
+    showToast(`Xoş gəldiniz, ${member.fullName}! Akademik Mentor Panelinə daxil oldunuz.`, "success");
+    navigateTo("teacher-portal");
+    return;
   }
 
   // Tələbənin daimi yaddaşda itməməsi üçün aktiv üzv kimi saxla
@@ -421,17 +548,35 @@ window.closeTeacherLoginModal = closeTeacherLoginModal;
 function handleTeacherLogin(e) {
   if (e) e.preventDefault();
 
-  const rawUser = (document.getElementById("teacherLoginUsername")?.value || "").trim();
-  const rawPass = (document.getElementById("teacherLoginPassword")?.value || "").trim();
+  const rawUser = (
+    document.getElementById("teacherLoginUsername")?.value || 
+    document.getElementById("teacherLoginUsernameGateway")?.value || 
+    ""
+  ).trim();
+  const rawPass = (
+    document.getElementById("teacherLoginPassword")?.value || 
+    document.getElementById("teacherLoginPasswordGateway")?.value || 
+    ""
+  ).trim();
   const username = rawUser.toLowerCase().replace(/^@/, "");
   const password = rawPass;
+
+  // Sync inputs across gateway and modal
+  const u1 = document.getElementById("teacherLoginUsername");
+  const u2 = document.getElementById("teacherLoginUsernameGateway");
+  const p1 = document.getElementById("teacherLoginPassword");
+  const p2 = document.getElementById("teacherLoginPasswordGateway");
+  if (u1 && !u1.value) u1.value = rawUser;
+  if (u2 && !u2.value) u2.value = rawUser;
+  if (p1 && !p1.value) p1.value = rawPass;
+  if (p2 && !p2.value) p2.value = rawPass;
 
   if (!username || !password) {
     showToast("İstifadəçi adı və şifrənizi daxil edin.", "warning");
     return;
   }
 
-  // Anti-Bot: Honeypot və Dwell-Time yoxlanışı
+  // Anti-Bot: Honeypot yoxlanışı
   if (window.ClubSecurity) {
     const honeypot = document.getElementById("teacherLoginHoneypot")?.value || "";
     const botCheck = window.ClubSecurity.verifyFormSubmission("teacher_login_form", honeypot);
@@ -458,19 +603,40 @@ function handleTeacherLogin(e) {
   data.teachers = data.teachers || [];
   data.teacherApplications = data.teacherApplications || [];
 
-  const cleanInputUser = username.replace(/[\s_]/g, "");
-  let teacher = data.teachers.find(t =>
-    (t.username && t.username.toLowerCase().replace(/^@/, "") === username) ||
-    (t.username && t.username.toLowerCase().replace(/^@/, "").replace(/[\s_]/g, "") === cleanInputUser) ||
-    (t.email && t.email.toLowerCase() === username)
-  );
+  const cleanUser = username.toLowerCase().trim().replace(/^@/, "");
+  const normalized = cleanUser
+    .replace(/[\s_.-]/g, "")
+    .replace(/ü/g, "u")
+    .replace(/ə/g, "e")
+    .replace(/ı/g, "i")
+    .replace(/ç/g, "c")
+    .replace(/ş/g, "s")
+    .replace(/ğ/g, "g");
+
+  const matchTeacher = (t) => {
+    if (!t) return false;
+    const tUser = (t.username || "").toLowerCase().replace(/^@/, "");
+    const tNormUser = tUser.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+    const tEmail = (t.email || "").toLowerCase();
+    const tName = (t.fullName || "").toLowerCase();
+    const tNormName = tName.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+    const tPhone = (t.phone || "").replace(/[\s\-\(\)\+]/g, "");
+    const inPhone = cleanUser.replace(/[\s\-\(\)\+]/g, "");
+
+    return tUser === cleanUser ||
+           tNormUser === normalized ||
+           tEmail === cleanUser ||
+           tName === cleanUser ||
+           tNormName === normalized ||
+           (inPhone.length >= 7 && tPhone.includes(inPhone)) ||
+           (cleanUser.length >= 4 && (tUser.includes(cleanUser) || tNormUser.includes(normalized) || tName.includes(cleanUser)));
+  };
+
+  let teacher = data.teachers.find(matchTeacher);
 
   // Əgər teachers-dən tapılmadısa, teacherApplications-dən yoxla
   if (!teacher) {
-    const app = data.teacherApplications.find(a =>
-      (a.username && a.username.toLowerCase().replace(/^@/, "") === username) ||
-      (a.email && a.email.toLowerCase() === username)
-    );
+    const app = data.teacherApplications.find(matchTeacher);
     if (app) {
       if (app.password && app.password !== password) {
         if (window.ClubSecurity) {
@@ -488,8 +654,38 @@ function handleTeacherLogin(e) {
         showToast(`Hörmətli ${app.fullName}, müraciətiniz klub rəhbərliyi tərəfindən təsdiqlənməyib.`, "error");
         return;
       }
-      // Find the matching teacher object
-      teacher = data.teachers.find(t => t.id === app.teacherId || (t.username && app.username && t.username.toLowerCase() === app.username.toLowerCase()));
+      // Find the matching teacher object or synthesize from app
+      teacher = data.teachers.find(t => t.id === app.teacherId || matchTeacher(t)) || {
+        ...app,
+        id: app.teacherId || "teacher-sefanya",
+        status: "Aktiv"
+      };
+    }
+  }
+
+  if (!teacher) {
+    const memberMatch = (data.members || []).find(m => {
+      if (!m) return false;
+      const mUser = (m.username || "").toLowerCase().replace(/^@/, "");
+      const mNorm = mUser.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+      const mEmail = (m.email || "").toLowerCase();
+      const mName = (m.fullName || "").toLowerCase();
+      const mNormName = mName.replace(/[\s_.-]/g, "").replace(/ü/g, "u").replace(/ə/g, "e").replace(/ı/g, "i");
+      return mUser === cleanUser || mNorm === normalized || mEmail === cleanUser || mName === cleanUser || mNormName === normalized;
+    });
+
+    if (memberMatch) {
+      if (memberMatch.role === "Akademik Mentor / Müəllim" || (memberMatch.role && (memberMatch.role.includes("Müəllim") || memberMatch.role.includes("Mentor")))) {
+        teacher = {
+          ...memberMatch,
+          id: memberMatch.id,
+          title: memberMatch.title || "Akademik Mentor & Tədqiqatçı",
+          status: memberMatch.status || "Aktiv"
+        };
+      } else {
+        showToast(`Hörmətli ${memberMatch.fullName}, hesabınız Tələbə/Klub Üzvü olaraq qeydiyyatdadır. Zəhmət olmasa "Üzv Girişi"ndən daxil olun və ya Müəllim kimi qeydiyyatdan keçin.`, "info");
+        return;
+      }
     }
   }
 
@@ -1421,12 +1617,9 @@ function navigateTo(sectionId) {
     return;
   }
 
-  // Guard for teacher portal - only logged-in teachers or president can access
-  if (sectionId === "teacher-portal" && !isTeacherLoggedIn() && !isPresidentLoggedIn()) {
-    showToast("Müəllim Paneli yalnız təsdiqlənmiş akademik mentorlar üçün nəzərdə tutulub. Zəhmət olmasa hesabınıza daxil olun.", "warning");
-    window.location.hash = "home";
-    openTeacherLoginModal();
-    return;
+  // Teacher portal: seamlessly open gateway or dashboard
+  if (sectionId === "teacher-portal" && window.TeacherPortal) {
+    TeacherPortal.renderTeacherDashboard();
   }
 
   const sections = document.querySelectorAll(".app-section");
@@ -1473,6 +1666,7 @@ function navigateTo(sectionId) {
     if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
     if (PresidentPortal.renderMemberCustomTasks) PresidentPortal.renderMemberCustomTasks();
     if (PresidentPortal.renderMemberNotes) PresidentPortal.renderMemberNotes();
+    if (PresidentPortal.renderEventsTable) PresidentPortal.renderEventsTable();
     if (PresidentPortal.startAutoSync) PresidentPortal.startAutoSync();
     else if (PresidentPortal.syncFromCloud) PresidentPortal.syncFromCloud(true);
   } else if (window.PresidentPortal && PresidentPortal.stopAutoSync) {
@@ -2546,7 +2740,23 @@ function initEventsView() {
   if (!container) return;
 
   const data = getClubData();
-  const events = data.events || [];
+  const rawEvents = data.events || [];
+  const events = rawEvents.filter(ev => ev && !["ev-2", "ev-3", "ev-4", "ev-5"].includes(ev.id));
+
+  if (events.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full p-8 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <h4 class="text-white font-bold text-sm">Yaxın Zamanda Keçiriləcək Yeni Tədbirlər</h4>
+        <p class="text-slate-400 text-xs max-w-md mx-auto">
+          Yaxın zamanda keçiriləcək yeni elmi seminarlar və vörkşoplar Klub Sədri tərəfindən elan olunacaqdır.
+        </p>
+      </div>
+    `;
+    return;
+  }
 
   container.innerHTML = events.map(ev => {
     const hasPhotos = Array.isArray(ev.photos) && ev.photos.length > 0;
