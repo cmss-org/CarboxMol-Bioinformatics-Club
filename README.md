@@ -1,8 +1,6 @@
 # CarboxMol Bioinformatika Klubu
 
-### CarboxMol Bioinformatics Club - Computational Biology and Structural Genomics Research Center
-
----
+CarboxMol Bioinformatics Club - Computational Biology and Structural Genomics Research Center
 
 ## 1. Akademik Mənsubiyyət və Rəhbərlik (Academic Affiliation)
 
@@ -12,8 +10,6 @@
 * **Rəsmi Veb Platforma:** [https://carboxmol-bioinformatics-club.github.io/](https://carboxmol-bioinformatics-club.github.io/)
 * **Rəsmi E-poçt:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az) / [suleyman.hacizade1@gmail.com](mailto:suleyman.hacizade1@gmail.com)
 
----
-
 ## 2. Məxfi Datalar və Giriş İcazəsi (Private Research Data & Access Policy)
 
 ### Azərbaycan Dili
@@ -21,20 +17,16 @@ CarboxMol Bioinformatika Klubunun əsas tədqiqat dataları, daxili skriptləri,
 * **E-poçt:** [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az) / [suleyman.hacizade1@gmail.com](mailto:suleyman.hacizade1@gmail.com)
 
 ### English
-The core research datasets, internal algorithmic pipelines, syllabi data, and this repository (`CarboxMol-Bioinformatics-Club`) are maintained in private status. To request repository or data access for academic, research, or collaborative purposes, please contact the club chair at **[suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az)** or **[suleyman.hacizade1@gmail.com](mailto:suleyman.hacizade1@gmail.com)**.
-
----
+The core research datasets, internal algorithmic pipelines, syllabi data, and this repository (`CarboxMol-Bioinformatics-Club`) are maintained in private status. To request repository or data access for academic, research, or collaborative purposes, please contact the club chair at [suleyman.hacizade.232bioing@wcu.edu.az](mailto:suleyman.hacizade.232bioing@wcu.edu.az) or [suleyman.hacizade1@gmail.com](mailto:suleyman.hacizade1@gmail.com).
 
 ## 3. Missiya və İstiqamətlər
 
-**CarboxMol Bioinformatika Klubu** biologiya, biotexnologiya, genomika və struktur biologiyası sahələrində tələbə və gənc tədqiqatçıları birləşdirən akademik tədqiqat mərkəzidir.
+CarboxMol Bioinformatika Klubu biologiya, biotexnologiya, genomika və struktur biologiyası sahələrində tələbə və gənc tədqiqatçıları birləşdirən akademik tədqiqat birliyidir.
 
-1. **Struktur Biologiyası və Hesablama Kristalloqrafiyası:** Karboksil dyadları (Asp/Glu), hidrogen rabitələri, protonlaşma halları, elektron sıxlığı xəritələri ($2mF_o - DF_c$, $mF_o - DF_c$) və 3D molekulyar modelləşdirmə (**Carbox**, **CarboxMol**, PyMOL, ChimeraX, Coot).
+1. **Struktur Biologiyası və Hesablama Kristalloqrafiyası:** Karboksil dyadları (Asp/Glu), hidrogen rabitələri, protonlaşma halları, elektron sıxlığı xəritələri (2mFo-DFc, mFo-DFc) və 3D molekulyar modelləşdirmə (Carbox, CarboxMol, PyMOL, ChimeraX, Coot).
 2. **Genomika və Bioinformatika Alqoritmləri:** Python (Biopython), R (Bioconductor: DESeq2, GenomicRanges, Biostrings, clusterProfiler), Linux mühiti və hesablama boru kəmərləri.
 3. **Zülal Struktur Proqnozlaşdırması:** AlphaFold, ESMFold, molekulyar dokinq və biotibbi verilənlər bazalarının analizi.
 4. **Journal Club və Elmi Seminarlar:** Beynəlxalq tədqiqat mərkəzlərinin (MRC Laboratory of Molecular Biology, Cambridge və s.) alimləri ilə seminarlar və elmi müzakirələr.
-
----
 
 ## 4. Rəsmi Sənədlər Kolleksiyası
 
@@ -47,8 +39,6 @@ The core research datasets, internal algorithmic pipelines, syllabi data, and th
 | **04. İllik Fəaliyyət Planı** | 2 semestrlik təlimlər, laboratoriya dərsləri və seminarlar | [PDF](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.pdf) \| [DOCX](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.docx) \| [MD](docs/04_Illik_Fealiyyet_Plani_ve_Sillabus.md) |
 | **05. Üzvlük Anketi** | Tələbə qeydiyyatı və seçim anketi | [PDF](docs/05_Uzvluk_Formasi.pdf) \| [DOCX](docs/05_Uzvluk_Formasi.docx) \| [MD](docs/05_Uzvluk_Formasi.md) |
 
----
-
 ## 5. Lokal İcra
 
 ```bash
@@ -56,8 +46,6 @@ git clone https://github.com/CarboxMol-Bioinformatics-Club/CarboxMol-Bioinformat
 cd CarboxMol-Bioinformatics-Club.github.io
 python3 -m http.server 8000
 ```
-
----
 
 ## 6. Əlaqə
 
