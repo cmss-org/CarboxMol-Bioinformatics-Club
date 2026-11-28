@@ -794,13 +794,9 @@ const PresidentPortal = {
       timestamp: Date.now()
     };
 
-    if (typeof fetch === "function") {
-      fetch("/api/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(compactStatusPayload)
-      }).catch(() => {});
-
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent(compactStatusPayload);
+    } else if (typeof fetch === "function") {
       fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
         method: "POST",
         headers: { "Content-Type": "text/plain; charset=utf-8" },
@@ -809,8 +805,16 @@ const PresidentPortal = {
       }).catch(() => {});
     }
 
+    if (typeof fetch === "function") {
+      fetch("/api/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(compactStatusPayload)
+      }).catch(() => {});
+    }
+
     let statusMsg = "müraciəti yeniləndi";
-    if (newStatus === "Təsdiqləndi") statusMsg = "təsdiqləndi və hesabı aktivləşdirildi.";
+    if (newStatus === "Təsdiqləndi") statusMsg = "təsdiqləndi, hesabı aktivləşdirildi və daimi reyestr sinxronizasiyasına göndərildi.";
     else if (newStatus === "Gözləyir") statusMsg = "gözləmə statusunda saxlanıldı.";
     else if (newStatus === "Rədd edildi") statusMsg = "müraciətinə imtina edildi və hesabı deaktiv edildi.";
 
@@ -944,24 +948,31 @@ const PresidentPortal = {
     this.renderApplicationsTable();
     this.renderMembersAccountsTable();
 
-    if (typeof fetch === "function") {
-      cloudPayloads.forEach(payload => {
-        fetch("/api/sync", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-        fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(() => {});
-      });
-    }
+    // Rate-limit (429) riskinin qarşısını almaq üçün bulud şininə ardıcıl (350ms fasilə ilə) yayımla
+    cloudPayloads.forEach((payload, idx) => {
+      setTimeout(() => {
+        if (typeof window.publishCloudSyncEvent === "function") {
+          window.publishCloudSyncEvent(payload);
+        } else if (typeof fetch === "function") {
+          fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        }
+        if (typeof fetch === "function") {
+          fetch("/api/sync", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+      }, idx * 350);
+    });
 
     if (typeof showToast === "function") {
-      showToast(`✓ Bütün ${pendingApps.length} müraciət uğurla təsdiqləndi və rəsmi üzv edildi!`, "success");
+      showToast(`✓ Bütün ${pendingApps.length} müraciət uğurla təsdiqləndi və daimi reyestr sinxronizasiyasına göndərildi!`, "success");
     }
   },
 
@@ -3878,9 +3889,77 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
 
   autoSyncTimer: null,
 
+  async syncUnsyncedApprovalsToCloud() {
+    if (typeof fetch !== "function" || !navigator.onLine) return;
+    const now = Date.now();
+    if (this._lastUnsyncedSweepAt && (now - this._lastUnsyncedSweepAt) < 300000) return;
+    this._lastUnsyncedSweepAt = now;
+    try {
+      const basePath = (window.location && window.location.pathname)
+        ? window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1)
+        : "";
+      const res = await fetch(basePath + "data/members_registry.json?t=" + now, { cache: "no-store" });
+      if (!res.ok) return;
+      const reg = await res.json();
+      const regUsers = new Set(
+        (reg.members || []).map(m => String(m.username || "").toLowerCase().replace(/^@/, "").trim()).filter(Boolean)
+      );
+      const data = getClubData();
+      const approvedApps = (data.applications || []).filter(a => a && a.status === "Təsdiqləndi" && a.username);
+      const unsynced = approvedApps.filter(a => !regUsers.has(String(a.username).toLowerCase().replace(/^@/, "").trim()));
+      if (unsynced.length === 0) return;
+
+      unsynced.slice(0, 15).forEach((app, idx) => {
+        const u = String(app.username).toLowerCase().replace(/^@/, "").trim();
+        const mem = (data.members || []).find(m => m && (m.id === app.memberId || String(m.username || "").toLowerCase().replace(/^@/, "").trim() === u));
+        setTimeout(() => {
+          if (typeof window.publishCloudSyncEvent === "function") {
+            window.publishCloudSyncEvent({
+              action: "UPDATE_STATUS",
+              appId: app.id,
+              username: app.username,
+              email: app.email || "",
+              status: "Təsdiqləndi",
+              application: {
+                id: app.id,
+                memberId: app.memberId || (mem ? mem.id : ""),
+                fullName: app.fullName,
+                username: app.username,
+                email: app.email || "",
+                phone: app.phone || "",
+                password: app.password || "",
+                faculty: app.faculty || "",
+                major: app.major || "",
+                course: app.course || "",
+                dateApplied: app.dateApplied || "",
+                status: "Təsdiqləndi",
+                approvedAt: app.approvedAt || new Date().toISOString().slice(0, 10),
+                approvedBy: app.approvedBy || "Süleyman Hacızadə (Klub Sədri)"
+              },
+              member: mem ? {
+                id: mem.id,
+                fullName: mem.fullName,
+                username: mem.username,
+                email: mem.email || "",
+                phone: mem.phone || "",
+                password: mem.password || "",
+                role: mem.role || "Klub Üzvü",
+                faculty: mem.faculty || "",
+                major: mem.major || "",
+                course: mem.course || "",
+                status: "Aktiv"
+              } : null
+            });
+          }
+        }, idx * 450);
+      });
+    } catch (e) {}
+  },
+
   startAutoSync() {
     if (this.autoSyncTimer) return;
     this.syncFromCloud(true);
+    this.syncUnsyncedApprovalsToCloud();
     this.autoSyncTimer = setInterval(() => {
       const presSec = document.getElementById("president-portal");
       const isVisible = presSec && !presSec.classList.contains("hidden") && presSec.style.display !== "none";

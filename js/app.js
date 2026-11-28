@@ -223,7 +223,7 @@ async function syncCloudApprovals(targetUser, options = {}) {
     data.rejectedAppIds = data.rejectedAppIds || [];
     data.pendingOverrideIds = data.pendingOverrideIds || [];
 
-    // 1. Qlobal Rəsmi CDN Reyestri (data/members_registry.json — yalnız Sədrin təsdiqlədiyi rəsmi üzvlər)
+    // 1. Qlobal Rəsmi Daimi Reyestr (data/members_registry.json — Sədr təsdiqləri + profil yeniləmələri + gözləyən müraciətlər)
     try {
       const basePath = (typeof window !== "undefined" && window.location && window.location.pathname)
         ? window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1)
@@ -233,6 +233,12 @@ async function syncCloudApprovals(targetUser, options = {}) {
       const regRes = await fetch(regUrl, { cache: "no-store" }).catch(() => null);
       if (regRes && regRes.ok) {
         const regData = await regRes.json();
+        const isNewerEdit = (incomingTs, localTs) => {
+          if (!incomingTs) return false;
+          if (!localTs) return true;
+          return Date.parse(incomingTs) > Date.parse(localTs);
+        };
+
         if (regData && Array.isArray(regData.members)) {
           regData.members.forEach(regMem => {
             if (!regMem || !regMem.username) return;
@@ -242,10 +248,18 @@ async function syncCloudApprovals(targetUser, options = {}) {
             if (targets.length > 0) {
               targets.forEach(target => {
                 if (target.status !== "Aktiv") { target.status = "Aktiv"; updated = true; }
-                if (regMem.password && !target.password) { target.password = regMem.password; updated = true; }
-                if (regMem.role && !target.role) { target.role = regMem.role; updated = true; }
-                if (regMem.fullName && !target.fullName) { target.fullName = regMem.fullName; updated = true; }
-                if (regMem.phone && !target.phone) { target.phone = regMem.phone; updated = true; }
+                const newer = isNewerEdit(regMem.lastProfileEditedAt, target.lastProfileEditedAt);
+                if ((newer || !target.password) && regMem.password && target.password !== regMem.password) { target.password = regMem.password; updated = true; }
+                if ((newer || !target.role) && regMem.role) { target.role = regMem.role; updated = true; }
+                if ((newer || !target.fullName) && regMem.fullName) { target.fullName = regMem.fullName; updated = true; }
+                if ((newer || !target.phone) && regMem.phone) { target.phone = regMem.phone; updated = true; }
+                if ((newer || !target.photo) && regMem.photo) { target.photo = regMem.photo; updated = true; }
+                if (newer) {
+                  ["faculty", "major", "course", "gpa", "profileUrl", "motivation", "yearGoal", "tools", "bioTools", "researchTracks", "skills", "lastProfileEditedAt"].forEach(k => {
+                    if (regMem[k] !== undefined && regMem[k] !== "") target[k] = regMem[k];
+                  });
+                  updated = true;
+                }
               });
             } else {
               data.members.unshift(Object.assign({}, regMem, { status: "Aktiv" }));
@@ -262,10 +276,18 @@ async function syncCloudApprovals(targetUser, options = {}) {
             if (targets.length > 0) {
               targets.forEach(target => {
                 if (target.status !== "Təsdiqləndi") { target.status = "Təsdiqləndi"; updated = true; }
-                if (regApp.password && !target.password) { target.password = regApp.password; updated = true; }
-                if (regApp.phone && !target.phone) { target.phone = regApp.phone; updated = true; }
+                const newer = isNewerEdit(regApp.lastProfileEditedAt, target.lastProfileEditedAt);
+                if ((newer || !target.password) && regApp.password && target.password !== regApp.password) { target.password = regApp.password; updated = true; }
+                if ((newer || !target.phone) && regApp.phone) { target.phone = regApp.phone; updated = true; }
+                if ((newer || !target.photo) && regApp.photo) { target.photo = regApp.photo; updated = true; }
                 if (regApp.approvedAt && !target.approvedAt) target.approvedAt = regApp.approvedAt;
                 if (regApp.approvedBy && !target.approvedBy) target.approvedBy = regApp.approvedBy;
+                if (newer) {
+                  ["fullName", "faculty", "major", "course", "gpa", "profileUrl", "motivation", "yearGoal", "tools", "bioTools", "researchTracks", "lastProfileEditedAt"].forEach(k => {
+                    if (regApp[k] !== undefined && regApp[k] !== "") target[k] = regApp[k];
+                  });
+                  updated = true;
+                }
               });
             } else {
               data.applications.unshift(Object.assign({}, regApp, { status: "Təsdiqləndi" }));
@@ -278,6 +300,47 @@ async function syncCloudApprovals(targetUser, options = {}) {
               data.approvedUsers.push(u);
             }
           });
+        }
+        // Daimi gözləyən yeni müraciətlər (heç vaxt avtomatik təsdiqlənmir, Sədr təsdiqi gözləyir)
+        if (regData && Array.isArray(regData.pendingApplications)) {
+          regData.pendingApplications.forEach(pApp => {
+            if (!pApp || (!pApp.username && !pApp.email)) return;
+            const u = (pApp.username || "").toLowerCase().replace(/^@/, "").trim();
+            const em = (pApp.email || "").toLowerCase().trim();
+            if ((data.deletedAppIds || []).includes(pApp.id)) return;
+            const exists = data.applications.some(a =>
+              a && (a.id === pApp.id || (u && a.username && a.username.toLowerCase().replace(/^@/, "").trim() === u) || (em && a.email && a.email.toLowerCase().trim() === em))
+            );
+            if (!exists) {
+              const alreadyApproved = data.approvedAppIds.includes(pApp.id) || (u && data.approvedUsers.includes(u));
+              const copy = Object.assign({}, pApp, { status: alreadyApproved ? "Təsdiqləndi" : "Gözləyir", isTeacher: false, regRoleType: "student" });
+              data.applications.unshift(copy);
+              updated = true;
+            }
+          });
+        }
+        // Müəllim profil yeniləmələrinin daimi sinxronizasiyası
+        if (regData && Array.isArray(regData.teachers)) {
+          data.teachers = data.teachers || [];
+          regData.teachers.forEach(rt => {
+            if (!rt || !rt.username) return;
+            const u = rt.username.toLowerCase().replace(/^@/, "").trim();
+            const tIdx = data.teachers.findIndex(t => t && (t.id === rt.id || (t.username && t.username.toLowerCase().replace(/^@/, "").trim() === u)));
+            if (tIdx !== -1 && isNewerEdit(rt.lastProfileEditedAt, data.teachers[tIdx].lastProfileEditedAt)) {
+              ["title", "university", "specialties", "bio", "orcid", "lastProfileEditedAt"].forEach(k => {
+                if (rt[k] !== undefined) data.teachers[tIdx][k] = rt[k];
+              });
+              updated = true;
+            }
+          });
+        }
+        // Daimi profil dəyişiklikləri jurnalının sinxronizasiyası
+        if (regData && Array.isArray(regData.profileChangeLog) && typeof window.recordProfileChangeLog === "function") {
+          for (let i = regData.profileChangeLog.length - 1; i >= 0; i--) {
+            if (window.recordProfileChangeLog(data, regData.profileChangeLog[i])) {
+              updated = true;
+            }
+          }
         }
       }
     } catch (errReg) {
@@ -658,12 +721,26 @@ function publishCloudSyncEvent(payload) {
   }
 
   if (typeof fetch === "function") {
-    fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
-      method: "POST",
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-      body: JSON.stringify(fullPayload),
-      keepalive: true
-    }).catch(err => console.warn("[CloudSync] ntfy publish notice:", err));
+    const bodyStr = JSON.stringify(fullPayload);
+    const sendAttempt = (attempt) => {
+      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: bodyStr,
+        keepalive: bodyStr.length < 60000
+      })
+        .then(res => {
+          if (!res.ok && attempt < 2) {
+            setTimeout(() => sendAttempt(attempt + 1), 1200 * (attempt + 1));
+          }
+        })
+        .catch(() => {
+          if (attempt < 2) {
+            setTimeout(() => sendAttempt(attempt + 1), 1200 * (attempt + 1));
+          }
+        });
+    };
+    sendAttempt(0);
   }
 
   return fullPayload;

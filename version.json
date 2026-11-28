@@ -1,6 +1,6 @@
 {
-  "version": "2.5.13",
-  "build": "20261129-0026",
-  "timestamp": 1795897560000,
-  "description": "CarboxMol Bioinformatika Klubu v2.5.13 — 'müəllimliyi' ixtisaslı tələbə qeydiyyatı xətası (Ayla Hüseynova) aradan qaldırıldı, üzv/müəllim profil dəyişikliklərinin Sədr panelinə real-time sinxronizasiyası, Sədr/Müəllim/Üzv panellərində açılıb-bağlanan bölmələr və Müəllim panelində yalnız Ad/Soyad məxfilik rejimi tətbiq edildi."
+  "version": "2.5.14",
+  "build": "20261129-0115",
+  "timestamp": 1795900500000,
+  "description": "CarboxMol Bioinformatika Klubu v2.5.14 — Bütün 82 təsdiqlənmiş klub üzvü (Ayla Hüseynova, Sədəf Süleyman, Şəmsə Baxşalıyeva və son 14 üzv daxil) daimi reyestrə (data/members_registry.json) yazıldı; gələcək bütün təsdiqlər və profil yeniləmələri üçün 30 dəqiqəlik avtomatik GitHub Actions daimi reyestr sinxronizasiyası quruldu."
 }

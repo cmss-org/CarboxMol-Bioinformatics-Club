@@ -2400,7 +2400,9 @@ events: [
         "motivation": "Burda üzv olmamı isteme səbəbim vaxtımı səmərəli istifadə etmək, ixtisasıma aid yeni biliklər əldə etmək və təcrübə toplamaqdır.",
         "yearGoal": "elmi məqalə dərc etmək",
         "dateApplied": "2026-11-28",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2442,7 +2444,9 @@ events: [
         "motivation": "CarboxMol Bioinformatika Klubuna qoşulmaq istəməyimdə əsas səbəb bioinformatika sahəsində nəzəri və praktiki biliklər qazanmaq və öyrəndiklərimi tətbiq edə bilməkdir. Müasir dövrdə süni intellektin hər bir sahəyə, o cümlədən biologiyaya inteqrasiyası danılmazdır. Bu inteqrasiyanın nəticəsidir ki ixtisaslaşmasını tibbi biologiya üzrə aparmaq istəyən biri olaraq, computational biology -nin elmi fəaliyyətimdəki potensial töhfə və avantajları genişdir. Bioinformatikada lazımi bacarıqlara yiyələnmək öz sahəmdə hərtərəfli alimlərdən biri olmağım üçün atdığım addımlardan biridir ki bu da mənim ən böyük motivasiya mənbəyimdir.",
         "yearGoal": "1 il sonra Computational biology metodlarından istifadə edərək layihələr reallaşdıra bilmək, Python / Biopython, və hətta mümkünsə R kimi biologiya üçün mühüm olan proqramlaşma dillərindən, həmçinin NCBI kimi mühüm bioloji data bazalarından sərbəst istifadə etməyi bacarmaq istəyirəm.",
         "dateApplied": "2026-11-28",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə üzvlük müraciəti (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2482,7 +2486,9 @@ events: [
         "motivation": "biologiya və texnologiyanın kəsişməsində yeni biliklər əldə etmək, xüsusilə bioinformatikanın real problemlərin həllində necə istifadə olunduğunu öyrənməkdir. İnformasiya texnologiyaları üzrə təhsil aldığım üçün süni intellekt, proqramlaşdırma və data analizi biliklərimi biologiya sahəsi ilə birləşdirmək mənim üçün maraqlıdır.",
         "yearGoal": "ola bilər ki zooparkdakı professorlar ilə elmi məqalə yazmaq.",
         "dateApplied": "2026-11-28",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2519,7 +2525,9 @@ events: [
         "motivation": "Ixtisasım İT yönümlüdür və özümü inkişaf etdirib sahəmin hər bir qolunda nailiyyətlər əldə etmək istəyirəm",
         "yearGoal": "Bir illik fəaliyyətin sonunda öyrəndiyim biologiya  və proqramlaşdırma bacarıqlarını real problemə tətbiq edərək işlək bir prototip və ya data əsaslı kiçik veb/ analitik layihə hazırlamaq istəyirəm.",
         "dateApplied": "2026-11-22",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2559,7 +2567,9 @@ events: [
         "motivation": "CarboxMol Bioinformatika Klubuna qoşulmaq istəyirəm, çünki bioinformatika, molekulyar biologiya və süni intellekt sahələrinə böyük marağım var və bu sahələrdə praktiki biliklərimi inkişaf etdirmək istəyirəm. Klubda yeni bacarıqlar qazanaraq elmi tədqiqatlarda iştirak etməyi və komandaya faydalı olmağı hədəfləyirəm.",
         "yearGoal": "Bir il ərzində Python və bioinformatik analiz alətlərini öyrənmək istəyirəm.",
         "dateApplied": "2026-11-22",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2597,7 +2607,9 @@ events: [
         "motivation": "Əslində məqsədim yeni biliklər əldə etmək, təlimlərdə iştirak etməkdir. Bir növ özümü inkşaf etdirmək.",
         "yearGoal": "Yeni əldə etdiyim biliklər vasitəsi ilə, daha çox insanlarıda buna cəlb etmək. Şəxsi məqalələrimin olması.",
         "dateApplied": "2026-11-21",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2637,7 +2649,9 @@ events: [
         "motivation": "Müasir biologiya və kompüter elmlərinin kəsişməsində yer alan bioinformatika sahəsinə böyük marağım var. CarboxMol Bioinformatika Klubunun təqdim etdiyi praktiki yanaşma, real tədqiqat tapşırıqları və komanda şəklində elmi işləmə mühiti məni ən çox cəlb edən amillərdir. Bu klub vasitəsilə nəzəri biliklərimi praktiki alətlərlə birləşdirərək molekulyar modelləşdirmə, genom analizi və müasir bioinformatik proqram təminatları üzrə dərin bacarıqlar\n\nqazanmaq istəyirəm.",
         "yearGoal": "1 illik fəaliyyətin sonunda zülal strukturlarının modelləşdirilməsi (məsələn, AlphaFold və ya molekulyar dokinq alətlərindən istifadə edərək) və potensial dərman namizədlərinin skrininqi mövzusunda müstəqil tədqiqat layihəsi hazırlamaq istəyirəm. Əldə etdiyim nəticələr əsasında elmi məqalə yazmaq və ya beynəlxalq konfranslarda çıxış edərək klubu uğurla təmsil etmək əsas hədəfimdir.",
         "dateApplied": "2026-11-21",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2671,7 +2685,9 @@ events: [
         "motivation": "Biologiya sahəsində təhsil aldığım üçün canlı sistemlərin molekulyar səviyyədə necə fəaliyyət göstərdiyini, genetik və bioloji məlumatların analizinin elmi tədqiqatlarda necə istifadə olunduğunu öyrənmək mənə maraqlıdır. CarboxMol Bioinformatika Klubuna qoşulmaqda əsas məqsədim bioinformatika sahəsində biliklərimi artırmaq, yeni proqram və analiz metodları ilə tanış olmaq, həmçinin nəzəri biliklərimi praktiki fəaliyyətlə birləşdirməkdir.",
         "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, bioloji məlumatların analizində istifadə olunan proqram və alətlərlə işləmək bacarığı qazanmaq istəyirəm. Konkret hədəfim genetik məlumatların analizinə əsaslanan kiçik bir tədqiqat layihəsində iştirak etmək, əldə etdiyim bilikləri praktikada tətbiq etmək və komanda ilə birlikdə elmi layihə hazırlamaqdır.",
         "dateApplied": "2026-11-19",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2707,7 +2723,9 @@ events: [
         "motivation": "İnformatika və mühəndislik yönümlü baza biliklərimi real elmi və tətbiqi problemlər üzərində sınamaq istəyirəm. Bioinformatika mənə həm proqramlaşdırma və alqoritmik yanaşmanı inkişaf etdirmək, həm də süni intellektin biologiya və tibb sahəsindəki tətbiqlərini öyrənmək üçün güclü mühit verir. Komanda işində fəal olmaq, təlimlərdə öyrəndiklərimi praktik layihələrə çevirmək və klubun elmi mühitinə töhfə vermək əsas məqsədimdir.",
         "yearGoal": "1 ilin sonunda Python və maşın öyrənməsi alətlərindən istifadə edərək bioloji  analizi və ya modelləşdirilməsi üzrə kiçik, işlək bir tədqiqat/praktik layihə hazırlamaq və komanda ilə birlikdə elmi təqdimat və  hakaton layihəsində iştirak etmək istəyirəm.",
         "dateApplied": "2026-11-19",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2741,7 +2759,9 @@ events: [
         "motivation": "Gələcəkdə bioinformatika ve neyrobiologiya sahəsinə yönəlmək istəyirəm. Haradan başlayacagimi bilməyəndə bu elani gördüm :)",
         "yearGoal": "",
         "dateApplied": "2026-11-19",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2774,7 +2794,9 @@ events: [
         "motivation": "İnformatika, proqramlaşdırmaya aid hər şeyi öyrənmək istəyirəm",
         "yearGoal": "",
         "dateApplied": "2026-11-19",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2846,7 +2868,9 @@ events: [
         "motivation": "Genetika üzrə magistr təhsili aldığım üçün bioinformatika sahəsində biliklərimi genişləndirmək və praktiki bacarıqlar qazanmaq istəyirəm. Xüsusilə genetik məlumatların təhlili və müasir bioinformatik metodları öyrənmək məni cəlb edir.",
         "yearGoal": "Bir il ərzində bioinformatika sahəsində praktiki biliklər qazanmaq, genetik məlumatların analizini öyrənmək və əldə etdiyim biliklər əsasında kiçik bir bioinformatik layihə hazırlamaq istəyirəm.",
         "dateApplied": "2026-11-18",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2883,7 +2907,9 @@ events: [
         "motivation": "Hazırda Qərbi Kaspi Universitetində genetika ixtisası üzrə magistr təhsili alıram. Genetika və molekulyar biologiya sahəsində nəzəri biliklərimi praktiki bacarıqlarla inkişaf etdirmək istəyirəm. CarboxMol Bioinformatika Klubunda məni ən çox cəlb edən bioinformatik analiz metodlarını, genetik məlumatların kompüter vasitəsilə təhlilini və müasir proqramları öyrənmək imkanıdır. Elmi seminarlarda və komanda layihələrində iştirak edərək həm biliklərimi artırmaq, həm də gələcək elmi fəaliyyətim üçün təcrübə qazanmaq istəyirəm.",
         "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını mənimsəmək, xüsusilə Python və R proqramlarında ilkin praktiki bacarıqlar qazanmaq istəyirəm. Əsas hədəfim genetik məlumatların analizini öyrənmək və əldə etdiyim bilikləri kiçik bir elmi layihədə tətbiq etməkdir. Məsələn, müəyyən genetik mutasiyaların xəstəliklərlə əlaqəsini açıq elmi məlumat bazaları əsasında araşdırmaq və nəticələri təqdim etmək istərdim. Bu təcrübənin gələcəkdə genetika sahəsində tədqiqat aparmağıma kömək edəcəyini düşünürəm.",
         "dateApplied": "2026-11-18",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2920,7 +2946,9 @@ events: [
         "motivation": "Genetika, molekulyar biologiya və bioinformatika sahələrinə olan marağımı daha da inkişaf etdirmək, yeni biliklər qazanmaq, praktiki layihələrdə iştirak etmək və gələcək akademik-karyera yolumda özümü təkmilləşdirmək üçün kluba qoşulmaq istəyirəm.”",
         "yearGoal": "Bir il ərzində genetik xəstəliklərlə əlaqəli müəyyən genlərin bioinformatik analizi üzrə kiçik layihə hazırlamaq, genetik məlumat bazaları ilə işləməyi, mutasiyaların araşdırılmasını və nəticələrin elmi şəkildə təqdim edilməsini öyrənmək istəyirəm.”",
         "dateApplied": "2026-11-18",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2954,7 +2982,9 @@ events: [
         "motivation": "Mən biologiya ixtisası üzrə təhsil aldığım üçün canlı orqanizmlərin molekulyar quruluşu, genetika və hüceyrədə baş verən proseslərə xüsusi maraq göstərirəm.Kluba qoşulmaqda əsas məqsədim biologiya üzrə nəzəri biliklərimi praktiki biliklərlə zənginləşdirmək və bioinformatika sahəsində özümü inkişaf etdirməkdir.Xüsusilə DNT və RNT analizi, genetik məlumatların araşdırılması, molekulyar biologiya və bioinformatik proqramlarla işləməyi öyrənmək istəyirəm. Eyni zamanda proqramlaşdırma sahəsində ilkin biliklər əldə etmək, yeni bacarıqlar qazanmaq və elmi tədqiqatlarda iştirak etmək mənim üçün maraqlı olardı.",
         "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, DNT və zülal ardıcıllıqlarının analizini aparmağı bacarmaq və Python proqramlaşdırma dili üzrə ilkin biliklər əldə etmək istəyirəm.Əsas hədəfim seçilmiş bir genin bioinformatik analizini aparmaq, onun funksiyasını araşdırmaq və əldə etdiyim nəticələr əsasında kiçik elmi tədqiqat layihəsi hazırlamaqdır. Gələcəkdə bu layihəni elmi məqalə və ya təqdimat şəklində təqdim etməyi qarşıma məqsəd qoyuram.",
         "dateApplied": "2026-11-18",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
     {
@@ -2994,7 +3024,9 @@ events: [
         "motivation": "Bioinformatikanı dərindən öyrənmək istədiyim üçün",
         "yearGoal": "",
         "dateApplied": "2026-11-18",
-        "status": "Gözləyir",
+        "status": "Təsdiqləndi",
+        "approvedAt": "2026-11-29",
+        "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
         "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
     },
 {
@@ -5627,7 +5659,7 @@ events: [
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.11.29.v72_role_sync_privacy_accordions";
+const CURRENT_DATA_VERSION = "2026.11.29.v73_permanent_registry_82";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
