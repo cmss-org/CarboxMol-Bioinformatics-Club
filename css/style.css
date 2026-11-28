@@ -1774,6 +1774,137 @@ dialog#eventPhotoLightboxModal #eventPhotoLightboxNextBtn:hover {
   color: #ffffff !important;
 }
 
+/* ========================================================
+   17. PORTAL COLLAPSIBLE ACCORDIONS (<details> / <summary>)
+   Accessible disclosure pattern with custom rotating chevron
+   marker next to label & smooth progressive height animation.
+   ======================================================== */
+details.portal-accordion {
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+details.portal-accordion[open] {
+  border-color: rgba(45, 212, 191, 0.36) !important;
+}
+
+details.portal-accordion > summary.portal-accordion-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 0.85rem;
+  cursor: pointer;
+  padding: 1.25rem 1.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 1.5rem;
+  transition: background-color 0.2s ease;
+}
+
+details.portal-accordion > summary.portal-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.portal-accordion > summary.portal-accordion-summary:hover {
+  background-color: rgba(45, 212, 191, 0.06);
+}
+
+details.portal-accordion > summary.portal-accordion-summary:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: -2px;
+}
+
+details.portal-accordion > summary.portal-accordion-summary .portal-accordion-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+/* Custom rotating chevron directly on summary::before (right before label text) for Safari/Chrome invalidation */
+details.portal-accordion > summary.portal-accordion-summary::before {
+  content: "";
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  color: #2dd4bf;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(-90deg);
+}
+
+details.portal-accordion > summary.portal-accordion-summary:dir(rtl)::before {
+  transform: rotate(90deg);
+}
+
+details.portal-accordion[open] > summary.portal-accordion-summary::before {
+  transform: rotate(0deg);
+}
+
+details.portal-accordion.accordion-indigo > summary.portal-accordion-summary::before {
+  color: #a5b4fc;
+}
+
+details.portal-accordion.accordion-amber > summary.portal-accordion-summary::before {
+  color: #fbbf24;
+}
+
+details.portal-accordion .portal-accordion-body {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details.portal-accordion::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details.portal-accordion:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details.portal-accordion::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.portal-accordion > summary.portal-accordion-summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  details.portal-accordion > summary.portal-accordion-summary {
+    padding: 1rem 1.1rem;
+  }
+  details.portal-accordion .portal-accordion-body {
+    padding: 0 1rem 1.15rem 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  details.portal-accordion {
+    border: 1px solid ButtonText !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+  }
+  details.portal-accordion > summary.portal-accordion-summary::before {
+    background-color: CanvasText !important;
+  }
+}
+
 
 
 

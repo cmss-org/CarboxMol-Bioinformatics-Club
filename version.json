@@ -1,6 +1,6 @@
 {
-  "version": "2.5.12",
-  "build": "20261126-0205",
-  "timestamp": 1795644300000,
-  "description": "CarboxMol Bioinformatika Klubu v2.5.12 — Tam tünd 3D zülal struktur arxa fonu (AVIF/WebP/PNG image-set) və yüksək kontrastlı optik tünd-şüşə (Crystallographic Dark-Glass) veb arxitekturası tətbiq edildi."
+  "version": "2.5.13",
+  "build": "20261129-0026",
+  "timestamp": 1795897560000,
+  "description": "CarboxMol Bioinformatika Klubu v2.5.13 — 'müəllimliyi' ixtisaslı tələbə qeydiyyatı xətası (Ayla Hüseynova) aradan qaldırıldı, üzv/müəllim profil dəyişikliklərinin Sədr panelinə real-time sinxronizasiyası, Sədr/Müəllim/Üzv panellərində açılıb-bağlanan bölmələr və Müəllim panelində yalnız Ad/Soyad məxfilik rejimi tətbiq edildi."
 }

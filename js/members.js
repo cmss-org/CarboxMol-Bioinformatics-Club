@@ -59,6 +59,7 @@ const MembersPortal = {
     }
 
     this.renderMembersDirectory();
+    this.renderTeachersDirectory();
     this.renderTasks();
     this.renderDiscussions();
     this.renderProgressTracker();
@@ -123,6 +124,19 @@ const MembersPortal = {
           app.photo = compressedDataUrl;
         }
 
+        const evtId = "evt-photo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+        if (typeof window.recordProfileChangeLog === "function") {
+          window.recordProfileChangeLog(data, {
+            eventId: evtId,
+            timestamp: Date.now(),
+            actorRole: "member",
+            actorName: active.fullName,
+            actorUsername: active.username,
+            actionLabel: "Profil şəklini yenilədi",
+            changedFields: ["Profil şəkli"]
+          });
+        }
+
         saveClubData(data);
         localStorage.setItem("wcu_active_member", JSON.stringify(active));
         if (window.ClubDatabase) {
@@ -132,17 +146,37 @@ const MembersPortal = {
 
         MembersPortal.renderMemberDashboard();
         if (typeof updateAuthUI === "function") updateAuthUI();
-        showToast("Profil şəkliniz uğurla yeniləndi və klub şəbəkəsinə sinxronlaşdırıldı!", "success");
+        showToast("Profil şəkliniz uğurla yeniləndi və Sədr panelinə canlı sinxronlaşdırıldı!", "success");
 
-        if (window.SyncEngine) {
-          window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+        // Yığcam bulud miniatürü (cihazlararası canlı ntfy SSE sinxronizasiyası üçün)
+        let syncThumb = compressedDataUrl;
+        try {
+          const thumbCanvas = document.createElement("canvas");
+          const tMax = 112;
+          let tw = img.width, th = img.height;
+          if (tw > th) { if (tw > tMax) { th = Math.round((th * tMax) / tw); tw = tMax; } }
+          else { if (th > tMax) { tw = Math.round((tw * tMax) / th); th = tMax; } }
+          thumbCanvas.width = tw;
+          thumbCanvas.height = th;
+          thumbCanvas.getContext("2d").drawImage(img, 0, 0, tw, th);
+          syncThumb = thumbCanvas.toDataURL("image/jpeg", 0.65);
+        } catch (eThumb) {}
+
+        if (typeof window.publishCloudSyncEvent === "function") {
+          window.publishCloudSyncEvent({
+            eventId: evtId,
+            action: "MEMBER_PHOTO_UPDATED",
             memberId: active.id,
             username: active.username,
-            photo: compressedDataUrl
+            photo: syncThumb,
+            actorRole: "member",
+            actorName: active.fullName,
+            actorUsername: active.username,
+            actionLabel: "Profil şəklini yenilədi",
+            changedFields: ["Profil şəkli"]
           });
         }
 
-        // Bulud bazasına da dərhal göndər
         if (typeof fetch === "function") {
           fetch("/api/sync", {
             method: "POST",
@@ -182,6 +216,19 @@ const MembersPortal = {
       delete app.photo;
     }
 
+    const evtId = "evt-photodel-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    if (typeof window.recordProfileChangeLog === "function") {
+      window.recordProfileChangeLog(data, {
+        eventId: evtId,
+        timestamp: Date.now(),
+        actorRole: "member",
+        actorName: active.fullName,
+        actorUsername: active.username,
+        actionLabel: "Profil şəklini sildi",
+        changedFields: ["Profil şəkli"]
+      });
+    }
+
     saveClubData(data);
     localStorage.setItem("wcu_active_member", JSON.stringify(active));
     if (window.ClubDatabase) {
@@ -193,11 +240,18 @@ const MembersPortal = {
     if (typeof updateAuthUI === "function") updateAuthUI();
     showToast("Profil şəkli silindi.", "info");
 
-    if (window.SyncEngine) {
-      window.SyncEngine.broadcast("MEMBER_PHOTO_UPDATED", {
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        eventId: evtId,
+        action: "MEMBER_PHOTO_UPDATED",
         memberId: active.id,
         username: active.username,
-        photo: ""
+        photo: "",
+        actorRole: "member",
+        actorName: active.fullName,
+        actorUsername: active.username,
+        actionLabel: "Profil şəklini sildi",
+        changedFields: ["Profil şəkli"]
       });
     }
 
@@ -236,7 +290,7 @@ const MembersPortal = {
     const active = typeof getActiveMember === "function" ? getActiveMember() : null;
 
     if (countBadge) {
-      countBadge.innerText = `${Math.max(members.length, 74)} Üzv`;
+      countBadge.innerText = `${members.length} Üzv`;
     }
 
     if (members.length === 0) {
@@ -257,39 +311,7 @@ const MembersPortal = {
       return;
     }
 
-    const teachers = data.teachers || [];
-    const mentorHtml = teachers.map(t => `
-      <div class="col-span-full bg-gradient-to-r from-indigo-950/60 via-slate-900/90 to-purple-950/50 p-6 rounded-3xl border border-indigo-500/40 shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5 mb-2">
-        <div class="flex items-center gap-4">
-          <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-0.5 shadow-lg shrink-0 overflow-hidden">
-            <img src="${t.photo || 'https://api.dicebear.com/7.x/identicon/svg?seed=sefanya'}" alt="${escapeHtml(t.fullName)}" class="w-full h-full object-cover rounded-[14px] bg-slate-900" />
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap mb-1">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
-                <i class="fa-solid fa-chalkboard-user mr-1"></i> Akademik Mentor & Tədqiqatçı
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                ${escapeHtml(t.status || 'Aktiv')}
-              </span>
-            </div>
-            <h4 class="text-lg font-black text-white">${escapeHtml(t.fullName)}</h4>
-            <div class="text-xs text-indigo-300 font-mono font-bold">@${escapeHtml(t.username)} • ${escapeHtml(t.email || '')}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t.university || 'Western Caspian University')} • ${escapeHtml(t.department || 'Təbiət Elmləri Kafedrası')}</div>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-            <i class="fa-solid fa-phone mr-1 text-slate-400"></i> ${escapeHtml(t.phone || '+994 99 350 69 07')}
-          </span>
-          <span class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-teal-500/30 text-teal-300 text-xs font-semibold">
-            <i class="fa-solid fa-flask-vial mr-1 text-teal-400"></i> ${escapeHtml(Array.isArray(t.specialties) ? t.specialties.join(", ") : (t.specialties || 'Bioinformatika'))}
-          </span>
-        </div>
-      </div>
-    `).join("");
-
-    container.innerHTML = mentorHtml + members.map(m => {
+    container.innerHTML = members.map(m => {
       const isMe = active && (active.id === m.id || active.username === m.username);
       const initials = (m.fullName || "Ü")
         .split(" ")
@@ -356,6 +378,79 @@ const MembersPortal = {
   },
 
   // ==========================================
+  // KLUBUN MÜƏLLİM VƏ MENTORLARI (AYRICA AÇILIB-BAĞLANAN BÖLMƏ)
+  // ==========================================
+
+  renderTeachersDirectory() {
+    const container = document.getElementById("memberTeachersDirectoryGrid");
+    const countBadge = document.getElementById("memberTeachersAccordionCount");
+    if (!container) return;
+
+    const data = getClubData();
+    const teachers = (data.teachers || []).filter(t => t && (t.status === "Aktiv" || t.status === "Təsdiqləndi"));
+
+    if (countBadge) {
+      countBadge.innerText = `${teachers.length} Müəllim`;
+    }
+
+    if (teachers.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-8 text-center bg-slate-950/60 rounded-2xl border border-dashed border-slate-800 text-slate-400 text-xs">
+          <i class="fa-solid fa-chalkboard-user text-2xl text-indigo-400/60 mb-2 block"></i>
+          Hal-hazırda aktiv müəllim / mentor qeydiyyatı yoxdur.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = teachers.map(t => {
+      const specs = Array.isArray(t.specialties) ? t.specialties : (t.specialties ? [t.specialties] : ["Bioinformatika"]);
+      const avatarSrc = t.photo || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(t.username || t.fullName || 'mentor')}`;
+      return `
+        <div class="bg-slate-950/80 p-5 rounded-2xl border border-indigo-500/30 hover:border-indigo-400/60 transition flex flex-col justify-between space-y-3.5 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-start gap-3.5">
+              <div class="w-13 h-13 w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 p-0.5 shrink-0 shadow-md overflow-hidden">
+                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(t.fullName)}" class="w-full h-full object-cover rounded-[13px] bg-slate-900" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/35 mb-1">
+                  <i class="fa-solid fa-chalkboard-user text-[9px]"></i> Akademik Mentor
+                </span>
+                <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(t.fullName)}</h4>
+                <p class="text-[11px] text-indigo-300 font-semibold mt-0.5">${escapeHtml(t.title || 'Müəllim & Mentor')}</p>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-300 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-building-columns text-cyan-400 text-[10px] shrink-0"></i>
+                <span class="truncate" title="${escapeHtml(t.university || '')}">${escapeHtml(t.university || 'Qərbi Kaspi Universiteti (WCU)')}</span>
+              </div>
+              ${t.department ? `
+                <div class="flex items-center gap-1.5 text-slate-400">
+                  <i class="fa-solid fa-microscope text-indigo-400 text-[10px] shrink-0"></i>
+                  <span class="truncate">${escapeHtml(t.department)}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            ${t.bio ? `<p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(t.bio)}</p>` : ''}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80">
+            ${specs.slice(0, 4).map(s => `
+              <span class="px-2 py-0.5 rounded-lg bg-teal-950/70 text-teal-300 border border-teal-700/40 text-[10px] font-semibold">
+                ${escapeHtml(s)}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  // ==========================================
   // ÜZVÜN FƏRDİ TAPŞIRIQLARI (CUSTOM TASKS)
   // ==========================================
 
@@ -373,6 +468,8 @@ const MembersPortal = {
     // Retrieve member custom tasks from global or member record
     const allCustomTasks = data.memberCustomTasks || [];
     const myTasks = allCustomTasks.filter(t => t.memberId === member.id || t.username === member.username);
+    const customBadge = document.getElementById("memberCustomTasksCount");
+    if (customBadge) customBadge.innerText = `${myTasks.length} Tapşırıq`;
 
     if (myTasks.length === 0) {
       container.innerHTML = `
@@ -484,16 +581,37 @@ const MembersPortal = {
       createdAt: new Date().toLocaleDateString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
     };
 
+    const evtId = "evt-ctask-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    if (typeof window.recordProfileChangeLog === "function") {
+      window.recordProfileChangeLog(data, {
+        eventId: evtId,
+        timestamp: Date.now(),
+        actorRole: "member",
+        actorName: member.fullName,
+        actorUsername: member.username,
+        actionLabel: `Yeni fərdi tapşırıq əlavə etdi: "${title}"`,
+        changedFields: ["Fərdi Tapşırıq"]
+      });
+    }
     data.memberCustomTasks.unshift(newTask);
     saveClubData(data);
 
     document.getElementById("memberCustomTaskModal")?.classList.add("hidden");
     this.renderMemberCustomTasks();
-    showToast("Fərdi tapşırığınız uğurla əlavə edildi və Sədr panelinə sinxronlaşdırıldı!", "success");
+    showToast("Fərdi tapşırığınız uğurla əlavə edildi və Sədr panelinə canlı sinxronlaşdırıldı!", "success");
 
-    // Real-time broadcast
-    if (window.SyncEngine) {
-      window.SyncEngine.broadcast("CUSTOM_TASK_ADDED", { memberId: member.id, title });
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        eventId: evtId,
+        action: "CUSTOM_TASK_ADDED",
+        memberId: member.id,
+        username: member.username,
+        task: newTask,
+        actorRole: "member",
+        actorName: member.fullName,
+        actorUsername: member.username,
+        changedFields: ["Fərdi Tapşırıq"]
+      });
     }
   },
 
@@ -633,6 +751,18 @@ const MembersPortal = {
       createdAt: new Date().toLocaleDateString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
     };
 
+    const evtId = "evt-note-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    if (typeof window.recordProfileChangeLog === "function") {
+      window.recordProfileChangeLog(data, {
+        eventId: evtId,
+        timestamp: Date.now(),
+        actorRole: "member",
+        actorName: member.fullName,
+        actorUsername: member.username,
+        actionLabel: `Yeni laboratoriya qeydi əlavə etdi: "${title}"`,
+        changedFields: ["Laboratoriya Qeydi"]
+      });
+    }
     data.memberNotes.unshift(newNote);
     saveClubData(data);
 
@@ -646,10 +776,20 @@ const MembersPortal = {
 
     document.getElementById("memberNoteModal")?.classList.add("hidden");
     this.renderMemberNotes();
-    showToast("Laboratoriya qeydiniz saxlanıldı və Sədr panelinə sinxronlaşdırıldı!", "success");
+    showToast("Laboratoriya qeydiniz saxlanıldı və Sədr panelinə canlı sinxronlaşdırıldı!", "success");
 
-    if (window.SyncEngine) {
-      window.SyncEngine.broadcast("MEMBER_NOTE_ADDED", { memberId: member.id, title });
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        eventId: evtId,
+        action: "MEMBER_NOTE_ADDED",
+        memberId: member.id,
+        username: member.username,
+        note: newNote,
+        actorRole: "member",
+        actorName: member.fullName,
+        actorUsername: member.username,
+        changedFields: ["Laboratoriya Qeydi"]
+      });
     }
   },
 
@@ -691,15 +831,43 @@ const MembersPortal = {
 
     const data = getClubData();
     data.members = data.members || [];
-    const mem = data.members.find(m => m.id === member.id);
+    const mem = data.members.find(m => m.id === member.id || (m.username && member.username && m.username.toLowerCase() === member.username.toLowerCase()));
     if (mem) {
       mem.password = newPass;
-      saveClubData(data);
-      document.getElementById("memberChangePasswordModal")?.classList.add("hidden");
-      showToast("Şifrəniz uğurla yeniləndi və Sədr panelində sinxronlaşdırıldı!", "success");
+      const app = (data.applications || []).find(a => a.memberId === mem.id || (a.username && mem.username && a.username.toLowerCase() === mem.username.toLowerCase()));
+      if (app) app.password = newPass;
 
-      if (window.SyncEngine) {
-        window.SyncEngine.broadcast("MEMBER_PASSWORD_CHANGED", { memberId: member.id, username: member.username });
+      const evtId = "evt-pass-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+      if (typeof window.recordProfileChangeLog === "function") {
+        window.recordProfileChangeLog(data, {
+          eventId: evtId,
+          timestamp: Date.now(),
+          actorRole: "member",
+          actorName: mem.fullName,
+          actorUsername: mem.username,
+          actionLabel: "Giriş şifrəsini yenilədi",
+          changedFields: ["Giriş şifrəsi"]
+        });
+      }
+
+      saveClubData(data);
+      localStorage.setItem("wcu_active_member", JSON.stringify(mem));
+      document.getElementById("memberChangePasswordModal")?.classList.add("hidden");
+      showToast("Şifrəniz uğurla yeniləndi və Sədr panelinə canlı sinxronlaşdırıldı!", "success");
+
+      if (typeof window.publishCloudSyncEvent === "function") {
+        window.publishCloudSyncEvent({
+          eventId: evtId,
+          action: "MEMBER_PASSWORD_CHANGED",
+          memberId: mem.id,
+          username: mem.username,
+          newPassword: newPass,
+          actorRole: "member",
+          actorName: mem.fullName,
+          actorUsername: mem.username,
+          actionLabel: "Giriş şifrəsini yenilədi",
+          changedFields: ["Giriş şifrəsi"]
+        });
       }
     }
   },
@@ -1203,6 +1371,21 @@ const MembersPortal = {
     const memIdx = data.members.findIndex(m => m.id === member.id || (m.username && m.username.toLowerCase() === member.username.toLowerCase()));
     const targetMember = memIdx !== -1 ? data.members[memIdx] : member;
 
+    // Dəyişdirilən sahələrin dəqiq siyahısı (Sədr panelinə canlı bildiriş üçün)
+    const changedFields = [];
+    if ((targetMember.fullName || "") !== fullName) changedFields.push("Ad/Soyad");
+    if ((targetMember.phone || "") !== phone) changedFields.push("Telefon");
+    if ((targetMember.faculty || "") !== faculty) changedFields.push("Universitet/Fakültə");
+    if ((targetMember.major || "") !== major) changedFields.push("İxtisas");
+    if ((targetMember.course || "") !== course) changedFields.push("Kurs");
+    if ((targetMember.gpa || "") !== gpa) changedFields.push("GPA");
+    if ((targetMember.profileUrl || "") !== profileUrl) changedFields.push("Profil Linki");
+    if ((targetMember.motivation || "") !== motivation) changedFields.push("Motivasiya");
+    if ((targetMember.yearGoal || "") !== yearGoal) changedFields.push("1 İllik Hədəf");
+    if (window._tempProfileEditPhoto && window._tempProfileEditPhoto !== (targetMember.photo || "")) changedFields.push("Profil Şəkli");
+    if (newPassword) changedFields.push("Giriş Şifrəsi");
+    if (changedFields.length === 0) changedFields.push("Anket məlumatları");
+
     targetMember.fullName = fullName;
     targetMember.patronymic = patronymic;
     targetMember.phone = phone;
@@ -1303,7 +1486,20 @@ const MembersPortal = {
       data.applications.unshift(targetApp);
     }
 
-    // Persist to local caches
+    // Persist to local caches & change log
+    const evtId = "evt-memprof-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    if (typeof window.recordProfileChangeLog === "function") {
+      window.recordProfileChangeLog(data, {
+        eventId: evtId,
+        timestamp: Date.now(),
+        actorRole: "member",
+        actorName: targetMember.fullName,
+        actorUsername: targetMember.username,
+        actionLabel: "Üzv profil məlumatlarını yenilədi",
+        changedFields
+      });
+    }
+
     saveClubData(data);
     localStorage.setItem("wcu_active_member", JSON.stringify(targetMember));
 
@@ -1314,17 +1510,25 @@ const MembersPortal = {
       }
     }
 
-    // Sync broadcast to edge and real-time cloud bus
+    // Sync broadcast to edge and real-time cloud bus (ntfy SSE -> Sədr paneli anında görür)
     const syncPayload = {
+      eventId: evtId,
       action: "UPDATE_MEMBER_DOSSIER",
       memberId: targetMember.id,
       username: targetMember.username,
+      actorRole: "member",
+      actorName: targetMember.fullName,
+      actorUsername: targetMember.username,
+      actionLabel: "Üzv profil məlumatlarını yenilədi",
+      changedFields,
       member: { ...targetMember, photo: "" },
       application: { ...targetApp, photo: "" },
       timestamp: Date.now()
     };
 
-    if (window.SyncEngine) {
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent(syncPayload);
+    } else if (window.SyncEngine) {
       window.SyncEngine.broadcast("UPDATE_MEMBER_DOSSIER", syncPayload);
     }
 
@@ -1334,13 +1538,6 @@ const MembersPortal = {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(syncPayload)
       }).catch(err => console.warn("API sync error:", err));
-
-      fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain; charset=utf-8" },
-        body: JSON.stringify(syncPayload),
-        keepalive: true
-      }).catch(err => console.warn("ntfy publish error:", err));
     }
 
     this.closeEditProfileModal();
@@ -1349,6 +1546,7 @@ const MembersPortal = {
     if (window.PresidentPortal && typeof window.PresidentPortal.renderApplicationsTable === "function") {
       window.PresidentPortal.renderApplicationsTable();
       window.PresidentPortal.renderMembersAccountsTable();
+      if (PresidentPortal.renderProfileChangeLog) PresidentPortal.renderProfileChangeLog();
     }
 
     showToast("Müraciət və anket məlumatlarınız uğurla yeniləndi və Sədr panelinə göndərildi! Gündəlik limit aktivləşdirildi (növbəti redaktə 24 saat sonra).", "success");
@@ -1556,6 +1754,18 @@ const MembersPortal = {
       tasks = tasks.filter(t => t.category.toLowerCase().includes(filterCategory.toLowerCase()));
     }
 
+    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
+
+    if (member) {
+      tasks = tasks.filter(t => {
+        if (!t.assignedTo || t.assignedTo === "all") return true;
+        return t.assignedTo === member.id || t.assignedTo === member.username || (member.email && t.assignedTo === member.email);
+      });
+    }
+
+    const tasksAccBadge = document.getElementById("memberTasksAccordionCount");
+    if (tasksAccBadge) tasksAccBadge.innerText = `${tasks.length} Tapşırıq`;
+
     if (tasks.length === 0) {
       container.innerHTML = `
         <div class="col-span-full py-12 text-center text-slate-400 bg-slate-900/40 rounded-2xl border border-slate-800">
@@ -1564,15 +1774,6 @@ const MembersPortal = {
         </div>
       `;
       return;
-    }
-
-    const member = typeof getActiveMember === "function" ? getActiveMember() : null;
-
-    if (member) {
-      tasks = tasks.filter(t => {
-        if (!t.assignedTo || t.assignedTo === "all") return true;
-        return t.assignedTo === member.id || t.assignedTo === member.username || (member.email && t.assignedTo === member.email);
-      });
     }
 
     container.innerHTML = tasks.map(task => {

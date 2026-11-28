@@ -2361,6 +2361,131 @@ events: [
 
   applications: [
     {
+        "id": "app-1128-solo",
+        "memberId": "mem-1128-solo",
+        "isTeacher": false,
+        "regRoleType": "student",
+        "fullName": "Sədəf Süleyman (Natiq)",
+        "email": "sadaf.suleyman2025@khazar.org",
+        "phone": "+994703254901",
+        "username": "solo",
+        "password": "sedef2008",
+        "photo": "",
+        "profileUrl": "https://www.linkedin.com/in/sedef-suleyman-04a60a437?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+        "university": "Xəzər Universiteti",
+        "faculty": "Xəzər Universiteti",
+        "major": "Biotexnologiya",
+        "course": "Bakalavr (II kurs)",
+        "studyLang": "İngilis bölməsi",
+        "gpa": "86/100",
+        "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+        "tools": [
+            "Python",
+            "Git & GitHub"
+        ],
+        "bioTools": [
+            "AlphaFold DB"
+        ],
+        "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+        "osType": "Windows",
+        "researchTracks": [
+            "Genomika və NGS Analizi",
+            "Struktur Biologiyası və Dərman Dizaynı",
+            "Transkriptomika və RNA-Seq",
+            "Süni İntellekt və Biotibb ML",
+            "Filogenetika və Təkamül Ağacları"
+        ],
+        "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+        "weeklyTime": "Həftədə 2–4 saat",
+        "motivation": "Burda üzv olmamı isteme səbəbim vaxtımı səmərəli istifadə etmək, ixtisasıma aid yeni biliklər əldə etmək və təcrübə toplamaqdır.",
+        "yearGoal": "elmi məqalə dərc etmək",
+        "dateApplied": "2026-11-28",
+        "status": "Gözləyir",
+        "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
+    },
+    {
+        "id": "app-1128-ayla-huseynova",
+        "memberId": "mem-1128-ayla-huseynova",
+        "isTeacher": false,
+        "regRoleType": "student",
+        "fullName": "Ayla Hüseynova (Zaur)",
+        "email": "Ms.Ayla2004@gmail.com",
+        "phone": "513272244",
+        "username": "ayla_hüseynova",
+        "password": "5112454A",
+        "photo": "",
+        "profileUrl": "https://www.linkedin.com/in/ayla-hüseynova-15abb7344?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+        "university": "Bakı Dövlət Universiteti (BDU)",
+        "faculty": "Bakı Dövlət Universiteti (BDU)",
+        "major": "Biologiya Fakültəsi, SABAH qrupları, Biologiya müəllimliyi",
+        "course": "Magistratura",
+        "studyLang": "Azərbaycan bölməsi",
+        "gpa": "92.6/100",
+        "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+        "tools": [
+            "Python"
+        ],
+        "bioTools": [
+            "NCBI / BLAST"
+        ],
+        "bioKnowledge": "Güclü biologiya bazam var (Genetika, Molekulyar biologiya)",
+        "osType": "Windows",
+        "researchTracks": [
+            "Genomika və NGS Analizi",
+            "Struktur Biologiyası və Dərman Dizaynı",
+            "Transkriptomika və RNA-Seq",
+            "Süni İntellekt və Biotibb ML",
+            "Filogenetika və Təkamül Ağacları"
+        ],
+        "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+        "weeklyTime": "Həftədə 2–4 saat",
+        "motivation": "CarboxMol Bioinformatika Klubuna qoşulmaq istəməyimdə əsas səbəb bioinformatika sahəsində nəzəri və praktiki biliklər qazanmaq və öyrəndiklərimi tətbiq edə bilməkdir. Müasir dövrdə süni intellektin hər bir sahəyə, o cümlədən biologiyaya inteqrasiyası danılmazdır. Bu inteqrasiyanın nəticəsidir ki ixtisaslaşmasını tibbi biologiya üzrə aparmaq istəyən biri olaraq, computational biology -nin elmi fəaliyyətimdəki potensial töhfə və avantajları genişdir. Bioinformatikada lazımi bacarıqlara yiyələnmək öz sahəmdə hərtərəfli alimlərdən biri olmağım üçün atdığım addımlardan biridir ki bu da mənim ən böyük motivasiya mənbəyimdir.",
+        "yearGoal": "1 il sonra Computational biology metodlarından istifadə edərək layihələr reallaşdıra bilmək, Python / Biopython, və hətta mümkünsə R kimi biologiya üçün mühüm olan proqramlaşma dillərindən, həmçinin NCBI kimi mühüm bioloji data bazalarından sərbəst istifadə etməyi bacarmaq istəyirəm.",
+        "dateApplied": "2026-11-28",
+        "status": "Gözləyir",
+        "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə üzvlük müraciəti (Sədr təsdiqi gözləyir)."
+    },
+    {
+        "id": "app-1128-bakhshaliyevsky",
+        "memberId": "mem-1128-bakhshaliyevsky",
+        "isTeacher": false,
+        "regRoleType": "student",
+        "fullName": "Şəmsə Baxşalıyeva (Elşən)",
+        "email": "shamsabakhshaliyeva@gmail.com",
+        "phone": "+994507175008",
+        "username": "bakhshaliyevsky",
+        "password": "Shamsa07!",
+        "photo": "",
+        "profileUrl": "https://www.linkedin.com/in/shamsa-b-94421638b?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+        "university": "Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)",
+        "faculty": "Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)",
+        "major": "Information Technology",
+        "course": "Bakalavr (II kurs)",
+        "studyLang": "Azərbaycan bölməsi",
+        "gpa": "89.9",
+        "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
+        "tools": [
+            "C / C++"
+        ],
+        "bioTools": [
+            "UniProt"
+        ],
+        "bioKnowledge": "İT / Mühəndislik yönümlüyəm (Bioloji konseptləri sıfırdan öyrənmək istəyirəm)",
+        "osType": "Windows",
+        "researchTracks": [
+            "Struktur Biologiyası və Dərman Dizaynı",
+            "Süni İntellekt və Biotibb ML",
+            "Filogenetika və Təkamül Ağacları"
+        ],
+        "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+        "weeklyTime": "Həftədə 4–6 saat",
+        "motivation": "biologiya və texnologiyanın kəsişməsində yeni biliklər əldə etmək, xüsusilə bioinformatikanın real problemlərin həllində necə istifadə olunduğunu öyrənməkdir. İnformasiya texnologiyaları üzrə təhsil aldığım üçün süni intellekt, proqramlaşdırma və data analizi biliklərimi biologiya sahəsi ilə birləşdirmək mənim üçün maraqlıdır.",
+        "yearGoal": "ola bilər ki zooparkdakı professorlar ilə elmi məqalə yazmaq.",
+        "dateApplied": "2026-11-28",
+        "status": "Gözləyir",
+        "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
+    },
+    {
         "id": "app-1122-aydanqasimzade",
         "memberId": "mem-1122-aydanqasimzade",
         "isTeacher": false,
@@ -5502,7 +5627,7 @@ events: [
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.11.23.v70_turan_approved_sync_fix";
+const CURRENT_DATA_VERSION = "2026.11.29.v72_role_sync_privacy_accordions";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
@@ -5572,20 +5697,26 @@ function purgeMockData(data) {
       }
     });
   }
-  // Tələbə üzvlərinin (Fatimə Piriyeva, Xaqan Əliyev, Nicat Nuhov və s.) səhvən müəllim bazasına düşməsini təmizlə:
+  // Tələbə üzvlərinin (Fatimə Piriyeva, Xaqan Əliyev, Nicat Nuhov, Ayla Hüseynova və ixtisası "*müəllimliyi*" olan tələbələr) səhvən müəllim bazasına düşməsini təmizlə:
   const studentUserSet = new Set([
-    "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar"
+    "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar",
+    "ayla_hüseynova", "ayla_huseynova", "solo", "bakhshaliyevsky"
   ]);
   const studentEmailSet = new Set([
-    "fatimapirieva700@gmail.com", "fatima.babayeva2026@khazar.org", "xaqan.aliyev@wcu.edu.az", "nicatnuhov389@gmail.com"
+    "fatimapirieva700@gmail.com", "fatima.babayeva2026@khazar.org", "xaqan.aliyev@wcu.edu.az", "nicatnuhov389@gmail.com",
+    "ms.ayla2004@gmail.com", "sadaf.suleyman2025@khazar.org", "shamsabakhshaliyeva@gmail.com"
   ]);
+  const knownTeacherUsers = new Set(["sefanyamuellim", "fidan_m", "hasanovasusan", "leyla_25"]);
   const isStudentMember = (item) => {
     if (!item) return false;
     const u = (item.username || "").toLowerCase().replace(/^@/, "").trim();
     const em = (item.email || "").toLowerCase().trim();
     const fn = (item.fullName || "").toLowerCase();
+    if (knownTeacherUsers.has(u)) return false;
     if (studentUserSet.has(u) || studentEmailSet.has(em)) return true;
-    if (fn.includes("fatimə piriyeva") || fn.includes("fatima piriyeva") || fn.includes("xaqan əliyev") || fn.includes("nicat nuhov")) return true;
+    if (fn.includes("fatimə piriyeva") || fn.includes("fatima piriyeva") || fn.includes("xaqan əliyev") || fn.includes("nicat nuhov") || fn.includes("ayla hüseynova") || fn.includes("ayla huseynova")) return true;
+    const deptOrMajor = `${item.major || ""} ${item.department || ""} ${item.academicDegree || ""}`.toLowerCase();
+    if (deptOrMajor.includes("müəllimliyi") || deptOrMajor.includes("muellimliyi")) return true;
     return false;
   };
 
@@ -5615,7 +5746,8 @@ function purgeMockData(data) {
     data.applications.forEach(a => {
       if (!a) return;
       if (isStudentMember(a)) {
-        delete a.isTeacher;
+        a.isTeacher = false;
+        a.regRoleType = "student";
         delete a.teacherId;
       }
     });
@@ -6291,39 +6423,53 @@ function getClubData() {
       }
     });
 
-    // 5. Tələbə üzvlərinin (Fatimə Piriyeva, Xaqan Əliyev, Nicat Nuhov və s.) müəllim bazasından tam təcrid edilməsi və qorunması:
+    // 5. Tələbə üzvlərinin (Fatimə Piriyeva, Xaqan Əliyev, Nicat Nuhov, Ayla Hüseynova və "*müəllimliyi*" ixtisaslı tələbələr) müəllim bazasından tam təcrid edilməsi və qorunması:
     const studentUsernames = new Set([
-      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar"
+      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar",
+      "ayla_hüseynova", "ayla_huseynova", "solo", "bakhshaliyevsky"
     ]);
+    const studentEmailsGuard = new Set([
+      "fatimapirieva700@gmail.com", "fatima.babayeva2026@khazar.org", "xaqan.aliyev@wcu.edu.az", "nicatnuhov389@gmail.com",
+      "ms.ayla2004@gmail.com", "sadaf.suleyman2025@khazar.org", "shamsabakhshaliyeva@gmail.com"
+    ]);
+    const knownRealTeacherUsers = new Set(["sefanyamuellim", "fidan_m", "hasanovasusan", "leyla_25"]);
+    const isMisclassifiedStudent = (item) => {
+      if (!item) return false;
+      const u = (item.username || "").toLowerCase().replace(/^@/, "").trim();
+      const em = (item.email || "").toLowerCase().trim();
+      const fn = (item.fullName || "").toLowerCase();
+      if (knownRealTeacherUsers.has(u)) return false;
+      if (studentUsernames.has(u) || studentEmailsGuard.has(em)) return true;
+      if (fn.includes("ayla hüseynova") || fn.includes("ayla huseynova")) return true;
+      const majorStr = `${item.major || ""} ${item.department || ""} ${item.academicDegree || ""}`.toLowerCase();
+      return majorStr.includes("müəllimliyi") || majorStr.includes("muellimliyi");
+    };
 
     if (Array.isArray(parsed.teachers)) {
       const prevTCount = parsed.teachers.length;
-      parsed.teachers = parsed.teachers.filter(t => {
-        if (!t) return false;
-        const u = (t.username || "").toLowerCase().replace(/^@/, "");
-        return !studentUsernames.has(u);
-      });
+      parsed.teachers = parsed.teachers.filter(t => t && !isMisclassifiedStudent(t));
       if (parsed.teachers.length !== prevTCount) hasStorageUpdates = true;
     }
 
     if (Array.isArray(parsed.teacherApplications)) {
       const prevTACount = parsed.teacherApplications.length;
-      parsed.teacherApplications = parsed.teacherApplications.filter(ta => {
-        if (!ta) return false;
-        const u = (ta.username || "").toLowerCase().replace(/^@/, "");
-        return !studentUsernames.has(u);
-      });
+      parsed.teacherApplications = parsed.teacherApplications.filter(ta => ta && !isMisclassifiedStudent(ta));
       if (parsed.teacherApplications.length !== prevTACount) hasStorageUpdates = true;
     }
 
     if (Array.isArray(parsed.applications)) {
       parsed.applications.forEach(app => {
         if (!app) return;
-        const u = (app.username || "").toLowerCase().replace(/^@/, "");
-        if (studentUsernames.has(u)) {
-          delete app.isTeacher;
-          delete app.teacherId;
-          hasStorageUpdates = true;
+        if (isMisclassifiedStudent(app)) {
+          if (app.isTeacher || app.teacherId || app.regRoleType === "teacher") {
+            app.isTeacher = false;
+            app.regRoleType = "student";
+            delete app.teacherId;
+            if (app.roleInterest && app.roleInterest.includes("Müəllim")) {
+              app.roleInterest = "Aktiv Tələbə / Təlim və Seminar İştirakçısı";
+            }
+            hasStorageUpdates = true;
+          }
         }
       });
     }
@@ -6331,14 +6477,18 @@ function getClubData() {
     if (Array.isArray(parsed.members)) {
       parsed.members.forEach(m => {
         if (!m) return;
-        const u = (m.username || "").toLowerCase().replace(/^@/, "");
-        if (studentUsernames.has(u)) {
+        if (isMisclassifiedStudent(m)) {
           if (m.role !== "Klub Üzvü") {
             m.role = "Klub Üzvü";
             hasStorageUpdates = true;
           }
         }
       });
+    }
+
+    // Canlı profil dəyişiklikləri jurnalı (Sədr paneli üçün)
+    if (!Array.isArray(parsed.profileChangeLog)) {
+      parsed.profileChangeLog = [];
     }
 
     // Yekun süzgəc: Sədr tərəfindən silinmiş qeydlərin bazada qalmasına qətiyyən icazə verilmir

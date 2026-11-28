@@ -39,13 +39,18 @@ const PresidentPortal = {
     const elPendingSubs = document.getElementById("metricPendingTaskReviews");
 
     const studentUserSet = new Set([
-      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz"
+      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz",
+      "ayla_hüseynova", "ayla_huseynova", "solo", "bakhshaliyevsky"
     ]);
+    const knownRealTeachers = new Set(["sefanyamuellim", "fidan_m", "hasanovasusan", "leyla_25"]);
     const isStudentMember = (item) => {
       if (!item) return false;
       const u = (item.username || "").toLowerCase().replace(/^@/, "").trim();
       const em = (item.email || "").toLowerCase().trim();
-      return studentUserSet.has(u) || em.includes("fatima") || em.includes("xaqan") || em.includes("nuhov");
+      if (knownRealTeachers.has(u)) return false;
+      if (studentUserSet.has(u) || em.includes("fatima") || em.includes("xaqan") || em.includes("nuhov") || em === "ms.ayla2004@gmail.com") return true;
+      const mStr = `${item.major || ""} ${item.department || ""} ${item.academicDegree || ""}`.toLowerCase();
+      return mStr.includes("müəllimliyi") || mStr.includes("muellimliyi");
     };
 
     const teachers = (data.teachers || []).filter(t => !isStudentMember(t));
@@ -79,9 +84,88 @@ const PresidentPortal = {
     if (elSupSubs) elSupSubs.innerText = totalSubmissions;
     if (elSupPending) elSupPending.innerText = pendingTaskReviews;
 
+    const elMemAccCount = document.getElementById("presidentMembersAccordionCount");
+    const elTeachAccCount = document.getElementById("presidentTeachersAccordionCount");
+    const elTeachPendingBadge = document.getElementById("presidentTeachersPendingBadge");
+    const elAppsPendingBadge = document.getElementById("presidentAppsAccordionPendingBadge");
+    if (elMemAccCount) elMemAccCount.innerText = `${members.length} Üzv`;
+    if (elTeachAccCount) elTeachAccCount.innerText = `${Math.max(teachers.length, approvedTeachers)} Müəllim`;
+    if (elTeachPendingBadge) {
+      elTeachPendingBadge.innerText = `${pendingTeachers} Gözləyir`;
+      elTeachPendingBadge.classList.toggle("hidden", pendingTeachers === 0);
+    }
+    if (elAppsPendingBadge) {
+      elAppsPendingBadge.innerText = pending > 0 ? `${pending} Gözləyir` : `${apps.length} Müraciət`;
+    }
+
+    if (typeof this.renderProfileChangeLog === "function") {
+      this.renderProfileChangeLog();
+    }
+
     if (window.BioMeetEngine && typeof window.BioMeetEngine.renderPortalMeetings === "function") {
       window.BioMeetEngine.renderPortalMeetings("president");
     }
+  },
+
+  renderProfileChangeLog() {
+    const container = document.getElementById("presidentProfileChangeLogContainer");
+    const countBadge = document.getElementById("presidentChangeLogCountBadge");
+    if (!container) return;
+
+    const data = getClubData();
+    const logs = Array.isArray(data.profileChangeLog) ? data.profileChangeLog : [];
+
+    if (countBadge) {
+      countBadge.innerText = logs.length > 0 ? `${logs.length} Yenilənmə` : "0 Yenilənmə";
+    }
+
+    if (logs.length === 0) {
+      container.innerHTML = `
+        <div class="py-6 text-center text-slate-400 text-xs bg-slate-950/50 rounded-2xl border border-dashed border-slate-800">
+          <i class="fa-solid fa-bell-slash text-xl text-slate-500 mb-1.5 block"></i>
+          Üzvlər və ya müəllimlər öz panellərində hər hansı məlumatı (profil, şifrə, foto, tapşırıq, qeyd) dəyişdikdə burada dərhal canlı görünəcək.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = logs.slice(0, 30).map(item => {
+      const isTeacher = item.actorRole === "teacher";
+      const roleBadge = isTeacher
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40"><i class="fa-solid fa-chalkboard-user mr-1"></i>Müəllim</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40"><i class="fa-solid fa-user-graduate mr-1"></i>Üzv</span>`;
+      const timeStr = item.timestamp
+        ? new Date(item.timestamp).toLocaleString("az-AZ", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "";
+      const fieldPills = (item.changedFields || []).map(f =>
+        `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-500/30">${escapeHtml(f)}</span>`
+      ).join("");
+
+      return `
+        <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 hover:border-amber-500/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${roleBadge}
+              <strong class="text-xs sm:text-sm font-bold text-white">${escapeHtml(item.actorName || "İstifadəçi")}</strong>
+              ${item.actorUsername ? `<span class="text-[11px] font-mono text-cyan-300">@${escapeHtml(item.actorUsername)}</span>` : ""}
+            </div>
+            <p class="text-xs text-slate-300">${escapeHtml(item.actionLabel || "Məlumat yeniləndi")}</p>
+            ${fieldPills ? `<div class="flex flex-wrap gap-1 pt-0.5">${fieldPills}</div>` : ""}
+          </div>
+          <div class="text-[10px] font-mono text-slate-400 shrink-0 self-start sm:self-center bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-800">
+            <i class="fa-regular fa-clock text-amber-400 mr-1"></i>${escapeHtml(timeStr)}
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  clearProfileChangeLog() {
+    const data = getClubData();
+    data.profileChangeLog = [];
+    saveClubData(data);
+    this.renderProfileChangeLog();
+    showToast("Canlı dəyişikliklər tarixçəsi təmizləndi.", "info");
   },
 
   currentAppFilterTab: "students",
@@ -1996,6 +2080,8 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
 
     const data = getClubData();
     let members = data.members || [];
+    const accCount = document.getElementById("presidentMembersAccordionCount");
+    if (accCount) accCount.innerText = `${members.length} Üzv`;
 
     if (searchQuery.trim() !== "") {
       const q = searchQuery.toLowerCase();
@@ -2089,19 +2175,24 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
     data.deletedAppIds = data.deletedAppIds || [];
 
     const studentUserSet = new Set([
-      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar"
+      "fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "nuray", "nigar",
+      "ayla_hüseynova", "ayla_huseynova", "solo", "bakhshaliyevsky"
     ]);
     const studentEmailSet = new Set([
-      "fatimapirieva700@gmail.com", "fatima.babayeva2026@khazar.org", "xaqan.aliyev@wcu.edu.az", "nicatnuhov389@gmail.com"
+      "fatimapirieva700@gmail.com", "fatima.babayeva2026@khazar.org", "xaqan.aliyev@wcu.edu.az", "nicatnuhov389@gmail.com",
+      "ms.ayla2004@gmail.com", "sadaf.suleyman2025@khazar.org", "shamsabakhshaliyeva@gmail.com"
     ]);
+    const knownRealTeacherUsers = new Set(["sefanyamuellim", "fidan_m", "hasanovasusan", "leyla_25"]);
     const isStudentMember = (item) => {
       if (!item) return false;
       const u = (item.username || "").toLowerCase().replace(/^@/, "").trim();
       const em = (item.email || "").toLowerCase().trim();
       const fn = (item.fullName || "").toLowerCase();
+      if (knownRealTeacherUsers.has(u)) return false;
       if (studentUserSet.has(u) || studentEmailSet.has(em)) return true;
-      if (fn.includes("fatimə piriyeva") || fn.includes("fatima piriyeva") || fn.includes("xaqan əliyev") || fn.includes("nicat nuhov")) return true;
-      return false;
+      if (fn.includes("fatimə piriyeva") || fn.includes("fatima piriyeva") || fn.includes("xaqan əliyev") || fn.includes("nicat nuhov") || fn.includes("ayla hüseynova") || fn.includes("ayla huseynova")) return true;
+      const majorStr = `${item.major || ""} ${item.department || ""} ${item.academicDegree || ""}`.toLowerCase();
+      return majorStr.includes("müəllimliyi") || majorStr.includes("muellimliyi");
     };
 
     // Tələbə üzvlərini lokal müəllim yaddaşından dərhal təmizlə
@@ -2176,7 +2267,7 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
     });
 
     // Əsas applications siyahısından yalnız həqiqi müəllim müraciətlərini tap (tələbələr qətiyyən daxil edilmir)
-    const studentExcludes = new Set(["fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz"]);
+    const studentExcludes = new Set(["fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz", "ayla_hüseynova", "ayla_huseynova", "solo", "bakhshaliyevsky"]);
     (data.applications || []).forEach(a => {
       if (delApps.has(a.id)) return;
       const u = (a.username || "").toLowerCase().replace(/^@/, "");
@@ -2230,6 +2321,9 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
         (t.title || "").toLowerCase().includes(q)
       );
     }
+
+    const elTeachAccCount = document.getElementById("presidentTeachersAccordionCount");
+    if (elTeachAccCount) elTeachAccCount.innerText = `${list.length} Müəllim`;
 
     if (list.length === 0) {
       container.innerHTML = `
@@ -3576,9 +3670,97 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
                 const { memberId, username, photo } = payload;
                 if (memberId || username) {
                   const m = data.members.find(m => (memberId && m.id === memberId) || (username && m.username && m.username.toLowerCase() === username.toLowerCase()));
-                  if (m) { m.photo = photo || ""; updatedCount++; }
+                  if (m && m.photo !== (photo || "")) { m.photo = photo || ""; updatedCount++; }
                   const a = data.applications.find(a => (memberId && a.memberId === memberId) || (username && a.username && a.username.toLowerCase() === username.toLowerCase()));
-                  if (a) { a.photo = photo || ""; updatedCount++; }
+                  if (a && a.photo !== (photo || "")) { a.photo = photo || ""; updatedCount++; }
+                  if (typeof window.recordProfileChangeLog === "function") {
+                    window.recordProfileChangeLog(data, {
+                      eventId: payload.eventId || ("evt-pphoto-" + (payload.timestamp || 0) + "-" + (username || memberId)),
+                      timestamp: payload.timestamp || Date.now(),
+                      actorRole: "member",
+                      actorName: payload.actorName || (m && m.fullName) || username,
+                      actorUsername: username || "",
+                      actionLabel: photo ? "Profil şəklini yenilədi" : "Profil şəklini sildi",
+                      changedFields: ["Profil şəkli"]
+                    });
+                  }
+                }
+              } else if (payload && payload.action === "MEMBER_PASSWORD_CHANGED" && (payload.memberId || payload.username) && payload.newPassword) {
+                const pUser = (payload.username || "").toLowerCase().replace(/^@/, "").trim();
+                const m = data.members.find(x => (payload.memberId && x.id === payload.memberId) || (pUser && x.username && x.username.toLowerCase().replace(/^@/, "").trim() === pUser));
+                if (m && m.password !== payload.newPassword) { m.password = payload.newPassword; updatedCount++; }
+                const a = data.applications.find(x => (payload.memberId && x.memberId === payload.memberId) || (pUser && x.username && x.username.toLowerCase().replace(/^@/, "").trim() === pUser));
+                if (a && a.password !== payload.newPassword) { a.password = payload.newPassword; updatedCount++; }
+                if (typeof window.recordProfileChangeLog === "function") {
+                  if (window.recordProfileChangeLog(data, {
+                    eventId: payload.eventId || ("evt-ppass-" + (payload.timestamp || 0) + "-" + pUser),
+                    timestamp: payload.timestamp || Date.now(),
+                    actorRole: "member",
+                    actorName: payload.actorName || (m && m.fullName) || pUser,
+                    actorUsername: pUser,
+                    actionLabel: "Giriş şifrəsini yenilədi",
+                    changedFields: ["Giriş şifrəsi"]
+                  })) updatedCount++;
+                }
+              } else if (payload && payload.action === "TEACHER_PROFILE_UPDATED" && payload.teacher) {
+                const ut = payload.teacher;
+                const tUser = (ut.username || payload.username || "").toLowerCase().replace(/^@/, "").trim();
+                data.teachers = data.teachers || [];
+                const tIdx = data.teachers.findIndex(t => t.id === ut.id || (tUser && t.username && t.username.toLowerCase().replace(/^@/, "").trim() === tUser));
+                if (tIdx !== -1) {
+                  const keepPhoto = ut.photo || data.teachers[tIdx].photo || "";
+                  data.teachers[tIdx] = { ...data.teachers[tIdx], ...ut, id: data.teachers[tIdx].id, photo: keepPhoto };
+                  updatedCount++;
+                }
+                data.teacherApplications = data.teacherApplications || [];
+                const taIdx = data.teacherApplications.findIndex(a => a.teacherId === ut.id || a.id === ut.id || (tUser && a.username && a.username.toLowerCase().replace(/^@/, "").trim() === tUser));
+                if (taIdx !== -1) {
+                  data.teacherApplications[taIdx] = { ...data.teacherApplications[taIdx], title: ut.title, university: ut.university, specialties: ut.specialties, bio: ut.bio, orcid: ut.orcid };
+                }
+                if (typeof window.recordProfileChangeLog === "function") {
+                  if (window.recordProfileChangeLog(data, {
+                    eventId: payload.eventId || ("evt-pteach-" + (payload.timestamp || 0) + "-" + tUser),
+                    timestamp: payload.timestamp || Date.now(),
+                    actorRole: "teacher",
+                    actorName: payload.actorName || ut.fullName || tUser,
+                    actorUsername: tUser,
+                    actionLabel: payload.actionLabel || "Müəllim profil məlumatlarını yenilədi",
+                    changedFields: payload.changedFields || []
+                  })) updatedCount++;
+                }
+              } else if (payload && payload.action === "CUSTOM_TASK_ADDED" && payload.task) {
+                data.memberCustomTasks = data.memberCustomTasks || [];
+                if (!data.memberCustomTasks.some(t => t.id === payload.task.id)) {
+                  data.memberCustomTasks.unshift(payload.task);
+                  updatedCount++;
+                }
+                if (typeof window.recordProfileChangeLog === "function") {
+                  window.recordProfileChangeLog(data, {
+                    eventId: payload.eventId || ("evt-pctask-" + payload.task.id),
+                    timestamp: payload.timestamp || Date.now(),
+                    actorRole: "member",
+                    actorName: payload.actorName || payload.task.memberName || "Üzv",
+                    actorUsername: payload.actorUsername || payload.task.username || "",
+                    actionLabel: `Yeni fərdi tapşırıq əlavə etdi: "${payload.task.title}"`,
+                    changedFields: ["Fərdi Tapşırıq"]
+                  });
+                }
+              } else if (payload && payload.action === "MEMBER_NOTE_ADDED" && payload.note) {
+                data.memberNotes = data.memberNotes || [];
+                if (!data.memberNotes.some(n => n.id === payload.note.id)) {
+                  data.memberNotes.unshift(payload.note);
+                  updatedCount++;
+                }
+                if (typeof window.recordProfileChangeLog === "function") {
+                  window.recordProfileChangeLog(data, {
+                    eventId: payload.eventId || ("evt-pnote-" + payload.note.id),
+                    timestamp: payload.timestamp || Date.now(),
+                    actorRole: "member",
+                    actorName: payload.actorName || payload.note.memberName || "Üzv",
+                    actorUsername: payload.actorUsername || payload.note.username || "",
+                    actionLabel: `Yeni laboratoriya qeydi paylaşdı: "${payload.note.title}"`,
+                    changedFields: ["Laboratoriya Qeydi"]
+                  });
                 }
               } else if (payload && (payload.action === "UPDATE_MEMBER_DOSSIER" || payload.action === "MEMBER_PROFILE_UPDATED")) {
                 const updatedApp = payload.application;
@@ -3606,6 +3788,17 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
                     updatedCount++;
                   }
                   if (window.ClubDatabase) window.ClubDatabase.provisionMember(data.members[mIdx !== -1 ? mIdx : 0]);
+                }
+                if ((payload.actorRole === "member" || payload.changedFields) && typeof window.recordProfileChangeLog === "function") {
+                  window.recordProfileChangeLog(data, {
+                    eventId: payload.eventId || ("evt-pdoss-" + (payload.timestamp || 0) + "-" + (payload.username || "")),
+                    timestamp: payload.timestamp || Date.now(),
+                    actorRole: "member",
+                    actorName: payload.actorName || (updatedMem && updatedMem.fullName) || (updatedApp && updatedApp.fullName) || payload.username || "Üzv",
+                    actorUsername: payload.actorUsername || payload.username || "",
+                    actionLabel: payload.actionLabel || "Üzv profil məlumatlarını yenilədi",
+                    changedFields: payload.changedFields || []
+                  });
                 }
               } else if (payload && (payload.action === "TASK_CREATED" || payload.action === "TASK_UPDATED")) {
                 if (payload.task && payload.task.id) {
@@ -3647,19 +3840,25 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
+        this.renderTeachersAccountsTable();
         this.renderTasksList();
+        if (this.renderMemberCustomTasks) this.renderMemberCustomTasks();
+        if (this.renderMemberNotes) this.renderMemberNotes();
+        if (this.renderProfileChangeLog) this.renderProfileChangeLog();
         newIncomingNames = newIncomingNames.filter(n => !n.toLowerCase().includes("test"));
         if (newIncomingNames.length > 0) {
           showToast(`🔔 Yeni müraciət daxil oldu: ${newIncomingNames.join(", ")} (Status: Gözləyir)`, "success");
         } else if (!silent) {
-          showToast(`Buluddan ${updatedCount} yeni qeydiyyat/tapşırıq uğurla sinxronlaşdırıldı! (Cəmi: ${data.members.length} üzv)`, "success");
+          showToast(`Buluddan ${updatedCount} yeni qeydiyyat/dəyişiklik uğurla sinxronlaşdırıldı! (Cəmi: ${data.members.length} üzv)`, "success");
         }
       } else {
         saveClubData(data);
         this.renderMetrics();
         this.renderApplicationsTable();
         this.renderMembersAccountsTable();
+        this.renderTeachersAccountsTable();
         this.renderTasksList();
+        if (this.renderProfileChangeLog) this.renderProfileChangeLog();
         if (!silent) {
           showToast(`Məlumatlar bulud mərkəzi ilə tam sinxronlaşdırıldı (Cəmi: ${data.members.length} üzv, ${data.applications.length} müraciət). Bütün PWA və Veb cihazları eyniləşdirildi!`, "success");
         }
@@ -3934,9 +4133,12 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
     const department = d.department || "";
     const roleInterest = d.roleInterest || (d.regRoleType === "teacher" ? "Akademik Mentor / Tədris Rəhbəri" : "Aktiv Tələbə / Təlim və Seminar İştirakçısı");
 
-    const isTeacher = (d.regRoleType === "teacher") ||
+    const isMajorPedagogy = (major || "").toLowerCase().includes("müəllimliyi") || (major || "").toLowerCase().includes("muellimliyi");
+    const isTeacher = !isMajorPedagogy && (
+      (d.regRoleType === "teacher") ||
       (d.regRoleType && (d.regRoleType.toLowerCase().includes("müəllim") || d.regRoleType.toLowerCase().includes("mentor"))) ||
-      (d.isTeacher === true && !["fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov"].includes((username || "").toLowerCase()));
+      (d.isTeacher === true && !["fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "ayla_hüseynova", "ayla_huseynova"].includes((username || "").toLowerCase()))
+    );
 
     if (!username) {
       username = fullName.toLowerCase().replace(/[^a-z0-9]/g, "") + Math.floor(10 + Math.random() * 89);

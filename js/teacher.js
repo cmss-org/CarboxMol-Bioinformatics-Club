@@ -15,6 +15,16 @@ function escapeTeacherHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
+// Məxfilik süzgəci: Müəllim panelində üzvlərin YALNIZ Ad və Soyadı göstərilir
+// (ata adı mötərizələri, e-poçt, telefon, login, ixtisas və s. gizlədilir)
+function formatPublicStudentName(fullName) {
+  if (!fullName) return "Klub Üzvü";
+  const cleaned = String(fullName).replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  const parts = cleaned.split(" ").filter(Boolean);
+  if (parts.length >= 2) return `${parts[0]} ${parts[1]}`;
+  return cleaned || "Klub Üzvü";
+}
+
 const TeacherPortal = {
   currentFilter: "all",
   colleagueSearchQuery: "",
@@ -232,8 +242,8 @@ const TeacherPortal = {
               <i class="fa-solid fa-user-graduate"></i>
             </div>
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-white truncate">${escapeTeacherHtml(sub.studentName || 'Klub Tələbəsi')}</div>
-              <div class="text-[11px] text-slate-400 truncate">${escapeTeacherHtml(sub.studentEmail || '')}</div>
+              <div class="text-xs font-bold text-white truncate">${escapeTeacherHtml(formatPublicStudentName(sub.studentName))}</div>
+              <div class="text-[11px] text-slate-400 truncate">Klub Üzvü</div>
             </div>
             <div class="text-right text-[10px] text-slate-500 shrink-0 font-mono">
               ${sub.submittedAt ? sub.submittedAt.split("T")[0] : '2026-10-12'}
@@ -312,7 +322,7 @@ const TeacherPortal = {
     const elSubId = document.getElementById("gradeModalSubmissionId");
 
     if (elTaskTitle) elTaskTitle.innerText = task.title;
-    if (elStudent) elStudent.innerText = `${sub.studentName || 'Tələbə'} (${sub.studentEmail || ''})`;
+    if (elStudent) elStudent.innerText = formatPublicStudentName(sub.studentName);
     if (elCode) elCode.innerText = sub.solutionCode || sub.answer || sub.notes || 'Həll daxil edilməyib.';
     if (elGrade) elGrade.value = sub.grade !== undefined ? sub.grade : 95;
     if (elFeedback) elFeedback.value = sub.feedback || "Əla elmi yanaşma və düzgün alqoritm. Kod təmiz və standartlara uyğundur.";
@@ -520,7 +530,16 @@ const TeacherPortal = {
     data.teacherAnnouncements.unshift(newAnn);
     if (typeof saveClubData === "function") saveClubData(data);
 
-    // Bulud sinxronizasiyası
+    // Bulud sinxronizasiyası (Canlı cihazlararası)
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        action: "ADD_TEACHER_ANNOUNCEMENT",
+        announcement: newAnn,
+        actorRole: "teacher",
+        actorName: teacher.fullName,
+        actorUsername: teacher.username || ""
+      });
+    }
     try {
       fetch("/api/sync", {
         method: "POST",
@@ -550,6 +569,12 @@ const TeacherPortal = {
     data.teacherAnnouncements = (data.teacherAnnouncements || []).filter(a => a.id !== annId);
     if (typeof saveClubData === "function") saveClubData(data);
 
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        action: "DELETE_TEACHER_ANNOUNCEMENT",
+        announcementId: annId
+      });
+    }
     try {
       fetch("/api/sync", {
         method: "POST",
@@ -776,62 +801,42 @@ const TeacherPortal = {
     if (!container) return;
 
     const data = typeof getClubData === "function" ? getClubData() : {};
-    let members = (data.members || []).filter(m => m.status === "Aktiv" || m.status === "Təsdiqləndi");
+    let members = (data.members || []).filter(m => m && (m.status === "Aktiv" || m.status === "Təsdiqləndi"));
 
     const badge = document.getElementById("teacherRosterCountBadge");
-    if (badge) badge.innerText = `${members.length} Tələbə`;
+    if (badge) badge.innerText = `${members.length} Üzv`;
 
+    // Məxfilik qaydası: YALNIZ Ad və Soyad üzrə axtarış və göstərim (e-poçt, telefon, login, fakültə və s. gizlidir)
     if (searchQuery.trim() !== "") {
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.toLowerCase().trim();
       members = members.filter(m =>
-        (m.fullName || "").toLowerCase().includes(q) ||
-        (m.email || "").toLowerCase().includes(q) ||
-        (m.major || "").toLowerCase().includes(q) ||
-        (m.faculty || "").toLowerCase().includes(q) ||
-        (m.username || "").toLowerCase().includes(q)
+        formatPublicStudentName(m.fullName).toLowerCase().includes(q)
       );
     }
 
     if (members.length === 0) {
-      container.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-slate-500">Axtarışa uyğun aktiv tələbə tapılmadı.</td></tr>`;
+      container.innerHTML = `<tr><td colspan="2" class="text-center py-6 text-slate-400">Axtarışa uyğun aktiv klub üzvü tapılmadı.</td></tr>`;
       return;
     }
 
     container.innerHTML = members.map((mem, idx) => {
-      const skills = Array.isArray(mem.skills) ? mem.skills : ["Python", "Genom Analizi"];
+      const publicName = formatPublicStudentName(mem.fullName);
+      const initials = publicName
+        .split(" ")
+        .map(w => w[0] || "")
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
       return `
-        <tr class="border-b border-slate-100 hover:bg-slate-50/80 transition text-xs">
-          <td class="py-3 px-4 font-mono text-slate-500">#${idx + 1}</td>
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-2.5">
-              ${mem.photo ? `
-                <img src="${mem.photo}" alt="${escapeTeacherHtml(mem.fullName)}" class="w-7 h-7 rounded-lg object-cover border border-teal-200 shrink-0" />
-              ` : `
-                <div class="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-800 text-xs shrink-0 font-bold">
-                  ${escapeTeacherHtml((mem.fullName || 'T')[0])}
-                </div>
-              `}
-              <div class="min-w-0">
-                <div class="font-bold text-slate-900 truncate">${escapeTeacherHtml(mem.fullName)}</div>
-                <div class="text-[11px] font-mono text-cyan-700">@${escapeTeacherHtml(mem.username || 'uzv')}</div>
+        <tr class="border-b border-slate-800/70 hover:bg-slate-900/60 transition text-xs">
+          <td class="py-2.5 px-4 font-mono text-slate-400 w-16">#${idx + 1}</td>
+          <td class="py-2.5 px-4">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl bg-teal-950/80 border border-teal-500/35 flex items-center justify-center text-teal-300 text-xs shrink-0 font-bold">
+                ${escapeTeacherHtml(initials || 'Ü')}
               </div>
+              <div class="font-bold text-slate-100 text-sm truncate">${escapeTeacherHtml(publicName)}</div>
             </div>
-          </td>
-          <td class="py-3 px-4 text-slate-700">
-            <div>${escapeTeacherHtml(mem.faculty || 'WCU')}</div>
-            <div class="text-[11px] text-teal-700 font-medium">${escapeTeacherHtml(mem.major || 'Biologiya')} (${escapeTeacherHtml(mem.course || 'II Kurs')})</div>
-          </td>
-          <td class="py-3 px-4">
-            <div class="flex flex-wrap gap-1">
-              ${skills.slice(0, 2).map(sk => `
-                <span class="px-2 py-0.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-semibold">
-                  ${escapeTeacherHtml(sk)}
-                </span>
-              `).join("")}
-            </div>
-          </td>
-          <td class="py-3 px-4 text-slate-500 font-mono text-[11px]">
-            ${escapeTeacherHtml(mem.email || '')}
           </td>
         </tr>
       `;
@@ -921,11 +926,27 @@ const TeacherPortal = {
 
     const specArray = specsVal ? specsVal.split(",").map(s => s.trim()).filter(Boolean) : (data.teachers[tIdx].specialties || ["Bioinformatika"]);
 
-    data.teachers[tIdx].title = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(titleVal) : titleVal;
-    data.teachers[tIdx].university = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(uniVal) : uniVal;
+    const prevT = data.teachers[tIdx];
+    const cleanTitle = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(titleVal) : titleVal;
+    const cleanUni = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(uniVal) : uniVal;
+    const cleanBio = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(bioVal) : bioVal;
+    const cleanOrcid = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(orcidVal) : orcidVal;
+
+    const changedFields = [];
+    if ((prevT.title || "") !== cleanTitle) changedFields.push("Elmi Titul");
+    if ((prevT.university || "") !== cleanUni) changedFields.push("Universitet");
+    if (JSON.stringify(prevT.specialties || []) !== JSON.stringify(specArray)) changedFields.push("İxtisas Sahələri");
+    if ((prevT.bio || "") !== cleanBio) changedFields.push("Bioqrafiya");
+    if ((prevT.orcid || "") !== cleanOrcid) changedFields.push("ORCID / Link");
+    if (changedFields.length === 0) changedFields.push("Profil məlumatları");
+
+    const editedAt = new Date().toISOString();
+    data.teachers[tIdx].title = cleanTitle;
+    data.teachers[tIdx].university = cleanUni;
     data.teachers[tIdx].specialties = specArray;
-    data.teachers[tIdx].bio = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(bioVal) : bioVal;
-    data.teachers[tIdx].orcid = typeof ClubSecurity !== "undefined" ? ClubSecurity.sanitizeText(orcidVal) : orcidVal;
+    data.teachers[tIdx].bio = cleanBio;
+    data.teachers[tIdx].orcid = cleanOrcid;
+    data.teachers[tIdx].lastProfileEditedAt = editedAt;
 
     // Müraciət qeydini də yenilə
     const aIdx = (data.teacherApplications || []).findIndex(a => a.teacherId === teacher.id || a.id === teacher.id);
@@ -935,15 +956,53 @@ const TeacherPortal = {
       data.teacherApplications[aIdx].specialties = data.teachers[tIdx].specialties;
       data.teacherApplications[aIdx].bio = data.teachers[tIdx].bio;
       data.teacherApplications[aIdx].orcid = data.teachers[tIdx].orcid;
+      data.teacherApplications[aIdx].lastProfileEditedAt = editedAt;
+    }
+
+    const evtId = "evt-teacher-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    if (typeof window.recordProfileChangeLog === "function") {
+      window.recordProfileChangeLog(data, {
+        eventId: evtId,
+        timestamp: Date.now(),
+        actorRole: "teacher",
+        actorName: data.teachers[tIdx].fullName,
+        actorUsername: data.teachers[tIdx].username || "",
+        actionLabel: "Müəllim öz profilini yenilədi",
+        changedFields
+      });
     }
 
     if (typeof saveClubData === "function") saveClubData(data);
 
+    // Dərhal canlı bulud şininə (ntfy SSE) yayımla ki, Sədr panelində anında görünsün!
+    if (typeof window.publishCloudSyncEvent === "function") {
+      window.publishCloudSyncEvent({
+        eventId: evtId,
+        action: "TEACHER_PROFILE_UPDATED",
+        teacherId: data.teachers[tIdx].id,
+        username: data.teachers[tIdx].username || "",
+        teacher: { ...data.teachers[tIdx], photo: "" },
+        actorRole: "teacher",
+        actorName: data.teachers[tIdx].fullName,
+        actorUsername: data.teachers[tIdx].username || "",
+        actionLabel: "Müəllim öz profilini yenilədi",
+        changedFields
+      });
+    }
+
     this.closeEditProfileModal();
     this.renderHeader(data.teachers[tIdx]);
+    this.renderColleaguesRoster();
+    if (window.PresidentPortal) {
+      if (PresidentPortal.renderTeachersAccountsTable) PresidentPortal.renderTeachersAccountsTable();
+      if (PresidentPortal.renderProfileChangeLog) PresidentPortal.renderProfileChangeLog();
+    }
+    if (window.MembersPortal && typeof MembersPortal.renderTeachersDirectory === "function") {
+      MembersPortal.renderTeachersDirectory();
+    }
 
     if (typeof showToast === "function") {
-      showToast("Müəllim profil məlumatları uğurla yeniləndi!", "success");
+      showToast("Müəllim profil məlumatları uğurla yeniləndi və Sədr panelinə canlı sinxronlaşdırıldı!", "success");
     }
   }
 };
