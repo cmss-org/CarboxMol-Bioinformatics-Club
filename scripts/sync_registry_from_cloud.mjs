@@ -58,6 +58,26 @@ function isMockRecord(rec) {
   return id === "dummy" || id === "prototype-dummy";
 }
 
+function isRemovedFormerMember(item) {
+  if (!item) return false;
+  if (typeof item === "string") {
+    const s = item.toLowerCase().replace(/^@/, "").trim();
+    return s === "mirzzadbagdagul" || s === "mem-fs-mirzzadbagdagul" || s === "app-fs-mirzzadbagdagul" || s === "bagdagul.mirzzad@235bioing" || s.includes("bağdagül") || s.includes("bagdagul") || s.includes("baghdagul");
+  }
+  const id = String(item.id || "").toLowerCase().trim();
+  const memId = String(item.memberId || "").toLowerCase().trim();
+  const u = normUser(item.username || item.actorUsername);
+  const em = normEmail(item.email);
+  const fn = String(item.fullName || item.name || item.actorName || "").toLowerCase();
+  const phoneDigits = String(item.phone || "").replace(/\D/g, "");
+  if (id === "mem-fs-mirzzadbagdagul" || id === "app-fs-mirzzadbagdagul" || memId === "mem-fs-mirzzadbagdagul") return true;
+  if (u === "mirzzadbagdagul" || u === "bagdagul" || u === "baghdagul") return true;
+  if (em === "bagdagul.mirzzad@235bioing") return true;
+  if (phoneDigits.endsWith("514431115")) return true;
+  if (fn.includes("bağdagül") || fn.includes("bagdagul") || fn.includes("baghdagul")) return true;
+  return false;
+}
+
 function setOutput(key, val) {
   if (process.env.GITHUB_OUTPUT) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${val}\n`);
@@ -227,6 +247,10 @@ async function main() {
   for (const ev of events) {
     if (processedSet.has(ev.dedupKey)) continue;
     const p = ev.payload;
+    if (isRemovedFormerMember(p) || isRemovedFormerMember(p.application) || isRemovedFormerMember(p.member) || isRemovedFormerMember(p.teacher)) {
+      processedSet.add(ev.dedupKey);
+      continue;
+    }
 
     if (p.action === "REGISTER_STUDENT" || p.action === "REGISTER_MEMBER") {
       if (isMockRecord(p.application)) {
@@ -448,8 +472,12 @@ async function main() {
     }
   }
 
-  // Final safety cleanup: zero misclassified students in teachers
-  reg.teachers = reg.teachers.filter((t) => t && !isMisclassifiedStudent(t));
+  // Final safety cleanup: zero misclassified students in teachers & zero removed former members anywhere
+  reg.members = reg.members.filter((m) => m && !isRemovedFormerMember(m));
+  reg.applications = reg.applications.filter((a) => a && !isRemovedFormerMember(a));
+  reg.pendingApplications = reg.pendingApplications.filter((a) => a && !isRemovedFormerMember(a));
+  reg.teachers = reg.teachers.filter((t) => t && !isMisclassifiedStudent(t) && !isRemovedFormerMember(t));
+  reg.profileChangeLog = reg.profileChangeLog.filter((c) => c && !isRemovedFormerMember(c));
   reg.totalApprovedMembers = reg.members.length;
   reg.totalApplications = reg.applications.length;
   reg.totalPendingApplications = reg.pendingApplications.length;

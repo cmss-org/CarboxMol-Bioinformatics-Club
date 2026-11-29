@@ -1,11 +1,11 @@
 {
   "registryVersion": "2.1.0",
-  "lastUpdated": "2026-11-28T21:14:09.425Z",
+  "lastUpdated": "2026-11-29T05:27:12.281Z",
   "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
   "autoSyncEnabled": true,
-  "totalApprovedMembers": 82,
-  "totalApplications": 82,
-  "totalPendingApplications": 0,
+  "totalApprovedMembers": 81,
+  "totalApplications": 81,
+  "totalPendingApplications": 1,
   "totalTeachers": 4,
   "members": [
     {
@@ -25,9 +25,9 @@
       "status": "Aktiv",
       "skills": [
         "Python",
-        "Linux / Bash"
+        "Bioinformatika"
       ],
-      "motivation": "Bioinformatikanı dərindən öyrənmək istədiyim üçün",
+      "motivation": "",
       "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
@@ -35,7 +35,14 @@
         "Transkriptomika və RNA-Seq"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "Mikrobiologiya İnstitutu",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1118-aysbio-235",
@@ -52,15 +59,25 @@
       "joinDate": "2026-11-18",
       "registeredAt": "2026-11-18",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Mən biologiya ixtisası üzrə təhsil aldığım üçün canlı orqanizmlərin molekulyar quruluşu, genetika və hüceyrədə baş verən proseslərə xüsusi maraq göstərirəm.Kluba qoşulmaqda əsas məqsədim biologiya üzrə nəzəri biliklərimi praktiki biliklərlə zənginləşdirmək və bioinformatika sahəsində özümü inkişaf etdirməkdir.Xüsusilə DNT və RNT analizi, genetik məlumatların araşdırılması, molekulyar biologiya və bioinformatik proqramlarla işləməyi öyrənmək istəyirəm. Eyni zamanda proqramlaşdırma sahəsində ilkin biliklər əldə etmək, yeni bacarıqlar qazanmaq və elmi tədqiqatlarda iştirak etmək mənim üçün maraqlı olardı.",
-      "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, DNT və zülal ardıcıllıqlarının analizini aparmağı bacarmaq və Python proqramlaşdırma dili üzrə ilkin biliklər əldə etmək istəyirəm.Əsas hədəfim seçilmiş bir genin bioinformatik analizini aparmaq, onun funksiyasını araşdırmaq və əldə etdiyim nəticələr əsasında kiçik elmi tədqiqat layihəsi hazırlamaqdır. Gələcəkdə bu layihəni elmi məqalə və ya təqdimat şəklində təqdim etməyi qarşıma məqsəd qoyuram.",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1118-aysun",
@@ -77,9 +94,12 @@
       "joinDate": "2026-11-18",
       "registeredAt": "2026-11-18",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Genetika, molekulyar biologiya və bioinformatika sahələrinə olan marağımı daha da inkişaf etdirmək, yeni biliklər qazanmaq, praktiki layihələrdə iştirak etmək və gələcək akademik-karyera yolumda özümü təkmilləşdirmək üçün kluba qoşulmaq istəyirəm.”",
-      "yearGoal": "Bir il ərzində genetik xəstəliklərlə əlaqəli müəyyən genlərin bioinformatik analizi üzrə kiçik layihə hazırlamaq, genetik məlumat bazaları ilə işləməyi, mutasiyaların araşdırılmasını və nəticələrin elmi şəkildə təqdim edilməsini öyrənmək istəyirəm.”",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı",
@@ -88,7 +108,14 @@
         "Filogenetika və Təkamül Ağacları"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1118-naile",
@@ -105,9 +132,12 @@
       "joinDate": "2026-11-18",
       "registeredAt": "2026-11-18",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Hazırda Qərbi Kaspi Universitetində genetika ixtisası üzrə magistr təhsili alıram. Genetika və molekulyar biologiya sahəsində nəzəri biliklərimi praktiki bacarıqlarla inkişaf etdirmək istəyirəm. CarboxMol Bioinformatika Klubunda məni ən çox cəlb edən bioinformatik analiz metodlarını, genetik məlumatların kompüter vasitəsilə təhlilini və müasir proqramları öyrənmək imkanıdır. Elmi seminarlarda və komanda layihələrində iştirak edərək həm biliklərimi artırmaq, həm də gələcək elmi fəaliyyətim üçün təcrübə qazanmaq istəyirəm.",
-      "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını mənimsəmək, xüsusilə Python və R proqramlarında ilkin praktiki bacarıqlar qazanmaq istəyirəm. Əsas hədəfim genetik məlumatların analizini öyrənmək və əldə etdiyim bilikləri kiçik bir elmi layihədə tətbiq etməkdir. Məsələn, müəyyən genetik mutasiyaların xəstəliklərlə əlaqəsini açıq elmi məlumat bazaları əsasında araşdırmaq və nəticələri təqdim etmək istərdim. Bu təcrübənin gələcəkdə genetika sahəsində tədqiqat aparmağıma kömək edəcəyini düşünürəm.",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı",
@@ -116,7 +146,14 @@
         "Filogenetika və Təkamül Ağacları"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1118-rahidsoltanova",
@@ -133,14 +170,24 @@
       "joinDate": "2026-11-18",
       "registeredAt": "2026-11-18",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Genetika üzrə magistr təhsili aldığım üçün bioinformatika sahəsində biliklərimi genişləndirmək və praktiki bacarıqlar qazanmaq istəyirəm. Xüsusilə genetik məlumatların təhlili və müasir bioinformatik metodları öyrənmək məni cəlb edir.",
-      "yearGoal": "Bir il ərzində bioinformatika sahəsində praktiki biliklər qazanmaq, genetik məlumatların analizini öyrənmək və əldə etdiyim biliklər əsasında kiçik bir bioinformatik layihə hazırlamaq istəyirəm.",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1119-inji-badirli2",
@@ -157,14 +204,24 @@
       "joinDate": "2026-11-19",
       "registeredAt": "2026-11-19",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "İnformatika, proqramlaşdırmaya aid hər şeyi öyrənmək istəyirəm",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
       "yearGoal": "",
       "researchTracks": [
         "Süni İntellekt və Biotibb ML"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1119-elmira",
@@ -181,15 +238,25 @@
       "joinDate": "2026-11-19",
       "registeredAt": "2026-11-19",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Gələcəkdə bioinformatika ve neyrobiologiya sahəsinə yönəlmək istəyirəm. Haradan başlayacagimi bilməyəndə bu elani gördüm :)",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
       "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1119-kamil",
@@ -208,15 +275,22 @@
       "status": "Aktiv",
       "skills": [
         "Python",
-        "C / C++"
+        "Bioinformatika"
       ],
-      "motivation": "İnformatika və mühəndislik yönümlü baza biliklərimi real elmi və tətbiqi problemlər üzərində sınamaq istəyirəm. Bioinformatika mənə həm proqramlaşdırma və alqoritmik yanaşmanı inkişaf etdirmək, həm də süni intellektin biologiya və tibb sahəsindəki tətbiqlərini öyrənmək üçün güclü mühit verir. Komanda işində fəal olmaq, təlimlərdə öyrəndiklərimi praktik layihələrə çevirmək və klubun elmi mühitinə töhfə vermək əsas məqsədimdir.",
-      "yearGoal": "1 ilin sonunda Python və maşın öyrənməsi alətlərindən istifadə edərək bioloji  analizi və ya modelləşdirilməsi üzrə kiçik, işlək bir tədqiqat/praktik layihə hazırlamaq və komanda ilə birlikdə elmi təqdimat və  hakaton layihəsində iştirak etmək istəyirəm.",
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Süni İntellekt və Biotibb ML"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1119-adile-7",
@@ -233,15 +307,25 @@
       "joinDate": "2026-11-19",
       "registeredAt": "2026-11-19",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Biologiya sahəsində təhsil aldığım üçün canlı sistemlərin molekulyar səviyyədə necə fəaliyyət göstərdiyini, genetik və bioloji məlumatların analizinin elmi tədqiqatlarda necə istifadə olunduğunu öyrənmək mənə maraqlıdır. CarboxMol Bioinformatika Klubuna qoşulmaqda əsas məqsədim bioinformatika sahəsində biliklərimi artırmaq, yeni proqram və analiz metodları ilə tanış olmaq, həmçinin nəzəri biliklərimi praktiki fəaliyyətlə birləşdirməkdir.",
-      "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, bioloji məlumatların analizində istifadə olunan proqram və alətlərlə işləmək bacarığı qazanmaq istəyirəm. Konkret hədəfim genetik məlumatların analizinə əsaslanan kiçik bir tədqiqat layihəsində iştirak etmək, əldə etdiyim bilikləri praktikada tətbiq etmək və komanda ilə birlikdə elmi layihə hazırlamaqdır.",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1121-ayselsafarli0",
@@ -259,16 +343,24 @@
       "registeredAt": "2026-11-21",
       "status": "Aktiv",
       "skills": [
-        "Python"
+        "Python",
+        "Bioinformatika"
       ],
-      "motivation": "Müasir biologiya və kompüter elmlərinin kəsişməsində yer alan bioinformatika sahəsinə böyük marağım var. CarboxMol Bioinformatika Klubunun təqdim etdiyi praktiki yanaşma, real tədqiqat tapşırıqları və komanda şəklində elmi işləmə mühiti məni ən çox cəlb edən amillərdir. Bu klub vasitəsilə nəzəri biliklərimi praktiki alətlərlə birləşdirərək molekulyar modelləşdirmə, genom analizi və müasir bioinformatik proqram təminatları üzrə dərin bacarıqlar\n\nqazanmaq istəyirəm.",
-      "yearGoal": "1 illik fəaliyyətin sonunda zülal strukturlarının modelləşdirilməsi (məsələn, AlphaFold və ya molekulyar dokinq alətlərindən istifadə edərək) və potensial dərman namizədlərinin skrininqi mövzusunda müstəqil tədqiqat layihəsi hazırlamaq istəyirəm. Əldə etdiyim nəticələr əsasında elmi məqalə yazmaq və ya beynəlxalq konfranslarda çıxış edərək klubu uğurla təmsil etmək əsas hədəfimdir.",
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1121-afaghumbat",
@@ -285,9 +377,12 @@
       "joinDate": "2026-11-21",
       "registeredAt": "2026-11-21",
       "status": "Aktiv",
-      "skills": [],
-      "motivation": "Əslində məqsədim yeni biliklər əldə etmək, təlimlərdə iştirak etməkdir. Bir növ özümü inkşaf etdirmək.",
-      "yearGoal": "Yeni əldə etdiyim biliklər vasitəsi ilə, daha çox insanlarıda buna cəlb etmək. Şəxsi məqalələrimin olması.",
+      "skills": [
+        "Python",
+        "Bioinformatika"
+      ],
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Struktur Biologiyası və Dərman Dizaynı",
@@ -295,7 +390,14 @@
         "Süni İntellekt və Biotibb ML"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "Bakı Dövlət Universiteti (BDU)",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1122-nazrin77",
@@ -314,19 +416,23 @@
       "status": "Aktiv",
       "skills": [
         "Python",
-        "Linux / Bash",
-        "Git & GitHub",
-        "C / C++",
-        "SQL"
+        "Bioinformatika"
       ],
-      "motivation": "CarboxMol Bioinformatika Klubuna qoşulmaq istəyirəm, çünki bioinformatika, molekulyar biologiya və süni intellekt sahələrinə böyük marağım var və bu sahələrdə praktiki biliklərimi inkişaf etdirmək istəyirəm. Klubda yeni bacarıqlar qazanaraq elmi tədqiqatlarda iştirak etməyi və komandaya faydalı olmağı hədəfləyirəm.",
-      "yearGoal": "Bir il ərzində Python və bioinformatik analiz alətlərini öyrənmək istəyirəm.",
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Süni İntellekt və Biotibb ML"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "Fransız-Azərbaycan Universiteti (UFAZ)",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1122-aydanqasimzade",
@@ -345,16 +451,23 @@
       "status": "Aktiv",
       "skills": [
         "Python",
-        "C / C++"
+        "Bioinformatika"
       ],
-      "motivation": "Ixtisasım İT yönümlüdür və özümü inkişaf etdirib sahəmin hər bir qolunda nailiyyətlər əldə etmək istəyirəm",
-      "yearGoal": "Bir illik fəaliyyətin sonunda öyrəndiyim biologiya  və proqramlaşdırma bacarıqlarını real problemə tətbiq edərək işlək bir prototip və ya data əsaslı kiçik veb/ analitik layihə hazırlamaq istəyirəm.",
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Genomika və NGS Analizi",
         "Süni İntellekt və Biotibb ML"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1128-bakhshaliyevsky",
@@ -372,17 +485,25 @@
       "registeredAt": "2026-11-28",
       "status": "Aktiv",
       "skills": [
-        "C / C++"
+        "Python",
+        "Bioinformatika"
       ],
-      "motivation": "biologiya və texnologiyanın kəsişməsində yeni biliklər əldə etmək, xüsusilə bioinformatikanın real problemlərin həllində necə istifadə olunduğunu öyrənməkdir. İnformasiya texnologiyaları üzrə təhsil aldığım üçün süni intellekt, proqramlaşdırma və data analizi biliklərimi biologiya sahəsi ilə birləşdirmək mənim üçün maraqlıdır.",
-      "yearGoal": "ola bilər ki zooparkdakı professorlar ilə elmi məqalə yazmaq.",
+      "motivation": "",
+      "yearGoal": "",
       "researchTracks": [
         "Struktur Biologiyası və Dərman Dizaynı",
         "Süni İntellekt və Biotibb ML",
         "Filogenetika və Təkamül Ağacları"
       ],
       "customTasks": [],
-      "notes": []
+      "notes": [],
+      "university": "Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)",
+      "profileUrl": "",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "tools": [],
+      "bioTools": [],
+      "lastProfileEditedAt": ""
     },
     {
       "id": "mem-1128-ayla-huseynova",
@@ -2187,35 +2308,6 @@
       "notes": []
     },
     {
-      "id": "mem-fs-mirzzadbagdagul",
-      "fullName": "Bağdagül Mirzəzadə (Zaur)",
-      "username": "mirzzadbagdagul",
-      "email": "bagdagul.mirzzad@235bioing",
-      "phone": "514431115",
-      "password": "B12345678",
-      "role": "Klub Üzvü",
-      "university": "Qərbi Kaspi Universiteti (WCU)",
-      "faculty": "(WCU)",
-      "major": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi - Biologiya (Bakalavr (II kurs))",
-      "course": "Bakalavr (II kurs",
-      "joinDate": "2026-11-17",
-      "registeredAt": "2026-11-17",
-      "status": "Aktiv",
-      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=mirzzadbagdagul",
-      "photo": "",
-      "skills": [
-        "Biotexnologiya",
-        "Genomika və NGS Analizi"
-      ],
-      "motivation": "Maraqım var",
-      "yearGoal": "Hələki yoxdur",
-      "researchTracks": [
-        "Genomika və NGS Analizi"
-      ],
-      "customTasks": [],
-      "notes": []
-    },
-    {
       "id": "mem-fs-nuray_mirzeyeva",
       "fullName": "Nuray Mirzəyeva (Seymur)",
       "username": "nuray_mirzeyeva",
@@ -2396,7 +2488,7 @@
     },
     {
       "id": "app-1128-bakhshaliyevsky",
-      "memberId": "mem-1128-bakhshaliyevsky",
+      "memberId": "mem-1795863606790",
       "isTeacher": false,
       "regRoleType": "student",
       "fullName": "Şəmsə Baxşalıyeva (Elşən)",
@@ -2432,7 +2524,7 @@
       "yearGoal": "ola bilər ki zooparkdakı professorlar ilə elmi məqalə yazmaq.",
       "dateApplied": "2026-11-28",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
       "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
     },
@@ -2471,9 +2563,10 @@
       "yearGoal": "Bir illik fəaliyyətin sonunda öyrəndiyim biologiya  və proqramlaşdırma bacarıqlarını real problemə tətbiq edərək işlək bir prototip və ya data əsaslı kiçik veb/ analitik layihə hazırlamaq istəyirəm.",
       "dateApplied": "2026-11-22",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1122-nazrin77",
@@ -2513,9 +2606,10 @@
       "yearGoal": "Bir il ərzində Python və bioinformatik analiz alətlərini öyrənmək istəyirəm.",
       "dateApplied": "2026-11-22",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1121-afaghumbat",
@@ -2553,9 +2647,10 @@
       "yearGoal": "Yeni əldə etdiyim biliklər vasitəsi ilə, daha çox insanlarıda buna cəlb etmək. Şəxsi məqalələrimin olması.",
       "dateApplied": "2026-11-21",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1121-ayselsafarli0",
@@ -2595,9 +2690,10 @@
       "yearGoal": "1 illik fəaliyyətin sonunda zülal strukturlarının modelləşdirilməsi (məsələn, AlphaFold və ya molekulyar dokinq alətlərindən istifadə edərək) və potensial dərman namizədlərinin skrininqi mövzusunda müstəqil tədqiqat layihəsi hazırlamaq istəyirəm. Əldə etdiyim nəticələr əsasında elmi məqalə yazmaq və ya beynəlxalq konfranslarda çıxış edərək klubu uğurla təmsil etmək əsas hədəfimdir.",
       "dateApplied": "2026-11-21",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1119-adile-7",
@@ -2631,9 +2727,10 @@
       "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, bioloji məlumatların analizində istifadə olunan proqram və alətlərlə işləmək bacarığı qazanmaq istəyirəm. Konkret hədəfim genetik məlumatların analizinə əsaslanan kiçik bir tədqiqat layihəsində iştirak etmək, əldə etdiyim bilikləri praktikada tətbiq etmək və komanda ilə birlikdə elmi layihə hazırlamaqdır.",
       "dateApplied": "2026-11-19",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1119-kamil",
@@ -2669,9 +2766,10 @@
       "yearGoal": "1 ilin sonunda Python və maşın öyrənməsi alətlərindən istifadə edərək bioloji  analizi və ya modelləşdirilməsi üzrə kiçik, işlək bir tədqiqat/praktik layihə hazırlamaq və komanda ilə birlikdə elmi təqdimat və  hakaton layihəsində iştirak etmək istəyirəm.",
       "dateApplied": "2026-11-19",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1119-elmira",
@@ -2705,9 +2803,10 @@
       "yearGoal": "",
       "dateApplied": "2026-11-19",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1119-inji-badirli2",
@@ -2740,9 +2839,10 @@
       "yearGoal": "",
       "dateApplied": "2026-11-19",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1119-turann",
@@ -2814,9 +2914,10 @@
       "yearGoal": "Bir il ərzində bioinformatika sahəsində praktiki biliklər qazanmaq, genetik məlumatların analizini öyrənmək və əldə etdiyim biliklər əsasında kiçik bir bioinformatik layihə hazırlamaq istəyirəm.",
       "dateApplied": "2026-11-18",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1118-naile",
@@ -2853,9 +2954,10 @@
       "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını mənimsəmək, xüsusilə Python və R proqramlarında ilkin praktiki bacarıqlar qazanmaq istəyirəm. Əsas hədəfim genetik məlumatların analizini öyrənmək və əldə etdiyim bilikləri kiçik bir elmi layihədə tətbiq etməkdir. Məsələn, müəyyən genetik mutasiyaların xəstəliklərlə əlaqəsini açıq elmi məlumat bazaları əsasında araşdırmaq və nəticələri təqdim etmək istərdim. Bu təcrübənin gələcəkdə genetika sahəsində tədqiqat aparmağıma kömək edəcəyini düşünürəm.",
       "dateApplied": "2026-11-18",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1118-aysun",
@@ -2892,9 +2994,10 @@
       "yearGoal": "Bir il ərzində genetik xəstəliklərlə əlaqəli müəyyən genlərin bioinformatik analizi üzrə kiçik layihə hazırlamaq, genetik məlumat bazaları ilə işləməyi, mutasiyaların araşdırılmasını və nəticələrin elmi şəkildə təqdim edilməsini öyrənmək istəyirəm.”",
       "dateApplied": "2026-11-18",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1118-aysbio-235",
@@ -2928,9 +3031,10 @@
       "yearGoal": "Bir il ərzində bioinformatikanın əsaslarını öyrənmək, DNT və zülal ardıcıllıqlarının analizini aparmağı bacarmaq və Python proqramlaşdırma dili üzrə ilkin biliklər əldə etmək istəyirəm.Əsas hədəfim seçilmiş bir genin bioinformatik analizini aparmaq, onun funksiyasını araşdırmaq və əldə etdiyim nəticələr əsasında kiçik elmi tədqiqat layihəsi hazırlamaqdır. Gələcəkdə bu layihəni elmi məqalə və ya təqdimat şəklində təqdim etməyi qarşıma məqsəd qoyuram.",
       "dateApplied": "2026-11-18",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1118-esmira94",
@@ -2970,9 +3074,10 @@
       "yearGoal": "",
       "dateApplied": "2026-11-18",
       "status": "Təsdiqləndi",
-      "approvedAt": "2026-11-29",
+      "approvedAt": "2026-11-28",
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
-      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir)."
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş müraciət (Sədr təsdiqi gözləyir).",
+      "regRoleType": "student"
     },
     {
       "id": "app-1794415625983",
@@ -5274,42 +5379,6 @@
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
     },
     {
-      "id": "app-fs-mirzzadbagdagul",
-      "memberId": "mem-fs-mirzzadbagdagul",
-      "fullName": "Bağdagül Mirzəzadə (Zaur)",
-      "email": "bagdagul.mirzzad@235bioing",
-      "phone": "514431115",
-      "username": "mirzzadbagdagul",
-      "password": "B12345678",
-      "university": "Qərbi Kaspi Universiteti (WCU)",
-      "faculty": "(WCU)",
-      "major": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi - Biologiya (Bakalavr (II kurs))",
-      "course": "Bakalavr (II kurs",
-      "studyLang": "Azərbaycan bölməsi | GPA: 77/100",
-      "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
-      "tools": [
-        "Heç biri"
-      ],
-      "bioTools": [
-        "Heç biri"
-      ],
-      "bioKnowledge": "Orta səviyyə",
-      "osType": "Windows",
-      "researchTracks": [
-        "Genomika və NGS Analizi"
-      ],
-      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
-      "weeklyTime": "Həftədə 2–4 saat",
-      "motivation": "Maraqım var",
-      "yearGoal": "Hələki yoxdur",
-      "dateApplied": "2026-11-17",
-      "status": "Təsdiqləndi",
-      "photo": "",
-      "adminNotes": "FormSubmit bulud arxivindən avtomatik çəkilmiş rəsmi müraciət.",
-      "approvedAt": "2026-11-18",
-      "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
-    },
-    {
       "id": "app-fs-nuray_mirzeyeva",
       "memberId": "mem-fs-nuray_mirzeyeva",
       "fullName": "Nuray Mirzəyeva (Seymur)",
@@ -5385,7 +5454,44 @@
       "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
     }
   ],
-  "pendingApplications": [],
+  "pendingApplications": [
+    {
+      "id": "app-1795910150053",
+      "memberId": "mem-1795910150053",
+      "isTeacher": false,
+      "fullName": "Aynur Əsədova (Natiq)",
+      "email": "aynur.asadova.natig@bsu.edu.az",
+      "phone": "0503117809",
+      "profileUrl": "",
+      "faculty": "Bakı Dövlət Universiteti (BDU)",
+      "major": "Bioinformatika",
+      "course": "Magistratura",
+      "studyLang": "Azərbaycan bölməsi",
+      "gpa": "",
+      "username": "biofaynur.",
+      "password": "Biof2026.",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [
+        "NCBI / BLAST"
+      ],
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Transkriptomika və RNA-Seq",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+      "weeklyTime": "Həftədə 4–6 saat",
+      "motivation": "Bioinformatika sahəsində özümü daha çox inkişaf etdirmək üçün.",
+      "yearGoal": "İxtisasım haqqında baza bilikləri yaxşı səviyyədə bilmək",
+      "dateApplied": "2026-11-28",
+      "status": "Gözləyir",
+      "regRoleType": "student"
+    }
+  ],
   "rejectedAppIds": [],
   "teachers": [
     {
@@ -5497,5 +5603,27 @@
     }
   ],
   "profileChangeLog": [],
-  "processedEventIds": []
+  "processedEventIds": [
+    "tajFHQp2Xd6T",
+    "kxpUlauIdooP",
+    "ERsn9YGtbkTW",
+    "ILD0blttdvAG",
+    "FwbRykzbzl92",
+    "SbAK2Sd8CeNA",
+    "xbnhrgFZah24",
+    "0ZcS6YJVhg5G",
+    "SohqTensuz7d",
+    "4RTBsRrw3u1n",
+    "Cm1wJvZAthdw",
+    "yfske7NpWVfR",
+    "oWjgVTCNK2mo",
+    "K0JhPVxM9NiP",
+    "JUffvuMkocY0"
+  ],
+  "deletedIds": [
+    "mem-fs-mirzzadbagdagul",
+    "app-fs-mirzzadbagdagul",
+    "mirzzadbagdagul",
+    "bagdagul.mirzzad@235bioing"
+  ]
 }

@@ -4640,8 +4640,9 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
         const cleanUser = (s.username || "").toLowerCase();
         const cleanMail = (s.email || "").toLowerCase();
 
-        // Əgər Sədr tərəfindən silinibdirsə, kənara qoy
+        // Əgər Sədr tərəfindən silinibdirsə və ya klubdan ayrılmış şəxsdirsə, kənara qoy
         if (data.deletedMemberIds.includes(cleanUser) || (data.deletedTeacherIds && data.deletedTeacherIds.includes(cleanUser))) return;
+        if (typeof window.isRemovedFormerMember === "function" && window.isRemovedFormerMember(s)) return;
 
         // Müəllim və ya mentor müraciətlərini yalnız həqiqi müəllim olduqda müəllim bazasına yönləndir
         const isStudentAccidental = ["fatimapirieva", "fatimapiriyeva", "xaqan", "nuhov", "anar_aliyev", "gunay", "elmir_m", "kenan_bio", "fatimirzz"].includes(cleanUser);

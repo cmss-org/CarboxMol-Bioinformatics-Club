@@ -1,6 +1,6 @@
 {
-  "version": "2.5.14",
-  "build": "20261129-0115",
-  "timestamp": 1795900500000,
-  "description": "CarboxMol Bioinformatika Klubu v2.5.14 — Bütün 82 təsdiqlənmiş klub üzvü (Ayla Hüseynova, Sədəf Süleyman, Şəmsə Baxşalıyeva və son 14 üzv daxil) daimi reyestrə (data/members_registry.json) yazıldı; gələcək bütün təsdiqlər və profil yeniləmələri üçün 30 dəqiqəlik avtomatik GitHub Actions daimi reyestr sinxronizasiyası quruldu."
+  "version": "2.5.15",
+  "build": "20261129-0928",
+  "timestamp": 1795930080000,
+  "description": "CarboxMol Bioinformatika Klubu v2.5.15 — Klub üzvü olmayan Bağdagül Mirzəzadə (@mirzzadbagdagul) qeydi bütün məlumat bazalarından, daimi reyestrdən, yerli keşdən və bulud/FormSubmit sinxronizasiyasından tamamilə silindi."
 }

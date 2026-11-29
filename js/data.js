@@ -2241,35 +2241,6 @@ events: [
         "notes": []
     },
     {
-        "id": "mem-fs-mirzzadbagdagul",
-        "fullName": "Bağdagül Mirzəzadə (Zaur)",
-        "username": "mirzzadbagdagul",
-        "email": "bagdagul.mirzzad@235bioing",
-        "phone": "514431115",
-        "password": "B12345678",
-        "role": "Klub Üzvü",
-        "university": "Qərbi Kaspi Universiteti (WCU)",
-        "faculty": "(WCU)",
-        "major": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi - Biologiya (Bakalavr (II kurs))",
-        "course": "Bakalavr (II kurs",
-        "joinDate": "2026-11-17",
-        "registeredAt": "2026-11-17",
-        "status": "Aktiv",
-        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=mirzzadbagdagul",
-        "photo": "",
-        "skills": [
-            "Biotexnologiya",
-            "Genomika və NGS Analizi"
-        ],
-        "motivation": "Maraqım var",
-        "yearGoal": "Hələki yoxdur",
-        "researchTracks": [
-            "Genomika və NGS Analizi"
-        ],
-        "customTasks": [],
-        "notes": []
-    },
-    {
         "id": "mem-fs-nuray_mirzeyeva",
         "fullName": "Nuray Mirzəyeva (Seymur)",
         "username": "nuray_mirzeyeva",
@@ -5317,42 +5288,6 @@ events: [
         "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
     },
     {
-        "id": "app-fs-mirzzadbagdagul",
-        "memberId": "mem-fs-mirzzadbagdagul",
-        "fullName": "Bağdagül Mirzəzadə (Zaur)",
-        "email": "bagdagul.mirzzad@235bioing",
-        "phone": "514431115",
-        "username": "mirzzadbagdagul",
-        "password": "B12345678",
-        "university": "Qərbi Kaspi Universiteti (WCU)",
-        "faculty": "(WCU)",
-        "major": "Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi - Biologiya (Bakalavr (II kurs))",
-        "course": "Bakalavr (II kurs",
-        "studyLang": "Azərbaycan bölməsi | GPA: 77/100",
-        "programmingSkill": "Başlanğıc (Təməl sintaksisi bilirəm)",
-        "tools": [
-            "Heç biri"
-        ],
-        "bioTools": [
-            "Heç biri"
-        ],
-        "bioKnowledge": "Orta səviyyə",
-        "osType": "Windows",
-        "researchTracks": [
-            "Genomika və NGS Analizi"
-        ],
-        "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
-        "weeklyTime": "Həftədə 2–4 saat",
-        "motivation": "Maraqım var",
-        "yearGoal": "Hələki yoxdur",
-        "dateApplied": "2026-11-17",
-        "status": "Təsdiqləndi",
-        "photo": "",
-        "adminNotes": "FormSubmit bulud arxivindən avtomatik çəkilmiş rəsmi müraciət.",
-        "approvedAt": "2026-11-18",
-        "approvedBy": "Süleyman Hacızadə (Klub Sədri)"
-    },
-    {
         "id": "app-fs-nuray_mirzeyeva",
         "memberId": "mem-fs-nuray_mirzeyeva",
         "fullName": "Nuray Mirzəyeva (Seymur)",
@@ -5659,7 +5594,7 @@ events: [
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.11.29.v73_permanent_registry_82";
+const CURRENT_DATA_VERSION = "2026.11.29.v74_remove_bagdagul";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
@@ -5702,7 +5637,29 @@ const SyncEngine = {
 };
 if (typeof window !== "undefined") window.SyncEngine = SyncEngine;
 
-// Təhlükəsiz təmizləmə süzgəci: Yalnız köhnə prototip uydurma ID-ləri təmizləyir, heç bir real və ya yeni müraciətə toxunmur!
+// Klubdan öz istəyi ilə ayrılmış / üzv olmayan şəxslərin qalıcı təcrid siyahısı (heç bir keşdən, buluddan və ya FormSubmit-dən geri qayıda bilməz)
+function isRemovedFormerMember(item) {
+  if (!item) return false;
+  if (typeof item === "string") {
+    const s = item.toLowerCase().replace(/^@/, "").trim();
+    return s === "mirzzadbagdagul" || s === "mem-fs-mirzzadbagdagul" || s === "app-fs-mirzzadbagdagul" || s === "bagdagul.mirzzad@235bioing" || s.includes("bağdagül") || s.includes("bagdagul") || s.includes("baghdagul");
+  }
+  const id = String(item.id || "").toLowerCase().trim();
+  const memId = String(item.memberId || "").toLowerCase().trim();
+  const u = String(item.username || item.actorUsername || "").toLowerCase().replace(/^@/, "").trim();
+  const em = String(item.email || "").toLowerCase().trim();
+  const fn = String(item.fullName || item.name || item.actorName || item.studentName || "").toLowerCase();
+  const phoneDigits = String(item.phone || "").replace(/\D/g, "");
+  if (id === "mem-fs-mirzzadbagdagul" || id === "app-fs-mirzzadbagdagul" || memId === "mem-fs-mirzzadbagdagul") return true;
+  if (u === "mirzzadbagdagul" || u === "bagdagul" || u === "baghdagul") return true;
+  if (em === "bagdagul.mirzzad@235bioing") return true;
+  if (phoneDigits.endsWith("514431115")) return true;
+  if (fn.includes("bağdagül") || fn.includes("bagdagul") || fn.includes("baghdagul")) return true;
+  return false;
+}
+if (typeof window !== "undefined") window.isRemovedFormerMember = isRemovedFormerMember;
+
+// Təhlükəsiz təmizləmə süzgəci: Yalnız köhnə prototip uydurma ID-ləri və klubdan çıxarılmış qeydləri təmizləyir, digər real müraciətlərə toxunmur!
 function purgeMockData(data) {
   if (!data) return;
   const legacyPrototypeIds = [
@@ -5710,22 +5667,53 @@ function purgeMockData(data) {
     "mem-dummy-proto-00", 
     "teacher-1", 
     "teach-app-1", 
-    "rashad_ismayilov"
+    "rashad_ismayilov",
+    "app-fs-mirzzadbagdagul",
+    "mem-fs-mirzzadbagdagul"
   ];
-  // Fidan Məhərrəmova yalnız Akademik Mentor / Müəllimdir - tələbə üzvlüyü və müraciətindən tam çıxarılır
+  // Fidan Məhərrəmova yalnız Akademik Mentor / Müəllimdir; klubdan ayrılmış şəxslər (Bağdagül Mirzəzadə) bütün siyahılardan tam təmizlənir
   if (Array.isArray(data.applications)) {
-    data.applications = data.applications.filter(app => app && !legacyPrototypeIds.includes(app.id) && app.id !== "app-fidan" && app.memberId !== "mem-fidan" && (app.username || "").toLowerCase() !== "fidan");
+    data.applications = data.applications.filter(app => app && !legacyPrototypeIds.includes(app.id) && app.id !== "app-fidan" && app.memberId !== "mem-fidan" && (app.username || "").toLowerCase() !== "fidan" && !isRemovedFormerMember(app));
   }
   if (Array.isArray(data.members)) {
-    data.members = data.members.filter(mem => mem && !legacyPrototypeIds.includes(mem.id) && mem.id !== "mem-fidan" && (mem.username || "").toLowerCase() !== "fidan");
+    data.members = data.members.filter(mem => mem && !legacyPrototypeIds.includes(mem.id) && mem.id !== "mem-fidan" && (mem.username || "").toLowerCase() !== "fidan" && !isRemovedFormerMember(mem));
   }
+  if (Array.isArray(data.teachers)) {
+    data.teachers = data.teachers.filter(t => t && !isRemovedFormerMember(t));
+  }
+  if (Array.isArray(data.teacherApplications)) {
+    data.teacherApplications = data.teacherApplications.filter(a => a && !isRemovedFormerMember(a));
+  }
+  if (Array.isArray(data.profileChangeLog)) {
+    data.profileChangeLog = data.profileChangeLog.filter(c => c && !isRemovedFormerMember(c));
+  }
+  if (Array.isArray(data.memberCustomTasks)) {
+    data.memberCustomTasks = data.memberCustomTasks.filter(t => t && !isRemovedFormerMember(t));
+  }
+  if (Array.isArray(data.memberNotes)) {
+    data.memberNotes = data.memberNotes.filter(n => n && !isRemovedFormerMember(n));
+  }
+  if (Array.isArray(data.approvedAppIds)) {
+    data.approvedAppIds = data.approvedAppIds.filter(x => !isRemovedFormerMember(x));
+  }
+  if (Array.isArray(data.approvedUsers)) {
+    data.approvedUsers = data.approvedUsers.filter(x => !isRemovedFormerMember(x));
+  }
+  data.deletedAppIds = Array.isArray(data.deletedAppIds) ? data.deletedAppIds : [];
+  data.deletedMemberIds = Array.isArray(data.deletedMemberIds) ? data.deletedMemberIds : [];
+  ["app-fs-mirzzadbagdagul", "mirzzadbagdagul"].forEach(k => {
+    if (!data.deletedAppIds.includes(k)) data.deletedAppIds.push(k);
+  });
+  ["mem-fs-mirzzadbagdagul", "mirzzadbagdagul", "bagdagul.mirzzad@235bioing"].forEach(k => {
+    if (!data.deletedMemberIds.includes(k)) data.deletedMemberIds.push(k);
+  });
   // Bütün köhnə və ya mock tapşırıqlar təmizlənir - laboratoriya tapşırıqları yalnız müəllim və ya sədr tərəfindən manual təyin edilir
   const mockTaskIds = ["task-101", "task-102", "task-103", "task-wcu-01", "task-wcu-02", "task-wcu-03"];
   if (Array.isArray(data.tasks)) {
     data.tasks = data.tasks.filter(t => t && !mockTaskIds.includes(t.id));
     data.tasks.forEach(t => {
       if (Array.isArray(t.submissions)) {
-        t.submissions = t.submissions.filter(s => s && s.id !== "sub-wcu-01-u1yashko" && s.id !== "sub-wcu-02-fatima" && !String(s.id).startsWith("sub-wcu-"));
+        t.submissions = t.submissions.filter(s => s && s.id !== "sub-wcu-01-u1yashko" && s.id !== "sub-wcu-02-fatima" && !String(s.id).startsWith("sub-wcu-") && !isRemovedFormerMember(s));
       }
     });
   }
@@ -6522,6 +6510,36 @@ function getClubData() {
     if (!Array.isArray(parsed.profileChangeLog)) {
       parsed.profileChangeLog = [];
     }
+
+    // Klubdan ayrılmış şəxslərin bütün keş, lokal yaddaş və aktiv sessiyalardan tam təmizlənməsi
+    const beforeRemA = (parsed.applications || []).length;
+    const beforeRemM = (parsed.members || []).length;
+    purgeMockData(parsed);
+    if ((parsed.applications || []).length !== beforeRemA || (parsed.members || []).length !== beforeRemM) {
+      hasStorageUpdates = true;
+    }
+    try {
+      const permRaw = JSON.parse(localStorage.getItem("carboxmol_permanent_applications") || "[]");
+      if (Array.isArray(permRaw)) {
+        const cleanPerm = permRaw.filter(x => x && !isRemovedFormerMember(x));
+        if (cleanPerm.length !== permRaw.length) {
+          localStorage.setItem("carboxmol_permanent_applications", JSON.stringify(cleanPerm));
+        }
+      }
+      ["carboxmol_approved_app_ids", "carboxmol_approved_users"].forEach(lsKey => {
+        const arr = JSON.parse(localStorage.getItem(lsKey) || "[]");
+        if (Array.isArray(arr)) {
+          const cleanArr = arr.filter(x => !isRemovedFormerMember(x));
+          if (cleanArr.length !== arr.length) localStorage.setItem(lsKey, JSON.stringify(cleanArr));
+        }
+      });
+      const activeId = localStorage.getItem("wcu_active_member_id");
+      const activeRaw = localStorage.getItem("wcu_active_member");
+      if ((activeId && isRemovedFormerMember(activeId)) || (activeRaw && isRemovedFormerMember(JSON.parse(activeRaw)))) {
+        localStorage.removeItem("wcu_active_member_id");
+        localStorage.removeItem("wcu_active_member");
+      }
+    } catch (e) {}
 
     // Yekun süzgəc: Sədr tərəfindən silinmiş qeydlərin bazada qalmasına qətiyyən icazə verilmir
     if (parsed.deletedTeacherIds && parsed.deletedTeacherIds.length > 0) {

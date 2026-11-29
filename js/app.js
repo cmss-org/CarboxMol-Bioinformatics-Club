@@ -242,6 +242,7 @@ async function syncCloudApprovals(targetUser, options = {}) {
         if (regData && Array.isArray(regData.members)) {
           regData.members.forEach(regMem => {
             if (!regMem || !regMem.username) return;
+            if (typeof window.isRemovedFormerMember === "function" && window.isRemovedFormerMember(regMem)) return;
             const u = regMem.username.toLowerCase().replace(/^@/, "").trim();
             if (data.pendingOverrideIds.includes(u) || data.rejectedAppIds.includes(u)) return;
             const targets = data.members.filter(m => m && m.username && m.username.toLowerCase().replace(/^@/, "").trim() === u);
@@ -270,6 +271,7 @@ async function syncCloudApprovals(targetUser, options = {}) {
         if (regData && Array.isArray(regData.applications)) {
           regData.applications.forEach(regApp => {
             if (!regApp || !regApp.username) return;
+            if (typeof window.isRemovedFormerMember === "function" && window.isRemovedFormerMember(regApp)) return;
             const u = regApp.username.toLowerCase().replace(/^@/, "").trim();
             if (data.pendingOverrideIds.includes(regApp.id) || data.pendingOverrideIds.includes(u) || data.rejectedAppIds.includes(regApp.id)) return;
             const targets = data.applications.filter(a => a && a.username && a.username.toLowerCase().replace(/^@/, "").trim() === u);
@@ -381,6 +383,7 @@ async function syncCloudApprovals(targetUser, options = {}) {
             }
 
             if (!payload || typeof payload !== "object") continue;
+            if (typeof window.isRemovedFormerMember === "function" && (window.isRemovedFormerMember(payload) || window.isRemovedFormerMember(payload.application) || window.isRemovedFormerMember(payload.member))) continue;
 
             if (payload.action === "UPDATE_STATUS" && (payload.appId || (payload.application && payload.application.id) || payload.username) && payload.status) {
               const incomingApp = payload.application;
@@ -1766,6 +1769,9 @@ document.addEventListener("DOMContentLoaded", () => {
             payload = typeof item.message === "string" ? JSON.parse(item.message) : item.message;
           }
           if (payload && payload.action) {
+            if (typeof window.isRemovedFormerMember === "function" && (window.isRemovedFormerMember(payload) || window.isRemovedFormerMember(payload.application) || window.isRemovedFormerMember(payload.member))) {
+              return;
+            }
             const isMockOrTest = (record) => {
               if (!record) return true;
               const id = (record.id || "").toLowerCase();
