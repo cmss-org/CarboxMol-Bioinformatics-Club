@@ -1,7 +1,7 @@
 // CarboxMol Bioinformatika Klubu - PWA Service Worker (Oflayn və Canlı Sinxronizasiya Mühərriki)
-// Versiya: 2.5.15
+// Versiya: 2.5.16
  
-const CACHE_VERSION = 'carboxmol-bioinformatics-club-v2.5.15';
+const CACHE_VERSION = 'carboxmol-bioinformatics-club-v2.5.16';
 const CORE_CACHE = `core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 

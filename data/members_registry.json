@@ -1,11 +1,11 @@
 {
   "registryVersion": "2.1.0",
-  "lastUpdated": "2026-11-29T05:27:12.281Z",
+  "lastUpdated": "2026-11-29T05:39:58.767Z",
   "approvedBy": "Süleyman Hacızadə (Klub Sədri)",
   "autoSyncEnabled": true,
   "totalApprovedMembers": 81,
   "totalApplications": 81,
-  "totalPendingApplications": 1,
+  "totalPendingApplications": 2,
   "totalTeachers": 4,
   "members": [
     {
@@ -5455,6 +5455,44 @@
     }
   ],
   "pendingApplications": [
+    {
+      "id": "app-1129-gyagubova",
+      "memberId": "mem-1129-gyagubova",
+      "isTeacher": false,
+      "regRoleType": "student",
+      "fullName": "Gülüstan Yaqubova (Əhsən qızı)",
+      "email": "gulustan.yaqubova2025@khazar.org",
+      "phone": "+994 10 316 65 08",
+      "username": "gyagubova",
+      "password": "Gulustan2008.",
+      "photo": "",
+      "profileUrl": "https://www.linkedin.com/in/gulustan-yagubova-3052b2446?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "university": "Qərbi Kaspi Universiteti (WCU)",
+      "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+      "major": "Biotexnologiya",
+      "course": "Bakalavr (II kurs)",
+      "studyLang": "İngilis bölməsi",
+      "gpa": "82",
+      "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+      "tools": [
+        "Python"
+      ],
+      "bioTools": [],
+      "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+      "osType": "Windows",
+      "researchTracks": [
+        "Genomika və NGS Analizi",
+        "Struktur Biologiyası və Dərman Dizaynı",
+        "Süni İntellekt və Biotibb ML"
+      ],
+      "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+      "weeklyTime": "Həftədə 2–4 saat",
+      "motivation": "Bu klub, xüsusilə, Biotexnologiya sahəsində təhsil alan tələbələr üçün yaradılmış azsaylı fürsətlərdən biridir, mən də bu klubun üzvü olub yeni tərcübə biliklər əldə edib ixtisaslaşmaq istəyirəm",
+      "yearGoal": "Google scholarda elmi məqalələr paylaşmaq, Biotexnologiya sahəsində bilik və təcrübələrimi artırmaq",
+      "dateApplied": "2026-11-29",
+      "status": "Gözləyir",
+      "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
+    },
     {
       "id": "app-1795910150053",
       "memberId": "mem-1795910150053",

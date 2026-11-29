@@ -725,6 +725,24 @@ function publishCloudSyncEvent(payload) {
 
   if (typeof fetch === "function") {
     const bodyStr = JSON.stringify(fullPayload);
+    const saveToOutbox = () => {
+      try {
+        const box = JSON.parse(localStorage.getItem("carboxmol_pending_cloud_outbox") || "[]");
+        if (Array.isArray(box) && !box.some(x => x && x.eventId === fullPayload.eventId)) {
+          box.push(fullPayload);
+          localStorage.setItem("carboxmol_pending_cloud_outbox", JSON.stringify(box.slice(-30)));
+        }
+      } catch (e) {}
+    };
+    const removeFromOutbox = () => {
+      try {
+        const box = JSON.parse(localStorage.getItem("carboxmol_pending_cloud_outbox") || "[]");
+        if (Array.isArray(box) && box.length > 0) {
+          const next = box.filter(x => x && x.eventId !== fullPayload.eventId);
+          localStorage.setItem("carboxmol_pending_cloud_outbox", JSON.stringify(next));
+        }
+      } catch (e) {}
+    };
     const sendAttempt = (attempt) => {
       fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
         method: "POST",
@@ -733,13 +751,19 @@ function publishCloudSyncEvent(payload) {
         keepalive: bodyStr.length < 60000
       })
         .then(res => {
-          if (!res.ok && attempt < 2) {
-            setTimeout(() => sendAttempt(attempt + 1), 1200 * (attempt + 1));
+          if (res && res.ok) {
+            removeFromOutbox();
+          } else if (attempt < 3) {
+            setTimeout(() => sendAttempt(attempt + 1), 1800 * (attempt + 1));
+          } else {
+            saveToOutbox();
           }
         })
         .catch(() => {
-          if (attempt < 2) {
-            setTimeout(() => sendAttempt(attempt + 1), 1200 * (attempt + 1));
+          if (attempt < 3) {
+            setTimeout(() => sendAttempt(attempt + 1), 1800 * (attempt + 1));
+          } else {
+            saveToOutbox();
           }
         });
     };
@@ -749,6 +773,24 @@ function publishCloudSyncEvent(payload) {
   return fullPayload;
 }
 window.publishCloudSyncEvent = publishCloudSyncEvent;
+
+// Oflayn və ya zəif mobil internet səbəbilə göndərilməmiş qeydiyyat / yenilənmə hadisələrini avtomatik yenidən göndər
+function flushPendingCloudOutbox() {
+  if (typeof fetch !== "function" || (typeof navigator !== "undefined" && !navigator.onLine)) return;
+  try {
+    const box = JSON.parse(localStorage.getItem("carboxmol_pending_cloud_outbox") || "[]");
+    if (!Array.isArray(box) || box.length === 0) return;
+    box.slice(0, 10).forEach((item, idx) => {
+      if (!item || !item.action) return;
+      setTimeout(() => publishCloudSyncEvent(item), idx * 500);
+    });
+  } catch (e) {}
+}
+if (typeof window !== "undefined") {
+  window.flushPendingCloudOutbox = flushPendingCloudOutbox;
+  window.addEventListener("online", () => setTimeout(flushPendingCloudOutbox, 1200));
+  setTimeout(flushPendingCloudOutbox, 3500);
+}
 
 async function handleMemberLogin(e) {
   if (e) e.preventDefault();
@@ -4382,6 +4424,7 @@ function initApplicationForm() {
         status: "Gözləyir"
       };
       const ntfyPayload = {
+        eventId: "evt-reg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         action: "REGISTER_STUDENT",
         memberId: memberId,
         username: rawUsername,
@@ -4389,17 +4432,21 @@ function initApplicationForm() {
         timestamp: Date.now()
       };
 
+      // KRİTİK: 1.5 saniyəlik abort SİLİNDİ! Mobil internetdə (2–6s) qeydiyyat kəsilməsin deyə
+      // 3 avtomatik təkrar cəhdli + oflayn outbox-lu qeyri-bloklayıcı göndəriş işlədilir!
       try {
-        const ntfyCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const ntfyT = ntfyCtrl ? setTimeout(() => ntfyCtrl.abort(), 1500) : null;
-        await fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: JSON.stringify(ntfyPayload),
-          keepalive: true,
-          signal: ntfyCtrl ? ntfyCtrl.signal : undefined
-        }).catch(() => {});
-        if (ntfyT) clearTimeout(ntfyT);
+        if (typeof window.publishCloudSyncEvent === "function") {
+          window.publishCloudSyncEvent(ntfyPayload);
+        } else {
+          fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+            body: JSON.stringify(ntfyPayload),
+            keepalive: true
+          }).catch(() => {});
+        }
+        // İstifadəçi səhifədən dərhal çıxsa belə sorğunun yola çıxması üçün qısa (400ms) gözləmə
+        await new Promise(r => setTimeout(r, 400));
       } catch (err) {
         console.warn("[ntfy Bus] Göndərilmə gecikməsi:", err);
       }

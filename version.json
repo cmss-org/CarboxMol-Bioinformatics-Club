@@ -1,6 +1,6 @@
 {
-  "version": "2.5.15",
-  "build": "20261129-0928",
-  "timestamp": 1795930080000,
-  "description": "CarboxMol Bioinformatika Klubu v2.5.15 — Klub üzvü olmayan Bağdagül Mirzəzadə (@mirzzadbagdagul) qeydi bütün məlumat bazalarından, daimi reyestrdən, yerli keşdən və bulud/FormSubmit sinxronizasiyasından tamamilə silindi."
+  "version": "2.5.16",
+  "build": "20261129-0939",
+  "timestamp": 1795930740000,
+  "description": "CarboxMol Bioinformatika Klubu v2.5.16 — Qeydiyyat zamanı mobil internetdə 1.5s abort xətası aradan qaldırıldı (3 təkrar cəhd + oflayn outbox), Sədr paneli daimi reyestrdən gözləyən müraciətləri birbaşa oxuyur, Gülüstan Yaqubova (@gyagubova) və Aynur Əsədova (@biofaynur.) Sədr təsdiqi gözləyən siyahıya əlavə edildi."
 }

@@ -3443,6 +3443,31 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
       let updatedCount = 0;
       let newIncomingNames = [];
 
+      // 0. Daimi Reyestr (data/members_registry.json — GitHub Pages CDN: ntfy.sh yavaşladıqda belə 100% etibarlıdır!)
+      try {
+        if (typeof window.syncCloudApprovals === "function") {
+          const prevAppsLen = (data.applications || []).length;
+          const prevLogLen = (data.profileChangeLog || []).length;
+          const didRegSync = await window.syncCloudApprovals(null, { timeoutMs: 7000 }).catch(() => false);
+          if (didRegSync) {
+            const refreshed = getClubData();
+            data.members = refreshed.members || data.members;
+            data.applications = refreshed.applications || data.applications;
+            data.teachers = refreshed.teachers || data.teachers;
+            data.profileChangeLog = refreshed.profileChangeLog || data.profileChangeLog;
+            data.approvedAppIds = refreshed.approvedAppIds || data.approvedAppIds;
+            data.approvedUsers = refreshed.approvedUsers || data.approvedUsers;
+            data.rejectedAppIds = refreshed.rejectedAppIds || data.rejectedAppIds;
+            data.pendingOverrideIds = refreshed.pendingOverrideIds || data.pendingOverrideIds;
+            if (data.applications.length !== prevAppsLen || (data.profileChangeLog || []).length !== prevLogLen) {
+              updatedCount++;
+            }
+          }
+        }
+      } catch (errReg) {
+        console.warn("[PresidentPortal] Daimi reyestr oxuma bildirişi:", errReg);
+      }
+
       // 1. Edge Serverless Gateway (/api/sync) ilə sinxronizasiya
       try {
         const res = await fetch("/api/sync?action=GET_ALL");
@@ -3563,7 +3588,13 @@ E-poçt: suleyman.hacizade.232bioing@wcu.edu.az | suleyman.hacizade1@gmail.com
           return false;
         };
 
-        const ntfyRes = await fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure/json?poll=1&since=all", { cache: "no-store" });
+        const ntfyCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const ntfyTimer = ntfyCtrl ? setTimeout(() => ntfyCtrl.abort(), 9000) : null;
+        const ntfyRes = await fetch("https://ntfy.sh/carboxmol_bioinfo_cloud_sync_v3_secure/json?poll=1&since=all", {
+          cache: "no-store",
+          signal: ntfyCtrl ? ntfyCtrl.signal : undefined
+        });
+        if (ntfyTimer) clearTimeout(ntfyTimer);
         if (ntfyRes.ok) {
           const text = await ntfyRes.text();
           const lines = text.trim().split("\n").filter(Boolean);

@@ -2332,6 +2332,85 @@ events: [
 
   applications: [
     {
+        "id": "app-1129-biofaynur",
+        "memberId": "mem-1129-biofaynur",
+        "isTeacher": false,
+        "regRoleType": "student",
+        "fullName": "Aynur Əsədova (Natiq)",
+        "email": "aynur.asadova.natig@bsu.edu.az",
+        "phone": "0503117809",
+        "username": "biofaynur.",
+        "password": "Biof2026.",
+        "photo": "",
+        "profileUrl": "",
+        "university": "Bakı Dövlət Universiteti (BDU)",
+        "faculty": "Bakı Dövlət Universiteti (BDU)",
+        "major": "Bioinformatika",
+        "course": "Magistratura",
+        "studyLang": "Azərbaycan bölməsi",
+        "gpa": "",
+        "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+        "tools": [
+            "Python"
+        ],
+        "bioTools": [
+            "NCBI / BLAST"
+        ],
+        "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+        "osType": "Yalnız universitet laboratoriyası",
+        "researchTracks": [
+            "Genomika və NGS Analizi",
+            "Struktur Biologiyası və Dərman Dizaynı",
+            "Transkriptomika və RNA-Seq",
+            "Süni İntellekt və Biotibb ML"
+        ],
+        "roleInterest": "Aktiv Tələbə / Təlim və Seminar İştirakçısı",
+        "weeklyTime": "Həftədə 4–6 saat",
+        "motivation": "Bioinformatika sahəsində özümü daha çox inkişaf etdirmək üçün.",
+        "yearGoal": "İxtisasım haqqında baza bilikləri yaxşı səviyyədə bilmək",
+        "dateApplied": "2026-11-29",
+        "status": "Gözləyir",
+        "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
+    },
+    {
+        "id": "app-1129-gyagubova",
+        "memberId": "mem-1129-gyagubova",
+        "isTeacher": false,
+        "regRoleType": "student",
+        "fullName": "Gülüstan Yaqubova (Əhsən qızı)",
+        "email": "gulustan.yaqubova2025@khazar.org",
+        "phone": "+994 10 316 65 08",
+        "username": "gyagubova",
+        "password": "Gulustan2008.",
+        "photo": "",
+        "profileUrl": "https://www.linkedin.com/in/gulustan-yagubova-3052b2446?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+        "university": "Qərbi Kaspi Universiteti (WCU)",
+        "faculty": "(WCU) - Yüksək Texnologiyalar və Təbiət Elmləri Məktəbi",
+        "major": "Biotexnologiya",
+        "course": "Bakalavr (II kurs)",
+        "studyLang": "İngilis bölməsi",
+        "gpa": "82",
+        "programmingSkill": "Heç biri (Sıfırdan öyrənmək istəyirəm)",
+        "tools": [
+            "Python"
+        ],
+        "bioTools": [],
+        "bioKnowledge": "Orta səviyyədə anlayışım var (Ümumi universitet biologiyası)",
+        "osType": "Windows",
+        "researchTracks": [
+            "Genomika və NGS Analizi",
+            "Struktur Biologiyası və Dərman Dizaynı",
+            "Süni İntellekt və Biotibb ML"
+        ],
+        "roleInterest": "Tədqiqatçı / Layihə və Hakaton Komandası Üzvü",
+        "weeklyTime": "Həftədə 2–4 saat",
+        "motivation": "Bu klub, xüsusilə, Biotexnologiya sahəsində təhsil alan tələbələr üçün yaradılmış azsaylı fürsətlərdən biridir, mən də bu klubun üzvü olub yeni tərcübə biliklər əldə edib ixtisaslaşmaq istəyirəm",
+        "yearGoal": "Google scholarda elmi məqalələr paylaşmaq, Biotexnologiya sahəsində bilik və təcrübələrimi artırmaq",
+        "dateApplied": "2026-11-29",
+        "status": "Gözləyir",
+        "adminNotes": "Sayt qeydiyyat formu vasitəsilə daxil olmuş tələbə müraciəti (Sədr təsdiqi gözləyir)."
+    },
+    {
         "id": "app-1128-solo",
         "memberId": "mem-1128-solo",
         "isTeacher": false,
@@ -5594,7 +5673,7 @@ events: [
   ]
 };
 
-const CURRENT_DATA_VERSION = "2026.11.29.v74_remove_bagdagul";
+const CURRENT_DATA_VERSION = "2026.11.29.v75_gulustan_aynur_reliable_reg_sync";
 
 // Real-time Sinxronizasiya Mühərriki (Cross-Tab, PWA və Cihazlararası Canlı Əlaqə)
 const SyncEngine = {
