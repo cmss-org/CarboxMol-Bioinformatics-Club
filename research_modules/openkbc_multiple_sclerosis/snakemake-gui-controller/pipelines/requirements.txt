@@ -1,2 +1,0 @@
-# test-pipeline-1 folder
-pandas==1.3.4
